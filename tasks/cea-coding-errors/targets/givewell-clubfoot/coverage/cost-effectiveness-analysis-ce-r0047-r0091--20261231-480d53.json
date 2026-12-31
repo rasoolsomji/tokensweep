@@ -1,0 +1,57 @@
+{
+  "unit": "cost-effectiveness-analysis-ce-r0047-r0091",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "Every formula row of the unit (47, 49, 53, 54, 56 to 59, 61, 62, 66 to 68, 71, 72, 74, 81, 86, 91): read the label, the formula and each row it reads, and recomputed B49, B57, B61 and B66 by hand. trace.py --brief on rows 47, 49, 53, 57, 59, 61, 66, 67, 68, 71, 72, 74 and 86 reports that every cell reads its own column; the E and I totals in rows 47, 49, 66 and 67 sum B:D and F:H and equal the worked-through E and I cells of the two 'No ...' tabs. Typed inputs: whence.py on B48, B55, B63:B64 and B73 against the cited 2022 top-charities workbook (discount rate 4% and household multiplier 2 match 'Deworm the World' rows 16 and 23; 1.44 and 0.00335 are rounded forms of 1.442695041 and 0.00335453394; 2.3 is not in the snapshot of the source). The income block (rows 53 to 62) was compared with the deworming block it is modelled on ('Deworm the World' rows 16 to 25 of the source): same discounting of one year's benefit, same pv(...,,1). Compared rows 47 to 93 of the main tab with the two 'No ...' tabs and rows 48 to 94 of the two sensitivity tabs, values with compare.py and formulas with a read-only script: they differ only in columns E and I (worked through there, summed here), in what follows from the 0% government cost, and in what follows from the 20% counterfactual. Checked that the income rows of 'Intraorg funging adjustment - P' (82, 83), 'Intraorg funging - Whole portfo' (73, 74) and 'Room for more funding (RFMF)' are built as rows 66 and 67 are and that their typed inputs equal the main tab's. Downstream: listed every reader of rows 47, 49, 66, 68, 71, 72, 73 and 74 with trace.py (rows 97, 98, 99, 115, 130, 191, 194 to 196 and Simple CEA!B10, B14) and read rows 93 to 130. Upstream: read rows 3 to 46 and 'Children treated by country' rows 1 to 46 for what my rows read; the finding comes from there.",
+  "not_checked": "The value 2.3 per year lived with disability could not be compared with its source: the cited moral weights are not in the 2022 workbook's snapshot. The copies of these rows in the other tabs were compared with the main tab, not audited in their own right. Rows 1 to 46 were read only as far as my rows depend on them.",
+  "findings": [
+    "cost-effectiveness-analysis-ce-j3-scenarios-read-2027-column"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Cost-effectiveness analysis (CE!B66:O67",
+      "suspicion": "Handoff from another auditor, tested here: the income rows 66 and 67 count every marginal case without relapse (B18 or B19 times 1-B31) with no initial-correction factor (row 30, 78%), while every disability row (37 to 40, feeding 42 to 45) multiplies by row 30. A child whose foot is never corrected gets no disability benefit in rows 42 to 45 but the full 25% or 15% income gain in rows 66 and 67. Multiplying rows 66 and 67 by row 30 takes E191 from 8.104560541 to 7.838644026 (-3.28%; B191 -2.65%, C191 -3.9%, D191 -3.95%, I191 -3.35%). (Simple CEA!B22 shows -10.5% in that run only because the 'No ...' tabs it divides by were not changed too.)",
+      "why_dismissed": "Not settled by the workbook, so not filed. For a slip: the scenario columns change row 30 (86% in J:L, 74% in M:O) and the disability rows respond while the income rows do not; and the model's own logic gives uncorrected feet no benefit elsewhere. Against: rows 51 and 52 are typed guesses (P51, P52 say 'Guess') labelled 'from treating bilateral clubfoot case without relapse', the same wording as rows 37 and 38, where the per-case figure already averages over corrected and uncorrected feet, so the 25% and 15% can be read as averages per treated case that does not relapse; the note on A50 names relapse as the one exclusion ('we calculate income effects from treatment only for clubfoot cases without relapse'); and the block is taken over from the deworming model in the cited workbook, which has no such factor. The other copies of the block in the workbook are built the same way, but they are copies and prove nothing. A person who knows what the 25% was meant to cover could settle it in a minute; it is worth about 3% of the result."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B86:O86",
+      "suspicion": "=sum(B83:B85) starts at the section heading row 83, while the two sister totals are SUM(B79:B80) and sum(B89:B90).",
+      "why_dismissed": "Row 83 holds only the heading text in column A, so the sum is right and nothing can change unless a number is typed into a heading row. Untidy, not filed. The copies of the tab have the same range."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B56:O56",
+      "suspicion": "=16-1 assumes treatment at age 1, while row 27 (=B26-4, note on Q27) assumes treatment begins soon after birth; with 16 years of delay E191 would be 8.057983426 (-0.575%).",
+      "why_dismissed": "The note on A56 states the assumption ('Assumes treatment begins at age 1 and consumption benefits begin at age 16'), so it is a stated choice."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B47:O49",
+      "suspicion": "The income stream is discounted at 4% (rows 55 to 62) and the disability stream (62 years per case, rows 37 to 47) is not discounted at all.",
+      "why_dismissed": "A modelling choice, not a mechanical slip: the 4% is the consumption discount rate of the cited workbook and nothing in the sheet says the disability years were meant to be discounted."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!B64:O64, Cost-effectiveness analysis (CE!B73:O73",
+      "suspicion": "1.44 and 0.00335 are typed where the cited workbook has 1.442695041 ('Moral weights and discount rate'!B22) and 0.00335453394 (GiveDirectly!B87).",
+      "why_dismissed": "Rounding of entered values, which the task excludes. Effects on E191: +0.028% with the unrounded 1.442695041, -0.101% with the unrounded benchmark."
+    },
+    {
+      "cells": "Cost-effectiveness analysis (CE!I48, Cost-effectiveness analysis (CE!B74:O74",
+      "suspicion": "Mechanical leads: I48 is read by nothing and row 74 is read by nothing.",
+      "why_dismissed": "I49 is a sum of F49:H49, so it has no use for I48 (E48 is read by Simple CEA!B10). Row 74 is a displayed intermediate result; rows 99, 115 and 191 repeat the division from their own rows."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Cost-effectiveness analysis (CE!J1, Cost-effectiveness analysis (CE!M1, Cost-effectiveness analysis (CE!J17, Cost-effectiveness analysis (CE!M17, Cost-effectiveness analysis (CE!M30:O30",
+      "note": "For whoever audits rows 1 to 45. The scenario headers list two differences each (J1: targets achieved, higher initial correction; M1: 50% of targets, higher relapse), but the columns differ from the best guess in more: J17 is 5% and M17 is 25% against 15% in F17 (counterfactual treatment, Philippines), and M30:O30 read 'Initial Correction'!$B$11 (Philippines only, 74%) against $B$14 (78%) in F30:H30. Neither is mentioned in a header or note. Putting each back to the best-guess value moves the scenario result by: J17 to 15%, J191 13.01510598 -> 12.01713047 (-7.67%); M17 to 15%, M191 6.440717878 -> 6.82823511 (+6.02%); M30:O30 to $B$14, M191 +2.04%, N191 +3.84%, O191 +3.91%. Probably intended and only the headers are incomplete; I did not file it."
+    },
+    {
+      "cells": "Initial Correction!E8:K8",
+      "note": "For whoever audits that tab: =AVERAGE(E2:E7) starts at row 2, taking in the two heading rows above the four data rows 4 to 7. They hold text, so the averages are right; noted only in case a number is ever placed there."
+    }
+  ],
+  "feedback": "The unit was assigned to me, so I did not call the picker, and by instruction I skipped the review step of the cycle. The finding is outside my unit (rows 3 and 4, shown by unit.py as header rows); the unit that contains them has no audit yet, so another agent may file the same point. Choice I had to make: whether a reference that is one column off but lands on a value defined to be equal counts as a slip; I filed it as latent with medium confidence because the header note names the year the cells do not read. recalc.py tip for others: a correction to the main tab that changes E191 also changes Simple CEA!B19 and B20, which divide the main result by the untouched 'No ...' tabs, so Simple CEA!B22 overstates the effect unless the same correction is set in those tabs.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
