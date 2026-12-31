@@ -1,0 +1,53 @@
+{
+  "unit": "uduma-costs-r0041-r0062",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Every row of the unit, reference by reference with trace.py --brief (rows 42 to 51) and from unit.py's exact grouping (rows 53 to 62). Operating costs: rows 44 and 45 interpolate linearly between the typed 2025 (row 42) and 2028 (row 43) figures in thirds, each column on its own figures; row 46 (2029) starts from row 43 (2028), not from the row above it (2027), and rows 47 to 51 chain from the row above, so 2% is compounded once a year from 2028. Monitoring costs: rows 53 to 56 are typed, rows 57 to 62 chain at 2% from row 56. Column B sums D:F in every row and leaves out C, which is right because C (Mali large piped systems) is a subset of D. Downstream: rows 5 and 6 sum C53:C62 (ten years) and C53:C56 (four); rows 7 and 12 take 15% and 85% of C42:C51, which is ten years (2025, 2028, 2026, 2027, 2029 to 2034, in that row order); rows 8 and 13 take C42:C45, the four years 2025 to 2028. Rows 9, 15, 17 to 19 and 39 combine them per column, and the years of cost match the years of people served (rows 27 to 36). Followed row 18 into Uduma CEA!F100:I100 (each column reads its own), rows 9, 12, 15, 17 to 19 into LeverageFunging rows 8 to 16, row 9 into Uduma simple CEA!I6:K6 and into the weights of Uduma CEA!C2:E2 (D2 pairs F2 with C9 and H2 with E9, as its header calls for). Ran whence.py on C42:F43, C53:F56, C4:F4 and C26:F28: nothing in sources/ is the origin of any of them (the near matches are unrelated rows of other models). Internal consistency of the typed figures: the first term of D42, D43 and D28 equals C42, C43 and C28, so all of Mali is the large piped column plus a second group in each. Tested the handoff on G46:G51 and filed it.",
+  "not_checked": "The typed 2025 and 2028 operating costs (C42:F43, including the numbers inside D42, D43 and F43) and the monitoring guesses (C53:F56) against their origin: column G gives 'Unpublished source' and 'Rough guess', and sources/ holds no Uduma budget workbook, so their values, currency and price year could not be verified. Rows 1 to 40 of the tab only as far as they read this unit or were needed to understand it; they are another unit. Whether the World Bank page still shows the figures quoted in G31 (no network use).",
+  "findings": [
+    "uduma-costs-g46-note-cites-population-growth"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Uduma costs!C53:C62",
+      "suspicion": "The Mali large-piped-systems column carries the same monitoring cost as all of Mali (C53:C56 and D53:D56 are both 60000, 75000, 90000, 100000), although it covers 122,748 of Mali's 202,748 people in 2028. Monitoring is 968,428 of that column's 1,559,915 GiveWell cost (62%), and it is why the column's GiveWell cost per person (C18 = 1.60) is above all of Mali's (D18 = 1.48) while the note on C2 says these systems are cheaper per person.",
+      "why_dismissed": "Not shown to be unintended. Column G calls the monitoring figures a rough guess and a placeholder, every country column holds the same four numbers, and a fixed monitoring cost for a programme in one country is a defensible reading. For a person: the choice matters to the piped-system columns. Scaling C53:C56 by the 2028 population share (0.605: 36300, 45375, 54450, 60500) moves Uduma CEA!F2 from 13.68 to 17.99 and D2 from 11.33 to 12.62 with recalc.py; C2, E2 and G2:I2 do not change."
+    },
+    {
+      "cells": "Uduma costs!C2",
+      "suspicion": "The header reads 'Mali (including large piped systems only)', which contradicts itself; the same column is headed 'Mali (large piped systems only)' in Uduma CEA!F1 and LeverageFunging!F3.",
+      "why_dismissed": "Wording only. The note on C2 and the other two headers make the meaning clear, and the column's typed figures are the first terms of the all-Mali sums in D28, D42 and D43, so it does hold the large piped systems alone. Not a reportable label mismatch."
+    },
+    {
+      "cells": "Uduma costs!F42:F43",
+      "suspicion": "Cote d'Ivoire's 2028 operating cost is a sum of two typed parts (=SUM(144905, 1338493)) while its 2025 figure is one typed number (149836) that is larger than the first 2028 part, so one part might be missing from 2025 or F42 might belong to another line.",
+      "why_dismissed": "Cannot be settled from the workbook: the source is unpublished. The figures are plausible as they stand (5.35 dollars per person on 28,000 people in 2025, 3.07 on 482,500 in 2028; Mali's second group goes from 4.39 to 3.33). Left for a person with the Uduma budget."
+    },
+    {
+      "cells": "Uduma costs!C46:F51",
+      "suspicion": "Operating costs after 2028 grow by 2% inflation only, while people served grow 1.5% to 1.7% a year (rows 31 to 36), so cost per person drifts; and the first four years are not inflated between the two quoted years.",
+      "why_dismissed": "A modelling choice stated in column G, applied the same way in all four columns. Using the population factor instead of 1.02 in row 46 moves the outputs by under 0.3% (I2 4.809 to 4.821)."
+    },
+    {
+      "cells": "Uduma costs!C53:F56",
+      "suspicion": "The same monitoring guess is typed in each of the three countries, so the programme total is three times it (B53 = 180000 in 2025, 2.9 million over ten years against 3.6 million of installation). The guess might have been meant for the whole programme.",
+      "why_dismissed": "Nothing in the workbook says which was meant; G5 calls it a placeholder with no estimate received. A parameter value, not a mechanical slip."
+    },
+    {
+      "cells": "Uduma costs!C44:F45, C46:F46, C57:F62",
+      "suspicion": "Mechanical leads: SUM wrapped around a single expression, typed 3 and 1.02 inside formulas, mixed $ anchoring between rows 7, 12, 13 (C$42) and row 8 (C42), and column B totals that nothing reads.",
+      "why_dismissed": "All harmless: the SUM wrappers change nothing, the anchoring differs only in rows and the formulas are never filled down, and the column B totals are display figures (the overall cost per person in B17:B19 is a weighted average of D:F)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Uduma costs!D26:D28",
+      "note": "Not audited, for whoever takes rows 1 to 40: check that Mali's people served are on the same basis as its costs. The notes on G4 and D42 say handpump customers' costs are left out for Mali. Mali beyond the large piped systems is 164 devices (190 less 26) and 80,000 people in 2028 (202,748 less 122,748), about 488 people a device, close to the 400 customers per handpump that the text of G38 attributes to Uduma; in 2025 it is 7,000 people (second term of D28) on an operating cost of 30,745. I could not tell from the workbook whether those 80,000 include handpump customers; the source is unpublished."
+    }
+  ],
+  "feedback": "The unit's formulas are few and uniform, so most of the time went on what reads them. The brief I was given spoke of Uduma budget workbooks in sources/; there are none (the README says the Uduma figures are unpublished), and whence.py's near matches for these cells are coincidences in unrelated models, which its output could say more plainly when the cell's own row says 'Unpublished source'. I ran pick.py --status part-way through my own examination to see the unit list; it also prints the ids of filed findings, which the audit steps ask one not to look at yet. None concerned this tab, but the two listings could be separated.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
