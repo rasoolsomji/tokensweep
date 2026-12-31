@@ -1,0 +1,55 @@
+{
+  "unit": "inclusionexclusion-r0001-r0056",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read every row of the unit and its three notes. Rows 5 to 13 (score-to-weight table): L5 typed 0.1, L6:L13 each the cell above plus 10%, giving 10% to 90% for scores 1 to 9. Rows 20 to 38 (New Incentives block, the only one the model reads) and rows 41 to 55 (AMF block): read K, L and M of every row and confirmed with a read-only script over snapshot/cells that all 78 item rows of the tab hold the same three formulas relative to their own row (K =sum(F:H), L =index($L$5:$L$13,MATCH(K,$K$5:$K$13,0)), M =iferror(if(D=\"Excluded\",L*E,0),\"Not specified\")), with the lookup ranges anchored and covering scores 1 to 9; every K in the unit is between 3 and 9, so every lookup lands on an entry. Recomputed M39 by hand from M24:M38 (0.223) and M56 from M41:M55 (0.239); checked that M39's range takes in each excluded row once and no heading or total, and that the four rows it leaves out (20 to 23) are 'Included' rows whose M is 0. Followed the totals below the unit: M109 =SUMIFS(M20:M38,N20:N38,\"Yes\") recomputed by hand from the eleven rows marked Yes (0.046), so no flag is missed through stray spacing; read the totals of the other blocks (M71, M87, M100, M108). Typed entries: compared D, E, F, G, H and N of every item row of the tab, by item label, with the same row in the 2021 model of this programme (sources/1VGE6PqqxZ, identical throughout), the older BOTEC (sources/1__kYp-jvn), GiveWell's 2020 and 2021 CEAs (sources/16XOOB1oWs, sources/11HsJLpq0S) and the 2023 CEA (sources/1OnKTKE8x2). All effect sizes and scores of rows 24 to 37 equal the New Incentives block of the 2021 and 2023 CEAs; the AMF block equals the 2020 CEA. Ran whence.py on E24:E38. All effect sizes are fractions between -0.3 and 0.25 formatted as percentages; none is a whole-number percentage. Adaptation to Pakistan: rows 27 and 28 name polio and typhoid, and confirmed in 'Vaccine efficacy and deaths amo' and 'Probability of death' that neither is in the main model, while rotavirus is; the two COVID rows of the New Incentives block are gone (they net to zero there); row 38 is specific to this programme; remaining New Incentives wording (I25, K39) is covered by the line in C1. Downstream: listed every formula in the workbook that reads the tab (CEA Main!B42:C42 and the hidden CEA Summary!B13:E13, all =InclusionExclusion!$M39-1) and followed C42 into CEA Main!B45:C45, C87:C88, LeverageFunging!B10:C10 and Simple CEA!F33:H33. Checked that the New Incentives figures behind 'Development benefits'!B2 are taken before New Incentives' own supplemental adjustments (its Main CEA rows 139 to 140 sit above 'before final adjustments'), so the adjustment is not applied twice. recalc.py: E38 set to 0 moves M39 1.223 -> 1.188, CEA Main!C68 9.264793619 -> 8.982908319, C88 4461.8954 -> 4601.91049, C77 11.98477005 -> 11.64770221, so the wiring is live; scores of 0/0/0 on row 24 give L24 #N/A, M24 'Not specified' and M39 1.163, i.e. the item drops out as a weight of zero would. Then pulled, ran unit.py --leads (no handoffs, no findings on these rows), pick.py --existing on the whole tab (none), and searched every coverage record's handoffs and dismissed leads for this tab and for CEA Main!B42:C42 (none). No finding: the unit's formulas are uniform and its typed values are faithful copies.",
+  "not_checked": "Whether any best-guess size or score is the right judgement. The AMF block's E values against the non-public sheets its notes cite (the README lists them as unavailable); they were checked only against GiveWell's 2020 CEA, which they equal. Rows 57 to 114 were read and their typed entries compared with the same sources, but not audited as a unit: no trace of their notes or links. The hidden CEA Summary tab beyond the fact that its row 13 reads M39.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "InclusionExclusion!N33",
+      "suspicion": "The flag 'Impacts cost per life saved estimates?' is 'Yes' for Inflation (N33) and for Increased clinic utilization (N37), where the New Incentives block the tab says it copies has '-' for both (sources/11HsJLpq0S 'Adjustments for excluded effect'!N106 and N110; sources/1OnKTKE8x2 'Supplemental intervention-level'!N105 and N109). Every other flag, size and score of rows 24 to 37 equals New Incentives'.",
+      "why_dismissed": "Not shown to be a slip. The same two flags are already 'Yes' in the older BOTEC (sources/1__kYp-jvn rows 33 and 37) and in the 2021 model, so they were not mistyped in this version, and 'Yes' is defensible for both (inflation weakens the cash effect on vaccination, hence on deaths). Column N is read only by M109, which nothing reads. For a person: N37 carries a size of 0, but N33 matters to the filed finding cea-main-c87-cost-per-life-applies-all-adjustments, whose fix uses M109. recalc.py with N33 set to '-': M109 0.046 -> 0.096, nothing else moves. New Incentives' own flagged total is 6.1%; this tab's 4.6% is that minus 5.0% (inflation) plus 3.5% (row 38)."
+    },
+    {
+      "cells": "InclusionExclusion!E34",
+      "suspicion": "C1 says the values are 'currently set at the same values as for New Incentives', but the April 2024 New Incentives model that this version cites elsewhere (sources/11WUg59i_k Inputs!H284:H297) now has a weighted 20% for treatment costs averted (H287) against 6% here (M34 = 0.6 x E34 0.1); its other weighted values equal this tab's.",
+      "why_dismissed": "Acknowledged by the workbook: the note on E3 says these estimates are not updated with every release and may be out of date, and E34 equals the New Incentives block of the 2021 and 2023 CEAs it was copied from. Not reportable. Size if a person wanted to follow New Incentives' current figure: recalc.py with M34 = 0.2 gives M39 1.223 -> 1.363, CEA Main!C68 9.264793619 -> 10.39233482 (+12.2%), C88 4461.8954 -> 3977.791397, C77 11.98477005 -> 13.33304142."
+    },
+    {
+      "cells": "InclusionExclusion!C1",
+      "suspicion": "C1 says the parameters have not been adapted to Pakistan and equal New Incentives', yet row 38 ('Increased enrollment in ZM as a result of mCCTs', weighted +3.5%) exists only for this programme, so the 22.3% is New Incentives' 18.8% plus 3.5%.",
+      "why_dismissed": "C1 and row 38 both first appear in the 2021 model (the BOTEC before it has neither), so the sentence was written with row 38 in place and is loose wording, not a stale note. CEA Main!D42 says only 'similar values'. No cell to correct."
+    },
+    {
+      "cells": "InclusionExclusion!L5:L13",
+      "suspicion": "The note on K4 says the best guess is downweighted 'according to the score out of 9', but a full score of 9 gets 90%, not 100% (weight = score/10).",
+      "why_dismissed": "The same note says the weights 'were selected for simplicity' without strong justification, and the table is identical in GiveWell's 2020, 2021 and 2023 CEAs. A choice."
+    },
+    {
+      "cells": "InclusionExclusion!M39",
+      "suspicion": "M39 sums M24:M38 while M109 and the other blocks' totals start at the block's first row (M20, M41, M58, M89, M102): rows 20 to 23 are outside M39.",
+      "why_dismissed": "Rows 20 to 23 are the 'Included' effects, whose M is 0 by construction, and the range starts exactly at the first excluded row; same in the 2021 model. No number can differ unless a main effect of the model were marked excluded."
+    },
+    {
+      "cells": "CEA Main!B42",
+      "suspicion": "Column B (high coverage districts, ZM only, incentive 0) and LeverageFunging!B10:C10 ('ZM vs. no ZM') apply the whole 22.3%, which includes two items that exist only where cash is paid: Inflation 'may weaken effect of cash transfer' (M33, -5.0%) and increased ZM enrolment 'as a result of mCCTs' (M38, +3.5%).",
+      "why_dismissed": "A modelling simplification, not a mechanical slip: D42 says the model assumes values similar to New Incentives' and may revise them, B42:C42 are one formula, and the 2021 model does the same. The two items net to -1.5 points."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "InclusionExclusion!M87",
+      "note": "The SMC total is =1+sum(iferror(M74:M86,0)) although the SMC block is rows 73 to 86; it has the same 13-row shape as the deworming total M71 (=1+sum(iferror(M58:M70,0))) one block up, whose block really is 13 rows. Nothing changes today: row 73 ('Malaria child mortality') is 'Included', so M73 = 0, and M87 is read by nothing. recalc.py with D73 = 'Excluded' and E73 = 0.1 gives M73 0.09 and M87 unchanged at 1.195. GiveWell's 2020 CEA has the same skip (sources/16XOOB1oWs InclusionExclusion!M66 =1+sum(iferror(M52:M65,0)) with the SMC block on rows 51 to 65), so it came with the template. Not filed from this unit: outside it, no number can change, and a main effect would never be marked excluded."
+    },
+    {
+      "cells": "InclusionExclusion!M109",
+      "note": "Checked from the unit above: the SUMIFS ranges (M20:M38, N20:N38) cover exactly the New Incentives block and its value 0.046 equals the hand sum of the eleven rows flagged Yes. Two of those flags (N33 Inflation, N37 clinic utilization) are '-' in New Incentives' own block; with N33 '-' M109 would be 0.096. See this record's dismissed lead on N33 before relying on M109 as the fix for the filed finding on CEA Main!C87:C88. The cell sits on the 'Cross-cutting / Structural' heading row with its label in L109."
+    }
+  ],
+  "feedback": "whence.py is of little use on a tab of round judgement values: 0.1 returns 6,754 matches and 0.01 returns 7,728, with the cited workbook's cells shown only if they sort into the first twelve. A flag to restrict the search to one source folder or tab would have replaced the read-only script I wrote to compare each item row, by label, with the same item in the five source tabs. Choice the instructions left open: the M87 range that skips the first row of its block is outside this unit, changes no number and copies GiveWell's own template; I took the cautious course and left it as a handoff, not a finding. The existing finding on CEA Main!C87:C88 was described to me in the launch message, so I could not find it independently and wrote no review of it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
