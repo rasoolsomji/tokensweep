@@ -1,0 +1,77 @@
+{
+  "id": "adjustment-for-vaccines-with-mu-e26-typed-copy-of-g26",
+  "snapshot": "914cb2f66376",
+  "unit": "adjustment-for-vaccines-with-mu-r0002-r0026",
+  "category": "hardcoded-value",
+  "cells": [
+    "Adjustment for vaccines with mu!E26"
+  ],
+  "claim": "E26, the absolute efficacy of two doses of measles vaccine, is a typed 0.9, while G26 on the same row reads the model's two-dose measles efficacy ('Vaccine efficacy data'!B18) and is read by nothing; in the three rows above, the last-dose cell is a link to column G, so E26 should be =$G$26 and D10 (=D26/E26) should follow the input.",
+  "evidence": [
+    {
+      "cell": "Adjustment for vaccines with mu!E26",
+      "value": 0.9
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!G26",
+      "formula": "='Vaccine efficacy data'!B18"
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!G26",
+      "value": 0.9
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!G22",
+      "value": "Overall efficacy"
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!F23",
+      "formula": "=$G$23"
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!F24",
+      "formula": "=$G$24"
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!E25",
+      "formula": "=$G$25"
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!D10",
+      "formula": "=D26/E26"
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!D18",
+      "formula": "=D10"
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!E18",
+      "formula": "=E10-D10"
+    },
+    {
+      "cell": "Vaccine efficacy data!A18",
+      "value": "Measles vaccine (2 doses)"
+    },
+    {
+      "cell": "Vaccine efficacy data!B18",
+      "value": 0.9
+    }
+  ],
+  "expected": "E26 should take the two-dose measles efficacy from G26, as the Penta, PCV and Rota rows take their last dose from column G, so that the share of measles protection given by the first dose (D10) moves when the efficacy input is changed.",
+  "proposed_fix": [
+    {
+      "cell": "Adjustment for vaccines with mu!E26",
+      "formula": "=$G$26"
+    }
+  ],
+  "explanation": "The table 'Absolute efficacy at each dose' (rows 23 to 26) has a column G headed 'Overall efficacy' that reads each vaccine's efficacy from the 'Vaccine efficacy data' tab. For Penta, PCV and Rota the cell for the last dose is a link to it (F23 =$G$23, F24 =$G$24, E25 =$G$25). For measles, G26 is computed in the same way (='Vaccine efficacy data'!B18, the row labelled 'Measles vaccine (2 doses)'), but no cell reads it, and E26, the two-dose cell, holds a typed 0.9. The two agree today. E26 is not idle: D10 =D26/E26 turns the one-dose efficacy (D26, 0.85, from the New Incentives model as its note says) into the share of measles protection given by the first dose, 94.4%, and rows 18, then 'Vaccination coverage at time of'!C111, C112 and C142, carry that into the dose weights and the coverage estimate the main tab uses. So if the two-dose efficacy in 'Vaccine efficacy data'!B18 is revised (the note on CEA - Main!A36 says the figure is a discounted version of an observational 0.98 and calls the discount 'a subjective choice'), the main tab's efficacy moves but the first dose's share stays at 0.85/0.9. I checked that E26 has no note, and that D26 is rightly typed (it is the one-dose figure, which the workbook holds nowhere else; it matches Inputs!H21 of the cited New Incentives workbook). A typed copy beside an unused link to the same input, in a table whose other rows use the link, reads as a link that was not made.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today (E26 = G26 = 0.9). With 'Vaccine efficacy data'!B18 set to 0.95 (and the README's replacement formula for 'Aggregate coverage estimates'!D33): as the workbook stands, D10 stays 0.9444444444, 'Vaccination coverage at time of'!C142 stays 0.4870777675, C112 (Measles2 weight) 0.00496772171 -> 0.005431177928, CEA - Main!B264 11.73348996 -> 11.86319446, B271 4689.330582 -> 4640.458679. With E26 ==$G$26 as well: D10 -> 0.8947368421, C142 -> 0.4712394916, C112 -> 0.01003704583, B264 -> 11.86463173, B271 -> 4639.343824. The Measles2 dose weight is then understated by nearly half; the headline differs by about 0.01%."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

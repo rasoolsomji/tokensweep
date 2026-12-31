@@ -1,0 +1,68 @@
+{
+  "unit": "adjustment-for-vaccines-with-mu-r0002-r0026",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Every formula cell of the unit, traced reference by reference with trace.py: D10 (=D26/E26, one-dose over two-dose measles efficacy); rows 15 to 18 (first dose = the relative figure, later doses = the difference from the dose before, each row reading its own vaccine's row 7 to 10, shares summing to 1 per vaccine); rows 23 to 25 (relative share times the vaccine's own overall efficacy in column G; nothing reads D:E, they are for display); G23 to G26 against the 'Vaccine efficacy data' rows they read (DTP and HiB averaged for Penta as the note on G23 says, PCV row 15, rotavirus row 20, measles row 18). Typed values: D7:F9 and D26 run through whence.py and compared with their notes; they are the New Incentives model's guesses (sources/11WUg59i_k Inputs!H87:H94 holds the same figures as marginal shares 0.35/0.55/0.10 and 0.85/0.15; D26 = Inputs!H21 = 0.85 as its note says). Downstream, one and two steps: every reader of rows 15 to 18 in 'Vaccination coverage at time of' (C111:C123 pair each vaccine's efficacy-weighted share of deaths, C103:C108, with that vaccine's own dose row; C139:C142 pair each dose's coverage, C64:C71, with the same dose's marginal share; the dose weights C110:C123 sum to 1; C146 and the check in C147 agree and line up row for row), the hand-over to 'Aggregate coverage estimates'!E18:E28 and D33 (eleven weights against eleven coverage columns in the same order), 'Vaccine efficacy data'!B36:B41, and CEA - Main!B14 and B53, which read D33 and C146. Compared the 2017-to-2021 ratio block of 'Vaccination coverage at time of' (rows 50 to 61) with the block it was adapted from in the New Incentives model, which gave the finding on C57. Impact figures from recalc.py with the README's replacement formula for D33. No other target's snapshot has a tab with this table (searched every view for its heading), so there was no template to compare rows 23 to 26 against. No handoffs were on file for this tab.",
+  "not_checked": "The cited papers behind the notes on D7, D8 and D9 (not in the repository); the notes' arithmetic was checked only where it is written out. The values of 'Vaccine efficacy data'!B15:B20 themselves, the self-report tab behind 'Vaccination coverage at time of'!B14 and B38, and rows 1 to 49 and 74 to 108 of that tab beyond what the traces above needed: those belong to their own units. Seen in passing there and found in order: B13 and B37 (-0.03314) equal 'Rapid Assessments'!D64 of the cited workbook minus one (0.96685985).",
+  "findings": [
+    "vaccination-coverage-at-time-of-c57-average-includes-measles2-zero",
+    "adjustment-for-vaccines-with-mu-e26-typed-copy-of-g26"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Adjustment for vaccines with mu!G26",
+      "suspicion": "Mechanical leads 3 and 3b: G26, on a row labelled 'Measles', reads 'Vaccine efficacy data'!B18 ('Measles vaccine (2 doses)') although row 10 of that tab is labelled 'Measles'.",
+      "why_dismissed": "Row 10 there is a probability of death; row 18 is the vaccine's efficacy, which is what a column headed 'Overall efficacy' needs. The reference is right. What is wrong with G26 is that nothing reads it (filed as the finding on E26)."
+    },
+    {
+      "cells": "Adjustment for vaccines with mu!F25:F26",
+      "suspicion": "Empty cells in the third-dose column for Rota and Measles, and in F9:F10 and F17:F18.",
+      "why_dismissed": "Both vaccines have two doses in the schedule the workbook models; the readers in 'Vaccination coverage at time of' use only columns D and E for them."
+    },
+    {
+      "cells": "Adjustment for vaccines with mu!D23:E25",
+      "suspicion": "Calculated cells that nothing reads.",
+      "why_dismissed": "The table of absolute efficacy by dose is for display; the model uses the marginal shares in rows 15 to 18. The arithmetic is right (D23 0.83*0.35, E23 0.83*0.9, D24 0.58*0.35, E24 0.58*0.9, D25 0.46*0.85)."
+    },
+    {
+      "cells": "Adjustment for vaccines with mu!D9",
+      "suspicion": "The note on D9 derives first-dose shares of about 94%, 97%, 94% and 77% from four studies, yet the value is 85%.",
+      "why_dismissed": "A rough judgement, as the note says, and a faithful copy of the New Incentives model (Inputs!H93 = 0.85, with 0.15 for the second dose in H94). Not a mechanical matter."
+    },
+    {
+      "cells": "Adjustment for vaccines with mu!D7",
+      "suspicion": "The note on D7:E7 writes '(1 - 0.64) / (1-.006) = .383'.",
+      "why_dismissed": "A typing slip inside the note only: (1-0.64)/(1-0.06) is 0.383, the result given. The values 0.35 and 0.9 are described as rough assumptions and match the New Incentives inputs."
+    },
+    {
+      "cells": "Adjustment for vaccines with mu!D10",
+      "suspicion": "The New Incentives model gives the first measles dose all of the vaccine's efficacy (Inputs!H95 = 1); here it gets 0.85/0.9 = 94%.",
+      "why_dismissed": "Deliberate: the note on 'Vaccine efficacy data'!B18 says this model uses a two-dose measles efficacy, unlike the New Incentives model, and the 2021 survey columns here include a second measles dose."
+    },
+    {
+      "cells": "CEA - Main!B16",
+      "suspicion": "Whether the dose-by-dose weighting matches the outcome the uptake estimate measures. The pooled risk ratio in 'Uptake' comes mostly from trials measuring a third dose (Penta3, DTP3 or the 14-week visit) or full vaccination; one of the seventeen rows of Uptake!D3:D19 is first-dose measles. CEA - Main!B21 applies the resulting 15.2% reduction to one minus the aggregate coverage in B14 (64.7%), an average over all doses weighted by each dose's share of the mortality benefit, in which first doses carry about 52% of the weight (Measles1 0.084, Penta1 0.084, PCV1 0.154, Rota1 0.197) and have higher coverage than third doses (Penta1 69.8% against Penta3 56.2% after the bias adjustment).",
+      "why_dismissed": "Not a mechanical slip: no label or note in the workbook says the effect is to be applied to third-dose or full-immunisation coverage only. B14 is labelled 'Aggregate baseline vaccination coverage' and the note in 'Aggregate coverage estimates'!C14 describes exactly this weighting. This workbook has no separate partial-vaccination multiplier (no cell outside this tab mentions one). Left for a person as a modelling point: had the effect been applied to Penta3 non-coverage (43.8%) the cohort counterfactually vaccinated would be about a quarter larger."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C140:C141",
+      "suspicion": "The DTP and HiB coverage rows hold the same formula.",
+      "why_dismissed": "Both are given in the pentavalent vaccine, as the notes on A140 and A141 say, so both read the Penta coverage rows C66:C68 and the Penta dose shares."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Aggregate coverage estimates!D6",
+      "note": "Not a finding, to save the next auditor time: the typed reporting-bias adjustment 0.99274 and the one 'Vaccination coverage at time of' works out for the same 2021 survey (1+B15 = 0.9928028) differ by 0.006%, and whence.py places D6 within 0.003% of MICS!C6 in the cited workbook. Under the 0.1% threshold."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C57",
+      "note": "Filed from another unit as vaccination-coverage-at-time-of-c57-average-includes-measles2-zero. Whoever audits rows 40 to 80 of this tab should test it independently: the question is whether a zero ratio for a dose that did not exist in 2017 belongs in the average used to extrapolate PCV."
+    }
+  ],
+  "feedback": "recalc.py prints its note that 'Aggregate coverage estimates'!D33 kept its stored value even when D33 is given the README's replacement formula with --set and does change in the output; the note is misleading in that case. The finding on C57 is outside my unit and was filed under my unit id, as TASK.md step 6 allows. I was told by the coordinating session which unit to take and to skip the review step, so no picker was called. A choice the instructions left open: for the typed copy in E26 I filed with 'latent' and medium confidence rather than leaving it as a lead, on the ground that TASK.md asks for slips that change nothing today when the slip itself is clear.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
