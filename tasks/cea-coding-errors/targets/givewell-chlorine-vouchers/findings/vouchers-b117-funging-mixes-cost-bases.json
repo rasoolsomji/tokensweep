@@ -1,0 +1,97 @@
+{
+  "id": "vouchers-b117-funging-mixes-cost-bases",
+  "snapshot": "ef3019e47235",
+  "unit": "vouchers-r0088-r0136",
+  "category": "unit-mismatch",
+  "cells": [
+    "Vouchers!B117:B120"
+  ],
+  "claim": "Rows 117 to 120 take row 89, which is units of value per $10,000 donated, and subtract or add counterfactual value computed as (units per dollar) x (cost per person served) x 10,000, which is value per 10,000 people served; the two bases agree only when the cost per person is exactly $1, and it is $1.2066, so every funging and leverage term is 20.7% too large.",
+  "evidence": [
+    {
+      "cell": "Vouchers!A89",
+      "value": "Total units of value after adjustments for downside adjustments and excluded effects"
+    },
+    {
+      "cell": "Vouchers!B89",
+      "formula": "=B58*B81*B88"
+    },
+    {
+      "cell": "Vouchers!B58",
+      "formula": "=B57*10000"
+    },
+    {
+      "cell": "Vouchers!B57",
+      "formula": "=((B14+B27+B37+B50)/100000)/B54"
+    },
+    {
+      "cell": "Vouchers!A54",
+      "value": "Annual cost per person served (i.e., person's household offered voucher)"
+    },
+    {
+      "cell": "Vouchers!B54",
+      "value": 1.206627835
+    },
+    {
+      "cell": "Vouchers!B117",
+      "formula": "=(B89*B106)-B113*B54*B106*10000"
+    },
+    {
+      "cell": "Vouchers!B118",
+      "formula": "=(B89*B107)-B114*B54*B107*10000"
+    },
+    {
+      "cell": "Vouchers!B119",
+      "formula": "=(B89*B108)+((B97*B113*10000)*(1-B108))"
+    },
+    {
+      "cell": "Vouchers!B120",
+      "formula": "=(B89*B109)+B113*B92*10000"
+    },
+    {
+      "cell": "Vouchers!A123",
+      "value": "Units of value attributed to 10K of NGO's spending"
+    },
+    {
+      "cell": "Vouchers!B123",
+      "formula": "=B89-B121"
+    },
+    {
+      "cell": "Vouchers!B118",
+      "value": 444.51538
+    },
+    {
+      "cell": "Vouchers!B120",
+      "value": 34.7268293
+    }
+  ],
+  "expected": "Every term in rows 117 to 120 on the same basis as row 89, units of value per $10,000 of the NGO's spending: the spending another funder would have to replace is $10,000, not $10,000 times the cost per person, and the government cost that goes with $10,000 of NGO spending is 10,000 x (government cost per person / NGO cost per person).",
+  "proposed_fix": [
+    {
+      "cell": "Vouchers!B117",
+      "formula": "=(B89*B106)-B113*B106*10000"
+    },
+    {
+      "cell": "Vouchers!B118",
+      "formula": "=(B89*B107)-B114*B107*10000"
+    },
+    {
+      "cell": "Vouchers!B119",
+      "formula": "=(B89*B108)+((B97/B54*B113*10000)*(1-B108))"
+    },
+    {
+      "cell": "Vouchers!B120",
+      "formula": "=(B89*B109)+B113*B92/B54*10000"
+    }
+  ],
+  "explanation": "Units. Row 57 divides value per person per year by row 54, the annual cost per person served, so it is units of value per dollar; row 58 multiplies by 10,000 and row 89 applies the two adjustment factors, so row 89 is units of value per $10,000 donated. Row 123, which subtracts row 121 from it, is labelled 'Units of value attributed to 10K of NGO's spending'. Rows 113 and 114 are headed 'units of value per dollar'. Rows 54, 92, 96 and 97 are dollars per person served per year. So in row 118, B114*B54*10000 is (units per dollar) x (dollars per person) x 10,000: the counterfactual value of what it costs to serve 10,000 people. It is subtracted from the value produced by $10,000, which serves 10,000/1.2066 = 8,288 people. If another funder replaces $10,000 of the NGO's costs, what it gives up is B114 x $10,000 = 70.18 units; the formula deducts 70.18 x 1.2066 = 84.68. Row 117 does the same with the government rate, and row 120 adds B113*B92*10000 = 34.73, the value of the government's costs for 10,000 people, where $10,000 of NGO spending goes with 8,288 people and 28.78 units. Row 119 has the same form but is zero today. Why this is not a reading I missed: there are two self-consistent ways to write the block, everything per $10,000 (the proposed fix) or everything per 10,000 people served (multiply the row 89 terms by row 54 and divide row 121 by row 54 before row 123). I ran both with recalc.py and they give the same B125, 14.68103514; the formulas as written give neither. No note on rows 92 to 123 mentions the basis. The construction came with the template: the DSW tab of GiveWell's water quality model has the same four formulas (filed in the target givewell-water-quality-2025 as dsw-b120-funging-mixes-cost-bases and confirmed there by a second model family), and the 2022 public model in sources/1dxRfhPnTB has them too. I came to it here on my own reading of the units of rows 89 and 117 to 120, then found the sister finding; this record gives this workbook's own cells and figures. The proposed formula for B119 changes only its basis; that row has a second, separate slip filed as vouchers-b119-releases-upstream-spending.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with the four proposed formulas: Vouchers!B117 458.6293971 -> 470.7141043, B118 444.51538 -> 459.0170286, B120 34.7268293 -> 28.78006648, B121 42.92260032 -> 37.38480573, B123 486.2768826 -> 491.8146772, and the output cell Vouchers!B125 14.51572784 -> 14.68103514 (+1.14%). Vouchers locations!K4:K6, which scale B125, move by the same +1.14% (K4 47.82338317 -> 48.36800309). The alternative consistent form (all terms per 10,000 people served, then divided by B54) gives the same B125, 14.68103514. Vouchers!B60 and B136 do not depend on these rows."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

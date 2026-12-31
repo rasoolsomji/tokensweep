@@ -1,0 +1,75 @@
+{
+  "id": "vouchers-b113-value-predates-cited-analysis",
+  "snapshot": "ef3019e47235",
+  "unit": "vouchers-r0088-r0136",
+  "category": "stale-value",
+  "cells": [
+    "Vouchers!B113"
+  ],
+  "claim": "B113, the counterfactual value of government spending, is typed as =117/20005 (0.005849), the figure of GiveWell's 2020 analysis, while its note cites the cell 'Units of value per government health dollar spent' of the 2023 analysis, which holds 0.005639; the same 2023 workbook is the cited source of the benchmark in B124.",
+  "evidence": [
+    {
+      "cell": "Vouchers!A113",
+      "value": "Government costs"
+    },
+    {
+      "cell": "Vouchers!B113",
+      "formula": "=117/20005"
+    },
+    {
+      "cell": "Vouchers!B113",
+      "value": 0.005848537866
+    },
+    {
+      "cell": "Vouchers!B114",
+      "formula": "=B113*1.2"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "Value of counterfactual spendin!A16",
+      "value": "Units of value per government health dollar spent"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "Value of counterfactual spendin!B16",
+      "formula": "=B14*B10+B15*B12"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "Value of counterfactual spendin!B16",
+      "value": 0.005639073842
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Counterfactual non-philanthropi!A27",
+      "value": "Cost-effectiveness of counterfactual government health spending"
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Counterfactual non-philanthropi!D27",
+      "value": 20005.49365
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Counterfactual non-philanthropi!D19",
+      "value": 116.9
+    }
+  ],
+  "expected": "B113 should hold the value of the cell its note cites, 0.005639 units of value per government health dollar (2023 GiveWell cost-effectiveness analysis, version 1, 'Value of counterfactual spendin'!B16).",
+  "proposed_fix": [
+    {
+      "cell": "Vouchers!B113",
+      "value": 0.005639073842
+    }
+  ],
+  "explanation": "The note on A113 reads: 'See 2023 GiveWell cost-effectiveness analysis — version 1, Value of counterfactual government health spending', with a link to that workbook's tab gid 1158468609, range A16:C16. sources/README.md identifies that tab as 'Value of counterfactual spendin', and its row 16, 'Units of value per government health dollar spent', is 0.005639073842. B113 is =117/20005 = 0.005848537866, 3.7% higher. whence.py finds where the typed numbers come from: 20005 is 'Counterfactual non-philanthropi'!D27 of the 2020 analysis (sources/16XOOB1oWs), the cost per under-5 life saved equivalent of government health spending, 20,005.49, and 117 is that analysis's value of an under-5 death averted, 116.9 in D19, rounded. So the formula was carried over from the older water quality model (the DSW tab of GiveWell's current water quality workbook still has =117/20005, with a note citing the 2021 analysis), and when this workbook was prepared the note was pointed at the 2023 analysis but the number was not updated. The neighbouring cited figure shows the 2023 workbook is the intended source here: the benchmark in B59 and B124 cites the same workbook's GiveDirectly tab, A87:B87, whose 0.00335453 is the typed 33.5 per $10,000. Since both figures are in units of value, a rate from the 2020 analysis is set against a benchmark from the 2023 one. B114, the rate for other philanthropic funders, is 1.2 times B113 and moves with it. This is not rounding or a small later revision of the source: the difference is 3.7%, and the value matches a different, earlier workbook exactly. Innocent reading considered: that the note is the stale side and the 2020 figure is intended. The note is the newer of the two: the older model's note on the same formula cites an older analysis, so the note was rewritten for this workbook and the formula was not. I am not questioning the choice of source, only that the value is not the one in the cell the note names.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with Vouchers!B113 set to 0.005639073842: B114 0.007018245439 -> 0.00676688861, B117 458.6293971 -> 461.1568484, B118 444.51538 -> 447.5483214, B120 34.7268293 -> 33.48309599, B121 42.92260032 -> 41.7644005, and the output cell B125 14.51572784 -> 14.55030097 (+0.238%); Vouchers locations!K4 47.82338317 -> 47.93728749 (+0.238%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
