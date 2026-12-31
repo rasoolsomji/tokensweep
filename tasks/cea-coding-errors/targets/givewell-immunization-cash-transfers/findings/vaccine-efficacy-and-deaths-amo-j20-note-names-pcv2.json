@@ -1,0 +1,70 @@
+{
+  "id": "vaccine-efficacy-and-deaths-amo-j20-note-names-pcv2",
+  "snapshot": "2b1cfde27e35",
+  "unit": "vaccine-efficacy-and-deaths-amo-r0001-r0042",
+  "category": "label-mismatch",
+  "cells": [
+    "Vaccine efficacy and deaths amo!J20"
+  ],
+  "claim": "The note in J20 says the PCV2 coverage row is 'Set to average of PCV2 and PCV3', but D20:H20 average PCV1 (row 19) and PCV3 (row 21); the note should name PCV1, as the matching notes for DTP2 and HiB2 name the first and third doses.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy and deaths amo!A20",
+      "value": "PCV2"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!J20",
+      "value": "Set to average of PCV2 and PCV3."
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!D20",
+      "formula": "=average(D19,D21)"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!A19",
+      "value": "PCV1"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!A21",
+      "value": "PCV3"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!J23",
+      "value": "Set to average of DTP1 and DTP3"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!D23",
+      "formula": "=average(D22,D24)"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!J26",
+      "value": "Set to average of HiB1 and HiB3."
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!D26",
+      "formula": "=average(D25,D27)"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Vaccine efficacy and deaths amo!J20",
+      "value": "Set to average of PCV2 and PCV3."
+    }
+  ],
+  "expected": "J20 should read 'Set to average of PCV1 and PCV3.', which is what D20:H20 compute.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccine efficacy and deaths amo!J20",
+      "value": "Set to average of PCV1 and PCV3."
+    }
+  ],
+  "explanation": "Rows 18 to 31 hold Pakistan's coverage for each dose, 2015 to 2019, with a note in column J saying where each row comes from. WHO/UNICEF publish only the first and third dose of DTP and the third dose of PCV and HiB, so the second doses are filled in as the average of the first and third: D23 =average(D22,D24) with the note 'Set to average of DTP1 and DTP3', and D26 =average(D25,D27) with 'Set to average of HiB1 and HiB3.'. The PCV2 row does the same thing, D20 =average(D19,D21), where row 19 is PCV1 and row 21 is PCV3, but its note says 'Set to average of PCV2 and PCV3', which names the row itself as one of the two things averaged. The formula is the right one (it is the same in all five year columns and the same as its two sister rows); the note is a slip of one digit. The 2021 model of this programme (sources/1VGE6PqqxZ) carries the same note over the same formula, so the slip was inherited, not introduced here. No number is affected.",
+  "impact": {
+    "size": "none",
+    "basis": "A note only. D20:H20 already hold the average of PCV1 and PCV3 (for 2015, 0.8555555556 = average of 0.9111111111 and 0.8), so no value changes when the note is corrected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
