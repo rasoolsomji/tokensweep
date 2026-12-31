@@ -1,0 +1,70 @@
+{
+  "unit": "main-cea-r0200-r0256",
+  "snapshot": "dcd9e9381c93",
+  "completed": true,
+  "checked": "Read every row of the unit with its labels, units, descriptions and notes, and traced every reference of every formula. Worked the closed formulas out by hand from the inputs and compared each with the stored value and with the year-by-year timeline: B221, B222 and B223 (130,000 + 205,000*0.96 + 280,000*0.96^2 = 584,848), B224, B229 (280,000 in years 4 to 6 = 713,847.47), B230 (year 4 only = 247,726.08), B254 (434,074.55), B255 (0.4 times years 1 to 4 = 118,890.89), B256, and one step on: B263, B264, B265, B271 (5,017,105.66 = B339), B272 (951,464.97 = B345), B277 (= B351). Checked the $ anchoring and period lengths in the long formulas of rows 223, 224, 254, 255 and 256, the unit cells in column C, and what reads each row. Compared the block formula by formula with the same block of aim-kangaroo-care and aim-differentiated-learning after replacing each reference by its row label: apart from wording of labels the only differences are B200 and B204 (see below), B248 (already filed) and B259. Compared the pair 'cost period ends' / 'impact period ends' in every aim- target that has them. Tested the handoff on B227 and B259 and the two points on A1 and B200 that an earlier record left (below). Typed inputs (B212, B214, B215, B227, B233, B234, B240, B241, B245, B246, B247) are judgement values or template defaults; the target has no source workbooks, so whence.py had nothing to search.",
+  "not_checked": "The report this workbook belongs to is not in the repository and I did not read it, so I could not compare the timing inputs with what the report says about how long the charity runs. I did not check the value of Kenya's population growth (B240, 2%) against the web page it cites. The uncertainty columns I to L are empty on these rows. Rows 257 to 312 I read only as far as they take my rows' results; they are another unit.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!B227",
+      "suspicion": "Handoff from the audit of rows 1 to 58, tested as a suspicion. B227 ('Cost period ends on year ___ OR \"ongoing\" [suggest: 16]') is a typed 6, so the 280,000 a year of ongoing fixed costs is charged in years 4 to 6 only. B259 ('Impact period ends on year ___ OR \"ongoing\"'), one row group below this unit, is the typed text 'ongoing', so the at-scale variable costs (161,120.71 a year) and the reach (15,024.75 households, 33,272 doublings a year) run for ever. From year 7 the charity has no core costs but still pays for workshops, technical assistance and default insurance; 74.4% of discounted impact (307,526 of 413,271) falls in those years.",
+      "why_dismissed": "Not filed: I can show that the three lines (fixed costs, variable costs, impact) are out of step, but not which cell the authors would change, and the three candidate corrections move the result in opposite directions. What I checked. (1) Labels and notes: both labels offer a year or 'ongoing', neither row has a description, source, reviewer comment or note, and no text anywhere in the workbook says how long the charity runs. (2) Sister models: in every other aim- target the two ends agree. In this template version the impact end is a formula on the cost end (aim-kangaroo-care B174 =B$142, aim-differentiated-learning B163 =B$131, aim-air-quality-monitoring B178 =B$146 and B181 =B$149, aim-brick-kilns B206 =B174, aim-aid-quality three tabs); in the older version both are typed and equal (aim-pulmonary-rehabilitation 10 and 10, aim-womens-groups 16 and 16). The exceptions are two policy models, where the change is meant to outlast the charity's spending: aim-salt-reduction (7 and 100000) and aim-battery-recycling (B156 = 6, B183 = 'ongoing'). In aim-battery-recycling the authors also rewrote the at-scale variable cost formula (B187) to test the cost end B156 and not the impact end, so that all spending stops in year 6. Here that formula (B263) and timeline row 335 still follow B259. So the 6 / 'ongoing' pair has a deliberate precedent, but its precedent stops the variable costs and this workbook does not. (3) The reach rows: B173 says the charity aims to reach 15% of the 600,990 eligible households and B174 (a typed 6, 'best guess') that this takes 6 years, which gives the 15,024.75 a year. B174 equals B227. With 'ongoing' the timeline reaches 375,619 households by year 27 (B356), 62% of the group, and 100% of it in year 42. With everything ending in year 6 it reaches 60,099 (10%), because the first five years ramp up; 15% (90,148.5) is reached exactly at the end of year 8. So no setting reproduces '15% in 6 years' either, and rows 173 to 175 can be read as only a way to get a yearly rate. (4) B55's description ('This would only be for the loans when the charity is still giving technical assistance') shows the author counting loans a SACCO makes after the charity's work with it has ended, which fits reach continuing without the charity; the cost rows on the other hand define the variable costs as the charity's own share (B38, B56). The workbook supports each reading in part. Figures from recalc.py for B366 (12.13999039 today): B259 set to =B$227, the template's formula, everything ends in year 6: 17.62870121 (+45.2%), B367 44.07; B227 set to 'ongoing', fixed costs for ever: 25.39837259 (+109%), B367 63.50; variable costs ended at B227 with impact left ongoing (B263 and row 335 testing B227, as aim-battery-recycling does): 4.510704992 (-62.8%), B367 11.28; both ends at year 8, when 15% is reached: 17.25090521 (+42.1%). The timeline checks C339, C345 and C351 agree in each case. What would settle it: the report's account of how many years the new charity operates and whether loans made after it stops are credited to it and at whose cost, or a word from the authors. A person should look at this; it is the largest open number in this workbook."
+    },
+    {
+      "cells": "Main CEA!B242",
+      "suspicion": "B243, the discount rate for impact, takes off the 2% population growth typed in B240 (0.04 + 0.05 - 0.02 = 0.07), so the households reached and their impact grow by 2% a year. B242, the rate for variable costs, is =B$212 (0.04) with nothing taken off, although the variable cost is a cost per household reached (B261 = B$62*B260). The note on A242 says to subtract the population growth rate 'if the variable costs go higher or lower in line with the population size'. As it stands impact grows with the number of households and the cost of reaching them does not.",
+      "why_dismissed": "The note opens 'Feel free to adjust this formula as you see fit', so the template leaves it to the author, and I cannot say whether the authors would change B242 or set B240 to 0 (the label says 'if relevant' and gives a national policy as its example; aim-kangaroo-care and aim-battery-recycling type 0, aim-brick-kilns uses 1% on impact only, the older aim-womens-groups and aim-salt-reduction tabs subtract growth from both rates). A modelling choice more than a slip, but a large one, so recorded for a person. recalc.py: with B240 = 0, B366 12.13999039 -> 16.24333191 (+33.8%). With B242 set to =B$212-B240, B366 -> 16.55487559 and C339 turns to 'ERROR please check formulas are corect', because AK338 divides the variable costs of year 31 on by B212 (the filed finding main-cea-ak338-perpetuity-divides-by-fixed-rate); with AK338 corrected as well, B366 -> 21.8715337 (+80.2%) and the check passes."
+    },
+    {
+      "cells": "Main CEA!B200",
+      "suspicion": "Handoff from the audit of rows 1 to 58, tested. B200 ('Percent reached who would receive treatment if no new charity') is empty and is read only by the interim result B204; the final result never sees it. The earlier record asked whether the template is built that way.",
+      "why_dismissed": "The template does not carry this cell into the final result. In aim-aid-quality (B114) and aim-air-quality-monitoring (second tab, B122) it is a typed 0 that no formula reads at all; aim-differentiated-learning has no such row. aim-kangaroo-care is the one sister that fills it (7.7%), and there the authors subtract it in R2 and added it to the impact discount rate themselves. Here the households who would borrow anyway are handled in the effect (B113 divides by B112-B111) and the cell is blank, so nothing is wrong today: recalc.py with B200 = 0.1 moves B204 16.277 -> 18.086 and leaves B366 at 12.13999039. Whether 2.4/44.3 of the loans counted in the reach should also be taken off is the modelling question the earlier record already left for a person."
+    },
+    {
+      "cells": "Main CEA!B204",
+      "suspicion": "R2 divides by 1-B197, and B197 is the chance that the change happens anyway within B192 years, where B192 (4) is 'Last year charity runs if unsuccessful', a figure about failure used as the horizon of a counterfactual.",
+      "why_dismissed": "The template's own construction, the same in aim-kangaroo-care and aim-differentiated-learning, labelled 'in case useful', and R2 is read only by B203. No result depends on it."
+    },
+    {
+      "cells": "Main CEA!B248",
+      "suspicion": "First-year variable cost multiplies by B40 (workshop cost per loan) where rows 252, 255 and 261 use B62.",
+      "why_dismissed": "Already filed as main-cea-b248-first-year-cost-reads-one-component. I was told of it before I started, so this is not an independent find and I wrote no review. For the record, recalc.py with B246 = 100 gives B248 = 606.62 where B62 would give 1,072.37."
+    },
+    {
+      "cells": "Main CEA!B237",
+      "suspicion": "#REF! twice in the branch for a charity that fails partway through the one-off cost years.",
+      "why_dismissed": "Already filed as main-cea-b237-ref-error-in-branch; known to me beforehand, not an independent find. B23 is 0 and B192 (4) is not below B234 (2), so the branch is not taken."
+    },
+    {
+      "cells": "Main CEA!B228",
+      "suspicion": "Mechanical lead: B228 reads row 22 although row 235 carries the same label 'Costs each year over period are'.",
+      "why_dismissed": "Row 235 is the same label in the one-off cost block; B228 belongs to the ongoing fixed cost period and correctly reads the ongoing annual fixed cost B22. Likewise B216 =B$21 and B217 =B$22 are the start and end of the scaling period, as the labels say."
+    },
+    {
+      "cells": "Main CEA!B222",
+      "suspicion": "Mechanical lead: B222 and B203 are read by nothing.",
+      "why_dismissed": "B222 is the last of the explanatory steps for B223 (its description says 'This should equal the line below', and it does: 584,848). B203 is the per-$1,000 form of an interim result. Both are display rows by design."
+    },
+    {
+      "cells": "Main CEA!B254",
+      "suspicion": "The scaling formulas multiply by (1-rate)^(B245-1), which with B245 = 0 is a division by 0.96 (or 0.93 for impact), an apparent year of negative discounting.",
+      "why_dismissed": "Correct: the series starts in year 0 with nothing reached (B246 = 0), and the timeline discounts year 1 with exponent 0. The closed form equals the timeline to the cent (434,074.55 for costs, 82,597.67 for impact)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA!B259",
+      "note": "For whoever audits rows 257 to 312. B259 is the text 'ongoing' typed where this template has =B$227 (the cost end, a typed 6 here), so fixed costs stop after year 6 while variable costs, reach and impact run for ever. Tested in the audits of rows 1 to 58 and 200 to 256 and not filed, because the workbook does not show which of three corrections is meant. B366 is 12.14 as it stands, 17.63 with B259 = B$227, 25.40 with B227 'ongoing', and 4.51 if variable costs also stop in year 6 with impact left ongoing (as aim-battery-recycling does by pointing its B187 at the cost end). Details under leads_dismissed for B227 in the coverage record of unit main-cea-r0200-r0256. The report this model belongs to would settle it."
+    },
+    {
+      "cells": "Main CEA!B175",
+      "note": "For whoever audits rows 150 to 199. B175 takes the yearly reach as 15% of the eligible households divided by 6 years (B174), but the timeline only reaches that yearly figure in year 5 after a straight-line ramp (B247), so by the end of year 6 it has reached 60,099 households, 10% of the group and not 15%; 15% is reached at the end of year 8. Whether the 6 years were meant to include the ramp is a modelling question I could not settle; it bears on the open point about B227 and B259."
+    }
+  ],
+  "feedback": "(1) unit.py --leads does not show a handoff whose 'cells' holds more than one address separated by a comma: the two handoffs an earlier record left for my rows ('Main CEA!B227, Main CEA!B259' and 'Main CEA!B200, Main CEA!B204') were printed as 'None' and I only knew of them because the coordinating session told me. The address parser gets the whole string and gives up. I have written each of my handoffs with a single address; the tool could split on commas, or validate.py could reject such a field. (2) Choice the instructions left to me: the point about B227 and B259 is a contradiction between two inputs with no note on either. TASK.md's rule for a value that contradicts its note (file as transcription-error, impact unknown, give both readings) could be stretched to cover it; I took the cautious course and left it in the coverage record, because I cannot name the cell the authors would change and the candidate corrections move the result in opposite directions (from -63% to +109%). A maintainer who thinks it should be a finding has the figures above. (3) The two filed findings on my rows (B237, B248) were described to me before I began, so I did not write 'found independently' reviews of them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
