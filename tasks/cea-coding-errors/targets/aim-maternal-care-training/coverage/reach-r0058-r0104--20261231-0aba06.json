@@ -1,0 +1,59 @@
+{
+  "unit": "reach-r0058-r0104",
+  "snapshot": "cd97bfa0f3a4",
+  "completed": true,
+  "checked": "Read every row of the unit with its descriptions in full, then read the rest of the Reach tab (rows 3 to 57 and 105 to 126) to see what the unit feeds. Nigeria, rows 59 to 77: recomputed every formula by hand, checked that the typed 21 and 38 agree between rows 60, 68 and 71 and with the description on row 60, that the 1.5 in row 65 and the figures 519 and 2,869 match its description, traced G74, G75 and G77, and traced which estimates reach G38, G39 and G40. Pakistan, rows 82 to 99: recomputed H86 and checked its bracket order against its description, checked that the six Sindh rows multiply the monthly figure their description quotes by 12, and traced which rows reach H38, H39 and H40. Chad, rows 102 to 104: read, and checked that K38 is built from the province rows below (112, 113, 121, 122) and not from these. Listed every formula in other tabs that reads Reach: Costing reads rows 4 to 8, Effects reads row 4, and Results, Costing, Effects and Tractability & Counterfactuals read row 2 for the country names. None reads below row 8, so the unit reaches results only through rows 38, 14 and 16 (facilities supported), and not through births reached (row 15), which does not depend on births per facility. Ran whence.py on the typed values of the unit. Measured both findings with recalc.py. Pulled main, then ran unit.py --leads and pick.py --existing on the cells filed: nothing was on file.",
+  "not_checked": "No typed figure was checked against its paper or web page (Kabo 2019, Christian Aid 2015, the Guardian Nigeria 2023, Khan 2023, the WHO page for Punjab, Agha 2019, World Bank 2025): none is in sources/, and whence.py found only chance matches. I did not audit the other country sections of the tab beyond reading rows 105 to 126.",
+  "findings": [
+    "reach-g38-average-includes-sense-check-estimate",
+    "reach-g74-hospital-share-from-per-facility-rates"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Reach!A94:D99",
+      "suspicion": "The six Sindh rows are labelled 'Births per month at ...' with the unit 'births per month', but hold the monthly figure times 12.",
+      "why_dismissed": "Each description says 'found N births per month, multiplied by 12', and H38 pools H94:H96 with the yearly H86, so the values are yearly and right. The label and unit tag are imprecise, which the task excludes."
+    },
+    {
+      "cells": "Reach!H97:H99",
+      "suspicion": "Mechanical lead: three of the six Sindh facility types (rural health centres, basic health units, private maternity homes) are computed but read by nothing, while H38 pools the other three with H86.",
+      "why_dismissed": "A choice of which facility types the programme would work in; the lower bound H40 is the smallest type that is included (private hospitals, 300). Nothing in the tab says the small facilities were meant to count."
+    },
+    {
+      "cells": "Reach!H83, Reach!H85, Reach!H91, Reach!K102:K104",
+      "suspicion": "Mechanical lead: typed or calculated figures that no formula reads.",
+      "why_dismissed": "Context figures (basic health units and TB centres in Pakistan, the Punjab share, Chad's national facility counts). H86 deliberately divides by hospitals plus maternity and child health centres only, as its label says, and Chad's estimate is built from the two provinces below."
+    },
+    {
+      "cells": "Reach!G60, Reach!G65, Reach!G71, Reach!H86, Reach!H94:H99",
+      "suspicion": "Mechanical lead: numbers typed inside formulas.",
+      "why_dismissed": "Each is stated in the row's description (21 hospitals and 38 health centres, the 1.5 uplift, the 75% share, the monthly figures times 12) and agrees with it."
+    },
+    {
+      "cells": "Reach!G69",
+      "suspicion": "The births attributed to the Kabo study's health centres use the Christian Aid figure after its 1.5 uplift for growth since 2014, though the Kabo survey was in 2015.",
+      "why_dismissed": "The description of row 69 says it multiplies by 'the number of births per PHC calculated' in row 65, uplift included; a judgement, not a slip."
+    },
+    {
+      "cells": "Reach!G38, Reach!H38, Reach!K38",
+      "suspicion": "Nigeria pools its estimates with AVERAGE while Pakistan and Chad use GEOMEAN.",
+      "why_dismissed": "No label or note says the countries should be pooled alike, and the tab's country sections were plainly written one at a time."
+    },
+    {
+      "cells": "Costing!J2",
+      "suspicion": "The India header in Costing is typed text where the other nine read Reach row 2.",
+      "why_dismissed": "Same text, a header only; no formula reads it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Reach!F31:F32",
+      "note": "Reviewer comments in column F say the 16 days in E31 are 'Not used' and ask how the 5 sessions a year in E32 were reached, suggesting about 11 from E31. E34 (=E33*E32) feeds the number of in-house trainers in row 7 and so Costing row 19. Not in my rows and not tested: whoever audits rows 1 to 57 should check whether E32 was meant to be derived from E31."
+    }
+  ],
+  "feedback": "The picker's description of this unit lists no tabs under reads_tabs, which is right, but the unit reaches the results only through a row far above it (G38, H38): a line in unit.py saying which cells outside the unit read each of its rows would have shown at once that an estimate described as unused is in the average. Evidence items cannot quote a description that sits in a cell with a trailing space and line break unless the quote is trimmed; the validator's trimming handled it, but this is not documented. A choice the instructions left to me: the two findings depend on each other (the second has an effect only if the first is resolved in favour of the formula); I filed them separately because the causes are separate, and each says so.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
