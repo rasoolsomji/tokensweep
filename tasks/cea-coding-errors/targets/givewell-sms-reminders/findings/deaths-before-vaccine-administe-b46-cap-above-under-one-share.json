@@ -1,0 +1,89 @@
+{
+  "id": "deaths-before-vaccine-administe-b46-cap-above-under-one-share",
+  "snapshot": "914cb2f66376",
+  "unit": "deaths-before-vaccine-administe-r0001-r0046",
+  "category": "logic-slip",
+  "cells": [
+    "Deaths before vaccine administe!B46"
+  ],
+  "claim": "B46, the share of under-5 tetanus deaths that happen before the first DTP dose at 6 weeks, is =MIN(1,B44*1.1) = 92.1%, which is more than the share that happen before age 1 in the cell above (B45 = 89.2%); deaths before 6 weeks are a subset of deaths before age 1, so the cap should be B45, not 1, as in the New Incentives model this tab was built from (=MIN(I64,I62*(1+$H63)), where row 64 is the under-1 share).",
+  "evidence": [
+    {
+      "cell": "Deaths before vaccine administe!B46",
+      "formula": "=MIN(1,B44*1.1)"
+    },
+    {
+      "cell": "Deaths before vaccine administe!B46",
+      "value": 0.9205318597
+    },
+    {
+      "cell": "Deaths before vaccine administe!B44",
+      "formula": "=(B40+B41)/B39"
+    },
+    {
+      "cell": "Deaths before vaccine administe!B44",
+      "value": 0.8368471452
+    },
+    {
+      "cell": "Deaths before vaccine administe!B45",
+      "formula": "=B42/B39"
+    },
+    {
+      "cell": "Deaths before vaccine administe!B45",
+      "value": 0.8917168302
+    },
+    {
+      "cell": "Deaths before vaccine administe!B39",
+      "value": 922.6269362
+    },
+    {
+      "cell": "Deaths before vaccine administe!B42",
+      "value": 822.721967
+    },
+    {
+      "cell": "Deaths before vaccine administe!A46",
+      "value": "Percentage of under-5 deaths that occur before the recommended age of vaccination"
+    },
+    {
+      "cell": "Probability of death!B59",
+      "formula": "=1-'Deaths before vaccine administe'!B46"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Disease burden!E64",
+      "value": "Proportion of tetanus mortalities among people under age 5 that occur before age 1"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Disease burden!E65",
+      "value": "Proportion of tetanus mortalities among people under age 5 that occur before the age of Penta vaccination (6 weeks)"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Disease burden!I65",
+      "formula": "=MIN(I64,I62*(1+$H63))"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Disease burden!I65",
+      "formula": "=MIN(I64,I62*(1+$H63))"
+    }
+  ],
+  "expected": "A share of under-5 tetanus deaths before 6 weeks that is no larger than the share before age 1: the neonatal share times 1.1, capped at B45 (89.2% today).",
+  "proposed_fix": [
+    {
+      "cell": "Deaths before vaccine administe!B46",
+      "formula": "=MIN(B45,B44*1.1)"
+    }
+  ],
+  "explanation": "Row 46 is the share of under-5 tetanus deaths in Nigeria that happen before the first DTP dose at 6 weeks; 'Probability of death'!B59 takes one minus it as the share a vaccine can still avert, and B60 multiplies the under-5 probability of death from tetanus by that. For vaccines first given at 6 weeks the tab takes the neonatal share (deaths at 0 to 27 days over under-5 deaths, row 44) and raises it by a tenth to allow for days 28 to 41. For tetanus the neonatal share is already 83.7% and the under-1 share (B45) is 89.2%, so the rule gives 92.1%: more than the under-1 share, although every death before 6 weeks is also a death before age 1. In counts, B46 implies 0.9205 x 922.63 = 849.3 tetanus deaths before 6 weeks, against 822.72 in the whole first year (B42); put another way, it places 77.2 deaths in days 28 to 41 when the pasted GBD table has 50.62 for the whole post-neonatal period ('Source GBD data'!H42). It is the only block in the unit where this happens (B10 = 32.2% against B9 = 56.0%; B19 = 13.0% against B18 = 46.5%; rows 28 and 37 are 15% of the under-1 share by construction). The tetanus cell is also the only one with a MIN, so the author knew this row needs a cap, but the cap is 1, which the rule could only reach if the neonatal share exceeded 90.9%, and which does not stop the result passing the under-1 share. The workbook this model was built from, GiveWell's New Incentives model (both the April 2024 and July 2024 versions in sources/, 'Disease burden' row 65), computes the same quantity as =MIN(I64,I62*(1+$H63)), where row 64 is 'Proportion of tetanus mortalities among people under age 5 that occur before age 1': the cap there is the under-1 share, and it has that cap in the tetanus row only. In this workbook the under-1 share is computed in B45 and nothing reads it. I read the 1 as a slip in carrying the New Incentives formula over. Against this: the note on A46 says the estimate is '10% higher than the proportion occurring during the neonatal period, with a maximum value of 100%', so the formula does what its note says, and a maintainer may take the note as covering the cell. I file it because the note describes the cap but does not acknowledge that the result exceeds the under-1 share printed one row above, which no reading of the label allows, and because the model's own parent caps at that share. I am not questioning the 10% rule or the GBD counts. This matches the finding deaths-before-vaccine-administe-i9-exceeds-under-one-share filed for the sister target givewell-immunization-cash-transfers (same rule, uncapped there, tetanus row above the under-1 share); the coordinating session named that finding when it handed out this unit, so this is not an independent discovery, though the cells, the MIN(1,...) form and the figures here are this workbook's own.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with B46 set to =MIN(B45,B44*1.1): 'Deaths before vaccine administe'!B46 0.9205318597 -> 0.8917168302; 'Probability of death'!B59 0.07946814033 -> 0.1082831698 (+36.3%); 'Probability of death'!B60 9.875744203e-06 -> 1.345667437e-05 (+36.3%); 'Probability of death'!B91 0.01244451527 -> 0.0124480962 (+0.0288%); with the README's replacement formula for 'Aggregate coverage estimates'!D33 also set (D33 0.6465920114 -> 0.6465956483), CEA - Main!B264 11.73348996 -> 11.73970406 (+0.053%) and CEA - Main!B271 4689.330582 -> 4686.972594 (-0.050%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
