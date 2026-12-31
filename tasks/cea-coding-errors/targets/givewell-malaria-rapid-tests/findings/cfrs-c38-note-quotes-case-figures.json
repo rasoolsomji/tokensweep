@@ -1,0 +1,48 @@
+{
+  "id": "cfrs-c38-note-quotes-case-figures",
+  "snapshot": "12a05689a1e8",
+  "unit": "main-r0054-r0108",
+  "category": "label-mismatch",
+  "cells": [
+    "CFRs!C38"
+  ],
+  "claim": "The note on C38, the estimated under-5 malaria deaths in West Africa, quotes the case figures of the note on C6 ('123.9m cases ... while confirmed and presumed deaths only total 66.9m'), but the formula scales 17,100 reported under-5 deaths by 311,500 estimated deaths over 25,600 reported deaths.",
+  "evidence": [
+    {
+      "cell": "CFRs!C38",
+      "formula": "=17100*311500/25600"
+    },
+    {
+      "cell": "CFRs!C38",
+      "value": 208072.2656
+    },
+    {
+      "cell": "CFRs!C39",
+      "formula": "=311500-C38"
+    },
+    {
+      "cell": "CFRs!C6",
+      "formula": "=24700000*1239/669"
+    },
+    {
+      "cell": "CFRs!B80",
+      "formula": "=C38/C6"
+    },
+    {
+      "cell": "Main!C66",
+      "formula": "=CFRs!B80"
+    }
+  ],
+  "expected": "The note on C38 should give the death figures the formula uses: 311,500 estimated deaths in the region against 25,600 confirmed and presumed deaths, of which 17,100 under 5.",
+  "proposed_fix": [],
+  "explanation": "C6 and C38 are built the same way: the World Malaria Report splits only 'confirmed and presumed' figures by age, so the under-5 figure is scaled up by the ratio of the estimated total to the confirmed and presumed total. For cases that is 24.7 million times 123.9 million over 66.9 million (C6), and its note says so: 'World Malaria Report estimates 123.9m cases in the West Africa Region, while \"confirmed and presumed\" cases only total 66.9m.' The note on C38 is the same text with 'cases' changed to 'deaths' in three places and the numbers left as they were: 'World Malaria Report estimates 123.9m cases in the West Africa Region, while \"confirmed and presumed\" deaths only total 66.9m. However, data on u5 vs o5 is only available for \"confirmed and presumed\" deaths. Hence, I've used a scaling factor to get at the total estimated number of u5 deaths.' The formula in C38 does not use 123.9 or 66.9; it uses 311,500 and 25,600, and C39 takes the over-5 deaths as 311,500 less C38. A reader checking C38 against its note would look for a death count of 66.9 million. The formula is consistent with the row below and with the construction of C6, so I take the note to be the stale side and propose no change to the number; the report's tables are not in sources/, so the typed 17,100, 311,500 and 25,600 were not checked. I reached the cell from my unit: Main!C66 reads CFRs!B80, which is C38 over C6.",
+  "impact": {
+    "size": "none",
+    "basis": "A note on a cell whose formula is right as it stands; rewording it cannot change CFRs!B80, Main!C66 or Main!C2."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
