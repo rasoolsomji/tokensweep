@@ -1,0 +1,81 @@
+{
+  "id": "thailand-mycopd-partnership-mod-b44-annualisation-inverted",
+  "snapshot": "28e932ee6306",
+  "unit": "thailand-mycopd-partnership-mod-r0001-r0052",
+  "category": "logic-slip",
+  "cells": [
+    "Thailand myCOPD partnership mod!B44",
+    "Nepal myCOPD partnership model!B44",
+    "India myCOPD partnership model!B44",
+    "Nepal self-develop (video super!B47",
+    "old in person PR CEA!B45"
+  ],
+  "claim": "'Patients per hospital per year' is =124/2*(46/365)*100 in all five model tabs: it scales the 62 patients per hospital seen in 46 days by 46/365 and then by 100, giving 781, where a yearly figure from the count its description quotes is 62*365/46 = 492.",
+  "evidence": [
+    {
+      "cell": "Thailand myCOPD partnership mod!A44",
+      "value": "Patients per hospital per year"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B44",
+      "formula": "=124/2*(46/365)*100"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B44",
+      "value": 781.369863
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!N44",
+      "value": "According to this study, 124 patients were registered in two hospitals within the span of 46 days"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B45",
+      "formula": "=B149/B44"
+    },
+    {
+      "cell": "old in person PR CEA!B45",
+      "formula": "=124/2*(46/365)*100"
+    },
+    {
+      "cell": "old in person PR CEA!B46",
+      "formula": "=B127/B45"
+    },
+    {
+      "cell": "Nepal self-develop (video super!B47",
+      "formula": "=124/2*(46/365)*100"
+    }
+  ],
+  "expected": "The count per hospital over 46 days scaled up to a year: =124/2*(365/46), about 492 patients per hospital per year.",
+  "proposed_fix": [
+    {
+      "cell": "Thailand myCOPD partnership mod!B44",
+      "formula": "=124/2*(365/46)"
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!B44",
+      "formula": "=124/2*(365/46)"
+    },
+    {
+      "cell": "India myCOPD partnership model!B44",
+      "formula": "=124/2*(365/46)"
+    },
+    {
+      "cell": "Nepal self-develop (video super!B47",
+      "formula": "=124/2*(365/46)"
+    },
+    {
+      "cell": "old in person PR CEA!B45",
+      "formula": "=124/2*(365/46)"
+    }
+  ],
+  "explanation": "The row is labelled 'Patients per hospital per year' and its description gives the data: 124 patients registered in two hospitals within a span of 46 days. That is 62 patients per hospital in 46 days, and a year holds 365/46 = 7.93 such spans, so the yearly figure is about 492. The formula multiplies by 46/365 instead, which turns 62 into 7.8 (the number of patients in a 46-day span if 62 were the yearly figure), and then multiplies by 100, which has no counterpart in the description and brings the result to 781. Read either way the number is not the quantity in the label: the ratio is upside down and the factor of 100 is unexplained. I looked for a reading under which it is right. A percentage conversion does not fit, since the unit is a count of patients; the other inputs beside it (54.5 beds, a 5-day median stay, which nothing reads) would give a very different figure (about 3,980 admissions a year at full occupancy) and are not used in the formula. The cell feeds the number of hospitals needed (row 45, hospitalised patients divided by this figure) and from there the number of physiotherapist trainers and their cost. In the three partnership tabs and the self-develop tab that chain reaches no result, as the README notes, so the slip is harmless there; in the old in-person tab it reaches the result through the trainers' cost. The same formula is in all five tabs, copied from the old one. The paper is not in the repository, so I rely on the count as the description quotes it.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py. In the old in-person tab, with B45 set to =124/2*(365/46): B45 781.369863 -> 491.9565217, B46 (hospitals needed) 338.2622071 -> 537.2586453, and the tab's result B172 73.87627518 -> 73.99881554 dollars per DALY (+0.166%), B173 13.53614537 -> 13.51372982. In the Thailand tab the same change takes B45 from 709.0743692 to 1126.216075 and B52 (trainer cost per year) from 24114.19916 to 38300.35311, but B201 and B202 do not move; likewise the self-develop tab's B205 and B206 do not move."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

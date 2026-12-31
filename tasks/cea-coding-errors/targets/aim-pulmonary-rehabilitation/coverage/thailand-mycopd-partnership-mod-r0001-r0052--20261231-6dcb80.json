@@ -1,0 +1,78 @@
+{
+  "unit": "thailand-mycopd-partnership-mod-r0001-r0052",
+  "snapshot": "28e932ee6306",
+  "completed": true,
+  "checked": "Read every row of the unit and compared all of A1:Q52 with the same range of the Nepal and India partnership tabs with compare.py (884 cell pairs; only the country label in A4, a template hint in B31 and the three cells that depend on the number of hospitalised patients differ). Rows 9 to 13: checked the two 'in case useful' formulas by hand and which cells read B9, B11, B12 and B16. Rows 20 to 38: recomputed the period 1 total (B28) as a year-by-year sum (130,000 + 215,099.59 x 0.96 + 300,199.18 x 0.9216 = 613,159.18), B25 to B27, the unsuccessful-case branches in B30 and B36, and the period 2 formula; checked that B37 and B38 reach B23 and B82. Rows 42 to 52: read each formula against its description and followed the chain to B52, which nothing reads. Then followed the unit's results down the tab (rows 53 to 203), reading every formula and comparing rows 134 to 158 with the Nepal, India and self-develop tabs row by row, and used trace.py on B144, B145, B70 and B71. Recomputed Nepal's and India's 15-year averages from the pasted growth table in 'Other data tables' and searched that tab and 'GBD data' for Thailand rows. Then pulled, ran unit.py --leads (no leads; two filed findings on these rows) and pick.py --existing on every cell I file.",
+  "not_checked": "No typed figure was checked against the paper or web page it cites, since none is in the repository: the seed grant and the 280,000 fixed cost, the app maintenance and new-jurisdiction costs from the myCOPD interview, the Nepal salary figures in rows 46 to 57, and the Thailand prevalence and smartphone figures. Rows 53 to 203 were read and compared with the sister tabs but not audited as units of their own. Columns D, E, K and L (the simulation ranges) were checked only where they touch a finding.",
+  "findings": [
+    "thailand-mycopd-partnership-mod-b145-reach-share-unwired",
+    "thailand-mycopd-partnership-mod-b136-growth-inputs-are-nepals",
+    "thailand-mycopd-partnership-mod-b44-annualisation-inverted"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Thailand myCOPD partnership mod!B35:B36",
+      "suspicion": "Cost period 2 is discounted for the first three years twice, in the successful case and again in the unsuccessful-case formula.",
+      "why_dismissed": "Real, and already filed for this target as nepal-self-develop-video-super-b37-period-2-discounted-twice, which names these cells. I knew of it before starting, so I wrote no repeat-find review."
+    },
+    {
+      "cells": "Thailand myCOPD partnership mod!D33:E33",
+      "suspicion": "The simulation range for the end of cost period 2 is year 1 to year 4 against an expected value of 10.",
+      "why_dismissed": "Already filed as nepal-self-develop-video-super-d35-period-end-range-1-to-4, which names these cells; known to me beforehand."
+    },
+    {
+      "cells": "Thailand myCOPD partnership mod!B22:E22",
+      "suspicion": "The description gives a 90% interval of $100k to $190k for the seed grant, but E22 is 170,000 and B22 (130,000) is not the mean of the typed range (132,091).",
+      "why_dismissed": "Template text and defaults shared with AIM's other models; the three tabs agree, column B is a round figure inside the range, and the difference is a matter of the authors' choice of central value."
+    },
+    {
+      "cells": "Thailand myCOPD partnership mod!B37:B38, Thailand myCOPD partnership mod!B22:B23",
+      "suspicion": "The Thailand tab's costs (seed grant, fixed costs, app maintenance, cost of entering a new country) equal the Nepal and India tabs' to every digit.",
+      "why_dismissed": "They are organisation-level estimates (AIM's standard fixed cost and figures from an interview with the app's maker), not country data, so equal values are what one would expect. The description of B23 still says 'program managers in Nepal'; a remnant in a note that changes no reading of the number."
+    },
+    {
+      "cells": "Thailand myCOPD partnership mod!B42:B60, Thailand myCOPD partnership mod!B62:B68",
+      "suspicion": "The Thailand tab prices physiotherapists and programme staff with Nepal's salaries in Nepalese rupees.",
+      "why_dismissed": "The README notes that these rows reach no result in the partnership tabs: B72 reads only the app's running cost (B69, which is B61). I filed the one formula in them that is wrong on its own terms (B44) and left the rest."
+    },
+    {
+      "cells": "Thailand myCOPD partnership mod!B69:B72",
+      "suspicion": "The variable cost per patient is the app's running cost alone (about $0.20); the manual (B70, $0.10) and the $75 cost of rehabilitation per patient (B71) are read by nothing, although the description in A3 and the note on B128 say the charity pays for rehabilitation, and B69 is labelled 'including manager and storage'.",
+      "why_dismissed": "In the partnership model the app replaces in-person rehabilitation, and the README treats the unused cost rows as the design of these tabs. I could not show the $75 was meant to be charged; with B69 set to =B61+B70+B71 the cost per DALY in B201 goes from 2.65 to 77.58, so a person may want to confirm that the text in A3 and on B128 is simply left over from the in-person model."
+    },
+    {
+      "cells": "Thailand myCOPD partnership mod!B139:B140",
+      "suspicion": "Lead left for a person by an earlier audit: the discount rate for reach of costs is the cost discount rate alone, while the rate for reach of impacts takes off population growth, the DALY rate change and smartphone growth.",
+      "why_dismissed": "The same in the Thailand tab as in the other three (B139 is =B16). I have nothing to add to the earlier note: more patients each year would also mean more variable cost, but AIM's newer template builds the two rates this way throughout."
+    },
+    {
+      "cells": "Thailand myCOPD partnership mod!B147:B148",
+      "suspicion": "Lead left for a person by an earlier audit: Nepal builds its moderate/severe prevalence differently from Thailand and India. In the Thailand tab the share is 73% of diagnosed cases (moderate, severe and very severe), and the row it feeds is labelled 'Number of severe COPD patients'.",
+      "why_dismissed": "Thailand and India use the same construction with the same source; the label is loose but the description states the split. Which patients are eligible is a modelling choice."
+    },
+    {
+      "cells": "Thailand myCOPD partnership mod!B29",
+      "suspicion": "The single-line version of the period 1 total uses the impact discount rate (B91) in its last factor where B24 uses the cost rate (B16).",
+      "why_dismissed": "Nothing reads B29, the exponent is zero while period 1 starts in year 1, and the earlier audit already recorded the same cell of the self-develop tab as a handoff."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Thailand myCOPD partnership mod!B145, Thailand myCOPD partnership mod!B148, Thailand myCOPD partnership mod!B136:B137",
+      "note": "Two findings filed from the unit above name these cells of rows 132 to 174 (the reach share that nothing reads, and Nepal's growth and DALY-rate figures left in the Thailand tab). Whoever audits those rows should review them, not file them again."
+    },
+    {
+      "cells": "Thailand myCOPD partnership mod!B152",
+      "note": "Baseline availability of rehabilitation is 20% in the Thailand tab against 10% in the Nepal and India tabs, with the same description in all three ('I made a guess'). Probably a deliberate country judgement; not checked."
+    },
+    {
+      "cells": "India myCOPD partnership model!B144",
+      "note": "India's population is a typed copy (1,407,563,904) where the Thailand tab links to the pasted table; the values agree with the table today."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the first finding rests on an input that nothing reads and whose value differs from what the formulas assume. TASK.md's 'latent' and 'none' cover an unwired input that agrees with the formulas; for one that disagrees I gave the effect of wiring it and confidence medium, and said in the basis that nothing changes if national reach was intended. For the second finding I folded two leftovers that change no number today (row 129 and India's A4) into the same record, since they have the same cause; a maintainer may prefer them split.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

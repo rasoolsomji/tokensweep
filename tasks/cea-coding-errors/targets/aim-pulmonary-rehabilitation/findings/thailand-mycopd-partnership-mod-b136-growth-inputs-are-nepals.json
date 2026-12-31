@@ -1,0 +1,109 @@
+{
+  "id": "thailand-mycopd-partnership-mod-b136-growth-inputs-are-nepals",
+  "snapshot": "28e932ee6306",
+  "unit": "thailand-mycopd-partnership-mod-r0001-r0052",
+  "category": "transcription-error",
+  "cells": [
+    "Thailand myCOPD partnership mod!B136",
+    "Thailand myCOPD partnership mod!B137",
+    "Thailand myCOPD partnership mod!B129",
+    "India myCOPD partnership model!B129",
+    "India myCOPD partnership model!A4"
+  ],
+  "claim": "The Thailand tab was copied from the Nepal tab and two of its country inputs still hold Nepal's figures: the population growth rate B136 (0.9073%, the average of Nepal's rows in the pasted growth table, which has no rows for Thailand) and the DALY rate change B137 (1.82%, whose own description says it is the change 'in NEPAL'); the India tab has its own values in both cells.",
+  "evidence": [
+    {
+      "cell": "Thailand myCOPD partnership mod!A4",
+      "value": "Modelled for Thailand"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B136",
+      "value": 0.009073333
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!B136",
+      "value": 0.009073333
+    },
+    {
+      "cell": "India myCOPD partnership model!B136",
+      "value": 0.0072
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!N136",
+      "value": "Average of next 15 years population growth rate (see other data tables tab)"
+    },
+    {
+      "cell": "Other data tables!K84",
+      "value": "Nepal"
+    },
+    {
+      "cell": "Other data tables!O84",
+      "value": 1.15
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B137",
+      "value": 0.0182
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!N137",
+      "value": "The DALY rate increased by 22% from 2010 to 2021 in NEPAL. This is equivalent to a annual compound growth rate of 1.82%."
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!B137",
+      "value": 0.0182
+    },
+    {
+      "cell": "India myCOPD partnership model!B137",
+      "value": 0.012787
+    },
+    {
+      "cell": "India myCOPD partnership model!N137",
+      "value": "The DALY rate increased by 15% from 2010 to 2021 in India. This is equivalent to a annual compound growth rate of 1.2787%."
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B140",
+      "formula": "=B91+B9-(B136+B137)-B138"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!A129",
+      "value": "Nepal average salary"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B129",
+      "value": 757.8396
+    },
+    {
+      "cell": "Other data tables!AG146",
+      "value": "Thailand"
+    },
+    {
+      "cell": "Other data tables!AH146",
+      "value": 3417.59004
+    },
+    {
+      "cell": "India myCOPD partnership model!A4",
+      "value": "Modelled for Nepal"
+    }
+  ],
+  "expected": "B136 and B137 of the Thailand tab should hold Thailand's population growth rate and Thailand's change in the COPD DALY rate, with a description that names Thailand, as the India tab does for India. B129 in the Thailand and India tabs should hold each country's own average salary (the pasted table gives 3,417.59 for Thailand), and India's A4 should read 'Modelled for India'.",
+  "proposed_fix": [
+    {
+      "cell": "Thailand myCOPD partnership mod!B129",
+      "value": 3417.59004
+    },
+    {
+      "cell": "India myCOPD partnership model!A4",
+      "value": "Modelled for India"
+    }
+  ],
+  "explanation": "The four model tabs do not read each other; each country's inputs are typed into its own tab. Comparing rows 1 to 160 of the Thailand tab with the Nepal and India tabs cell by cell shows which inputs were replaced when the tab was made from the Nepal one: population (row 144, a link to Thailand's row of the pasted table), prevalence (5.3%, with a Thai source), smartphone access (84.3%, with a Thai source) and baseline availability were replaced. Two inputs of the reach block were not. (1) B136, population growth: 0.009073333, the same digits as the Nepal tab. The description says it is the average of the next 15 years from the other data tables tab; the pasted growth table there holds rows for Afghanistan, Nepal and India only, and the average of Nepal's fifteen rows for 2022 to 2036 (column O, rows 84 to 98) is 0.9073333, exactly the typed figure. There are no Thailand rows it could have been taken from. (2) B137, the yearly change in the DALY rate: 0.0182, again the Nepal tab's value, and its description still reads 'increased by 22% from 2010 to 2021 in NEPAL'. In the India tab both cells were replaced (0.72% and 1.2787%) and the description was rewritten for India, which shows these are meant to be country figures and not shared assumptions. Both feed B140, the effective discount rate for reach of impacts, =B91+B9-(B136+B137)-B138, and through it every discounted total of people reached and the result. The workbook does not contain Thailand's figures, so I cannot supply the right values or size the effect; the impact field shows how sensitive the result is. Two further leftovers of the same copy are listed because they would be corrected together, though neither changes a number today: row 129 is labelled 'Nepal average salary' and holds Nepal's 757.84 in the Thailand and India tabs (it is used only if a cost to beneficiaries is entered in B128, which is 0), and A4 of the India tab reads 'Modelled for Nepal' where the Thailand tab's A4 was changed to 'Modelled for Thailand'. Innocent reading considered: that Nepal's rates are used as a deliberate stand-in for Thailand. Nothing says so, the description of B137 would then be expected to say why a Nepal figure is used, and the India tab did not do this. The unused salary and hospital rows 41 to 60, which also keep Nepal's figures in all three tabs, are left out: the README notes they reach no result.",
+  "impact": {
+    "size": "unknown",
+    "basis": "The workbook has no Thailand figures for either rate, so the corrected result cannot be computed. Sensitivity, recalc.py on Thailand myCOPD partnership mod: with B136 set to 0, B140 -0.01996003303 -> -0.01088670003 and B201 (dollars per DALY) 2.653810858 -> 2.781928989 (+4.83%); with B137 set to India's 0.012787, B201 -> 2.729548552 (+2.85%); with both set to 0, B201 -> 3.056889499 (+15.2%). Row 129 is latent: with B128 = 10, B201 is 2.674672733 using the typed Nepal salary and 2.658408782 using Thailand's 3417.59004. India's A4 is a label that no formula reads."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

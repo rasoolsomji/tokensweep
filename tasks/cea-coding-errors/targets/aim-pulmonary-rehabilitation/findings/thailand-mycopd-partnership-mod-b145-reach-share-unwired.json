@@ -1,0 +1,70 @@
+{
+  "id": "thailand-mycopd-partnership-mod-b145-reach-share-unwired",
+  "snapshot": "28e932ee6306",
+  "unit": "thailand-mycopd-partnership-mod-r0001-r0052",
+  "category": "other",
+  "cells": [
+    "Thailand myCOPD partnership mod!B145",
+    "Thailand myCOPD partnership mod!B148"
+  ],
+  "claim": "The Thailand tab has an input '% Reach' (B145 = 50%) that no formula reads: B148 counts patients as population times prevalence (=B144*B147), where the India tab, the only other tab with this row, multiplies by its reach share as well (=B144*B147*B145).",
+  "evidence": [
+    {
+      "cell": "Thailand myCOPD partnership mod!A145",
+      "value": "% Reach"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B145",
+      "value": 0.5
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B148",
+      "formula": "=B144*B147"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B148",
+      "value": 2770246.714
+    },
+    {
+      "cell": "India myCOPD partnership model!A145",
+      "value": "% of india reached"
+    },
+    {
+      "cell": "India myCOPD partnership model!B145",
+      "value": 0.2
+    },
+    {
+      "cell": "India myCOPD partnership model!B148",
+      "formula": "=B144*B147*B145"
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!B147",
+      "formula": "=B144*B146"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B158",
+      "formula": "=B151*(1-B152)*B156*B157"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B201",
+      "value": 2.653810858
+    }
+  ],
+  "expected": "B148 should multiply by the reach share in B145, as the India tab does; or, if the charity is meant to reach all of Thailand, B145 should be 100% or the row removed.",
+  "proposed_fix": [
+    {
+      "cell": "Thailand myCOPD partnership mod!B148",
+      "formula": "=B144*B147*B145"
+    }
+  ],
+  "explanation": "Rows 144 to 158 work out how many people the charity reaches each year at scale: population, prevalence, the share with moderate or severe disease, hospitalisations, survivors, and take-up. The Nepal tab has no reach share and its count is population times prevalence. The Thailand and India tabs each have one extra row for the share of the country the charity reaches (row 145), which is why they are one row longer than the Nepal tab from here on. In the India tab the row is used: B148 is =B144*B147*B145 and the 20% carries through to the number of people reached and to the result. In the Thailand tab the row was added and filled in (label '% Reach', value 50%), but B148 was left as =B144*B147, so trace.py shows B145 read by no cell and the model reaches the whole of Thailand. Changing B145 to any value changes nothing in the Thailand tab, while the same change in the India tab moves its result (B145 from 0.2 to 0.4 takes India's B201 from 7.27 to 3.74 dollars per DALY). What I checked for an innocent explanation: there is no description, source or comment on row 145 in the Thailand tab, and no other cell in rows 144 to 158 applies a 50% national share (B153 is a different 50%, the share of eligible patients who take up telerehabilitation, and it is present in all three tabs). The 50% is also not the value the formulas assume, which is 100%, so this is not an unused input that happens to agree with the model. I cannot tell from the workbook whether the authors meant to restrict Thailand to half the country and forgot to wire the row, or decided on national reach and left the row behind; the typed 50% and the India tab's wiring point to the first. Because fixed costs do not shrink with reach, halving reach nearly doubles the cost per DALY.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with Thailand myCOPD partnership mod!B148 set to =B144*B147*B145: B148 2770246.714 -> 1385123.357, B158 (people reached per year) 127462.1561 -> 63731.07806, B201 (dollars per DALY, the output row) 2.653810858 -> 5.106088115 (+92.4%), B202 (DALYs per $1,000) 376.8166058 -> 195.8446422 (-48%), B195 (with one-off costs) 2.861004485 -> 5.52047537 (+93%). As the workbook stands, setting B145 to 0.2 leaves B148, B201 and B202 unchanged. If the authors intended national reach, no number changes and only the unused row is wrong."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
