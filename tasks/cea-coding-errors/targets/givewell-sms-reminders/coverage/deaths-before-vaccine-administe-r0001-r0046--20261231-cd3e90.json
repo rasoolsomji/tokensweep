@@ -1,0 +1,43 @@
+{
+  "unit": "deaths-before-vaccine-administe-r0001-r0046",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "All 34 formula cells of rows 1 to 46 (five disease blocks: lower respiratory infections, meningitis, whooping cough, diphtheria, tetanus; one country column, Nigeria). For each count row I read the FILTER criteria (cause from the block's heading cell, or the literal \"Pertussis\" for the whooping cough block; age group; location from B$1) and checked the stored result against the matching row of 'Source GBD data' (rows 14-23, 29-43): every count is the right cause and age group, each 'Under 1 year' cell is early + late + post neonatal of its own cause, and under 1 plus 1 to 4 equals under 5 in all five blocks. recalc.py reproduces every cell. The FILTER ranges stop at row 48, which leaves out only the rotavirus rows 49-53 that this unit does not use. For each share row I checked numerator and denominator are the same cause (rows 8/9, 17/18, 27, 36, 44/45), that the before-vaccination rule matches its note (neonatal share x 1.1 for LRI, meningitis and tetanus; 15% of the under-1 share for whooping cough and diphtheria, whose neonatal counts GBD gives as 0 and the tab shows as 'Unavailable'), and that the result does not exceed the under-1 share: it does only for tetanus (finding). I compared the rules with GiveWell's New Incentives models in sources/ ('Disease burden' rows 28-30, 44-46, 62-65, 80-82, 111-113 of 11WUg59i_k and 1OJo6ncFor): same 0.1 and 0.15, same structure, except the tetanus cap. Downstream: 'Probability of death'!B5, B24, B45, B52, B59 (and B66, B85, B84 for the next unit's rows) each read the row of their own disease, and B6, B25, B46, B53, B60 multiply by the under-5 probability of the same disease. As a ratio check, the typed under-5 probabilities in 'Probability of death' (B4, B23, B44, B51, B58, B65, B79) divided by this tab's under-5 counts give 1.33e-7 to 1.35e-7 for every disease, so none looks swapped. whence.py reports no entered numbers in the unit.",
+  "not_checked": "The pasted GBD figures against IHME's site (the permalink in the note on A1 is not in the repository). Whether 1.1 and 0.15 are good estimates (judgement values, same as New Incentives). Rows 47-79 of the tab (the next unit) beyond a read-through, and the typed probabilities in 'Probability of death' beyond the ratio check above.",
+  "findings": [
+    "deaths-before-vaccine-administe-b46-cap-above-under-one-share"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Deaths before vaccine administe!B22:B23",
+      "suspicion": "Whooping cough and diphtheria neonatal counts are shown as 'Unavailable' although 'Source GBD data' has rows for them (H15, H16, H35, H36), all 0.",
+      "why_dismissed": "GBD does not estimate these causes for neonates and reports 0; the notes on A28 and A37 say the data is unavailable and use 15% of the under-1 share instead. The 'Under 1 year' formulas add the zeros, which changes nothing. The New Incentives model does the same."
+    },
+    {
+      "cells": "Deaths before vaccine administe!B21",
+      "suspicion": "The whooping cough block filters on the literal \"Pertussis\" where the other blocks read the heading cell.",
+      "why_dismissed": "The heading says 'Whooping cough' and GBD calls the cause 'Pertussis'; the literal is needed and returns the pertussis rows (H34, H37, H38)."
+    },
+    {
+      "cells": "Deaths before vaccine administe!B3",
+      "suspicion": "FILTER ranges end at row 48 while the pasted table runs to row 53, and no criterion is given for year, sex, measure or metric.",
+      "why_dismissed": "Rows 49-53 are rotavirus, read only by rows 72-76, whose ranges go to row 53. The table holds one year, one sex, one measure and one metric, so each filter returns exactly one row."
+    },
+    {
+      "cells": "Deaths before vaccine administe!B9",
+      "suspicion": "The under-1 shares in B9, B18 and B45 are read by nothing.",
+      "why_dismissed": "B9 and B18 are shown for information in a layout shared by all blocks. B45 is the cell the tetanus cap should read; see the finding."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Deaths before vaccine administe!A55",
+      "note": "The note says the measles vaccine 'is scheduled to be received at the age of six months' and then that the 75% is the share of under-1 deaths 'before the age of six weeks'. The formula (B55 = B54*0.75) fits nine months (9/12), which is the age the sister model givewell-immunization-cash-transfers states for the same row ('Given at 9 months, use 0.75 times % < 1 year') and the New Incentives model states in 'Disease burden'!E171 ('(9 months)'); New Incentives' E172 says '(6 months)', which is probably where the 'six months' here came from, and 'six weeks' looks carried over from the DTP notes above. A coverage record of another unit dismissed this as a wording slip; I leave it for whoever audits rows 47-79 to decide whether it is worth a label-mismatch finding with impact none. No number depends on it."
+    }
+  ],
+  "feedback": "The coordinating session told me in advance of the sister finding deaths-before-vaccine-administe-i9-exceeds-under-one-share and asked me to test it here, so the finding in this cycle is not independent; I said so in its explanation. Choice not covered by the instructions: the note on A46 describes the formula ('with a maximum value of 100%'), and TASK.md says not to report what a note explains for the cell. I filed at medium confidence because the note explains the cap but not the result exceeding the under-1 share in the row above, and the parent model caps at that share; a maintainer who reads the note as covering the cell should close it. trace.py --brief on FILTER formulas prints the source tab's header row as the 'label' of each whole-column range, which is noise but harmless.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
