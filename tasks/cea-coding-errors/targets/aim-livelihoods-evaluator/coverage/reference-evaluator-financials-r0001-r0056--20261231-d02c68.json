@@ -1,0 +1,58 @@
+{
+  "unit": "reference-evaluator-financials-r0001-r0056",
+  "snapshot": "4a178bb48b39",
+  "completed": true,
+  "checked": "Read every row of the unit. Rows 10 to 20 and 35 to 45: checked that each conversion row multiplies the row above it by the deflator factor for its own column's year, and that the factor runs in the right direction (in 'US GDP deflator', G = F for 2023 divided by F for the year; 1.416 for 2007, 1 for 2023; each year's F averages its four quarters, and 2023 has all four). Recomputed the four Animal Charity Evaluators cells that split a fifteen-month period and a financial year between 2022 and 2023 (T18 8,858,400; U18 9,393,600; T43 1,143,152; U43 1,498,565): money and costs are split the same way and the two years add back to the totals quoted in the formulas. Rows 23 to 25 and 48 to 50 (trace.py --brief): each evaluator's row starts at the column of its first year (GiveWell E = 2007, Giving Green R = 2020, Animal Charity Evaluators K = 2013), the same in the money block and the cost block, and runs exactly as far as its data (16, 4 and 11 years). Rows 28 to 31 and 53 to 56: each reads its own column of the three rows above; the stored means equal the mean of the non-blank cells in every column (recalc.py reproduces all 32 means). Listed every formula in the two CEA tabs that reads this tab: 'Main CEA'!B19:B23 read E55:I55 and B36:B40 read E30:I30; the HLOOKUPs in 'Main CEA - Alt Data' take the tenth row of E46:T56 and of E21:T31, which are the mean rows 55 and 30, for years 1 to 16. Then ran unit.py --leads and pick.py --existing.",
+  "not_checked": "No typed figure was checked against its source: the GiveWell, Giving Green and Animal Charity Evaluators pages linked in column C are web pages and annual reports, not in sources/ (the target's sources folder is empty). The quarterly deflator values in 'US GDP deflator' column C were not checked. Min, max and median rows are read by nothing and were only read.",
+  "findings": [
+    "reference-evaluator-financials-e36-cost-deflator-reads-other-year-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Reference Evaluator Financials!E30:T30, Reference Evaluator Financials!E55:T55",
+      "suspicion": "Left by an earlier audit for a person: the 'mean of three evaluators' covers all three only in years 1 to 4, two in years 5 to 11 and GiveWell alone in years 12 to 16, so the mean jumps when an evaluator drops out (costs fall from year 10 to 11; money moved nearly doubles from year 11 to 12).",
+      "why_dismissed": "Looked at afresh. The formulas do what their label says: each is the mean of the evaluators that have a figure for that year since founding, and no row stops a year early or late against its own data. Blanks are skipped as they should be (a reference to an empty cell stays blank in Google Sheets; the stored means confirm it). Which evaluators stand behind each year is a property of the data, not a slip I can name a cell for. It matters only to the Alt Data tab; 'Main CEA' uses years 1 to 5. Still worth a person's attention, since years 12 to 16 of the sixteen-year model rest on GiveWell alone."
+    },
+    {
+      "cells": "Reference Evaluator Financials!K18, Reference Evaluator Financials!E25",
+      "suspicion": "Animal Charity Evaluators' money influenced in 2013 is a typed 0, which counts as a real zero in the year-1 mean (E30 = 142,465), where a blank would be skipped (213,697).",
+      "why_dismissed": "The key in rows 4 to 6 says the first year is the first year with recorded expenses, and the evaluator has costs in 2013 (K43), so a true zero in its first year is the natural reading; the annual reports are not in the repository. For information, with the zero left out, recalc.py (with the timeline lookups set to exact match, as the README advises) gives 'Main CEA'!B73 44.85134471 -> 44.61351569 (-0.53%) and B66 35.57900788 -> 35.40981832 (-0.48%)."
+    },
+    {
+      "cells": "Reference Evaluator Financials!I24:U24, Reference Evaluator Financials!P25:U25, Reference Evaluator Financials!I49:T49, Reference Evaluator Financials!P50:T50, Reference Evaluator Financials!U23",
+      "suspicion": "Mechanical lead: these formulas read empty cells beyond each evaluator's last year.",
+      "why_dismissed": "Deliberate fill to the end of the row; the results are blank and the min, max, mean and median skip them. Only the unused year-17 column U shows 0 or an error, as the README says."
+    },
+    {
+      "cells": "Reference Evaluator Financials!E12, Reference Evaluator Financials!E16, Reference Evaluator Financials!E20, Reference Evaluator Financials!E37, Reference Evaluator Financials!E41, Reference Evaluator Financials!E45",
+      "suspicion": "Mechanical lead: the six totals are read by nothing, and each sums to column V, one column past the last year.",
+      "why_dismissed": "Reader totals; column V is empty, so the range is harmless."
+    },
+    {
+      "cells": "Reference Evaluator Financials!E23:U25, Reference Evaluator Financials!E48:T50",
+      "suspicion": "Mechanical lead: the year-since-founding rows read rows with a different label, and from shifted columns.",
+      "why_dismissed": "That is their purpose: they line each evaluator's 2023-dollar figures up by year since it began. Each starts at the evaluator's first year and reads the converted row, not the current-dollar one."
+    },
+    {
+      "cells": "Reference Evaluator Financials!T18:U18, Reference Evaluator Financials!T43:U43",
+      "suspicion": "Numbers typed inside formulas for the 2022 and 2023 figures of Animal Charity Evaluators.",
+      "why_dismissed": "Each constant is explained by the text carried in N(\"...\") in the same formula, and the arithmetic splits the fifteen months and the financial year consistently for money and for costs."
+    },
+    {
+      "cells": "Reference Evaluator Financials!E10:T10, Reference Evaluator Financials!E35:T35",
+      "suspicion": "GiveWell has no 2023 figure although the other two evaluators do, and its costs fall from 2016 to 2018.",
+      "why_dismissed": "A 2023 figure would be year 17, which nothing reads. The dip in costs is in the typed source figures and cannot be checked here."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA - Alt Data!B30:B34, Main CEA - Alt Data!B58:B62",
+      "note": "Years 12 to 16 of the sixteen-year model take costs and money moved from GiveWell alone ('Reference Evaluator Financials'!P30:T30 and P55:T55 are single-evaluator values of about $169 million to $575 million a year), although the tab's text speaks of an average of reference evaluators. Not a formula slip in the financials tab; for whoever audits the Alt Data rows to weigh against that tab's descriptions."
+    }
+  ],
+  "feedback": "The target's sources/README.md has a table header and no rows, so 'if the target has a sources/ folder' is true in form but there is nothing to check against; a line in the target README saying so would save a step. The lead shown by unit.py --leads on rows 36, 40 and 44 was the same point I had already found; it was left 'in case the auditor of that tab wants to file it', and I filed it. A choice the instructions left to me: I marked it latent although the only input that can separate the two year rows is a typed start year, which TASK.md might count as a structural constant; if so the size should read none.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
