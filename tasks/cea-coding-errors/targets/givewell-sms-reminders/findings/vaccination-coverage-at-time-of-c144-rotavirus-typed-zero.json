@@ -1,0 +1,83 @@
+{
+  "id": "vaccination-coverage-at-time-of-c144-rotavirus-typed-zero",
+  "snapshot": "914cb2f66376",
+  "unit": "vaccination-coverage-at-time-of-r0040-r0080",
+  "category": "hardcoded-value",
+  "cells": [
+    "Vaccination coverage at time of!C144"
+  ],
+  "claim": "C144, rotavirus coverage aggregated across doses, is a typed 0, while the other vaccines in C139:C143 are computed from the dose rows; it should be computed from the rotavirus dose rows C72 and C73 with the dose weights, as C142 is for measles, so that it follows those inputs.",
+  "evidence": [
+    {
+      "cell": "Vaccination coverage at time of!A144",
+      "value": "Rotavirus vaccine"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C144",
+      "value": 0
+    },
+    {
+      "cell": "Vaccination coverage at time of!C72",
+      "value": 0
+    },
+    {
+      "cell": "Vaccination coverage at time of!C73",
+      "value": 0
+    },
+    {
+      "cell": "Vaccination coverage at time of!C142",
+      "formula": "=C64*'Adjustment for vaccines with mu'!$D$18+C65*'Adjustment for vaccines with mu'!$E$18"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C146",
+      "formula": "=SUMPRODUCT(C63:C73,C126:C136)"
+    },
+    {
+      "cell": "Vaccination coverage at time of!A147",
+      "value": "Check"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C147",
+      "formula": "=SUMPRODUCT(C139:C144,C103:C108)"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C122",
+      "formula": "=C108*'Adjustment for vaccines with mu'!$D$17"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C123",
+      "formula": "=C108*'Adjustment for vaccines with mu'!$E$17"
+    },
+    {
+      "cell": "Vaccine efficacy data!B41",
+      "formula": "='Vaccination coverage at time of'!C144"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Vaccine coverage!I150",
+      "formula": "=SUMPRODUCT($H130:$H131,$H141:$H142)"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Vaccine coverage!H130",
+      "formula": "=Inputs!H79"
+    }
+  ],
+  "expected": "C144 should be the two rotavirus dose coverages weighted by each dose's share of the vaccine's protection, the same construction as C139 to C142: C72 times the first-dose share plus C73 times the second-dose share (row 17 of 'Adjustment for vaccines with mu'). Today that is 0, as typed.",
+  "proposed_fix": [
+    {
+      "cell": "Vaccination coverage at time of!C144",
+      "formula": "=C72*'Adjustment for vaccines with mu'!$D$17+C73*'Adjustment for vaccines with mu'!$E$17"
+    }
+  ],
+  "explanation": "Rows 139 to 144 ('Estimated coverage based on MICS data, with adjustments for vaccines with multiple doses') restate the dose-level coverage of rows 63 to 73 as one figure per vaccine. C139 (PCV), C140 and C141 (DTP, HiB) and C142 (measles) each multiply the vaccine's dose rows by the marginal dose weights of 'Adjustment for vaccines with mu', and C143 (BCG) is =C63. C144 (rotavirus) alone is a typed 0, although the tab holds the rotavirus dose rows (C72 'Rota1' and C73 'Rota2', typed 0) and the rotavirus dose weights (row 17 of the adjustment tab, which C122 and C123 already use). The workbook shows that the two sets of rows are meant to stay equal: C147, labelled 'Check', is =SUMPRODUCT(C139:C144,C103:C108) and today equals C146, =SUMPRODUCT(C63:C73,C126:C136), to every digit (0.3880029571). C146 goes to CEA - Main!B53; C144 goes to Vaccine efficacy data!B41, which sets rotavirus' share of vaccine-preventable deaths among the unvaccinated and so the dose weights. So the rotavirus inputs C72 and C73 are wired to one of the two paths only: a change to them moves C146 but not C144, the check row stops agreeing, and the dose weights are worked out as if rotavirus coverage were still zero. The New Incentives model this tab was adapted from computes the cell: 'Vaccine coverage'!I150 is =SUMPRODUCT($H130:$H131,$H141:$H142), the two rotavirus dose coverages (inputs, 0) times the dose shares. What I checked to rule out intent: the note on A144 (the same note as on A72 and A73) says rotavirus had not been rolled out in 2017 to 2021 'so we assume coverage for this vaccine was zero'. That explains why the figure is zero, and the figure is right today; it does not explain typing it a third time when the two dose rows already carry the assumption, and the check row shows the two blocks were meant to move together. Nothing changes today, so this is a latent slip. C144 lies outside my unit (rows 40 to 80); I came to it by following what reads C72 and C73.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with the proposed formula alone: C144 0 -> 0, C147 0.3880029571 unchanged, CEA - Main!B264 11.73348996 and B271 4689.330582 unchanged. With the rotavirus inputs changed (--set C72=0.3 --set C73=0.25, and the README's replacement formula for 'Aggregate coverage estimates'!D33): as the workbook stands, C146 0.3880029571 -> 0.4558117001 but C147 ('Check') stays 0.3880029571 and Vaccine efficacy data!B41 stays 0; B264 11.73348996 -> 12.29980726 (+4.83%). With the proposed formula in C144 as well: B41 -> 0.2925, C146 and C147 both -> 0.4501304785, B264 -> 12.03113957 (+2.54%). So if the rotavirus rows were ever filled in (a later GBD year, or another country), the result would be overstated by about 2.2% of its value and the check row would no longer agree."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
