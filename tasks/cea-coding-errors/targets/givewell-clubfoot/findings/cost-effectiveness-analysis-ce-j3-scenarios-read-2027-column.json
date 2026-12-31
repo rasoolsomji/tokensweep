@@ -1,0 +1,50 @@
+{
+  "id": "cost-effectiveness-analysis-ce-j3-scenarios-read-2027-column",
+  "snapshot": "789a52b44bda",
+  "unit": "cost-effectiveness-analysis-ce-r0047-r0091",
+  "category": "wrong-reference",
+  "cells": [
+    "Cost-effectiveness analysis (CE!J3:O4",
+    "No leveraging_Cost-effectivenes!J3:O4",
+    "No funging_Cost-effectiveness a!J3:O4"
+  ],
+  "claim": "The optimistic and pessimistic 'at scale' columns (J to O) take their budget (row 3) and number of infants (row 4) from the 2027 column of 'Children treated by country' (column E), while the best-guess 'at scale' columns (F to H) and the note on all three headers use 2028 (column F); the two years hold the same figures today only because 2028 is set equal to 2027, so J to O would not follow a change to the exit year.",
+  "evidence": [
+    {"cell": "Cost-effectiveness analysis (CE!F3", "formula": "='Children treated by country'!F6"},
+    {"cell": "Cost-effectiveness analysis (CE!J3", "formula": "='Children treated by country'!$E$6"},
+    {"cell": "Cost-effectiveness analysis (CE!M3", "formula": "='Children treated by country'!E6"},
+    {"cell": "Cost-effectiveness analysis (CE!F4", "formula": "='Children treated by country'!$F$4"},
+    {"cell": "Cost-effectiveness analysis (CE!J4", "formula": "='Children treated by country'!$E$4"},
+    {"cell": "Cost-effectiveness analysis (CE!M4", "formula": "='Children treated by country'!$E$4"},
+    {"cell": "Children treated by country!E3", "value": 2027},
+    {"cell": "Children treated by country!F3", "value": "2028 / Exit year"},
+    {"cell": "Children treated by country!P30", "formula": "=O30"},
+    {"cell": "Children treated by country!P6", "formula": "=O6"},
+    {"cell": "Treatment of neglected cases!B12", "formula": "='Children treated by country'!P39"}
+  ],
+  "expected": "J3:O3 and J4:O4 read the 2028 column of 'Children treated by country' (column F), as F3:H3 and F4:H4 do and as the note on the three scenario headers says.",
+  "proposed_fix": [
+    {"cell": "Cost-effectiveness analysis (CE!J3", "formula": "='Children treated by country'!F6"},
+    {"cell": "Cost-effectiveness analysis (CE!K3", "formula": "='Children treated by country'!F12"},
+    {"cell": "Cost-effectiveness analysis (CE!L3", "formula": "='Children treated by country'!F18"},
+    {"cell": "Cost-effectiveness analysis (CE!M3", "formula": "='Children treated by country'!F6"},
+    {"cell": "Cost-effectiveness analysis (CE!N3", "formula": "='Children treated by country'!F12"},
+    {"cell": "Cost-effectiveness analysis (CE!O3", "formula": "='Children treated by country'!F18"},
+    {"cell": "Cost-effectiveness analysis (CE!J4", "formula": "='Children treated by country'!$F$4"},
+    {"cell": "Cost-effectiveness analysis (CE!K4", "formula": "='Children treated by country'!$F$10"},
+    {"cell": "Cost-effectiveness analysis (CE!L4", "formula": "='Children treated by country'!$F$16"},
+    {"cell": "Cost-effectiveness analysis (CE!M4", "formula": "='Children treated by country'!$F$4"},
+    {"cell": "Cost-effectiveness analysis (CE!N4", "formula": "='Children treated by country'!$F$10"},
+    {"cell": "Cost-effectiveness analysis (CE!O4", "formula": "='Children treated by country'!$F$16"}
+  ],
+  "explanation": "I came across this in the header rows while auditing rows 47 to 91; rows 3 and 4 are outside my unit. The same note sits on the three 'at scale' headers F1, J1 and M1: 'We thus use the budget and numbers of clubfoot cases expected to be treated in 2028, the final year of the grant period, to calculate cost-effectiveness at scale.' The best-guess block does that: F3, G3 and H3 read F6, F12 and F18 of 'Children treated by country' and F4, G4 and H4 read $F$4, $F$10 and $F$16, column F being headed '2028 / Exit year'. The optimistic and pessimistic blocks read the same rows one column to the left: J3:L3 read $E$6, $E$12, $E$18, M3:O3 read E6, E12, E18, and J4:O4 read $E$4, $E$10, $E$16, column E being 2027. The values agree today (for example F3 = J3 = M3 = 541258.92 and F4 = J4 = M4 = 1900) because the exit year is built as a copy of the year before (P30 is =O30, P6 is =O6, and so on down column P; the note on F3 there says year 5 is assumed to equal the previous year). Another input of the same columns already uses 2028 for all of F to O: row 107 reads 'Treatment of neglected cases'!B17, which is built from 'Children treated by country'!P39 and P45, the 2028 column. So within J to O the neglected-case adjustment follows 2028 and the budget and infants follow 2027. I looked for a reason to treat the scenario columns differently and found none: the scenario headers list their differences (targets achieved or halved, correction and relapse rates) and say nothing about a different year, and the mix of $E$6 in J, E6 in M and F6 in F looks like cells typed separately rather than a choice. The two 'No ...' tabs are copies and hold the same formulas in J3:O4. An innocent reading remains: since 2028 is defined as equal to 2027, the authors may regard the two columns as interchangeable, which is why I rate this medium and latent.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: recalc.py with J3, M3 set to ='Children treated by country'!F6 and J4, M4 set to ='Children treated by country'!$F$4 leaves every cell of B191:O191 unchanged. If the exit year is given its own figures the scenario columns do not follow. recalc.py with 'Children treated by country'!P30 (Philippines infants in 2028) set to 2500: F4 1900 -> 2500 and F191 9.394170463 -> 11.55443924, but J4 and M4 stay at 1900 and J191 13.01510598 -> 13.39603769, M191 6.440717878 -> 6.557494504 (they move only through other rows); with J4 and M4 corrected as well, J4 and M4 -> 2500, J191 -> 16.51025844 and M191 -> 7.512175302. With 'Children treated by country'!P6 (Philippines 2028 budget) set to 300000: F3 541258.92 -> 413818.92 and F191 9.394170463 -> 11.34261003, but J3 and M3 stay at 541258.92 (J191 -> 13.14323901, M191 -> 6.62570779); with J3 and M3 corrected, J3 and M3 -> 413818.92, J191 -> 16.03769327, M191 -> 7.513018011."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
