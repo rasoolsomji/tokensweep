@@ -1,0 +1,58 @@
+{
+  "unit": "main-cea-r0362-r0380",
+  "snapshot": "dcd9e9381c93",
+  "completed": true,
+  "checked": "All 22 formula cells of rows 362 to 380, each traced with trace.py, plus the title cell A1 (shown with the unit's header rows) and the one cell outside the tab that reads the unit, 'Country data'!J1. R4: B363 =B$339+((1-B$191)/B$191)*B$345 reads the timeline's discounted cost if successful (B339), the chance of success (B191) and the discounted cost if unsuccessful (B345), and equals the closed-formula total B273 (check cells C339, C345 and C351 all pass, also with B191 = 0.5 and with B227 = 16 or 'ongoing'); B364 =B$351 is the timeline's discounted impact of a successful charity; so cost and impact are both 'per successful charity' and the chance of success enters once. With B191 = 0.5: B363 5017105.655 -> 5968570.627 (= B339 + B345), B364 unchanged, B366 12.13999039 -> 14.44226912. B365 and B366 are the two ratios; B367 =B366/B67 divides dollars per doubling by 0.4 DALYs per doubling (B67 =1/2.5), the right direction (B319 multiplies doublings by the same cell, and aim-battery-recycling B285 converts the other way with /2.5). R5: B371 =B363, B372 =B364+B$320, ratios B373 and B374. R6: B377 =B363+B284*B312, B378 =B364, ratios B379 and B380. Unit cells in column C all build their text from B6. Government costs: followed rows 284 to 320 behind B320 and B312. Sign: a positive cost in B290:B292 lowers B372 (through the minus sign in B316, as the note on A316 says) and raises B377. Weight: B284 (33%) is applied once in each variant (in B316 for R5, in B377 for R6). Because the section is unfilled and B320 can never return a number (filed as main-cea-b320-unit-test-never-matches), I tested R5 by recalc with B285 = 55, B286 = 110, B291 = 100000 and B320 replaced by a working test: B372 -> 412347.2552, B374 -> 12.16718577, B380 -> 13.90616137, B366 unchanged at 12.13999039. Each variant then differs from R4 only in the government-cost term (but see the handoff on B316 for the failure case). Sister models: compared the block cell by cell with aim-kangaroo-care (Main CEA rows 277 to 295 and the government-cost rows 199 to 235) and aim-battery-recycling (Main model rows 280 to 298), and the R4 rows of aim-differentiated-learning (rows 266 to 270, which has no R5 or R6 block). The constructions are the same apart from the order of the two ratio rows and the added DALY row 367. aim-air-quality-monitoring has no tab on this layout, so I did not use it. Summary cells: searched every tab of this workbook for readers of B365:B367, B374 and B380 (A1 reads B380, 'Country data'!J1 reads B366, nothing else), and every aim- snapshot for title formulas and 'Headline result' cells. Leads from other audits: unit.py --leads showed none for these rows; I then read the handoffs in the target's coverage records and tested the two that touch these rows (A1, and the B227/B259 point as it shows in the results), see leads_dismissed.",
+  "not_checked": "The arithmetic of the timeline rows 328 to 351 and of the closed formulas behind them, beyond confirming that B363 and B364 read the right totals and that the check cells pass: those rows belong to other units and their known template slips are on file (main-cea-ak338-perpetuity-divides-by-fixed-rate, main-cea-b356-reach-sum-stops-at-year-27, main-cea-b237-ref-error-in-branch). The figure quoted in the published report: it is not in the repository, so I could not see which of B366 and B380 the report gives. Whether rows 369 to 380 are hidden in the live sheet: the snapshot does not record hidden rows. Columns I to L are empty in these rows.",
+  "findings": [
+    "main-cea-a1-title-reads-alternative-result"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!A1",
+      "suspicion": "Handoff from the audit of rows 314 to 359, already tested once in the audit of rows 1 to 58 and not filed there: the title reads B380 (R6, 'Alternative') and not the final result B366.",
+      "why_dismissed": "Not dismissed: filed as main-cea-a1-title-reads-alternative-result with medium confidence. What decided it: the workbook's labels make R4 the final result and R5, not R6, the preferred government-cost variant, so the 'Alternative' row is the labelled choice under neither intention; the template's own 'Headline result' cell ('Country data'!J1) reads B366, as do the same cells in aim-differentiated-learning and aim-brick-kilns; and the government-cost section was never filled in. The doubt that remains (the author may have taken B380 because the preferred B374 is #VALUE!) is stated in the finding. A reviewer who thinks that doubt is larger should mark it unclear."
+    },
+    {
+      "cells": "Main CEA!B366",
+      "suspicion": "The final result (12.14 dollars per doubling) is better than the at-scale interim result R1 (B185, 13.26), although it also carries the start-up years, and far better than R2 (B204, 16.28). A result row reading the wrong total would look like this.",
+      "why_dismissed": "The result rows read the right totals. The gap comes from inputs above this unit, already on record in the handoffs on B227 and B259: fixed costs stop after year 6 (B227 is a typed 6) while variable costs and impact are 'ongoing' (B259). recalc.py: with B227 = 16, B366 -> 16.5837674; with B227 = 'ongoing', B366 -> 25.39837259; R1 and R2 do not move in either case. R2 is also on a different basis by construction (B204 divides R1 by the chance of success and by 1 - B197, the chance that the change happens anyway within B192 = 4 years, where the timeline adds B195 to the discount rate instead), and nothing reads it. Nothing in rows 362 to 380 to correct; I add no new handoff because three coverage records already carry this point with figures."
+    },
+    {
+      "cells": "Main CEA!B363:B364",
+      "suspicion": "Cost is weighted for failure (B345 enters with (1-p)/p) while impact (B351) is the successful case only: are the two on the same scenario mix?",
+      "why_dismissed": "Yes. Both are per successful charity: expected cost over all charities divided by p, and expected impact (p times B351, an unsuccessful charity having none) divided by p. The probability enters once. Same formula as B273 and as aim-kangaroo-care B278 and aim-battery-recycling B281."
+    },
+    {
+      "cells": "Main CEA!B367",
+      "suspicion": "Row added to the template block ('R4: Cost-effectiveness in DALY units ($/DALY)'); a conversion like this is easy to write upside down.",
+      "why_dismissed": "B67 is DALYs per year of doubled consumption (=1/2.5), so dollars per DALY = dollars per doubling / 0.4 = 30.35. Consistent with B319 (doublings times B67 gives DALYs)."
+    },
+    {
+      "cells": "Main CEA!B374",
+      "suspicion": "With the same government cost the two variants give very different answers (R5 12.167, R6 13.906 for B291 = 100000 with population 55 million and GDP 110 billion), which could mean one of them applies the 33% weight wrongly.",
+      "why_dismissed": "Both apply B284 once. The difference is the method: R6 adds 33% of the cost to the charity's costs, R5 turns the same 33% into a loss of consumption spread over the whole population and converts it to doublings against average consumption (B315 to B318), which gives about 924 doublings against 413,271. The template offers them as two alternative models, and an earlier coverage record already notes that B316 treats a discounted multi-year total as one year's consumption. A modelling matter."
+    },
+    {
+      "cells": "Main CEA!B365",
+      "suspicion": "Mechanical leads: B365, B367 and B379 are read by nothing, and C364, C372 and C378 read B6 under a different label; B365 is written =B364/(B363/1000) where the sister models have =1000*(1/B280) and the two ratio rows are in the other order.",
+      "why_dismissed": "Display rows and unit text. The two forms of the per-$1000 ratio are the same number (82.37 = 1000/12.14)."
+    },
+    {
+      "cells": "Main CEA!A365:A366",
+      "suspicion": "The labels say 'Cost effectiveness per year' but the rows divide totals discounted over the whole timeline.",
+      "why_dismissed": "Template wording, the same in every sister model; the numbers are what the block heading says. Likewise the title in A1 prints the unrounded figure (12.1399903887537), which is formatting."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA!B316",
+      "note": "For whoever next looks at rows 314 to 320. The two government-cost variants treat the failure case differently. R6 (B377 =B363+B284*B312) uses B312, 'Total expected non-charity cost per successful charity', which adds the costs governments bear when the charity fails (B311) weighted by (1-p)/p, in the same way B363 treats the charity's own costs. R5 gets its government term through B316 =-B302*B284/(B285*(10^6)), which reads B302, the cost in the successful case only, so R5 charges the charity's own failure costs (B371 =B363) but not the government's. B312 is read by B377 alone. Equal today (B191 = 100% and the costs are 0). recalc.py with B191 = 0.5, B285 = 55, B286 = 110, B291 = 100000 and B320 given a working test: B374 = 14.47462194 as built and 14.48110995 with B316 reading B312 (0.04%); B380 = 16.56167429 either way. Not filed: the construction is identical in the template's other copies (aim-kangaroo-care B231 reads B217, not B227; an audit of aim-differentiated-learning dismissed the same point on its B216), it needs four other things to change before a number moves, and I could not show that the authors meant B312."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the A1 point had been seen by two earlier audits of this target (both by this model) and left unfiled as a doubt about intent. I filed it at medium confidence after comparing the labels and the sister models' headline cells, because I can name what the cell should read and think the authors would more likely than not agree; the finding says plainly that it is not a new discovery and what doubt remains. If the maintainers would prefer such points to stay in coverage records once an earlier audit has declined them, the instructions could say so. Tool note: unit.py showed A1 only because it is a header row of the tab; a title or summary cell that reads a unit's rows from elsewhere in the same tab would be easy to miss, and 'read by' in trace.py is what catches it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
