@@ -1,0 +1,68 @@
+{
+  "id": "sensitivity-analyses-counterf-a18-note-says-7-6x",
+  "snapshot": "789a52b44bda",
+  "unit": "cost-effectiveness-analysis-ce-r0001-r0045",
+  "category": "label-mismatch",
+  "cells": [
+    "Sensitivity Analyses - counterf!A18"
+  ],
+  "claim": "The note on 'Sensitivity Analyses - counterf'!A18 reports the result of this sensitivity analysis as 7.6x cash for the grant period, but the tab's result, E192, is 7.23 (shown as 7.2); the rest of the note (20% in the row, a reduction of about 10%) agrees with the tab, so the 7.6 is a figure left over from an earlier state of the model.",
+  "evidence": [
+    {
+      "cell": "Sensitivity Analyses - counterf!A18",
+      "value": "Percent of treated children who would have counterfactually been treated without NGO support"
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!B18",
+      "value": 0.2
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!C18",
+      "value": 0.2
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!D18",
+      "value": 0.2
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!A192",
+      "value": "Cost-effectiveness in multiples of GiveDirectly cash transfers, after all adjustments (x cash)"
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!E192",
+      "formula": "=E190/E74"
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!E192",
+      "value": 7.231471642
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!A199",
+      "value": "Cost-effectiveness vs. main specification"
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!E199",
+      "formula": "=E192/'Cost-effectiveness analysis (CE'!E191"
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!E199",
+      "value": 0.8922719011
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!E191",
+      "value": 8.104560541
+    }
+  ],
+  "expected": "The note on A18 should give the figure the tab produces: 7.2x cash for the grant period (E192 = 7.23), about 11% below the main estimate of 8.1x (E199 = 89%).",
+  "proposed_fix": [],
+  "explanation": "I came across this while comparing my unit's row 17 (the share of children who would have been treated anyway) with its counterpart in this copy of the model, row 18 of 'Sensitivity Analyses - counterf'; the cell is outside my unit. The note on A18 reads: 'In our main CEA, we set these values to 15% for the Philippines and 0% for the other two countries. ... Here, we run a sensitivity analysis to see how cost-effectiveness would change if we set a steeper adjustment for the percentage of treated children who would have been treated in the counterfactual. We arbitrarily set this adjustment at 20%. This sensitivity analysis resulted in a cost-effectiveness estimate of 7.6x cash for the grant period, a reduction in cost-effectiveness of about 10% compared to our main estimate (see \"cost-effectiveness vs main specification\" row at the bottom of this sheet).' The tab does what the note describes: B18:D18 are 20%, and the row the note points to, E199, divides this tab's result by the main model's and shows 89%, which is the 'about 10%' reduction. But the result itself, E192 (three countries, grant period, after all adjustments), is 7.231471642, displayed as 7.2, not 7.6; the main model's E191 is 8.104560541. I looked for another cell the 7.6 could refer to and found none: the country results B192:D192 are 8.77, 5.55 and 6.31; the result before leverage and funging (E116) is 6.51; with 20% in the Philippines only (C18:D18 back to 0) recalc.py gives E192 = 7.96; and the short model with its counterfactual share set to 20% (Simple CEA!B5 = 0.2) gives B22 = 7.76. A result of 7.6 with a reduction of about 10% implies a main estimate near 8.4 to 8.5 when the note was written, against 8.1 now, so the model's level moved after the note was written and the typed figure in the note was not brought along (the ratio, which the note quotes only roughly, still fits). The formulas are right and nothing reads a note, so no number changes; a reader of the note is given a sensitivity result about 5% higher than the one the sheet shows. Another typed record of an earlier result is already on file for this workbook (simple-cea-f7-recorded-result-predates-model); this is a separate cell and a separate figure.",
+  "impact": {
+    "size": "none",
+    "basis": "A note over correct formulas: no cell reads it. recalc.py --watch shows 'Sensitivity Analyses - counterf'!E192 = 7.231471642, E199 = 0.8922719011 and 'Cost-effectiveness analysis (CE'!E191 = 8.104560541 in the snapshot as it stands; the note says 7.6."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

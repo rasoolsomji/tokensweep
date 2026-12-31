@@ -1,0 +1,45 @@
+{
+  "finding": "cost-effectiveness-analysis-ce-j3-scenarios-read-2027-column",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding, by the same model as the finding's author, while auditing the unit that contains these cells (rows 1 to 45). It is not a blind independent find: the session that assigned me the unit told me beforehand that this finding existed and which cells it named, so what follows is a re-derivation from the snapshot, not a second discovery. unit.py shows row 3 with 14 patterns and row 4 with 11: F3:H3 read 'Children treated by country'!F6, F12, F18 and F4:H4 read $F$4, $F$10, $F$16 (column F, headed '2028 / Exit year'), while J3:L3 read $E$6, $E$12, $E$18, M3:O3 read E6, E12, E18 and J4:O4 read $E$4, $E$10, $E$16 (column E, 2027). One note is attached to all three headers F1, J1 and M1 and says the at-scale columns 'use the budget and numbers of clubfoot cases expected to be treated in 2028, the final year of the grant period'. So the note and the best-guess block say 2028 and the two scenario blocks read 2027. The values are equal by construction: on 'Children treated by country' the 2028 figures are copies of 2027 (P30, P33, P36 are =O30, =O33, =O36; P6:P8 and P13:P15 likewise), and B4:F4, B6:F6 and their Chad and Cote d'Ivoire counterparts read those columns in order. I compared rows 1 to 45 of the two 'No ...' tabs with the main tab formula by formula: J3:O4 are the same there, as the finding says; the two sensitivity tabs have no scenario columns. I checked the other claim of the explanation too: row 107 is ='Treatment of neglected cases'!$B$17 in F:O, and B12 and B13 of that tab read P39 and P45, the 2028 column, so within J:O one input follows 2028 and two follow 2027. What I could not remove is the innocent reading the author already gives: the note on 'Children treated by country'!F3 defines the exit year as equal to the year before, MiracleFeet's own budget ends in 2027, and an author may hold the two columns to be the same thing. The mix of anchored and unanchored references in three blocks that should be alike points to cells typed separately, and the header note names the year the cells do not read, so I think the authors would more likely than not call it unintended. Category, cells, latent size and medium confidence are right. One small addition to the proposed fix: nothing in it is wrong, but M3:O3 are unanchored today and J3:L3 anchored, so whichever style is kept, all twelve cells only need their column letter changed from E to F.",
+  "impact_check": "My own recalc.py runs. With the twelve corrected formulas alone, every cell of B191:O191 is unchanged (J191 13.01510598, K191 10.53767341, N191 4.505773109). With a different perturbation from the author's, 'Children treated by country'!P33 (Chad infants in 2028) set to 800 instead of 649.9: G4 649.9 -> 800 and G191 7.488578726 -> 9.061831655, while K4 and N4 stay at 649.9 and K191 and N191 stay at 10.53767341 and 4.505773109; with the corrected formulas as well, K4 and N4 -> 800, K191 -> 12.81514101 and N191 -> 5.390121401. (E191 moves 8.104560541 -> 8.201004619 in both runs, through the grant-period total in C4.)",
+  "evidence": [
+    {
+      "cell": "Cost-effectiveness analysis (CE!G4",
+      "formula": "='Children treated by country'!$F$10"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!K4",
+      "formula": "='Children treated by country'!$E$10"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!N4",
+      "formula": "='Children treated by country'!$E$10"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!K3",
+      "formula": "='Children treated by country'!$E$12"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!N3",
+      "formula": "='Children treated by country'!E12"
+    },
+    {
+      "cell": "Children treated by country!P33",
+      "formula": "=O33"
+    },
+    {
+      "cell": "Cost-effectiveness analysis (CE!F107",
+      "formula": "='Treatment of neglected cases'!$B$17"
+    },
+    {
+      "cell": "Treatment of neglected cases!B12",
+      "formula": "='Children treated by country'!P39"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
