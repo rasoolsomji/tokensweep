@@ -1,0 +1,58 @@
+{
+  "unit": "baseline-vaccination-coverage-i-r0037-r0093",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and rows 1 to 35 of the tab, which read rows 45 to 59. Typed values: ran whence.py on B45:C50, B54:C59 and C37; all 24 coverage figures match the 'Input into CEA' tables of the two summary tabs of the cited IRD workbook (sources/1nQHNtfT0g) after rounding, high coverage from its 'Non high risk' row and low coverage from its 'High risk' row, each vaccine from its own column, and C37 matches Summary_all!C43 (0.2794967). Followed those source cells back through the district table to 'Raw data' and compared the denominators of the five surviving-cohort columns, which is how the filed finding was reached; checked the same row of 'Summary_ZM enrolled', which is right. Checked the periods quoted in the notes on A43 and A52 against rows 2 and 3 of the source tabs. Rows 4 to 33: each of BCG, PCV1 to 3, MCV1 and MCV2 reads its own row of the right block and column, and the DTP, HiB and Rota rows copy the PCV row of the same dose. Rows 64 to 93: the 28 typed pairs equal rows 4 to 33 of the 2021 model's tab (sources/1VGE6PqqxZ) rounded to two decimals, row for row; every formula in E:F reads the row 60 above it in its own column; G64 averages the whole block. Readers: listed every formula in the workbook that reads this tab. 'Effect size - ZM' rows 36 to 41 read the ZM-enrolled rows 20 to 33 and 'Effect size - mCCTs' rows 74 to 79 and 98 to 103 read the all-infants rows 4 to 17 with the row 35 adjustment, each for its own vaccine and column apart from the one cell already filed (C76). CEA Main!C5 is the only reader of C37.",
+  "not_checked": "The district figures in the source's 'Raw data' tab against IRD's records, which are not public. The 2021 values beyond their agreement with the 2021 model. Whether Penta coverage is a fair stand-in for PCV and rotavirus coverage (the source labels its Penta columns PCV1 to PCV3 in the table the model copies).",
+  "findings": [
+    "baseline-vaccination-coverage-i-b48-source-denominator-slip"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Baseline vaccination coverage i!C37",
+      "suspicion": "C37 is the share of Sindh's surviving birth cohort (by government targets) that lives in the seven low coverage districts, 27.95%, but CEA Main!C5 combines it with Costs!B25:C25, which are shares of infants enrolled in ZM. The same cited workbook gives the share of ZM-enrolled infants in those districts as 24.2% ('Summary_ZM enrolled'!C43).",
+      "why_dismissed": "The 2021 model builds C5 the same way from a population share, and the note on C37 cites the Summary_all cell on purpose, so I could not show the mixed base was unintended; an earlier audit of the Costs tab reached the same point from the enrolment counts (26.25%) and also left it. For a person: with C37 = 0.2421658246, CEA Main!C5 goes from 0.4783 to 0.4303, C68 from 9.264793619 to 9.131353678 (-1.44%) and C88 from 4461.8954 to 4523.182024 (+1.37%)."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!B64:C93",
+      "suspicion": "The 2021 values are typed to two decimals, so the percentage changes in E:F are coarse; for MCV2 in low coverage districts F77 shows +4.6% where the unrounded 2021 figure (0.0647364) gives -3.0%.",
+      "why_dismissed": "Rounding of entered values, which the task excludes, in a block the README says is for comparison only and that nothing reads."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!G64",
+      "suspicion": "The 'average decrease across vaccines' is a plain average of all 56 changes, so the three or four antigens that copy one PCV row are counted several times, and the all-infants and ZM-enrolled blocks are mixed.",
+      "why_dismissed": "A rough summary figure that nothing reads; the label does not promise a weighting."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!B37",
+      "suspicion": "Mechanical lead: B37 is read by nothing.",
+      "why_dismissed": "It is the complement shown for the reader; CEA Main!C5 computes 1-C37 itself."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!D64:D93",
+      "suspicion": "Mechanical lead: column D is empty in rows 64 to 93.",
+      "why_dismissed": "A spacer column between the 2021 values and the comparison."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!A46:A48",
+      "suspicion": "The rows labelled PCV1 to PCV3 hold the source's Penta-1 to Penta-3 coverage, though the source's raw data has separate PCV and rotavirus columns.",
+      "why_dismissed": "The source's own 'Input into CEA' table carries these labels, the model applies one figure per dose to PCV, DTP, HiB and Rota alike, and for the district I compared (Badin) the Penta, PCV and rotavirus doses differ by under 5%. A choice of proxy made in the source."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!C37",
+      "suspicion": "The source gives 27.9497% in the cell the note cites and 27.9504% in the surviving-cohort columns.",
+      "why_dismissed": "Both round to the typed 27.95%."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effect size - mCCTs!B74:C79",
+      "note": "These baselines for the cash-transfer effect read the all-infants rows 4 to 17 of the coverage tab, while 'Effect size - ZM' reads the ZM-enrolled rows 20 to 33. Transfers go to enrolled children, so whoever audits rows 42 to 86 of that tab may want to confirm from its notes that the all-infants base is the intended one; I did not examine it."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: the filed source-error changes stored figures today but no output cell, so neither none nor latent fits; I used small, as earlier records in this target did, and said so in the basis. The 'nothing reads' lead on B37 would be less noisy if a complement cell next to its input were recognised. whence.py's rounded matching made the source check quick; it would help if it also printed the source cell's formula, since the slip here was one step behind the matched cell.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
