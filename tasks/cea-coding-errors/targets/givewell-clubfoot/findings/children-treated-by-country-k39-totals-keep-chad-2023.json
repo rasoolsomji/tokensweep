@@ -1,0 +1,98 @@
+{
+  "id": "children-treated-by-country-k39-totals-keep-chad-2023",
+  "snapshot": "789a52b44bda",
+  "unit": "children-treated-by-country-r0001-r0052",
+  "category": "stale-value",
+  "cells": [
+    "Children treated by country!K39",
+    "Children treated by country!K45"
+  ],
+  "claim": "The typed 2023 totals of infants (K39 = 605) and neglected cases (K45 = 270) still include the 45 infants and 30 neglected cases for Chad that GiveWell removed from the rows above them, so they no longer equal the sum of their own column (560 and 240).",
+  "evidence": [
+    {
+      "cell": "Children treated by country!K30",
+      "value": 560
+    },
+    {
+      "cell": "Children treated by country!K33",
+      "value": "-"
+    },
+    {
+      "cell": "Children treated by country!K36",
+      "value": "-"
+    },
+    {
+      "cell": "Children treated by country!K39",
+      "value": 605
+    },
+    {
+      "cell": "Children treated by country!K42",
+      "value": 240
+    },
+    {
+      "cell": "Children treated by country!K44",
+      "value": "-"
+    },
+    {
+      "cell": "Children treated by country!K45",
+      "value": 270
+    },
+    {
+      "cell": "Children treated by country!L39",
+      "value": 1270.25
+    },
+    {
+      "cell": "Children treated by country!L30",
+      "value": 773
+    },
+    {
+      "cell": "Children treated by country!L33",
+      "value": 209.95
+    },
+    {
+      "cell": "Children treated by country!L36",
+      "value": 287.3
+    },
+    {
+      "source": "1oCY-5TMbH",
+      "cell": "3 Country Scenario!B19",
+      "value": 45
+    },
+    {
+      "source": "1oCY-5TMbH",
+      "cell": "3 Country Scenario!B23",
+      "value": 605
+    },
+    {
+      "source": "1oCY-5TMbH",
+      "cell": "3 Country Scenario!B27",
+      "value": 30
+    },
+    {
+      "source": "1oCY-5TMbH",
+      "cell": "3 Country Scenario!B29",
+      "value": 270
+    }
+  ],
+  "expected": "K39 should be 560 and K45 should be 240 (or sums of the three country cells above them), matching the column after Chad's 2023 figures were taken out.",
+  "proposed_fix": [
+    {
+      "cell": "Children treated by country!K39",
+      "value": 560
+    },
+    {
+      "cell": "Children treated by country!K45",
+      "value": 240
+    }
+  ],
+  "explanation": "Rows 30 to 39 and 42 to 45 are MiracleFeet's targets for infants and neglected cases by country, pasted from the budget workbook, with a typed 'Total' row under each block. In MiracleFeet's workbook the 2023 column has 45 infants and 30 neglected cases for Chad (3 Country Scenario!B19 and B27) and the totals 605 and 270 (B23, B29) include them: 560 + 45 = 605 and 240 + 30 = 270. GiveWell's notes on K35 and K43 say that MiracleFeet at first planned to start in Chad near the end of FY2023, that the start moved to FY2024, 'so we have removed the number from this cell'; K33 now holds '-' and K43 is empty. The totals were not changed with them: K39 is still 605 and K45 still 270, which whence.py matches to the source's B23 and B29. Every other year's typed total equals the sum of the three countries above it (for example L39 = 773 + 209.95 + 287.3 = 1270.25), so 2023 is the one column where 'Total' is not the total of what the tab shows. This is a faithful copy of the source that became stale through the workbook's own edit, not a transcription error. Checked for effect: trace.py shows no formula reads K39 or K45 (Q39 and Q45 sum L:P; 'Treatment of neglected cases' reads Q39, Q45, P39 and P45), and row 50 takes the 2023 base from K30, so no other number is affected. Note: the 2023 budget rows keep Chad's figures (K7 = 26,250, K14 = 48,205) and their totals K9 and K17 include them consistently, so only the two head-count totals are out of step.",
+  "impact": {
+    "size": "small",
+    "basis": "The two stored totals are wrong today (605 for 560, 270 for 240) but reach no output cell: trace.py reports 'read by 0 cell(s)' for both K39 and K45, so Cost-effectiveness analysis (CE!B191:O191 and Simple CEA!B22 cannot change. Sized 'small' as a wrong stored number with no effect on any result."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "unit": "children-treated-by-country-r0001-r0052",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "All 52 rows of 'Children treated by country', every formula pattern unit.py lists and every typed number. Along the rows: the left block (A:G, rows 4 to 26: infants, adjusted infants, budget with overhead and the two costs per infant for each country, and the totals in G22:G26), the pasted budget block (J:Q, rows 5 to 25), the cost breakdown (S:Y, rows 5 to 15), the head counts (rows 30 to 45) and the adjusted growth block (rows 49 to 52). For each I checked that the year columns line up (B:F against L:P and T:X, 2024 to 2028), that each 2028 cell copies its own 2027 cell, that the optimism adjustment is read from the right country column of the main model ($B$5 Philippines, $C$5 Chad, $D$5 Cote d'Ivoire), and that the period totals in G, Q and Y take in L:P or T:X exactly once (2023 is included only for the study costs, as the notes on K4, T11, Q19 and Q21 say). Down the columns: every typed total equals the sum of its countries for 2024 to 2027 (rows 9, 17, 39, 45); the three grant totals agree (G26 = Q24 = Y14 = 5,564,580.988 with M&E; G23 = Q25 = Y15 = 5,210,580.988 without); overhead in rows 20 and 21 equals MiracleFeet's single overhead line (for example L20 + L21 = 119,361.312 = source C49). Typed values: ran whence.py on K6:O19 and K30:O45; every typed figure matches the same country and year of MiracleFeet's '3 Country Scenario' sheet, and I checked the infant and neglected-case figures against that sheet's enrolment times share of infants (for example 323 x 0.65 = 209.95). Readers: traced all 123 outside formulas that read this tab. Main model and the two 'No' copies, rows 3 and 4: B:E read the right country totals (Y6, Y8, Y10, Y15; G4, G10, G16, G22), F:I read the 2028 column of the right country; J:O read the 2027 column (already filed as cost-effectiveness-analysis-ce-j3-scenarios-read-2027-column, not re-examined). The two sensitivity tabs read the same cells as the main model's B:E. 'Treatment of neglected cases' B3, B4, B12, B13 read the period totals and the 2028 totals of the right blocks. 'Intraorg funging adjustment - P' B3, C4:G4, B8, B9 (two findings already filed there; reviewed as repeat finds). 'Historical growth of other prog' C5:C7, F6:F7, L6:M7 (one finding filed here). 'Room for more funding (RFMF)' and 'Intraorg funging - Whole portfo' contain no formula that reads this tab.",
+  "not_checked": "The two tabs with no formula link to this one (RFMF and the whole-portfolio tab) hold their own pasted MiracleFeet budgets from a source that is not in the repository; I did not compare their Philippines, Chad or Cote d'Ivoire figures with this tab. The comparator-country data on the Historical growth tab (columns S onward) was read only as far as needed to understand C5:C7. I did not re-derive the filed finding on J3:O4 of the main model.",
+  "findings": [
+    "children-treated-by-country-q50-average-divides-by-five",
+    "children-treated-by-country-k39-totals-keep-chad-2023",
+    "children-treated-by-country-j22-grant-total-label"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Children treated by country!P10:P12, Children treated by country!P16",
+      "suspicion": "Four formulas (=O10, =O11, =O12, =O16) in the 2028 column on rows of the budget block that are blank or hold only a section heading (handoff from an earlier audit, and mechanical lead 4).",
+      "why_dismissed": "Confirmed as described and harmless: they are the 2028 fill (=O6 pattern) dragged through the gaps, each reads an empty cell, and no formula reads them (the period sums are per row, Q6:Q9, Q13:Q17, and none covers rows 10 to 12 or 16). Untidy, not an error; no number can change."
+    },
+    {
+      "cells": "Children treated by country!K30, Children treated by country!K6, Children treated by country!K13",
+      "suspicion": "Handoff: whether the FY2023 enrolment of 560 and the FY2023 budgets are for the same programme year as the 'no expansion' counterfactual assumes.",
+      "why_dismissed": "Checked against the source: 560 is 3 Country Scenario!B17, 206,700 is B37 and 45,913 is B43, all in the 2023 column of MiracleFeet's sheet (fiscal year July to June), Philippines rows. They are the same year."
+    },
+    {
+      "cells": "Children treated by country!G26",
+      "suspicion": "The total with enhanced M&E types 300000 into the formula (=G23+300000*1.18) where Q19 computes the same sum of study costs.",
+      "why_dismissed": "The note on G26 says this is what was done, the result equals Q24 and Y14 today, and nothing reads G26. It would drift if a study-cost cell in row 19 changed, but the note acknowledges the typed figure."
+    },
+    {
+      "cells": "Children treated by country!L32:O32, Children treated by country!M35:O35, Children treated by country!M38:O38",
+      "suspicion": "Rows labelled 'Year-on-year growth' hold the ratio of one year to the last (138%), not the growth (38%).",
+      "why_dismissed": "Copied with their labels and formulas from MiracleFeet's sheet (C18 =C17/B17), and nothing reads them."
+    },
+    {
+      "cells": "Children treated by country!K50",
+      "suspicion": "The 2023 base for the Philippines in the adjusted block is not reduced by the optimism adjustment (=K30) while 2024 onward are.",
+      "why_dismissed": "2023 is the year before the grant, in progress when the budget was written; leaving it unadjusted is a modelling choice, and 'Intraorg funging adjustment - P' also treats 560 as the FY2023 level."
+    },
+    {
+      "cells": "Children treated by country!K7, Children treated by country!K14, Children treated by country!K9, Children treated by country!K17, Children treated by country!K20",
+      "suspicion": "Chad's 2023 budget lines remain although its 2023 head counts were removed.",
+      "why_dismissed": "Consistent within the block (K9 and K17 equal the sums including Chad, as in the source), the note on K4 says no column K costs enter the grant apart from the study, and K20 is read by nothing. Only the head-count totals K39 and K45 are out of step (filed)."
+    },
+    {
+      "cells": "Children treated by country!S4",
+      "suspicion": "The note says overhead is 18% 'of total costs', which would call for dividing by 0.82, not multiplying by 1.18.",
+      "why_dismissed": "MiracleFeet's overhead line is 18% of direct costs (source B49 76,872.24 = 0.18 x (232,950 + 94,118 + 100,000)), so x1.18 reproduces the source's grant totals; the note's wording is loose, the formula is right."
+    },
+    {
+      "cells": "Children treated by country!K35",
+      "suspicion": "The note about removing Chad's 2023 infants is attached to K35 (the growth row), not K33 where the '-' is.",
+      "why_dismissed": "Placement of a note only; mentioned in the K39 finding."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Historical growth of other prog!L6:M7",
+      "note": "L6, L7, M6 and M7 take MAX and AVERAGE over 'Children treated by country'!L34:O34 and L37:O37, whose first cell (2024) is empty because Chad and Cote d'Ivoire have '-' in 2023. So the unadjusted figures for these two countries cover three increases (2025 to 2027) and leave out the launch year (209.95 and 287.3 from nothing), while F6:F7 for the Philippines cover four and the adjusted figures Q51:Q52 count the rise from nothing. With the launch year in: L7 162.5 (B6 154%), M7 220.7 (B7 210%), M6 287.3. Whether a launch year counts as 'growth' is the authors' call; see finding children-treated-by-country-q50-average-divides-by-five for the mismatch with column C."
+    },
+    {
+      "cells": "Room for more funding (RFMF)!C64:H65, Intraorg funging - Whole portfo!GD9",
+      "note": "These tabs hold their own pasted Philippines budget (for example an FY2023 figure of 252,612.68 against 252,613 here) and do not read 'Children treated by country'. Not compared line by line with this tab; whoever audits them could check the Philippines, Chad and Cote d'Ivoire rows against rows 6 to 17 here."
+    }
+  ],
+  "feedback": "Two filed findings in this target ('Intraorg funging adjustment - P' B3 and C8) matched what I found from this tab's side; both were written by my own model, so I wrote reviews as repeat finds as TASK.md says. For numbers that are wrong today but reach no output cell (K39 and K45, and Q50:Q52 which feed only a tab nothing reads) I used 'small' and said so in the basis, following the convention the coordinating session described; TASK.md's own definitions would arguably put a typed total that nothing reads under 'none'. The J22 label finding is 'none'. unit.py prints the label of column A beside cells of the J:Q and S:Y blocks (for example K13 shows as 'Chad cost per infant enrolled (unadjusted)'), which makes trace.py's row labels misleading on tabs with several blocks side by side.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

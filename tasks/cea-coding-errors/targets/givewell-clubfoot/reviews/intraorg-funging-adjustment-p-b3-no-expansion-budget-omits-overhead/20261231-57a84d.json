@@ -1,0 +1,40 @@
+{
+  "finding": "intraorg-funging-adjustment-p-b3-no-expansion-budget-omits-overhead",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the same model that wrote the finding: I reached this independently while auditing 'Children treated by country' (unit children-treated-by-country-r0001-r0052) and following its readers, before looking at the filed findings. From the side of the tab that is read: K6 (206,700) and K13 (45,913) are typed copies of MiracleFeet's FY2023 country and programme management lines (3 Country Scenario!B37 and B43), in which overhead is a separate line (row 49, 'Allocation for MF overhead (18%)'), so the 252,613 in B3 carries no overhead. Row 4 reads B6:F6 of the same tab, which are T6:X6, =T5*1.18 on the same two lines for 2024 to 2028. So H5 = 1,263,065 / 2,352,110.52 divides a figure without the 18% by one with it. I looked for a reason the counterfactual budget would be meant net of overhead and found none in the labels or the note on I3; the tab's own FY2023 overhead line, K20 =SUM(K9, K17)*0.18, shows the 2023 lines are treated as needing the same 18%. Either consistent basis gives 63.4%. What I cannot settle from the workbook is whether the authors chose the pasted FY2023 lines knowingly, hence medium. I agree with the category and with the fix.",
+  "impact_check": "My own recalc.py with 'Intraorg funging adjustment - P'!B3 set to =SUM('Children treated by country'!K6,'Children treated by country'!K13)*1.18: H5 0.5369921988 -> 0.6336507946; Cost-effectiveness analysis (CE!E191 8.104560541 -> 8.092180423 (-0.153%), B191 9.096766022 -> 9.069340607 (-0.301%), F191 9.394170463 -> 9.329977198 (-0.683%), I191 8.610798504 -> 8.581975593 (-0.335%), J191 13.01510598 -> 12.50325964 (-3.93%), M191 6.440717878 -> 6.741657363 (+4.67%), R191 8.549705955 -> 8.533207495, Simple CEA!B22 8.402046949 -> 8.382062846 (-0.238%). Same figures as the finding. 'Small' is right for the named results; the Philippines optimistic and pessimistic at-scale columns move by about 4 to 5%.",
+  "evidence": [
+    {
+      "cell": "Intraorg funging adjustment - P!B3",
+      "formula": "=SUm('Children treated by country'!K6, 'Children treated by country'!K13)"
+    },
+    {
+      "cell": "Children treated by country!T6",
+      "formula": "=T5*1.18"
+    },
+    {
+      "cell": "Children treated by country!K20",
+      "formula": "=SUM(K9, K17)*0.18"
+    },
+    {
+      "source": "1oCY-5TMbH",
+      "cell": "3 Country Scenario!B37",
+      "value": 206700
+    },
+    {
+      "source": "1oCY-5TMbH",
+      "cell": "3 Country Scenario!B43",
+      "value": 45913
+    },
+    {
+      "source": "1oCY-5TMbH",
+      "cell": "3 Country Scenario!A49",
+      "value": "Allocation for MF overhead (18%)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
