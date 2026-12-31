@@ -1,0 +1,41 @@
+{
+  "finding": "main-cea-b248-first-year-cost-reads-one-component",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independent repeat find, by the same model that wrote the finding (a second one: an earlier review of this finding is also a repeat find by this model, so this adds a sighting and not a confirmation). I was auditing rows 150 to 199 (reach and the at-scale results) and, before looking at any record of this target, checked that every cell below that prices the reach reads the cost cell its label names. R1 (B181), the yearly increase while scaling (B252), the at-scale year (B261) and the closed formula for the unsuccessful case (B255, first term B$62*B246) all multiply households by B62, 'Total variable cost per household' (10.72). B248, 'Cost in first year of period', multiplies the same kind of quantity (B246, households reached in the first year) by $B$40, 'Total cost per loan', which is the workshop cost alone (6.07): technical assistance (B50) and default insurance (B58) are left out. I listed the readers of B40 by searching the cells: only B62 and B248. I also compared the pair across the other models on this template and saw that they all read one row for the first year and a row six lines lower for the later years (for example aim-kangaroo-care B163 =B161*$B$25 against B167 =B$31*B166), so the reference is the template's own and became wrong here only because this workbook added cost blocks 2.2 and 2.3 to the lower total. No note, description or reviewer comment on rows 40, 62 or 248 gives a reason for the first year to carry workshop costs only. Category, proposed formula and the size 'latent' are right: B246 is 0 and the note on A246 says it must be 0 while the period begins in year 0.",
+  "impact_check": "My own recalc.py runs, with different test inputs from the finding's. Correction alone (B248 =B246*$B$62): B248 0 -> 0 and B366 12.13999039 unchanged. With Main CEA!B245 = 1 and B246 = 2000 and the workbook as it stands: B248 0 -> 12132.33854, C334 32224.14137 -> 12132.33854, B272 951464.9722 -> 941110.7214 against the timeline's B345 -> 927077.3027, C345 '$' -> 'ERROR please check formulas are corect', B366 -> 12.12552508. Same two inputs with the correction: B248 -> 21447.37225, B345 -> 941110.7214 (equal to B272), C345 stays '$', B366 -> 12.23088405, which is 0.87% above the uncorrected 12.12552508.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B248",
+      "formula": "=B246*$B$40"
+    },
+    {
+      "cell": "Main CEA!B40",
+      "formula": "=B39"
+    },
+    {
+      "cell": "Main CEA!B62",
+      "formula": "=B40+B50+B58"
+    },
+    {
+      "cell": "Main CEA!B181",
+      "formula": "=B$61+B$62*B182"
+    },
+    {
+      "cell": "Main CEA!B252",
+      "formula": "=B$62*B251"
+    },
+    {
+      "cell": "Main CEA!B261",
+      "formula": "=B$62*B260"
+    },
+    {
+      "cell": "Main CEA!B246",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
