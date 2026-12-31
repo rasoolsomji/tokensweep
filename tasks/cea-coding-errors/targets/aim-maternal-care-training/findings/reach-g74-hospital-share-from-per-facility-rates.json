@@ -1,0 +1,81 @@
+{
+  "id": "reach-g74-hospital-share-from-per-facility-rates",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "reach-r0058-r0104",
+  "category": "logic-slip",
+  "cells": [
+    "Reach!G74"
+  ],
+  "claim": "G74, labelled the percent of facility births that occur in hospitals and tertiary centres, is births per hospital divided by the sum of births per hospital and births per primary health centre, a ratio of per-facility averages that equals the share of births only if there is one hospital for every health centre; on the same study's own totals in rows 59 and 70 the share is 78.4%, not 86.8%.",
+  "evidence": [
+    {
+      "cell": "Reach!A74",
+      "value": "Percent of births within facilities that occur within hospitals and tertiary centers"
+    },
+    {
+      "cell": "Reach!G74",
+      "formula": "=G71/(G71+G65)"
+    },
+    {
+      "cell": "Reach!G74",
+      "value": 0.8676384327
+    },
+    {
+      "cell": "Reach!G71",
+      "formula": "=G70/21"
+    },
+    {
+      "cell": "Reach!G65",
+      "formula": "=G63/G64*1.5"
+    },
+    {
+      "cell": "Reach!G70",
+      "formula": "=G59-G69"
+    },
+    {
+      "cell": "Reach!G70",
+      "value": 15189.84615
+    },
+    {
+      "cell": "Reach!G59",
+      "value": 19383
+    },
+    {
+      "cell": "Reach!G60",
+      "formula": "=21+38"
+    },
+    {
+      "cell": "Reach!G68",
+      "value": 38
+    },
+    {
+      "cell": "Reach!G75",
+      "formula": "=G74*G12"
+    },
+    {
+      "cell": "Reach!G77",
+      "formula": "=G75/G76"
+    },
+    {
+      "cell": "Reach!G38",
+      "formula": "=AVERAGE(G61,G65,G71,G77)"
+    }
+  ],
+  "expected": "G74 should be the estimated births in hospitals divided by all births in the study's facilities, which rows 70 and 59 already hold.",
+  "proposed_fix": [
+    {
+      "cell": "Reach!G74",
+      "formula": "=G70/G59"
+    }
+  ],
+  "explanation": "Estimate 4 scales a hospital share of births to the whole country: G75 multiplies Nigeria's facility births (G12) by G74, and G77 divides by the number of hospitals. G74 is labelled 'Percent of births within facilities that occur within hospitals and tertiary centers', and its description says it 'estimates that the majority of births occur within hospitals and tertiary centers (87%)'. The formula is =G71/(G71+G65): births per hospital (723) over births per hospital plus births per primary health centre (110). That is a ratio of two per-facility averages. It is a share of births only when the two kinds of facility are equally numerous, and in the study it is built on they are not: the Kabo 2019 survey covered 21 hospitals and 38 health centres (G60 =21+38, G68 = 38). The rows above already hold what the label asks for, for the same study and under the same assumptions: G70 is the estimated births in the study's hospitals (15,190) and G59 the births in all its facilities (19,383), a share of 78.4%. Weighting G71 and G65 by 21 and 38 gives the same 78.4%, which confirms that the only difference is the missing facility counts. The description lists reasons the 87% may be too high, all about how representative the two studies are; none mentions that the ratio ignores how many facilities of each kind there are, so I do not read the construction as a stated simplification. I have not questioned the use of one region's split for the whole country, which the description does acknowledge. The effect depends on another open point: the heading of estimate 4 (B73) says it is not used in the final calculations, yet G38 averages G77 in (filed as reach-g38-average-includes-sense-check-estimate). If estimate 4 stays in the average, the correction moves Nigeria's result as given below; if estimate 4 is dropped from G38, G74 reaches nothing and the correction changes only the sense check itself. The same description's wording in B75 ('the 87% estimated number of births occuring within PHCs') names health centres where it means hospitals.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with G74 set to =G70/G59, workbook otherwise as it stands (estimate 4 included in G38): Reach!G74 0.8676384327 -> 0.7836684803, Reach!G77 487.5194892 -> 440.3374065 (-9.68%), Reach!G38 412.4292685 -> 400.6337478 (-2.86%), Reach!G16 3914.848177 -> 4030.109742 (+2.94%), Results!G6 28.47675261 -> 29.22821471 (+2.64%), Results!G10 37.15880844 -> 37.91027054 (+2.02%), Results table!C13 41.30669301 -> 41.40062577 (+0.227%), Results table!D13 52.41816167 -> 52.51209444 (+0.179%). If G38 is changed to leave estimate 4 out, as its heading says, G74 is read by nothing that reaches a result and the size is none."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

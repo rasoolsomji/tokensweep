@@ -1,0 +1,74 @@
+{
+  "id": "reach-g38-average-includes-sense-check-estimate",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "reach-r0058-r0104",
+  "category": "transcription-error",
+  "cells": [
+    "Reach!G38",
+    "Reach!B73"
+  ],
+  "claim": "Nigeria's births per facility (G38) is the average of four estimates, G61, G65, G71 and G77, but the heading of the fourth (B73) says it 'was not used in the final calculations, but was done for a sense check'; either the average takes in one estimate too many or the note is out of date.",
+  "evidence": [
+    {
+      "cell": "Reach!G38",
+      "formula": "=AVERAGE(G61,G65,G71,G77)"
+    },
+    {
+      "cell": "Reach!G38",
+      "value": 412.4292685
+    },
+    {
+      "cell": "Reach!A73",
+      "value": "Estimate 4 - Births in hospitals and tertiary hospitals nationwide"
+    },
+    {
+      "cell": "Reach!B73",
+      "value": "This was not used in the final calculations, but was done for a sense check."
+    },
+    {
+      "cell": "Reach!G77",
+      "formula": "=G75/G76"
+    },
+    {
+      "cell": "Reach!G77",
+      "value": 487.5194892
+    },
+    {
+      "cell": "Reach!G74",
+      "formula": "=G71/(G71+G65)"
+    },
+    {
+      "cell": "Reach!G39",
+      "formula": "=G71"
+    },
+    {
+      "cell": "Reach!G40",
+      "formula": "=G65"
+    },
+    {
+      "cell": "Reach!G14",
+      "formula": "=G38"
+    },
+    {
+      "cell": "Reach!G16",
+      "formula": "=G15/G14"
+    }
+  ],
+  "expected": "If the note is right, G38 should average the three estimates that are used, G61, G65 and G71. If the fourth estimate is meant to count, the text in B73 should no longer say that it is not used.",
+  "proposed_fix": [
+    {
+      "cell": "Reach!G38",
+      "formula": "=AVERAGE(G61,G65,G71)"
+    }
+  ],
+  "explanation": "The Nigeria section of the Reach tab builds four estimates of yearly births per facility: estimate 1 for all facilities in the Kabo 2019 study (G61, 329), estimate 2 for primary health centres (G65, 110), estimate 3 for hospitals (G71, 723) and estimate 4 for hospitals nationwide (G77, 488). The heading row of estimate 4 carries the description 'This was not used in the final calculations, but was done for a sense check.' The figure the model uses, G38, is =AVERAGE(G61,G65,G71,G77), so estimate 4 is one quarter of it. G38 feeds G14 and through it the number of facilities the programme must support (G16 =G15/G14), the master mentors, trainers and supervisors, and so Nigeria's costs. The formula and the note cannot both be current, and nothing in the workbook says which is. Two things favour the note. First, estimate 4 is not independent evidence: it is computed from estimates 2 and 3 (G74 =G71/(G71+G65)) scaled to a national count of hospitals, so averaging it in counts those two again. Second, the upper and lower bounds beside G38 are estimate 3 (G39 =G71) and estimate 2 (G40 =G65), with no role for estimate 4. Against that, the other countries with several estimates (Pakistan in H38, Chad in K38) also pool four figures, so someone may have added the fourth to Nigeria later and left the note. Because I cannot tell which side is stale, the impact is given under both readings, as the task asks. The proposed fix is for the reading in which the note is right. Checked for an explanation: there is no cell note on G38 or on rows 73 to 77, the 'Filip update' remarks in column E are on rows 13 and 14 only, and no other estimate in the tab is described as unused while being read. A separate finding, reach-g74-hospital-share-from-per-facility-rates, concerns how estimate 4 is computed; it matters only if estimate 4 stays in the average.",
+  "impact": {
+    "size": "unknown",
+    "basis": "recalc.py. Reading 1, the note is out of date and the formula is intended: no number changes. Reading 2, the note is right, with G38 set to =AVERAGE(G61,G65,G71): Reach!G38 412.4292685 -> 387.399195 (-6.07%), Reach!G16 (facilities supported) 3914.848177 -> 4167.788656 (+6.46%), Results!G6 28.47675261 -> 30.1258295 (+5.79%), Results!G10 37.15880844 -> 38.80788533 (+4.44%), Results table!C13 41.30669301 -> 41.51282762 (+0.499%), Results table!D13 52.41816167 -> 52.62429628 (+0.393%). Only Nigeria's column moves."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
