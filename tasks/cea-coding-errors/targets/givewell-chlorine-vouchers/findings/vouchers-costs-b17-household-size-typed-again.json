@@ -1,0 +1,74 @@
+{
+  "id": "vouchers-costs-b17-household-size-typed-again",
+  "snapshot": "ef3019e47235",
+  "unit": "vouchers-r0001-r0037",
+  "category": "hardcoded-value",
+  "cells": [
+    "Vouchers costs!B17"
+  ],
+  "claim": "The average household size is typed twice, in Vouchers!B3 and again in Vouchers costs!B17 (4.7 in both): the benefit side (Vouchers!B4) and one cost row (Vouchers costs!B9) read Vouchers!B3, while the per-person cost rows (Vouchers costs!B18 and B19) read the second copy, so a change to either cell alone leaves the model dividing benefits and costs by two different household sizes.",
+  "evidence": [
+    {
+      "cell": "Vouchers!A3",
+      "value": "Average household size"
+    },
+    {
+      "cell": "Vouchers!B3",
+      "value": 4.7
+    },
+    {
+      "cell": "Vouchers!B4",
+      "formula": "='Vouchers U5s per HH'!B1/B3"
+    },
+    {
+      "cell": "Vouchers costs!A17",
+      "value": "Average HH size"
+    },
+    {
+      "cell": "Vouchers costs!C17",
+      "value": "Standard GW input"
+    },
+    {
+      "cell": "Vouchers costs!B17",
+      "value": 4.7
+    },
+    {
+      "cell": "Vouchers costs!B9",
+      "formula": "=50227709/Vouchers!B3/(2943+1012)*0.6"
+    },
+    {
+      "cell": "Vouchers costs!B18",
+      "formula": "=B5/B17"
+    },
+    {
+      "cell": "Vouchers costs!B19",
+      "formula": "=B14*B10/B17"
+    },
+    {
+      "cell": "Vouchers!B54",
+      "formula": "='Vouchers costs'!B20"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "GiveDirectly!B8",
+      "value": 4.7
+    }
+  ],
+  "expected": "One household-size input for the whole model. Vouchers costs!B17 should read Vouchers!B3, as B9 on the same tab already does, so that the share of the target population under 5 and the cost per person are always worked out from the same household size.",
+  "proposed_fix": [
+    {
+      "cell": "Vouchers costs!B17",
+      "formula": "=Vouchers!B3"
+    }
+  ],
+  "explanation": "Vouchers!B3 is labelled 'Average household size' and its note calls it the GiveWell default value, linking to row 8 of the GiveDirectly tab of the 2023 cost-effectiveness analysis. Vouchers costs!B17 is labelled 'Average HH size', with 'Standard GW input' in column C and a link to the same workbook. whence.py finds 4.7 for both in that cell (sources/1OnKTKE8x2, GiveDirectly!B8), so neither value is mistyped: they are two typed copies of one input. The model uses the household size in three places. Vouchers!B4 divides the under-5s per target household by Vouchers!B3 to get the share of people covered who are under 5, which drives the under-5 deaths averted (B12), the over-5 share (B17) and the development effects (B42). Vouchers costs!B9 divides Kenya's population by Vouchers!B3 to count households per clinic; its note in C9 says 'HH size is standard GW input' and its text says 'household size (4.7)'. Vouchers costs!B18 and B19 divide the cost per household by Vouchers costs!B17 to get the cost per person that Vouchers!B54 reads. So the costs tab itself takes the household size from Vouchers!B3 in row 9 and from its own typed copy in rows 18 and 19. Benefits per person and cost per person both scale with one over the household size, and the two effects nearly cancel in the result when they move together; when only one copy is changed they do not. I tested this with recalc.py (figures below): raising Vouchers!B3 to 5.5 lowers the result by 13.7% as the workbook stands, and raises it by 2.0% once B17 reads B3; raising only Vouchers costs!B17 to 5.5 raises the result by 18.1%. The household size is an input the authors would expect to revise: the model is a best guess for low-SDI countries as a group and the 4.7 is a default taken from another programme's model. Innocent reading considered: that the two cells are meant to be different quantities (households in general for the under-5 share, target households for costs). The labels, the notes and the source link are the same for both, and row 9 of the costs tab, which is about households in general, reads the Vouchers cell while rows 18 and 19, about households offered a voucher, read the copy; Vouchers!B4 also applies its cell to target households. Nothing in the workbook suggests two different figures were intended. This point was left untested as a handoff by the audit of vouchers-r0088-r0136; I examined it here.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today because both cells hold 4.7: recalc.py with only the fix (--set 'Vouchers costs!B17==Vouchers!B3') leaves Vouchers!B54 1.206627835, B60 14.86776423, B125 14.51572784 and B136 2867.994075 unchanged. With --set 'Vouchers!B3=5.5' as the workbook stands: Vouchers!B4 0.2609903825 -> 0.223028145, Vouchers costs!B18 0.2978723404 unchanged, Vouchers!B54 1.206627835 -> 1.215563029, B60 14.86776423 -> 12.95114846 (-12.9%), B125 14.51572784 -> 12.52042606 (-13.7%), B136 2867.994075 -> 3189.3793. The same change with the fix: Vouchers costs!B18 0.2978723404 -> 0.2545454545, Vouchers!B54 1.206627835 -> 1.038753861, B60 -> 15.15559926 (+1.9%), B125 -> 14.80840215 (+2.0%), B136 -> 2725.469584. With --set 'Vouchers costs!B17=5.5' alone as the workbook stands: Vouchers!B4 unchanged, Vouchers!B54 -> 1.031118331, B60 -> 17.3984475 (+17.0%), B125 -> 17.14344795 (+18.1%), B136 -> 2450.831301."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

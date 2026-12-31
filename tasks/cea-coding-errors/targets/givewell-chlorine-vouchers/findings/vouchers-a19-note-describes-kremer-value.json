@@ -1,0 +1,62 @@
+{
+  "id": "vouchers-a19-note-describes-kremer-value",
+  "snapshot": "ef3019e47235",
+  "unit": "vouchers-r0001-r0037",
+  "category": "label-mismatch",
+  "cells": [
+    "Vouchers!A19"
+  ],
+  "claim": "The note on Vouchers!A19 (relative risk of all-cause mortality, over-5s) says the value is the publication bias-corrected odds ratio reported in the Kremer et al. meta-analysis, but B19 copies B6, which is the workbook's own pooled relative risk of five chlorination trials from the 'Mortality effect size' tab.",
+  "evidence": [
+    {
+      "cell": "Vouchers!A19",
+      "value": "Relative risk of all-cause mortality"
+    },
+    {
+      "cell": "Vouchers!B19",
+      "formula": "=B6"
+    },
+    {
+      "cell": "Vouchers!B6",
+      "formula": "='Mortality effect size'!B12"
+    },
+    {
+      "cell": "Vouchers!B6",
+      "value": 0.8847052989
+    },
+    {
+      "cell": "Mortality effect size!A12",
+      "value": "Pooled relative risk"
+    },
+    {
+      "cell": "Mortality effect size!B12",
+      "formula": "=EXP(B11)"
+    },
+    {
+      "cell": "Mortality effect size!K5",
+      "formula": "=(I5/H5)/(F5/E5)"
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "DSW!B18",
+      "formula": "=B5"
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "DSW!B5",
+      "formula": "='Mortality effect size'!B11"
+    }
+  ],
+  "expected": "The note on A19 should describe the value the row holds: the relative risk pooled on the 'Mortality effect size' tab from five chlorination trials (the same figure as row 6), with no reference to a bias-corrected odds ratio reported by Kremer et al.",
+  "proposed_fix": [],
+  "explanation": "This is the same carried-over note as the finding dsw-a21-note-describes-kremer-value in the target givewell-water-quality-2025 (and uduma-cea-b20-note-describes-kremer-value in givewell-chlorination-mali), tested here on this workbook's own cells; it is not an independent discovery. Row 19 is =B6, and B6 is 'Mortality effect size'!B12, labelled 'Pooled relative risk': EXP of the weighted mean of ln(RR) over five trials (Reller 2003, Boisson 2013, Luby 2018, Null 2018, Humphrey 2019), where each trial's figure in column K is a ratio of risks worked out here from deaths and group sizes, =(I5/H5)/(F5/E5), and the weights include GiveWell's own similarity weights in column O. The text at the top of that tab (A2) says how the set was chosen: 'We began with all 13 trials of water quality interventions reporting under-5 all-cause mortality included in the Kremer et al. meta-analysis. We excluded trials in which the intervention did not involve chlorination. We excluded trials with follow-up of less than one year ...'. The note on A19 says of this number: 'We use the publication bias-corrected value reported in the Kremer et al. meta-analysis. We treat this odds ratio as equivalent to relative risk because the two measures are similar for low-frequency outcomes such as mortality.' The 0.885 in the row is not a value reported by Kremer et al., is not corrected for publication bias anywhere in the workbook, and is a relative risk, not an odds ratio. The sentence comes from the model this tab was adapted from: the 2022 public water quality model (sources/1dxRfhPnTB) has the same note on the over-5 row of its DSW tab (A18, with B18 =B5 and B5 reading that workbook's own pooled relative risk), so the note was already out of date there and was copied with the row. Innocent reading considered: that 'the Kremer et al. value' is loose wording for a figure derived from the trials in that meta-analysis. The note says 'reported in', 'publication bias-corrected' and 'odds ratio', none of which fits a figure pooled in this workbook from five of the thirteen trials. Row 6, which holds the same number, has no note in this workbook. No number is affected: the formula is right and only the description is out of date.",
+  "impact": {
+    "size": "none",
+    "basis": "The note sits on a label cell that no formula reads. B19 is =B6 and is correct as it stands; rewording the note cannot change Vouchers!B60 (14.86776423), B125 (14.51572784) or B136 (2867.994075)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
