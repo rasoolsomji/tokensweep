@@ -1,0 +1,60 @@
+{
+  "unit": "vaccine-efficacy-in-older-age-g-r0001-r0036",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Read every row of the unit and traced every reference one by one. Rows 3 to 8, 10 to 15, 17 to 22 and 24 to 29: each cell reads the 'Probability of death' rows for its own vaccine's diseases and its own age band (PCV: S. pneumoniae pneumonia and pneumococcal meningitis; DTP: whooping cough, diphtheria, tetanus; HiB: HiB pneumonia and HiB meningitis; measles; BCG: the empty tuberculosis rows; rotavirus), with the under-5 block reading the 'after the recommended age of vaccination' rows and each older block reading the row for 5 to 14, 15 to 49 or 50 to 74. Rows 31 to 36: each share divides its own row by SUM(B3:B8). Although outside the unit, I read the rest of the tab the same way: rows 38 to 57 divide by the sum of their own age block, rows 59 to 62 pair the six shares with 'Vaccine efficacy data'!B15:B20, which lists the vaccines in the same order (PCV, DTP, HiB, measles, BCG blank, rotavirus), and rows 63 to 66 are 1 minus rows 59 to 62. Readers: the only cells outside the tab that read it are 'CEA - Main'!B68, B82 and B96, which take B60, B61 and B62 for the 5 to 14, 15 to 49 and 50 to 74 blocks their labels name and apply the same trial-coverage and Nigeria adjustments as the under-5 row 49. Behind the unit: every formula in 'Probability of death' rows 4 to 94 was read; each 'share after the recommended age' row reads the row of 'Deaths before vaccine administe' for its own disease (B10, B19, B28, B37, B46, B55, B79) and the rotavirus share reads B72/B66. whence.py on all 28 typed probabilities in 'Probability of death' (rows 4 to 82): each equals the Nigeria row of the right cause and age band in the GBD estimates tab of the cited New Incentives model (sources/1OJo6ncFor); the five typed etiology inputs (B11, B17, B30, B37, B38) match sources/1aYJ8BOW8o and the New Incentives model. Tested the slip filed in the sister target givewell-immunization-cash-transfers (a BCG efficacy cell applying the non-BCG adjustment): this tab has no per-vaccine adjustment rows, so it cannot occur here. Compared the tab with the sister workbook's version (sources/1wgOBAp8bN, 'Vaccine efficacy in order age g'): different layout (SUMIF on a vaccine key), same construction. Then git pull, unit.py --leads and pick.py --existing: no leads and no findings on this tab, on 'Probability of death' or on 'CEA - Main' rows 63 to 107.",
+  "not_checked": "The typed vaccine efficacies in 'Vaccine efficacy data'!B15:B20 beyond their notes (they cite a web page, not a workbook). 'Deaths before vaccine administe' beyond reading its formulas and labels. The judgement inputs in 'CEA - Main' rows 69 to 106 (waning, share vaccinated, future mortality, moral values) beyond reading them against their notes.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Probability of death!B31",
+      "suspicion": "The typed adjustment of 1 for pneumococcal meningitis rests on a ratio the cited workbook computes upside down. sources/1aYJ8BOW8o Main!B24 ('Pneumococcal meningitis in IHME vs. View-Hub') is =B21/B12, IHME divided by View-Hub (1.000854527), while its explainer in A7 says View-Hub divided by IHME, the HiB counterpart Main!B48 is =B36/B45 (View-Hub divided by IHME, 0.1126) and the model multiplies IHME probabilities by the figure. The right value is 19.66/19.6768 = 0.99915.",
+      "why_dismissed": "Not filed because of size, not doubt: the typed 1 differs from the corrected 0.99915 by 0.085%, inside the task's 0.1% tolerance, and recalc.py with B31 set to =19.66/19.6768 moves 'CEA - Main'!B264 from 11.73348996 to 11.73268123 (-0.007%). The inversion in the source is real and would matter if the two rates were further apart; recorded here for whoever maintains that workbook or audits the Probability of death tab."
+    },
+    {
+      "cells": "Vaccine efficacy in older age g!B59, Vaccine efficacy in older age g!B63:B66, Vaccine efficacy in older age g!B31:B36",
+      "suspicion": "The tab's under-5 weighted efficacy (B59 = 0.578) differs from the figure the model uses for under-5s ('Vaccine efficacy data'!B70 = 0.607, read by 'CEA - Main'!B39), and B59, B63:B66 and the under-5 shares are read by nothing.",
+      "why_dismissed": "Two different weightings on purpose: 'Vaccine efficacy data' first converts each vaccine's deaths to deaths among the unvaccinated using that vaccine's coverage (rows 43 to 48), while this tab weights observed deaths. The model reads only the older-age rows of this tab (B60:B62); the under-5 block is a display left from the layout. Whether older ages should also be converted to unvaccinated deaths is a modelling choice."
+    },
+    {
+      "cells": "Vaccine efficacy in older age g!B7, Vaccine efficacy in older age g!B14, Vaccine efficacy in older age g!B21, Vaccine efficacy in older age g!B28",
+      "suspicion": "Mechanical lead: the BCG rows read empty cells of 'Probability of death' (B74:B77).",
+      "why_dismissed": "Deliberate and explained by the notes on A7, A14, A21 and A28: tuberculosis deaths are left out of the SMS model. The empty rows contribute zero to every sum and share."
+    },
+    {
+      "cells": "Vaccine efficacy in older age g!B6, Vaccine efficacy in older age g!B8, Vaccine efficacy in older age g!B13, Vaccine efficacy in older age g!B15",
+      "suspicion": "Mechanical lead: measles and rotavirus rows read rows whose label is an age band, not the vaccine.",
+      "why_dismissed": "The source rows are labelled by age band inside a block headed by the disease (Measles, Rotavirus); each reference lands in the right block and band."
+    },
+    {
+      "cells": "Probability of death!B87:B89",
+      "suspicion": "The rotavirus share of diarrhoeal deaths measured for under-5s (B84) is applied to the three older age bands.",
+      "why_dismissed": "A modelling choice the layout makes openly (B$84 is anchored for the purpose); no older-age rotavirus share is in the workbook to compare with."
+    },
+    {
+      "cells": "Probability of death!A38",
+      "suspicion": "The note on the HiB meningitis adjustment speaks of 'deaths due to pneumococcal meningitis in IHME vs. View-Hub'.",
+      "why_dismissed": "The same note is attached to A31 and A38 and goes on to name both pathogens; the value 0.1126 is the cited workbook's HiB figure. Imprecise wording, not worth a finding."
+    },
+    {
+      "cells": "Deaths before vaccine administe!A55",
+      "suspicion": "The note says the measles vaccine is scheduled at six months and then describes the share of deaths 'before the age of six weeks'.",
+      "why_dismissed": "A wording slip inside one note, outside the unit, over a typed judgement factor (0.75 of under-1 deaths); no number depends on the wording."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Probability of death!B31",
+      "note": "See the first dismissed lead: the cited etiology workbook's pneumococcal meningitis ratio (sources/1aYJ8BOW8o Main!B24) is IHME over View-Hub where its own explainer and the HiB row use View-Hub over IHME. Effect here is -0.007% on the result, so I did not file it; an auditor of this tab may judge differently."
+    },
+    {
+      "cells": "CEA - Main!B68:B107",
+      "note": "Read while following the unit's results, not audited as a unit: the three older-age blocks are built alike (same adjustments as row 49, shares vaccinated of 0.5, 0.2 and 0.1 of B53 as their notes say, discounting to the midpoint ages 10, 32.5 and 62.5). I saw nothing wrong; the typed judgement inputs were not checked."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: an inverted ratio in a cited workbook is certain, but correcting it changes the typed value by 0.085% and the result by 0.007%. TASK.md says a certain small slip is worth filing and also says differences under about 0.1% go in the coverage record; I took the second as the more cautious reading and did not file a source-error. If maintainers want such cases filed, the first dismissed lead has everything needed. Also: this unit's first 36 rows hold only links and shares, and its results are in rows 59 to 62 outside it; the tab would be better as one unit.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
