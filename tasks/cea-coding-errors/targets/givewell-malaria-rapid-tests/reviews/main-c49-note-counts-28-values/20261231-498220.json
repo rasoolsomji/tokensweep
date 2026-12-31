@@ -1,0 +1,41 @@
+{
+  "finding": "main-c49-note-counts-28-values",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Not a blind repeat find: the message that started this audit of main-r0001-r0052 gave me this finding's title and said that C49 holds 29 values against a comment of 28. Before opening the record I counted both lists myself: C48 has 24 values and D48 says '24 cases from 9 studies'; C49 has 29 values (they sum to 22.36, mean 0.7710345, so C49 = 0.2289655) and D49 says '28 cases from 10 studies'. The mismatch is real, and the matching count one row up shows the comments do count the lists. Burchett et al. 2017 is not in sources/, so the workbook cannot say which side is off, and 'unknown' with both readings is the right way to file it. I confirm the claim as filed (list and count disagree); my confidence is medium because one of the two readings, a miscount in the comment, changes no number. What I can add is evidence that leans towards the list holding one value too many. The superseded columns of the sensitivity tab still carry the earlier typed inputs for these two rows: 'Sensitivity analyses'!C45:E45 = 0.8 and C46:E46 = 0.22. The 0.8 is today's C48 (0.8054) rounded. The 0.22 is not today's C49 rounded: 0.2290 rounds to 0.23. A 28-value list gives 0.22 after rounding exactly when the value left out lies between 0.38 and 0.66, that is one of 0.47, 0.49, 0.5, 0.54, 0.56, 0.57 or either 0.65 (C49 between 0.2182 and 0.2246); leaving out 0.27 gives 0.2111 and leaving out 0.7 or more gives 0.2264 to 0.2371, which round to 0.21, 0.23 or 0.24. I also tested the hint left for this row by the auditor of ACT stock savings (the comment in 'ACT stock savings'!D28 says 42% where C28 computes 41.1%; 28 values give 42% only if one of the seven lowest is removed). It needs a small correction: with 0.27 removed C28 is 42.9%, which reads as 43%, and with a 0.65 removed it is 41.57%, which reads as 42%. So the values whose removal reproduces '42%' are the same eight that reproduce the old 0.22 (0.47 to 0.65). The two hints are probably not independent, since the 42% may itself have been worked out from the old inputs (C48 = 0.8 and C49 = 0.22 give C28 = 42.3%). Taken together they suggest that the figure was once the average of 28 values and that a value between 0.47 and 0.65 was added or typed twice afterwards; 0.65 is the only repeated value in that range. That is a pointer for whoever has the paper's figure 1 open, not proof, and I would not propose a value from it.",
+  "impact_check": "My own recalc.py runs, setting Main!C49 to one minus the mean of the 28 values left after dropping one. Drop 0.27 (C49 = 0.2110714286): 'ACT stock savings'!C28 0.4114860111 -> 0.428934032, Main!C153 0.09786172196 -> 0.1020113001, Main!C2 13.54545547 -> 13.59665311 (+0.378%). Drop 0.47: C28 -> 0.4219692335, C2 -> 13.57621634 (+0.227%). Drop 0.57: C28 -> 0.4184868343, C2 -> 13.56599795 (+0.152%). Drop one 0.65 (C49 = 0.2246428571): C28 -> 0.4157009149, C153 -> 0.0988641321, C2 -> 13.55782324 (+0.0913%). Drop 0.7: C28 -> 0.4139597153, C2 -> 13.55271405 (+0.0536%). Drop 1 (C49 = 0.2371428571): C28 -> 0.4035125177, C2 -> 13.52205889 (-0.173%). The two extremes agree with the finding's figures. With the old typed inputs, C49 = 0.22 gives C28 = 0.4202280339, and C48 = 0.8 with C49 = 0.22 gives 0.4226844904. Whichever value it is, the effect on Main!C2 is under 0.4%, and under 0.23% for the eight values the old figures point to.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analyses!C46",
+      "value": 0.22
+    },
+    {
+      "cell": "Sensitivity analyses!C45",
+      "value": 0.8
+    },
+    {
+      "cell": "Sensitivity analyses!A46",
+      "value": "Rate of ACT treatment for patients with negative mRDT"
+    },
+    {
+      "cell": "Main!C49",
+      "value": 0.2289655172
+    },
+    {
+      "cell": "ACT stock savings!D28",
+      "value": "RDTs reduce ACT consumption by 42%, so we reason that they could reduce stockout risk proportionally"
+    },
+    {
+      "cell": "ACT stock savings!C28",
+      "formula": "=C8/C5"
+    },
+    {
+      "cell": "ACT stock savings!C28",
+      "value": 0.4114860111
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

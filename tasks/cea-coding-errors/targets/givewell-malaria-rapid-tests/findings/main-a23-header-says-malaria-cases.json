@@ -1,0 +1,81 @@
+{
+  "id": "main-a23-header-says-malaria-cases",
+  "snapshot": "12a05689a1e8",
+  "unit": "main-r0001-r0052",
+  "category": "label-mismatch",
+  "cells": [
+    "Main!A23"
+  ],
+  "claim": "The heading in Main!A23, 'Number of malaria cases seeking treatment in PMRs', sits over rows 24 to 26, which hold every fever case reached with a test (malaria or not) split by age group; the true malaria cases are the next block (rows 29 and 30), and 'PMRs' appears nowhere else in the workbook, whose other labels speak of facilities.",
+  "evidence": [
+    {
+      "cell": "Main!A23",
+      "value": "Number of malaria cases seeking treatment in PMRs"
+    },
+    {
+      "cell": "Main!A10",
+      "value": "Total number of fever cases reached with mRDTs"
+    },
+    {
+      "cell": "Main!A24",
+      "value": "number of children under 5"
+    },
+    {
+      "cell": "Main!C24",
+      "formula": "=C19*C$10"
+    },
+    {
+      "cell": "Main!C25",
+      "formula": "=C20*C$10"
+    },
+    {
+      "cell": "Main!C26",
+      "formula": "=C21*C$10"
+    },
+    {
+      "cell": "Main!C24",
+      "value": 365043.9737
+    },
+    {
+      "cell": "Main!A28",
+      "value": "Number of true malaria cases seeking treatment at facilities"
+    },
+    {
+      "cell": "Main!C29",
+      "formula": "=C14*(1+C$16)*C24"
+    },
+    {
+      "cell": "Main!C29",
+      "value": 138056.4039
+    },
+    {
+      "cell": "Main!A32",
+      "value": "Number of true non-malaria cases"
+    },
+    {
+      "cell": "Main!C33",
+      "formula": "=C24-C29"
+    },
+    {
+      "cell": "Main!C33",
+      "value": 226987.5699
+    }
+  ],
+  "expected": "A23 should name what rows 24 to 26 hold, for example 'Number of fever cases reached with mRDTs, by age group' (or '... seeking treatment at facilities', as row 28 puts it).",
+  "proposed_fix": [
+    {
+      "cell": "Main!A23",
+      "value": "Number of fever cases reached with mRDTs, by age group"
+    }
+  ],
+  "explanation": "Rows 24 to 26 multiply the age shares in rows 19 to 21 by C10, the 'Total number of fever cases reached with mRDTs' (2,607,457), so the three rows add up to all the fevers tested: 365,044 children under 5, 286,820 children aged 5 to 14 and 1,955,593 people over 14. The heading above them calls these 'malaria cases'. They are not: the next block, headed 'Number of true malaria cases seeking treatment at facilities', applies prevalence to them (C29 = 138,056 of the 365,044 under-5s), and the block after that, 'Number of true non-malaria cases', subtracts the malaria cases from them (C33 = C24 - C29 = 226,988). A reader who takes the heading at its word sees 2.6 million malaria cases where the model has about 828,000. The second half of the heading does not fit this model either: 'PMRs' occurs in no other cell, note or comment of the workbook, the neighbouring heading in A28 says 'at facilities', and the comment on the presumptive treatment rate in D37 speaks of 'government facilities'. The Sensitivity analyses tab, which repeats these rows (its rows 21 to 23), has no heading above them at all. The wording looks carried over from another model, possibly the RDT/ACT subsidy model that D40 cites, which is not public, so I cannot show where it came from; the claim rests on the rows themselves. Innocent readings considered: that 'malaria cases' is shorthand for suspected malaria (fever) cases. The workbook does not use the phrase that way anywhere else: A10 and Simple BOTEC!A2 say 'fever cases' and 'people with fevers', and rows 28 and 32 keep 'malaria' for the cases that truly are. The formulas are right; only the heading is wrong.",
+  "impact": {
+    "size": "none",
+    "basis": "A23 is a text heading that no formula reads. Rows 24 to 26 and everything that reads them (C29, C30, C33, C34, C131) are correct as they stand, so rewording it cannot change Main!C2, Main!C120, Simple BOTEC!C19 or 'Sensitivity analyses'!F3:U3."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

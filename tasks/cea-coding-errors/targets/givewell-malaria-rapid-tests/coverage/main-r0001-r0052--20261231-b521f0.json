@@ -1,0 +1,86 @@
+{
+  "unit": "main-r0001-r0052",
+  "snapshot": "12a05689a1e8",
+  "completed": true,
+  "checked": "Every row of Main 1 to 52, in order, with the comments in column D read in full from snapshot/cells (unit.py cuts them at about 400 characters). Formulas: C2, C5, C8, C10, C21, C24:C26, C29, C30, C33, C34 and C43 were each read against their label and traced reference by reference; the under-5 rows read the under-5 inputs (C14, C19, C24) and the over-5 rows theirs (C15, C25:C26), and the three age shares are shares of the fever cases in C10, as labelled. The two GBD lookups (C14, C15) were redone by hand from the pasted table with lookup.py: one Nigeria prevalence rate per age group, column I is the central value, C14 = 25,212.744/100,000 and C15 = (0.3 x 26,193.553 + 0.1 x 22,077.231 + 0.6 x 17,397.198)/100,000 = 0.205041078, weights adding to 1. Typed averages: C48 has 24 terms against '24 cases' in its comment; C49 has 29 against '28 cases' (filed by an earlier auditor; reviewed). Typed inputs against their comments: C6 (780,000/3,000,000 = 0.26), C4 and C5 against the $780,000 and 8% in D4:D5, the three comparisons in D16 (45% against the Kaduna and Katsina under-5 average of 27.4% is the '64% higher'; 40/31.1 and 47/23.6 are the '30% and 100%'), C19 against the 1.5m of 8m in D19, C51 and C52 against the Hopkins quotation (35,505/89,719 = 39.6%, 39,400/57,080 = 69.0%). whence.py on C4:C52 found only coincidental matches: no workbook in sources/ is cited from these rows. Readers: for every cell in the unit I listed what reads it in Main (rows 82 to 104, 120, 121, 130, 131), Simple BOTEC (C2, C3, B8, D8, B9, D9), ACT stock savings (C3, C5, C6, C30:C32, C38, C39, C54) and Sensitivity analyses rows 5 to 55, and checked that each reader takes the row its own label names; the sensitivity tab's row numbers are offset from Main's and every one of its links in F:U lands on the matching Main row. In that tab I also listed every typed cell in columns F to U of rows 5 to 55 and 91 to 92 and compared each with its column header, and compared columns Q, R and S with the base column F cell by cell (compare.py). recalc.py runs are quoted in the entries below and in the reviews.",
+  "not_checked": "The individual study figures typed into C48 and C49 against figure 1 of Burchett et al. 2017, and C37, C38 against Bruxvoort et al. 2017: the papers are not in the repository. C4, C6 and the shares in C19 and C20 against the CHAI document and the pilot results (unpublished). C40 against the RDT/ACT subsidy model (not public). The pasted GBD 2021 values against IHME. The guesstimates C7, C9, C16, C44 as values. In Sensitivity analyses, anything beyond the links to this unit's rows, the typed scenario cells and the column comparison described above; that tab's three units are still unaudited.",
+  "findings": [
+    "main-a23-header-says-malaria-cases"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main!C41",
+      "suspicion": "Handoff from main-r0054-r0108: the effectiveness of ACTs for non-malaria cases (C41, and its twin C55 in the RDT block, both a typed 0 tagged 'input') is read by no formula that reaches a result.",
+      "why_dismissed": "Tested and agreed with the earlier auditor. recalc.py with C41 = C55 = 0.05 changes none of Main!C2, C120, C99:C104, C153, Simple BOTEC!C19 or 'Sensitivity analyses'!F3:U3; the only readers are 'Sensitivity analyses'!F38:U38 and F52:U52, which nothing reads. The zeros equal what rows 99 to 104 assume (a non-malaria fever gains nothing from an ACT), and a zero effect of an antimalarial on a non-malarial illness is close to a definition, not a guess the authors would expect to revise, so I could not show they meant the rows to be live. If they did, the non-malaria rows would need a term such as C33*C95*C37*C41 without tests and C33*C95*C49*C55 with them, and since tests cut ACT use on non-malaria cases from 70% to 23%, any positive value would lower the result. Left for a person."
+    },
+    {
+      "cells": "Main!C51",
+      "suspicion": "Handoff from main-r0054-r0108: the antibiotic rate for patients with a positive test (0.4) is read by nothing that reaches a result.",
+      "why_dismissed": "Tested: recalc.py with C51 = 0.6 moves no output; its only reader is 'Sensitivity analyses'!F48:U48, which nothing reads. The model gives true malaria cases no benefit from antibiotics, so there is no formula in which the figure belongs; it is the first half of the Hopkins sentence whose second half (69%, C52) feeds C57. A stated fact beside a used one, not a slip I can name a fix for."
+    },
+    {
+      "cells": "Main!C9",
+      "suspicion": "A fourth input of the same kind, not in the earlier handoff: the cost per ACT treatment ($0.45) is read only by 'Sensitivity analyses'!F7:U7, and nothing reads that row; the stock-savings tab values the ACTs saved through deaths averted and never uses a price.",
+      "why_dismissed": "recalc.py with C9 = 1 moves no output. It reads as a leftover from an approach that priced the ACTs saved (751,052 ACTs at $0.45 would be about $338,000, 40% of the grant), but the workbook has no formula that such a figure was plainly meant to enter, so there is nothing I can say the cell should feed. For a person: the model as published gives the ACTs saved no money value at all."
+    },
+    {
+      "cells": "Main!C15",
+      "suspicion": "Point left by two earlier audits: Main!C131 applies the blended over-5 prevalence in C15 (20.5%) to children aged 5 to 14, where the pasted GBD figure for that age group is 26.2%.",
+      "why_dismissed": "Tested, same conclusion as the earlier auditors. recalc.py with the 5 to 14 figure typed into C131 (=C25*0.26193553*(1+C16)*(C48-C37)): C131 9299.321184 -> 11879.68112 (+27.7%), C148 0.1192146705 -> 0.1321111516, Main!C2 13.54545547 -> 13.70153698 (+1.15%), Simple BOTEC!C19 13.63073897 -> 13.78780318, Main!C120 unchanged. But C30 uses the same single over-5 prevalence for the 5 to 14 and over-14 patients together, so C131 is consistent with the model's own count of malaria cases; changing C131 alone would count more malaria cases among 5 to 14s for income than the model has for deaths. A two-age-group simplification, not a wrong reference. A related choice for a person: the 30/10/60 weights in C15 resemble the general population's age mix, while the patients the figure is applied to are 13% aged 5 to 14 and 87% over 14 (C20, C21); weighting by the patient mix would lower C15."
+    },
+    {
+      "cells": "Main!C4",
+      "suspicion": "The grant size is 842,000, but the $780,000 of commodities in D5 plus 8% is 842,400, so C5 shows 779,630 where its comment says $780,000.",
+      "why_dismissed": "A rounded grant figure, 0.05% apart; below the task's threshold. C10 moves by the same 0.05%."
+    },
+    {
+      "cells": "Main!C5",
+      "suspicion": "Mechanical lead: the 8% overhead is typed inside the formula (=C4/1.08), and typed again in Simple BOTEC!C2 and in 'Sensitivity analyses'!F116:U117.",
+      "why_dismissed": "The rate has no input cell of its own; D4 states it. All three copies agree today. Already recorded by the auditors of Simple BOTEC and of Main rows 110 to 155 (a handoff for the sensitivity rows), so nothing new."
+    },
+    {
+      "cells": "Main!C10",
+      "suspicion": "The model reaches 2.61 million fever cases although D6 says 3 million tests are bought.",
+      "why_dismissed": "Intended: C8 raises the cost per test by the 15% wastage allowance in C7, and 3,000,000/1.15 = 2.61 million."
+    },
+    {
+      "cells": "Main!C43",
+      "suspicion": "Mechanical lead: 'Rate of non-malaria febrile illness treatment' reads the row labelled 'Rate of presumptive treatment of febrile cases with antibiotics'.",
+      "why_dismissed": "The comment in D43 says the antibiotic rate is used as the stand-in on purpose. Its twin C57 reads C52, the rate after a negative test, which is the right one for non-malaria cases under the model's assumption that the test is never wrong."
+    },
+    {
+      "cells": "Main!C2",
+      "suspicion": "Mechanical lead: a calculated number that nothing reads.",
+      "why_dismissed": "The headline result, repeated at the top for the reader; it reads C155, the right cell."
+    },
+    {
+      "cells": "Main!B14:B15",
+      "suspicion": "Rows 14, 15 and 43 are tagged 'input' but hold formulas.",
+      "why_dismissed": "Imprecise row-type tags, which the task excludes."
+    },
+    {
+      "cells": "Main!C40",
+      "suspicion": "ACT effectiveness and non-malaria efficacy are typed once per scenario block (C40 and C54, C44 and C58), while Simple BOTEC and ACT stock savings read only C40 and C44.",
+      "why_dismissed": "Already weighed in three earlier coverage records (equal today, changed together by the sensitivity tab's column U); I have nothing to add."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sensitivity analyses!R54",
+      "note": "Column R ('no difference in non-malaria tx use from RDTs') gets its effect from a typed 0.4 in R54 that equals R40 (=Main!$C43) only while Main!C38 stays at 0.4. recalc.py with Main!C38 = 0.5: R103 and R104 go from 0 to -5.67 and -38.82 (tests now reduce non-malaria treatment) and R3 10.60248336 -> 9.765552252; with R54 set to =R40 as well, R103:R104 stay 0 and R3 is 10.68372028. Every scenario in the tab is entered as a typed value, so I left this as a point for the auditor of sensitivity-analyses-r0001-r0055: this cell and the proposed Q45 (see sensitivity-analyses-q45-scenarios-not-applied) are the two whose meaning is 'equal to another row', where a link would hold and a typed copy will not."
+    },
+    {
+      "cells": "Sensitivity analyses!C45:E46",
+      "note": "The superseded columns keep the earlier typed inputs 0.8 and 0.22 for the two ACT rates that Main!C48 and C49 now compute as 0.805 and 0.229. The 0.22 is not today's value rounded; it is what a 28-value list would give if one of 0.47 to 0.65 were absent from Main!C49. Evidence bearing on main-c49-note-counts-28-values (see my review of it), nothing to file in these columns."
+    },
+    {
+      "cells": "Sensitivity analyses!F7:U7",
+      "note": "The row links to Main!C9 (cost per ACT treatment) and is read by nothing in the tab; see the dismissed lead on Main!C9."
+    }
+  ],
+  "feedback": "1. The message that started this cycle gave the titles of the two findings filed on this unit's rows (the label in A15 and the count in C49) before I began, so my reviews of them are not blind repeat finds, and each says so. 2. I also wrote reviews of sensitivity-analyses-q45-scenarios-not-applied and sensitivity-analyses-k91-scenario-leaves-under-5-cfr, which I came to on my own while following this unit's inputs into the sensitivity tab and had not been told about. All four findings are by my own model, so none of the four reviews counts as a confirmation. 3. Choice the instructions left to me: TASK.md says an input wired to nothing is to be filed when one is sure of the slip, and comparable findings in other targets have been filed and mostly confirmed. I did not file C41, C55, C51 or C9, because for each either the unused value is what the formulas must assume by the nature of the quantity, or there is no formula I can say it should enter; the figures are under leads_dismissed if maintainers judge otherwise. 4. The message that started this cycle described the grant as putting tests into private pharmacies and drug shops; the README and the workbook's own labels and comments say health facilities, and I went by those. The one place in the workbook that points the other way is the heading filed here (A23, 'PMRs'). 5. The handoff on Main!C49 from the ACT stock savings audit says 28 values reproduce the '42%' in that tab's D28 only if one of the seven lowest (0.27 to 0.57) is removed; by my recalc 0.27 gives 42.9% and either 0.65 gives 41.57%, so the set is 0.47 to 0.65. Details are in my review of the C49 finding.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

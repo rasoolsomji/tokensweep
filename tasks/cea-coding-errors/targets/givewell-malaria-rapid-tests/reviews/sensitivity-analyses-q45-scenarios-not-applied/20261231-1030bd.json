@@ -1,0 +1,37 @@
+{
+  "finding": "sensitivity-analyses-q45-scenarios-not-applied",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Independent repeat find. While auditing main-r0001-r0052 I followed each input in rows 4 to 52 of Main into the sensitivity tab, to see which scenario columns overtype it, before reading any record of this target; the message that started the audit named two findings in my own rows but not this one. I noticed that Q3 and S3 equal F3 to the last digit (13.24492409) and then compared the columns cell by cell with compare.py: over rows 2 to 150, column Q differs from column F only in its header and in an empty-string cell in row 36, and the same is true of column S. Q34 and Q45 are =Main!$C37 and =Main!$C48 like F34 and F45, so the scenario headed 'no malaria-related benefits (ie. no difference in ACT use from RDTs)' still has ACT use rising from 70% to 80.5%, 78% of its value coming from malaria deaths (Q122) and the base result. Column R, the mirror scenario for non-malaria treatment, shows how such a column is meant to be built: R54 is a typed 0.4, equal to R40, where F54 links to Main (0.69), and R123 (share of value from non-malaria deaths) is 0. Column S's header gives the size of its change (6 percentage points) and no cell holds it. I tried the innocent readings: that the scenario is switched on somewhere below row 55 (no cell of either column differs from F in rows 57 to 150), that the change is made in Main (the columns would then hold pasted results, and they hold live formulas), and that the columns are placeholders (their headers state results the reader is meant to take from them, and row 3 shows a number). None holds. The fix is right; typed values match how every other scenario in the tab is entered. The size 'large' follows the README, which lists 'Sensitivity analyses'!F3:U3 as outputs; Main!C2 is not affected, as the finding says.",
+  "impact_check": "My own recalc.py run with 'Sensitivity analyses'!Q45 set to =Q34 and S45 set to =S34+0.06: Q3 13.24492409 -> 2.642440726 (-80%), S3 13.24492409 -> 8.677055761 (-34.5%), Q122 0.7761044093 -> 0, Q123 0.2238955907 -> 1, S122 -> 0.6636340223; every other scenario result in F3:U3 and Main!C2 (13.54545547) unchanged. Corrected Q3 plus the existing R3 (2.642440726 + 10.60248336 = 13.24492409) equals F3, which is what one expects of the two halves of the base case and supports the reading of column Q.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analyses!Q45",
+      "formula": "=Main!$C48"
+    },
+    {
+      "cell": "Sensitivity analyses!Q34",
+      "formula": "=Main!$C37"
+    },
+    {
+      "cell": "Sensitivity analyses!S45",
+      "formula": "=Main!$C48"
+    },
+    {
+      "cell": "Sensitivity analyses!R54",
+      "value": 0.4
+    },
+    {
+      "cell": "Sensitivity analyses!Q3",
+      "value": 13.24492409
+    },
+    {
+      "cell": "Sensitivity analyses!F3",
+      "value": 13.24492409
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
