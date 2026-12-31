@@ -1,0 +1,25 @@
+{
+  "finding": "deaths-at-older-age-groups-c83-bcg-reads-non-bcg-adjustment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, before reading the finding: while auditing 'Probability of death' rows 1 to 21 I followed its age-band columns into 'Deaths at older age groups' and read rows 75 to 87, and noted that the BCG row takes its 5-14 adjustment from the non-BCG row. This review is by the same model that wrote the finding, so it is a repeat find and not a second opinion. What I checked myself: rows 79 to 82 and 84 read row 75 in all three age columns; row 83 (BCG) reads D76 and E76 in the two older columns but C$75 in the 5-14 column, with the same text as the cells above and below it. trace.py shows C76 is read by no cell while C75 is read by six, row 83 among them. C75 and C76 both hold -0.3, so nothing changes today. The note on A76 says BCG gets a larger downward adjustment and does not set the 5-14 band apart, and the row has its own typed 5-14 entry, which would be pointless if BCG were meant to share the general figure there. The category (wrong-reference), the fix (=B83*(1+C76)) and the size (latent) look right to me.",
+  "impact_check": "recalc.py. Correction alone ('Deaths at older age groups'!C83 set to =B83*(1+C76)): C83 0.595, C87 0.5011398821, CEA Main!C68 9.264793619 and C88 4461.8954 unchanged. C76 set to -0.6, workbook as it stands: the same four cells unchanged. C76 = -0.6 with the correction: C83 0.595 -> 0.34, C87 0.5011398821 -> 0.4002612668, CEA Main!C68 9.264793619 -> 9.140091081 (-1.35%), C88 4461.8954 -> 4524.714644 (+1.41%), C77 11.98477005 -> 11.83565544 (-1.24%).",
+  "evidence": [
+    {
+      "cell": "Deaths at older age groups!C83",
+      "formula": "=B83*(1+C$75)"
+    },
+    {
+      "cell": "Deaths at older age groups!D83",
+      "formula": "=B83*(1+D76)"
+    },
+    {
+      "cell": "Deaths at older age groups!C76",
+      "value": -0.3
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "unit": "probability-of-death-r0001-r0021",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Every formula row of the unit, reference by reference with trace.py --brief. Column F (rows 5, 7 to 14, 17): each cell reads the row of 'Deaths before vaccine administe' column I for its own disease (I4 to I13 in order, HiB pneumonia sharing the S. pneumoniae discount by design), and I read that tab's formulas and notes (its two meningitis rows use GBD 2017 counts, which the notes on A6 and A10 explain). Rows 5, 7 and 17 (cause total times the $-fixed etiology share, G and I:K), rows 8 and 12 (IHME constants times $E$8 and $E$12), column H (G times F), the total in row 19 (H5:H14 plus H17, which leaves out the cause totals in rows 3 and 15 as it should) and the shares in row 21. Typed values: the four etiology entries E4, E6, E8 and E12 against the cited etiology workbook (sources/1t6DjhT83o), whose eight formulas I read one by one; E16 against its note (0.186/0.50 = 0.37); the typed IHME probabilities in rows 3, 9 to 11 and 13 to 15 and the constants inside rows 8 and 12 with whence.py, against the 2021 model (sources/1VGE6PqqxZ, identical tab), the older BOTEC (sources/1__kYp-jvn) and the Nigerian tab the model was adapted from (sources/14yDwBsole), and for internal consistency against the under-5 death counts in 'Deaths before vaccine administe' (probability divided by deaths is 1.50e-7 to 1.54e-7 for all six GBD 2019 causes and 1.725e-7 for both GBD 2017 meningitis causes). No typed figure matches a Nigerian one. Downstream, every reader of the tab: CEA Main!B16; 'Vaccine efficacy and deaths amo'!B5:B15 and the vaccine groupings and coverage formulas in rows 46 to 53; 'Deaths at older age groups' rows 52 to 87 (the copies of each disease row, the age adjustments, the groupings by vaccine, the shares and the weighted efficacies) and how rows 12 to 46 take them up. The handoff on E6 was tested (see leads_dismissed). All effects measured with recalc.py.",
+  "not_checked": "The IHME links in the notes (ihmeuw.org, GBD results tool) could not be opened, so the typed probabilities of death are checked only for consistency with other figures in the workbook and its sources, not against IHME. The View-Hub file behind the etiology workbook is a Drive link and was not read. The write-up on etiological fractions cited in the notes is a document, not in sources/. The hidden tab 'Vaccine efficacy in order age g', which also reads this tab through SUMIF on column M, was not examined (no visible tab reads it). In 'Deaths at older age groups' and 'Vaccine efficacy and deaths amo' I read the rows named above for what they take from this unit; the typed coverage figures, efficacies and moral weights there belong to other units.",
+  "findings": [
+    "probability-of-death-e8-source-ratio-inverted",
+    "deaths-at-older-age-groups-b87-typed-weighted-efficacy"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Probability of death!E6",
+      "suspicion": "Handoff: the HiB share of lower respiratory deaths is a typed 0%, so row 7 is zero at every age.",
+      "why_dismissed": "The cited workbook computes it: Main!B47 =(B35+B37)/B42 = 0.003253173175 (0.41 per 100,000 from View-Hub over 126.03 from IHME). All four etiology entries are typed to whole percent (0.42 from 0.4218, 0.54 from 0.5376, 0.01 from 0.00578), and 0.33% at that precision is 0%. So it is the source's figure rounded, which TASK.md says not to report. It is a rounding that removes a whole row, though: with E6 = 0.003253173175, H19 0.00555292267 -> 0.005567552213 and CEA Main!C68 9.264793619 -> 9.30187288 (+0.4%), C88 4461.8954 -> 4444.059341 (-0.4%). A person may want to look at it; see feedback."
+    },
+    {
+      "cells": "Probability of death!E12",
+      "suspicion": "Typed 1% where the cited workbook gives 0.58% (Main!B48 = 0.005780255676), 73% higher.",
+      "why_dismissed": "Rounding to whole percent, as for the other three entries. With the unrounded value CEA Main!C68 9.264793619 -> 9.255456293 (-0.101%). All four entries unrounded together (E8 left at the source's 0.5376): C68 -> 9.302866859 (+0.411%), C88 4461.8954 -> 4443.807936."
+    },
+    {
+      "cells": "Probability of death!H3, Probability of death!H15",
+      "suspicion": "H3 (=G3) and H15 (=G15*F15, where F15 is empty, giving 0) sit in the adjusted column but are not adjusted figures.",
+      "why_dismissed": "Nothing reads either cell and H19 leaves both out (=sum(H5:H14,H17)). The Nigerian tab has the same H15 and a typed H3. Leftovers of the template with no effect on any number."
+    },
+    {
+      "cells": "Probability of death!G8:K8, Probability of death!G12:K12",
+      "suspicion": "IHME figures typed inside formulas; a value left from the Nigerian model would be invisible.",
+      "why_dismissed": "The notes on D8 and D12 say these are GBD 2017 figures and why. None of the eight constants equals a Nigerian one (sources/14yDwBsole row 8 and 12). The older BOTEC (sources/1__kYp-jvn) did have Nigeria's 0.000717 in K8; this model has 0.000203730574767624 there, in line with the other three. The under-5 constants agree with the GBD 2017 death counts in 'Deaths before vaccine administe' rows 6 and 10 (same ratio, 1.725e-7 per death, for both)."
+    },
+    {
+      "cells": "Probability of death!G13:K14",
+      "suspicion": "In the older BOTEC the measles row held Nigerian figures and the tuberculosis row held figures with a measles-like age pattern.",
+      "why_dismissed": "Corrected in this model: row 13 falls with age (0.00035 to 9.6e-07) as measles does, row 14 rises (0.00076 to 0.022) as tuberculosis does, and G13 agrees with the under-5 measles death count in 'Deaths before vaccine administe'!B11."
+    },
+    {
+      "cells": "Probability of death!C4, Probability of death!E12",
+      "suspicion": "The note on C4 quotes SP 33% and Hib 16% from a 2010 paper beside a typed 42% and 0%; the note on E12 speaks of pneumococcal meningitis on the HiB row.",
+      "why_dismissed": "Both notes are carried over word for word from the Nigerian tab. E4 and E6 have their own notes giving View-Hub as the source, and the note on E12 is shared with E8 and names both pathogens. Imprecise notes, not contradictions of the values."
+    },
+    {
+      "cells": "Probability of death!I5:K17",
+      "suspicion": "Etiology shares estimated for children under 5 are applied to the three older age bands.",
+      "why_dismissed": "The note on E1 says so and calls it highly uncertain."
+    },
+    {
+      "cells": "Probability of death!H21:K21",
+      "suspicion": "Calculated shares by age group that nothing reads.",
+      "why_dismissed": "Informational row, the same in the 2021 and Nigerian tabs; the formula is right (each total over the sum of the four)."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "1. Rounding. TASK.md excludes rounding of an entered value outright. Here a share of 0.33% typed as 0% switches off a whole disease row and moves the result by 0.4%, more than the 0.1% threshold used elsewhere in the same paragraph. I followed the rule as written and did not file it; the rule might say what to do when rounding takes a small value to zero. 2. The source-error finding proposes 1.86 for E8, which is above 100% in a column headed as a percentage of deaths; the Nigerian model has 100% in that cell from a workbook that is not in sources/, so I gave the effect of both and left the choice open in 'expected'. 3. The review of deaths-at-older-age-groups-c83-bcg-reads-non-bcg-adjustment is a repeat find by the model that wrote the finding, written because TASK.md asks for one in that case. 4. whence.py finds a constant typed inside one of the target's formulas only where a source cell's value equals it; the 2021 model holds the same constants inside the same formulas (multiplied by 0.54) and is not listed, so 'K8: 0 matching cells' looked at first like a value with no origin.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
