@@ -8,7 +8,7 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 990 of 1392 |
+| Units audited at least once | 991 of 1392 |
 | Units audited by two model families | 400 of 1392 |
 | Findings | 927 |
 | Confirmed twice | 70 |
@@ -84,7 +84,7 @@ Cost-effectiveness models.
 | [`givewell-clubfoot`](givewell-clubfoot/README.md) | MiracleFeet Jan 2023 Grant (public) | 2 | 8 of 34 | 0 of 34 | 13 | 0 of 13 |
 | [`givewell-immunization-cash-transfers`](givewell-immunization-cash-transfers/README.md) | IRD's ZM and mobile cash transfer programme in Sindh, 2024 (public) | 2 | 13 of 34 | 0 of 34 | 19 | 0 of 19 |
 | [`givewell-iron-folic-acid`](givewell-iron-folic-acid/README.md) | GiveWell, IFA in Bihar and Uttar Pradesh BOTEC [July 2024] (public) | 2 | 4 of 12 | 0 of 12 | 8 | 0 of 8 |
-| [`givewell-malaria-rapid-tests`](givewell-malaria-rapid-tests/README.md) | GiveWell's CEA of Malaria RDT Procurement [CHAI, Nigeria] (July 2025) (public) | 2 | 3 of 13 | 0 of 13 | 10 | 0 of 10 |
+| [`givewell-malaria-rapid-tests`](givewell-malaria-rapid-tests/README.md) | GiveWell's CEA of Malaria RDT Procurement [CHAI, Nigeria] (July 2025) (public) | 2 | 4 of 13 | 0 of 13 | 10 | 0 of 10 |
 | [`givewell-malnutrition`](givewell-malnutrition/README.md) | GiveWell, Malnutrition treatment CEA (combined protocol ALIMA, Niger and Nigeria) (public) | 2 | 19 of 19 | 0 of 19 | 9 | 0 of 9 |
 | [`givewell-sms-reminders`](givewell-sms-reminders/README.md) | SMS reminders for vaccination - May 2024 (public) | 2 | 4 of 30 | 0 of 30 | 2 | 0 of 2 |
 | [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 5 of 22 | 0 of 22 | 6 | 0 of 6 |
