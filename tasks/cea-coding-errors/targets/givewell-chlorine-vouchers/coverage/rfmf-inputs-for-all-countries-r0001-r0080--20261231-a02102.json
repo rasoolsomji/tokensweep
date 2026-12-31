@@ -1,0 +1,51 @@
+{
+  "unit": "rfmf-inputs-for-all-countries-r0001-r0080",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "Read the whole tab (rows 1 to 80) column by column. Column F: one formula in all 70 country rows, =(0.5*D)+(0.25*C)+(0.25*E), which matches the weights in the note on F3 and the column order (D is DSW, C vouchers, E ILC). Columns B, C, D, E and G are typed. With a short read-only script I matched every country row by name against the public locations workbook that the link stored on A1 opens (sources/1pKXN3AxMQ): all 70 vouchers figures equal 'Cost-effectiveness VOUCHERS'!K4:K73 rounded to one decimal (Chad to two), all 70 DSW and ILC figures equal column J of the DSW and ILC tabs rounded to one decimal, all 70 SDI values equal its column B, and all 70 populations equal its column L; the same 70 populations and SDI values are in 'Vouchers locations' columns L and B of this workbook. The countries are in the same order in all five tabs, so no row was shifted. Rows 74 to 80: recomputed G74 (1,979,947,066) and G75 (1,627,375,908) and the four averages by hand from the typed values (10.797, 13.569, 19.866, 13.757, equal to recalc.py and to the stored values); checked that each label reads its own column (DSW reads D, ILC reads E, Vouchers reads C, Combined reads F) and that B80 equals 0.5*B77+0.25*B79+0.25*B78. Tested the fixed range 4:38 against the criterion in A76 ('pooled estimate ... is >=6 (rounded up)'): rows 4 to 38 are exactly the 35 countries whose pooled figure in column F rounds to 6 or more (lowest is Uganda, 5.75; the highest left out is Rwanda, 5.475), and the same 35 countries qualify on the unrounded figures of the source workbook (5.781 and 5.469), although the list is not strictly sorted by the pooled figure (Lesotho, Senegal and five later rows are out of order, none across the boundary). Searched every tab's cells for a reference to this tab: none reads it. Then git pull, unit.py --leads and pick.py --existing: one lead on A1, tested above; no findings filed.",
+  "not_checked": "The typed figures against the non-public workbook that the text of A1 names (1T59PkE2NyOR1niGpxf8L4RP8vmyWB3vXK8fe30mPJ6s); they were checked only against the public locations workbook, which the stored link on A1 opens. The populations against the World Bank page cited on G3, which is not in sources/. Whether the DSW and ILC figures are still GiveWell's current ones: this workbook has no DSW or ILC model to compare with.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "RFMF (inputs) for all countries!C4:C73, RFMF (inputs) for all countries!F4:F73, RFMF (inputs) for all countries!B79:B80",
+      "suspicion": "The 'Vouchers CE' column is not this workbook's own estimate. It holds the June 2022 figures of the public locations workbook, which scales a Kenya result of 9.2 times cash; this workbook's 'Vouchers locations' tab scales the February 2023 low-SDI result of 14.5 and gives lower figures for every country (Chad 47.8 against the typed 68.11, Kenya 6.5 against 9.2). The average for the 35 countries in B79 is 19.87 where the same countries average 13.97 in 'Vouchers locations'!K4:K38, and the combined figures in column F and B80 carry a quarter of that difference.",
+      "why_dismissed": "A1 says where the values come from, and every typed figure faithfully copies that source, which the task says is not an error. Nothing reads the tab, so no result moves. Left here because a person may want to know that the room-for-more-funding inputs rest on the earlier vouchers estimates; this is the lead another agent left on A1, tested."
+    },
+    {
+      "cells": "RFMF (inputs) for all countries!A1",
+      "suspicion": "The text of A1 gives the address of one workbook (1T59Pk..., not public) while the link stored on the cell opens another (1pKXN3Ax..., the public 'Best locations for Vouchers DSW and ILC [6.24.22]').",
+      "why_dismissed": "The typed values match the public workbook, which is most likely the published copy of the internal one named in the text. A visible address that differs from its link target changes nothing and evidence cannot quote a stored link, so it is not filed."
+    },
+    {
+      "cells": "RFMF (inputs) for all countries!B77:B80, RFMF (inputs) for all countries!G75",
+      "suspicion": "The averages and the population subtotal use the fixed range 4:38 where the source workbook uses AVERAGEIF on the threshold, and the list is not strictly sorted by the pooled figure, so a fixed range could take in or leave out the wrong countries.",
+      "why_dismissed": "Tested: rows 4 to 38 are exactly the countries whose pooled figure rounds to 6 or more, on both the typed and the unrounded figures. The range would only go wrong if the typed figures were replaced without re-sorting, which I did not treat as a plausible input change for a pasted table."
+    },
+    {
+      "cells": "RFMF (inputs) for all countries!A76",
+      "suspicion": "'>=6 (rounded up)' could mean a threshold of 6, which only 32 countries meet (down to Tanzania, 6.05), not 35.",
+      "why_dismissed": "'Rounded up' reads as rounding the pooled figure to the nearest whole number before the test (5.75 counts as 6), and the range matches that reading exactly. With a strict threshold of 6 the four averages would be 11.38, 14.30, 20.95 and 14.50; given for information."
+    },
+    {
+      "cells": "RFMF (inputs) for all countries!B77:B80",
+      "suspicion": "The averages are simple averages over countries although the tab carries a population column and a population subtotal (G75) for the same 35 countries.",
+      "why_dismissed": "The label says 'Average CE', the source workbook's own summary rows are labelled 'Simple average', and nothing says a weighted average was meant. G75 has no label and is read by nothing."
+    },
+    {
+      "cells": "RFMF (inputs) for all countries!B4:B73",
+      "suspicion": "Mechanical lead: the SDI values are read by no formula.",
+      "why_dismissed": "They are a reference column copied with the rest of the table; the source workbook uses SDI for its low-SDI averages, which this tab does not reproduce."
+    },
+    {
+      "cells": "RFMF (inputs) for all countries!C4",
+      "suspicion": "Chad's vouchers figure is typed to two decimals (68.11) where the other 69 are typed to one.",
+      "why_dismissed": "Rounding of an entered value; it matches the source's 68.1149."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "unit.py prints the same two mechanical leads once for every row of a pasted table (140 lines here for 'numbers typed in formulas' and 'entered numbers no formula reads'); one line per column would do. The README says the typed figures come 'from a workbook that is not public'; the link stored on A1 in fact opens the public locations workbook in sources/1pKXN3AxMQ, and every figure matches it, which the README could say. The evidence format cannot quote a cell's stored hyperlink, so a link text that differs from its target cannot be documented in a record.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
