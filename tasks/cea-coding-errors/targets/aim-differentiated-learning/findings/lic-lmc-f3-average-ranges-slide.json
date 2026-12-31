@@ -1,0 +1,77 @@
+{
+  "id": "lic-lmc-f3-average-ranges-slide",
+  "snapshot": "9fdab1602390",
+  "unit": "main-cea-r0001-r0059",
+  "category": "range-error",
+  "cells": [
+    "LIC, LMC!F2:F5"
+  ],
+  "claim": "The four income-group averages in 'LIC, LMC'!F2:F5 were filled down with unanchored ranges, so each one starts a row lower than the one above (C2:C199, C3:C200, C4:C201, C5:C202): the upper-middle-income average in F4 leaves out Albania (row 3, classed UMC) and is 7,360.5 where the full list gives 7,350.5, and the LMC average in F3, which Main CEA!B29 reads, is right only because Afghanistan in row 2 is not an LMC.",
+  "evidence": [
+    {
+      "cell": "LIC, LMC!F2",
+      "formula": "=AVERAGEIF(C2:C199,E2,B2:B199)"
+    },
+    {
+      "cell": "LIC, LMC!F3",
+      "formula": "=AVERAGEIF(C3:C200,E3,B3:B200)"
+    },
+    {
+      "cell": "LIC, LMC!F4",
+      "formula": "=AVERAGEIF(C4:C201,E4,B4:B201)"
+    },
+    {
+      "cell": "LIC, LMC!F5",
+      "formula": "=AVERAGEIF(C5:C202,E5,B5:B202)"
+    },
+    {
+      "cell": "LIC, LMC!E4",
+      "value": "UMC"
+    },
+    {
+      "cell": "LIC, LMC!A3",
+      "value": "Albania"
+    },
+    {
+      "cell": "LIC, LMC!B3",
+      "value": 6810
+    },
+    {
+      "cell": "LIC, LMC!C3",
+      "value": "UMC"
+    },
+    {
+      "cell": "LIC, LMC!F4",
+      "value": 7360.518519
+    },
+    {
+      "cell": "LIC, LMC!F3",
+      "value": 2393.3
+    },
+    {
+      "cell": "Main CEA!B29",
+      "formula": "='LIC, LMC'!F3"
+    },
+    {
+      "cell": "Main CEA!B28",
+      "formula": "='LIC, LMC'!F2"
+    }
+  ],
+  "expected": "All four averages should cover the whole country list, rows 2 to 199.",
+  "proposed_fix": [
+    {
+      "cell": "LIC, LMC!F2:F5",
+      "formula": "=AVERAGEIF(C$2:C$199,E2,B$2:B$199)"
+    }
+  ],
+  "explanation": "The tab lists 198 countries in rows 2 to 199 with GDP per capita in column B and an income class in column C. Column F averages GDP per capita for each class named in E2:E5 (LIC, LMC, UMC, HIC). F2 is written for the whole list, C2:C199. It was then filled down without $ signs, so F3 covers rows 3 to 200, F4 rows 4 to 201 and F5 rows 5 to 202: each average drops one more country from the top of the list (and takes in empty rows at the bottom, which do no harm). Whether that changes a number depends on the classes of the first three countries. Afghanistan (row 2) is LIC, so F3 loses nothing; Albania (row 3) and Algeria (row 4) are both UMC, so F4, which starts at row 4, loses Albania and F5 loses nothing. Recomputing from the cells: 55 countries are classed UMC and their average is 7,350.509; F4 holds 7,360.519, the average of 54. Main CEA reads F2 and F3 only (B28 and B29, the two points of the cost-per-learner extrapolation), and both are right today, so no result is affected. The LMC figure the model does use is nevertheless built on the wrong range and stays right only as long as the first country in the list is not an LMC. I came to this from Main CEA!B28:B29 in my unit; the cells are in a tab I did not otherwise audit. There is no note on the tab about the ranges, and the four cells are plainly one formula filled down.",
+  "impact": {
+    "size": "small",
+    "basis": "A stored number is wrong today but no output reads it, which neither 'none' nor 'latent' describes, so 'small' is used. recalc.py with F2:F5 set to =AVERAGEIF(C$2:C$199,E2,B$2:B$199) filled down: F4 7360.518519 -> 7350.509091 (-0.136%), F2, F3 and F5 unchanged, Main CEA!B269:B270 unchanged. To show the range matters for the cell the model reads: with 'LIC, LMC'!B2 (Afghanistan) set to 1500, C2 becomes LMC, F3 stays 2393.3 as written and Main CEA!B270 is 45.03918828; with the fix F3 is 2375.784314 and B270 is 45.41376685. That input change is not a plausible one, so I do not claim a latent effect on the result."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

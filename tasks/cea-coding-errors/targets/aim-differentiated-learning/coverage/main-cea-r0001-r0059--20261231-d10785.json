@@ -1,0 +1,69 @@
+{
+  "unit": "main-cea-r0001-r0059",
+  "snapshot": "9fdab1602390",
+  "completed": true,
+  "checked": "Read every row of the unit and traced every formula in column B. Rows 5, 18 and (below the unit) 81: checked that the lookups on the country in B4 land on the Philippines row of 'Country data' (D145, F145) and of 'Data Median salaries' (row 142, whose match position 143 points at the pasted Philippines row 145), and recomputed the salary chain (4.976 a day x 365 x 1.28, divided by the working-age share and one minus unemployment = 4,649.87). whence.py on 'Country data'!D145:E145: both match the publisher's geographic assessment (sources/1ufzA6eJHr). Rows 14 to 23 and 38 to 39: listed what reads each cost input and subtotal with trace.py, which showed the salary block reaches nothing (filed). Rows 26 to 33: recomputed the cost per learner extrapolation by hand; read the 'LIC, LMC' tab the two averages come from, recomputed all four class averages from the cell file over the full list (filed: the ranges slide), checked the class thresholds, and compared the tab's 198 GDP figures with 'Country data' column D (all equal). Rows 44 and 45: checked B44 against the cited GiveWell moral weights tab (sources/1epyGHcuM9, R3 = 0.4) and found the description and link on the wrong row (filed); compared rows 44 and 45 with five sister models. Rows 49 to 58: recomputed B51, B53 and B58 by hand and followed B58 through rows 61 to 75 to the interim result, recomputing the consumption-doubling and annuity formulas. Compared 'Total fixed costs when at scale' with the same row of four sister models on the template. Ran unit.py --leads and pick.py --existing after a git pull: no leads and no filed findings on these rows or on the cells filed.",
+  "not_checked": "The typed figures from papers and web pages that are not in sources/: the two TaRL costs per learner (6.89, 23.43), the inflation multiplier 1.22, the Glassdoor salary 529 a month, the 10% income effect, and the two effect sizes 0.24 and 0.49 from Angrist and Meager. The optional uncertainty columns I to L, which the README says only the never-run Uncertainty tab reads, beyond noting what is recorded below. Rows 60 onward beyond following the unit's results through them.",
+  "findings": [
+    "main-cea-b38-staff-salaries-left-out-of-fixed-costs",
+    "lic-lmc-f3-average-ranges-slide",
+    "main-cea-d45-conversion-description-on-discount-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!B28:B29",
+      "suspicion": "Mechanical lead: the two averages read cells whose row labels are Afghanistan and Albania.",
+      "why_dismissed": "F2 and F3 sit beside the class names in E2 and E3 (LIC, LMC) in a side block; the country names in column A of those rows are unrelated. The cells do hold the LIC and LMC averages (but see the filed finding on their ranges)."
+    },
+    {
+      "cells": "LIC, LMC!B2:B199",
+      "suspicion": "The GDP per capita list is typed a second time here although 'Country data' column D holds the same figures, so the two could drift.",
+      "why_dismissed": "All 198 values equal 'Country data' column D today and both are pasted data; the Key asks authors not to calculate in 'Country data', which is a reason for a separate tab. Recorded, not filed."
+    },
+    {
+      "cells": "Main CEA!D52",
+      "suspicion": "The description says volunteer-led models are 'up to 3x more effective', but the typed effects are 0.49 against 0.24, about twice.",
+      "why_dismissed": "'Up to' may refer to a comparison in the paper other than the two averages typed here, and the paper is not in sources/. Not checkable from the workbook."
+    },
+    {
+      "cells": "Main CEA!D14, Main CEA!I14",
+      "suspicion": "The description gives a 90% interval of $100k to $190k for the first-year cost, but the minimum typed in I14 is 60,000 and the derived maximum is 200,000.",
+      "why_dismissed": "The interval columns feed only the optional uncertainty section, which was never run, and I14 = 60,000 looks like the template's default. No number that matters is affected and I could not show which side was meant."
+    },
+    {
+      "cells": "Main CEA!K33",
+      "suspicion": "The uncertainty column's copy of the cost per person holds #REF!.",
+      "why_dismissed": "Template residue in the unused uncertainty section, noted in the README; nothing in the model reads it."
+    },
+    {
+      "cells": "Main CEA!B19",
+      "suspicion": "The Glassdoor salary estimate is typed for the Philippines and does not change when B4 is set to another country.",
+      "why_dismissed": "The README already notes that some inputs are typed for the Philippines; the published model is for that country. With the salary block unwired (filed) it reaches nothing in any case."
+    },
+    {
+      "cells": "Main CEA!B44",
+      "suspicion": "The conversion constant is 1/2.5 here where some sister models use 1/2.3.",
+      "why_dismissed": "Here it matches the source its own description cites (2.5 times annual consumption per DALY, R3 = 0.4), and it is read only by the unfilled government-cost section (B223)."
+    },
+    {
+      "cells": "Main CEA!B64:B65",
+      "suspicion": "The resource-sharing multiplier (2 + fertility)/2 is applied outside the logarithm.",
+      "why_dismissed": "A modelling approximation that the reviewer note on row 64 discusses openly; not a mechanical slip."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "LIC, LMC!F2:F5",
+      "note": "For whoever audits the 'LIC, LMC' units: the sliding ranges of the four averages are filed as lic-lmc-f3-average-ranges-slide; review it instead of filing it again."
+    },
+    {
+      "cells": "Main CEA!B81:B83",
+      "note": "Read but not audited: reach at scale is 10% of all children aged 8 to 14 every year, and each child reached is given the full lifetime income effect and the full cost per learner. If the same children are reached in several years both cost and benefit repeat, so the ratio is unaffected; worth a glance by the auditor of rows 60 to 116 to confirm that the effect size and the cost per learner are on the same basis (per programme, not per year)."
+    }
+  ],
+  "feedback": "For the 'LIC, LMC' finding I used impact 'small' for a stored number that is wrong today but that no output reads, as other records in this repository do; TASK.md has no size for that case. A pasted cell text ending in a line break (Main CEA!D45) validated without the trailing break, which is convenient but worth stating in TASK.md.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
