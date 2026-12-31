@@ -1,0 +1,68 @@
+{
+  "unit": "sierra-leone-cea-r0204-r0257",
+  "snapshot": "a5f8e8b0c53e",
+  "completed": true,
+  "checked": "Read every row of the unit and recomputed each formula by hand: the post-neonatal block (rows 205 to 216), the stillbirth block (219 to 230), the totals (233 to 237), the hand-over rows 240 and 243, and the at-scale block (246 to 256). Checked each against its label and unit, the typed effect sizes and adjustments against their descriptions (0.27 with a 5% to 95% range of -0.27 to 0.68, the two -40% adjustments, 7%, -20%, the 1.5 uplift described on row 225), and that the lives and DALY totals take in each of the four benefit streams once, with stillbirths left out where the label says so. Read rows 5 to 203 for what the unit reads (birth rate, the rural adjustment, DALYs per death, reach, cost per participant, fixed costs) and rows 258 to 286 for what reads it. Compared column B of rows 160 to 286 with the Nigeria and Guinea tabs by row label with a short read-only script, and rows 219 to 230 with the 'wo <5' Sierra Leone tab with compare.py: the formulas are the same in all tabs and only country data differ; the 'wo <5' totals correctly drop the post-neonatal terms. Checked Sierra Leone's typed birth rate against 'Other data tables' (I210 = 31.36 per 1,000). Traced what reads B233, B236, B243, B250 to B256 and the three NPV blocks, and what Update change log reads (B263 and B177 of each main tab, B247 of each 'wo <5' tab). Tested the handoff about the 'ignoring counterfactuals' block with recalc.py in all six tabs. Then pulled, ran unit.py --leads and pick.py --existing: nothing was filed or left on these rows or on the cells I filed.",
+  "not_checked": "The typed mortality, stillbirth and effect-size figures against Our World in Data, Prost et al. 2013 and Heys et al. 2018, none of which is in sources/. Columns D to L (the distribution parameters) beyond noticing that they do not feed column B. The two other handoffs left for this workbook (the 31-year growth-rate filter in the Nigeria and Guinea tabs, attrition in Training timelines), which are outside my rows.",
+  "findings": [
+    "sierra-leone-cea-b281-ignoring-counterfactuals-uses-cost-reach",
+    "sierra-leone-cea-a260-npv-total-labelled-per-year"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Sierra Leone CEA!B249",
+      "suspicion": "The at-scale yearly cost is operating cost plus fixed cost and leaves out the training of facilitators who replace those who leave, which Training timelines counts at 11.2 facilitators a year once at scale.",
+      "why_dismissed": "At $187.73 per facilitator that is about $2,108 a year, 0.41% of B249, and it would raise B250 and B252 to B256 by the same 0.41%; nothing reads those cells. The block is headed 'steady state' and the template's own at-scale block has only a per-person cost and a fixed cost, so I could not show the omission was unintended. Left for a person."
+    },
+    {
+      "cells": "Sierra Leone CEA!B240, Sierra Leone CEA!B246",
+      "suspicion": "Mechanical leads: row 240 reads a row with a different label, and row 246 reads row 39 where row 32 carries its exact label.",
+      "why_dismissed": "Row 240 is the hand-over of the total in row 236 to the results section, and row 39 is itself =B32, so both land on the right figure."
+    },
+    {
+      "cells": "Sierra Leone CEA!B208:E208",
+      "suspicion": "The expected effect on post-neonatal mortality is 0.27 while the midpoint of its typed 5% and 95% points (-0.27 and 0.68) is 0.205.",
+      "why_dismissed": "The range looks like a confidence interval of an odds ratio (0.32 to 1.27 around 0.73), which is not symmetric on this scale; column B does not depend on columns D and E, and the paper is not in the repository."
+    },
+    {
+      "cells": "Sierra Leone CEA!B224",
+      "suspicion": "The stillbirth external-validity adjustment reads the maternal row 182 while the internal one is typed separately.",
+      "why_dismissed": "The descriptions say so: 'Same study. Same validity' for the external adjustment, and a bigger internal discount because p>0.05."
+    },
+    {
+      "cells": "Sierra Leone CEA!B205",
+      "suspicion": "Post-neonatal mortality subtracts a 2020 neonatal rate from a typed 2021 under-five rate.",
+      "why_dismissed": "A one-year mismatch in the source years of two inputs is not a mechanical slip, and the description states the purpose (avoiding double counting of neonatal deaths)."
+    },
+    {
+      "cells": "Sierra Leone CEA!A284",
+      "suspicion": "Row 284 is labelled 'Cost total of a single successful charity, NPV' like row 276, but reads the expected cost including failed attempts (B154) where row 276 reads B152.",
+      "why_dismissed": "The unmodified template has the same label over the same reference, and B154's own label is 'Total expected cost per successful charity', so the wording is loose and not wrong. The difference is 0.7%."
+    },
+    {
+      "cells": "Sierra Leone CEA!J237",
+      "suspicion": "The unit tag on row 237 lacks the '/ yr' that the August 2024 update added to the other DALY rows.",
+      "why_dismissed": "An imprecise unit tag on a row nothing reads; outside what the task asks to report."
+    },
+    {
+      "cells": "Sierra Leone CEA!B252:B256",
+      "suspicion": "Each cost per life divides the whole cost by one kind of life saved, so the figures cannot be added.",
+      "why_dismissed": "That is what the labels say ('Cost to save a maternal life', and so on), and the combined figures in rows 254 and 256 are given beside them."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sierra Leone CEA!N170:O170",
+      "note": "The source cell beside 'DALYs per post-neonatal life saved' says the figure uses a ratio from a GiveWell CEA, but B170 is the plain average of the DALYs for deaths at ages 0 and 5 in the standard inputs tab. Possibly a description left from an earlier method; outside my rows and not tested further."
+    },
+    {
+      "cells": "Sierra Leone CEA!B34:B35",
+      "note": "The period 1 reach formulas end with *(1-rate)^(B28-1), and B28 (the year impact begins) is 0, so the factor is (1-rate)^-1 and scales the period 1 reach up by about 2% to 3%. Seen while reading what my unit's results are multiplied by; not tested, and it may be the template's convention for a year-0 start."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: for the 'ignoring counterfactuals' finding the displayed figures are wrong today but no output cell can move, so neither 'none' nor 'latent' fits; I used 'small' and said so in the basis, as earlier records in this repository do. It is also a construction of the publisher's shared template that several other targets carry in an unmodified template tab; I filed it once, here, where a handoff asked for it to be tested, and did not look for it elsewhere.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
