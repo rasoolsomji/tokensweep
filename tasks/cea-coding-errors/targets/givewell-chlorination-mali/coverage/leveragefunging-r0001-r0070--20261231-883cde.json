@@ -1,0 +1,62 @@
+{
+  "unit": "leveragefunging-r0001-r0070",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Read every row of the tab and its five notes. Traced rows 4, 8, 9, 12, 15, 16 and 31 into 'Uduma CEA' and 'Uduma costs' with trace.py --brief and checked the column mapping by header (tab columns E to I read 'Uduma costs' B to F and 'Uduma CEA' F to I; the only flags are the two spellings of the Mali piped-systems header). Worked through both scenarios by hand for Mali: funging = -0.2 x 2,302,140 x (0.061717 - 0.0070182) = -25,185 and leverage = -0.8 x 2,449,600 x 0.0070182 = -13,753, equal to G46 and G56; G68, G69 and G70 follow, and 'Uduma CEA'!G104:G106 and G110 read them correctly. Checked that the value per dollar in row 31 and the spending in row 15 are on the same basis (GiveWell costs only, ten-year window, before leverage and funging), so that row 61 is the programme's total value and no cost base is mixed. Checked signs against the template the tab was cut down from, the LeverageFunging tab of GiveWell's vitamin A model in sources/1NcR1RR3Wy: scenario 1 here is its scenario 2 and scenario 2 here is its scenario 4, formula for formula. whence.py on E34: 0.0070182 is row 115 of the cited water quality model (sources/1sppKf7uwB, 0.007018245439), the row the note links. Checked the typed probabilities against the note on D21 (0.35 for Burkina Faso, 0.2 elsewhere). recalc.py sanity runs: H21 = 0.2 moves only the Burkina Faso column (H69 -0.2998 -> -0.1713, 'Uduma CEA'!H2 9.55 -> 11.27); doubling E34 doubles every leverage adjustment and shrinks every funging one, as the formulas imply. Read 'Uduma costs' rows 1 to 62 behind rows 8 to 16 for ranges and year coverage (rows 7 and 12 sum ten years, rows 37 and 39 ten years, the 15% and 85% shares add to the whole of opex).",
+  "not_checked": "The judgement inputs (the scenario probabilities and the 20% premium behind E34) beyond their notes. The unpublished Uduma figures typed in 'Uduma costs'. 'Uduma costs' was read for what this tab takes from it, not audited row by row.",
+  "findings": [
+    "leveragefunging-h8-burkina-faso-share-blank"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!E25:I26",
+      "suspicion": "Mechanical lead: the typed proportions of the programme that would still occur in each scenario (1 and 0) are read by no formula.",
+      "why_dismissed": "The same is true of the template in the vitamin A model (sources/1NcR1RR3Wy, LeverageFunging rows 40, 41 and 43): only its scenario 3, which this tab does not have, reads a proportion. Scenarios 1 and 2 here are defined as full replacement and no programme, so the formulas assume exactly 1 and 0. Changing the inputs would do nothing, but they are statements of the scenarios' definitions, not parameters the authors would revise."
+    },
+    {
+      "cells": "LeverageFunging!B33",
+      "suspicion": "The heading says 'Counterfactual value of spending from non-philanthropic actors' over a row labelled 'Other philanthropic actors'.",
+      "why_dismissed": "The heading is the template's (it sits over government, Nutrition International and other philanthropic rows there). Imprecise wording over a correct value; not worth a finding."
+    },
+    {
+      "cells": "LeverageFunging!F4:I4",
+      "suspicion": "Row 4 reads the final result, which itself depends on this tab; and its label says the figure is pulled from a 'Main calcs' sheet that does not exist.",
+      "why_dismissed": "Nothing reads row 4, so there is no circular reference; the label is template text."
+    },
+    {
+      "cells": "LeverageFunging!E21, LeverageFunging!E22, LeverageFunging!E45, LeverageFunging!E55",
+      "suspicion": "The 'Overall' probability is typed and carried to rows 45 and 55 but reaches nothing.",
+      "why_dismissed": "The overall result ('Uduma CEA'!C2) is a cost-weighted average of the country results, so no overall leverage calculation exists or is needed; rows 31 to 70 show a dash in column E."
+    },
+    {
+      "cells": "LeverageFunging!F50:I50",
+      "suspicion": "The spending treated as other philanthropic actors' is the 85% of operating costs that Uduma expects to cover from performance payments and carbon credits, which are not obviously philanthropy with a counterfactual use at 0.007 per dollar.",
+      "why_dismissed": "A modelling choice the note on 'Uduma costs'!A11 makes openly; not a mechanical slip. It drives the size of the leverage adjustment (-38% for Cote d'Ivoire), so a person may want to look at it."
+    },
+    {
+      "cells": "LeverageFunging!F31:I31",
+      "suspicion": "Mechanical lead: a typed 10000 inside the formula.",
+      "why_dismissed": "It converts 'Uduma CEA' row 109, units of value per $10,000, to units per dollar."
+    },
+    {
+      "cells": "LeverageFunging!E34",
+      "suspicion": "The value is typed to seven digits where the cited model holds 0.007018245439.",
+      "why_dismissed": "Rounding of a copied value, far under 0.1%."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Uduma costs!G46:G51",
+      "note": "Seen while reading the opex rows behind this tab, not audited: the notes on the 2029 to 2034 opex rows give the World Bank rural population growth page as source, but the rows apply 2% inflation (column G text says so). The link looks copied from rows 31 to 36."
+    },
+    {
+      "cells": "Uduma costs!C5",
+      "note": "Seen, not audited: the Mali large-piped-systems column carries the same monitoring cost as all of Mali (rows 53 to 62 are identical in C and D). Possibly intended, since monitoring is a placeholder per country; it raises that column's cost per person."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: H8 is a blank cell in a display row that nothing reads. I filed it because the slip is certain and the missing value can be named, with impact none; if holes in unread rows count as layout, drop it. unit.py showed the hole only as a column list 'E:G,I' and did not mark H as EMPTY, because the cell holds a space and not nothing; a text cell that is only white space inside a row of formulas could be flagged as a mechanical lead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
