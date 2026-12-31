@@ -1,0 +1,106 @@
+{
+  "id": "wo-5-nigeria-cea-b136-people-subtracted-from-facilitators",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "wo-5-nigeria-cea-r0096-r0149",
+  "category": "unit-mismatch",
+  "cells": [
+    "wo <5 Nigeria CEA!B136",
+    "Nigeria CEA!B136",
+    "Guinea CEA!B136",
+    "wo <5 Guinea CEA!B136",
+    "Sierra Leone CEA!B137",
+    "wo <5 Sierra Leone CEA!B137"
+  ],
+  "claim": "'Number of facilitators to be trained each year during scaling' (B136 in the Nigeria and Guinea tabs, B137 in the Sierra Leone tabs) subtracts the number of people reached in the first year from the number of facilitators needed at scale, a count of people from a count of facilitators; it should divide the yearly increase in people reached (row 31, row 33 in Sierra Leone) down to facilitators, as Training timelines does.",
+  "evidence": [
+    {
+      "cell": "wo <5 Nigeria CEA!B136",
+      "formula": "=(B135-B28)/(B27-B26)"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!A135",
+      "value": "Number of facilitators needed at scale"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B135",
+      "formula": "=B30*B48/1000/B124/B109"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!A28",
+      "value": "Number of people reached in first year of period 1 [suggest: 0]"
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B28",
+      "value": 0
+    },
+    {
+      "cell": "wo <5 Nigeria CEA!B31",
+      "formula": "=(B30-B28)/(B27-B26)"
+    },
+    {
+      "cell": "Training timelines!B9",
+      "formula": "=if(B$2<'Nigeria CEA'!$B$26+1,0, if(and(B$2>='Nigeria CEA'!$B$26+1,B$2<='Nigeria CEA'!$B$27),'Nigeria CEA'!$B$31/'Nigeria CEA'!$B$124*('Nigeria CEA'!$B$48/1000)/'Nigeria CEA'!$B$109, if(B$2>'Nigeria CEA'!$B$27,0,)))"
+    },
+    {
+      "cell": "Nigeria CEA!B136",
+      "formula": "=(B135-B28)/(B27-B26)"
+    },
+    {
+      "cell": "Guinea CEA!B136",
+      "formula": "=(B135-B28)/(B27-B26)"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B136",
+      "formula": "=(B135-B28)/(B27-B26)"
+    },
+    {
+      "cell": "Sierra Leone CEA!B137",
+      "formula": "=(B136-B30)/(B29-B28)"
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B137",
+      "formula": "=(B136-B30)/(B29-B28)"
+    },
+    {
+      "cell": "Sierra Leone CEA!A30",
+      "value": "Number of people reached in first year of period 1 [suggest: 0]"
+    }
+  ],
+  "expected": "The yearly increase in people reached, converted to facilitators: people per year x participants per 1,000 / 1,000 / group size / groups per facilitator. Equivalently the facilitators needed at scale less the facilitators needed for the first year's reach, over the length of the scaling period.",
+  "proposed_fix": [
+    {
+      "cell": "wo <5 Nigeria CEA!B136",
+      "formula": "=B31*B48/1000/B124/B109"
+    },
+    {
+      "cell": "Nigeria CEA!B136",
+      "formula": "=B31*B48/1000/B124/B109"
+    },
+    {
+      "cell": "Guinea CEA!B136",
+      "formula": "=B31*B48/1000/B124/B109"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B136",
+      "formula": "=B31*B48/1000/B124/B109"
+    },
+    {
+      "cell": "Sierra Leone CEA!B137",
+      "formula": "=B33*B49/1000/B125/B110"
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B137",
+      "formula": "=B33*B49/1000/B125/B110"
+    }
+  ],
+  "explanation": "The row is labelled as the number of facilitators to train in each year of the scaling period. Its formula is the one the reach section uses for people, 'Increase per year' (B31 =(B30-B28)/(B27-B26): reach at scale less reach in the first year, over the years of scaling), with the first term replaced by the facilitators needed at scale (B135, which is B30 turned into facilitators: x participants per 1,000 / 1,000 / group size / groups per facilitator). The second term was left as B28, which is still a number of people. So the formula takes people away from facilitators. With B28 at its suggested 0 the result is right (311.6 facilitators over 10 years = 31.16 a year), which is why it has not shown. B28 is an input the template invites the user to set ('[suggest: 0]'): with a charity that starts with, say, 500,000 people in its first year, the cell gives -49,969 facilitators a year, where the number that matches the reach is 23.2. The same formula is in all six country tabs (rows shifted by one in the Sierra Leone tabs), so this is the model's construction and not a difference between a 'wo <5' tab and its main twin. Training timelines, which is what the costs actually use, does the conversion correctly: it starts from the yearly increase in people ('Nigeria CEA'!B31) and divides that down to facilitators. Nothing reads B136/B137, so no cost or result depends on it; it is a displayed figure that goes wrong when the starting reach is not zero. I looked for a reading under which B28 could be meant as facilitators: its label and its use in B31 and in the reach formula of row 32 are all in people, and no other row holds a starting number of facilitators.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. As the workbook stands B28 = 0 and the proposed formula gives the same value: wo <5 Nigeria CEA!B136 31.16336853 -> 31.16336853. With 'wo <5 Nigeria CEA'!B28 set to 500000: B136 31.16336853 -> -49968.83663 as written, and -> 23.2268606 with the proposed formula (B31 goes 196329.2218 -> 146329.2218, the same -25.5%). No formula reads the cell, so Update change log!B20:G20 does not depend on it in either case."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
