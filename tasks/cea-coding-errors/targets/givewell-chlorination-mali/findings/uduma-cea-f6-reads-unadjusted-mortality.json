@@ -1,0 +1,81 @@
+{
+  "id": "uduma-cea-f6-reads-unadjusted-mortality",
+  "snapshot": "7bc238f20dda",
+  "unit": "uduma-cea-r0077-r0119",
+  "category": "wrong-reference",
+  "cells": [
+    "Uduma CEA!F6"
+  ],
+  "claim": "Uduma CEA!F6, under-5 mortality for the 'Mali (large piped systems only)' column, reads 'Baseline mortality'!D11, the rate before the tab's adjustment for other data sources, while the Mali, Burkina Faso and Côte d'Ivoire columns (G6:I6) read column F, the rate after it, so a change to Mali's adjustment (E11) would reach the Mali column but not the large-piped Mali column.",
+  "evidence": [
+    {
+      "cell": "Uduma CEA!F1",
+      "value": "Mali (large piped systems only)"
+    },
+    {
+      "cell": "Uduma CEA!F6",
+      "formula": "='Baseline mortality'!D11"
+    },
+    {
+      "cell": "Uduma CEA!G6",
+      "formula": "='Baseline mortality'!F11"
+    },
+    {
+      "cell": "Uduma CEA!H6",
+      "formula": "='Baseline mortality'!F12"
+    },
+    {
+      "cell": "Uduma CEA!I6",
+      "formula": "='Baseline mortality'!F13"
+    },
+    {
+      "cell": "Baseline mortality!D10",
+      "value": "Annualized rate, 2022"
+    },
+    {
+      "cell": "Baseline mortality!E10",
+      "value": "Adjustment for all-cause mortality in different data sources"
+    },
+    {
+      "cell": "Baseline mortality!D11",
+      "formula": "=C11/100000"
+    },
+    {
+      "cell": "Baseline mortality!E11",
+      "value": 0
+    },
+    {
+      "cell": "Baseline mortality!F11",
+      "formula": "=SUM(D11*(1+E11))"
+    },
+    {
+      "cell": "Baseline mortality!E12",
+      "formula": "=(9.4/15.2)-1"
+    },
+    {
+      "cell": "Uduma CEA!F6",
+      "value": 0.02125047343
+    },
+    {
+      "cell": "Uduma CEA!G6",
+      "value": 0.02125047343
+    }
+  ],
+  "expected": "F6 should read 'Baseline mortality'!F11, the adjusted Mali rate, as G6 does.",
+  "proposed_fix": [
+    {
+      "cell": "Uduma CEA!F6",
+      "formula": "='Baseline mortality'!F11"
+    }
+  ],
+  "explanation": "Row 6 is 'Annual all-cause mortality in children under 5'. 'Baseline mortality' rows 11 to 13 hold, for each country, the GBD rate (column D, 'Annualized rate, 2022'), an 'Adjustment for all-cause mortality in different data sources' (column E) and the adjusted rate (column F, =SUM(D11*(1+E11))). The adjustment is in use: Burkina Faso's is =(9.4/15.2)-1, about -38%, and its note explains why. The three country columns of the model read the adjusted rate: G6, H6 and I6 are ='Baseline mortality'!F11, F12 and F13. Column F of the model is Mali again, restricted to large piped systems; the notes on F1 and D1 say the column differs in the number of people reached per system, that is in cost. I compared columns F and G of the model formula by formula from row 5 to row 113: they read the same cells of every supporting tab (Baseline mortality, Mortality effect, both validity tabs, Moral weights, Morbidity effect, Over-5 mortality scaling) in every row except these: the cost per person (row 100) and the leverage and funging adjustments (rows 104 and 105), which read the large-piped columns of their tabs as they should; rows 51 and 52, which are the filed finding uduma-cea-f52-piped-column-omits-5-14-adjustment; and F6, which reads column D of 'Baseline mortality' where G6 reads column F of the same row. Mali's adjustment in E11 is a typed 0, so the two cells hold the same number today and no result changes. They part as soon as E11 is given a value, which is what the cell is for (the note on E10 describes how the Burkina Faso figure was reached and what is uncertain about it): the Mali column would follow and the large-piped Mali column, and the 'Mali and Burkina Faso (large piped systems only)' average D2 built on it, would not. Innocent explanation considered: that the large-piped column is meant to use the unadjusted rate. Nothing says so, the adjustment is about which data source to believe for the country and not about the kind of water system, and every other mortality input of column F is Mali's. An earlier agent noted the different column as a lead without testing it; I reached it by comparing the two Mali columns while checking that F113 is built like G113, and tested it as below. The cell is outside my unit's rows.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (F6 set to ='Baseline mortality'!F11): Uduma CEA!F6 and C2:I2 unchanged. With 'Baseline mortality'!E11 = -0.1 and the workbook as it stands: G6 0.02125047343 -> 0.01912542609, F6 unchanged; G2 13.35604617 -> 12.32761458 (-7.7%), E2 11.55660193 -> 11.01377456, C2 8.056379485 -> 7.795127019, while F2 stays 13.68099203 and D2 stays 11.32763834. Same input with the correction: F6 -> 0.01912542609, F2 -> 12.73071869 (-6.95%) and D2 -> 10.91807936 (-3.62%); G2, E2 and C2 as before."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
