@@ -1,0 +1,91 @@
+{
+  "id": "country-data-d6-engineer-factor-typed-copy",
+  "snapshot": "5aed9aae4cba",
+  "unit": "cea-health-r0001-r0060",
+  "category": "hardcoded-value",
+  "cells": [
+    "Country data!D6:D24",
+    "Data Engineer costs!F4:F23",
+    "Data Engineer costs!E8:E23"
+  ],
+  "claim": "The engineer-cost chain is broken by typed copies in two places: the multiplication factor the model reads ('Country data'!D6:D24, through 'CEA-Health'!B23 and 'CEA-GHG'!B22) is a pasted value of the factor computed in 'Data Engineer costs' column D, and that tab types the $486 cost per kiln into its formulas where 'CEA-Health'!B19 holds it; so the salary inputs reach the displayed cost in 'Country data' column E but not the model, and the cost per kiln reaches the model but not column E.",
+  "evidence": [
+    {
+      "cell": "CEA-Health!B23",
+      "formula": "=INDEX('Country data'!D:D,MATCH(B4,'Country data'!A:A,0))"
+    },
+    {
+      "cell": "Country data!D10",
+      "value": 2.557377049
+    },
+    {
+      "cell": "Data Engineer costs!D5",
+      "formula": "=C5/$C$4"
+    },
+    {
+      "cell": "Data Engineer costs!D5",
+      "value": 2.557377049
+    },
+    {
+      "cell": "Data Engineer costs!D8",
+      "formula": "=D5"
+    },
+    {
+      "cell": "Country data!E10",
+      "formula": "=VLOOKUP(A10, 'Data Engineer costs'!$A$4:$G$23, 7, FALSE)"
+    },
+    {
+      "cell": "Country data!E10",
+      "value": 570.452459
+    },
+    {
+      "cell": "CEA-Health!B28",
+      "value": 570.452459
+    },
+    {
+      "cell": "CEA-Health!B19",
+      "value": 486
+    },
+    {
+      "cell": "Data Engineer costs!F5",
+      "formula": "=(486*$I$2)*D5+486*(1-$I$2)"
+    },
+    {
+      "cell": "Data Engineer costs!E8",
+      "formula": "=486*D8"
+    },
+    {
+      "cell": "Data Engineer costs!I2",
+      "formula": "='CEA-Health'!B20"
+    },
+    {
+      "cell": "Data Engineer costs!G5",
+      "formula": "=F5*(1-'CEA-Health'!$B$27)"
+    },
+    {
+      "cell": "Data Engineer costs!C5",
+      "value": 468
+    }
+  ],
+  "expected": "'Country data'!D6:D24 should look the factor up in 'Data Engineer costs' column D, as column E beside it looks up the cost, and the formulas of 'Data Engineer costs' should read the cost per kiln from 'CEA-Health'!B19, as they already read the engineer share (B20) and the efficiency discount (B27) from that tab.",
+  "proposed_fix": [
+    {
+      "cell": "Country data!D6:D24",
+      "formula": "=VLOOKUP(A6, 'Data Engineer costs'!$A$4:$G$23, 4, FALSE)"
+    },
+    {
+      "cell": "Data Engineer costs!F4:F23",
+      "formula": "=('CEA-Health'!$B$19*$I$2)*D4+'CEA-Health'!$B$19*(1-$I$2)"
+    }
+  ],
+  "explanation": "The variable cost per kiln in my unit is built from four inputs: the Bangladesh cost per kiln ('CEA-Health'!B19 = 486), the engineer share (B20), a salary factor for the chosen location (B23) and the efficiency discount (B27). The salary factor is worked out in 'Data Engineer costs': column C holds typed monthly salaries (India 468, Bangladesh 183), column D divides each by Bangladesh's, and columns F and G repeat the model's cost calculation for every location. 'Country data' then shows two columns from that tab: E, the resulting cost, by a live VLOOKUP, and D, the factor, as typed numbers that equal the computed ones to every stored digit (2.557377049, 1.595355191, 0.8196721311). The model reads column D. So a change to a salary in 'Data Engineer costs' changes the displayed cost in column E and leaves the model's factor, cost and results where they were. In the other direction, 'Data Engineer costs' reads the engineer share and the discount from CEA-Health by reference but has 486 typed into F4:F23 (twice in each formula), E4 and E8:E23, so a change to 'CEA-Health'!B19 moves the model and leaves column E behind. Today 'Country data'!E10 and 'CEA-Health'!B28 agree exactly (570.452459) because nothing has been changed since the values were pasted; either change makes the two disagree for the same location. Innocent explanation considered: the template's note on 'Country data'!E1 asks authors not to do calculations in the columns of that tab, which would explain pasting the factor. But a lookup is not a calculation in that sense, column E in the same tab is already a lookup into the same range, and the note on D5 presents the column as coming from the engineer costs tab; that is why the confidence is medium and not high. The typed 486 has no such explanation: the same formulas link two other CEA-Health inputs. Nothing changes today. Only the first pattern of typed 486 is in the proposed fix; E4 and E8:E23 would take the same reference. The greenhouse-gas tab's own typed copy of the 486 is already filed as cea-ghg-b18-cost-and-reach-typed-not-linked; this is the same kind of break elsewhere in the chain.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Linking alone ('Country data'!D10 set to the lookup): CEA-Health!B313 and CEA-GHG!B321 unchanged. India's salary 'Data Engineer costs'!C5 set from 468 to 600, workbook as it stands: 'Data Engineer costs'!D5 2.557377049 -> 3.278688525, 'Country data'!E10 570.452459 -> 654.5862295, but 'Country data'!D10, CEA-Health!B23, B28, B313 and CEA-GHG!B321 unchanged. Same input with D10 linked: CEA-Health!B23 -> 3.278688525, B28 -> 654.5862295, B313 314.558381 -> 336.4828281 (+6.97%), CEA-GHG!B321 2.158609867 -> 2.309063108 (+6.97%). Cost per kiln CEA-Health!B19 set from 486 to 600, as it stands: CEA-Health!B28 570.452459 -> 704.2622951 and B313 -> 349.4279305 (+11.1%), while 'Data Engineer costs'!G8 and 'Country data'!E10 stay at 570.452459; with F4:F23 reading B19 both become 704.2622951."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
