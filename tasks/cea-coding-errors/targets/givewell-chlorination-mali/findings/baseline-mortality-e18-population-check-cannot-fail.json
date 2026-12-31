@@ -1,0 +1,78 @@
+{
+  "id": "baseline-mortality-e18-population-check-cannot-fail",
+  "snapshot": "7bc238f20dda",
+  "unit": "baseline-mortality-r0001-r0042",
+  "category": "logic-slip",
+  "cells": [
+    "Baseline mortality!E18",
+    "Baseline mortality!E20"
+  ],
+  "claim": "The 'Population calculation check' cells for Mali and Cote d'Ivoire (E18, E20) have their test reversed: they show \"OK\" whenever the age-group populations do not add up to the total, and 1 when they do, so they read \"OK\" today only because the sums are off by 0.01 and would go on reading \"OK\" for any error; Burkina Faso's E19 has the test the right way round.",
+  "evidence": [
+    {
+      "cell": "Baseline mortality!E17",
+      "value": "Population calculation check"
+    },
+    {
+      "cell": "Baseline mortality!E18",
+      "formula": "=IF((B18+C18+B5)=C5,ROUNDUP(0.01,0), \"OK\")"
+    },
+    {
+      "cell": "Baseline mortality!E18",
+      "value": "OK"
+    },
+    {
+      "cell": "Baseline mortality!E19",
+      "formula": "=IF((B19+C19+B6)=C6, \"OK\")"
+    },
+    {
+      "cell": "Baseline mortality!E20",
+      "formula": "=IF((B20+C20+B7)=C7,ROUNDUP(0.01,0), \"OK\")"
+    },
+    {
+      "cell": "Baseline mortality!B18",
+      "formula": "=6995406.9+2657295.3"
+    },
+    {
+      "cell": "Baseline mortality!C18",
+      "formula": "=2156158.23+7714908.08"
+    },
+    {
+      "cell": "Baseline mortality!B5",
+      "value": 4580380.25
+    },
+    {
+      "cell": "Baseline mortality!C5",
+      "value": 24104148.77
+    },
+    {
+      "cell": "Baseline mortality!B7",
+      "value": 4354391.28
+    },
+    {
+      "cell": "Baseline mortality!C7",
+      "value": 27861875.54
+    }
+  ],
+  "expected": "E18 and E20 should show \"OK\" when the under-5, 5-to-19 and 20-plus populations add up to the total within the rounding of the pasted figures, and something else when they do not.",
+  "proposed_fix": [
+    {
+      "cell": "Baseline mortality!E18",
+      "formula": "=IF(ABS(B18+C18+B5-C5)<0.02,\"OK\")"
+    },
+    {
+      "cell": "Baseline mortality!E20",
+      "formula": "=IF(ABS(B20+C20+B7-C7)<0.02,\"OK\")"
+    }
+  ],
+  "explanation": "Column E of rows 18 to 20 is headed 'Population calculation check': it tests that the population aged 5 to 19 (column B) plus the population aged 20 and over (column C) plus the under-5 population (row 5 to 7, column B) equals the total population typed in column C of rows 5 to 7. Burkina Faso's cell does that: E19 is =IF((B19+C19+B6)=C6, \"OK\"), and the figures add up exactly (8,699,347.48 + 9,955,317.59 + 4,106,465 = 22,761,130.07). For Mali and Cote d'Ivoire the pasted figures add up to one hundredth less than the pasted total: 9,652,702.2 + 9,871,066.31 + 4,580,380.25 = 24,104,148.76 against 24,104,148.77, and 10,030,250.87 + 13,477,233.38 + 4,354,391.28 = 27,861,875.53 against 27,861,875.54, which is rounding in the download. The plain test would have shown FALSE there, and the two cells were changed to =IF((...)=C5,ROUNDUP(0.01,0), \"OK\"). That formula returns ROUNDUP(0.01,0), which is 1, when the sum equals the total, and \"OK\" in every other case. So the cells say \"OK\" because the sums do not match, and would say \"OK\" for a mismatch of any size. recalc.py confirms it: with Mali's under-5 population B5 raised by a million, E18 still reads \"OK\", whereas the same change to Burkina Faso's B6 turns E19 to FALSE. The presumable intention, to tolerate a 0.01 rounding difference, needs a tolerance in the test, not a swapped outcome; with =IF(ABS(B18+C18+B5-C5)<0.02,\"OK\") E18 reads \"OK\" today and FALSE after the million is added. Nothing reads these cells and the populations themselves are consistent to within 0.01, so no number is affected; what is wrong is that two of the three checks can no longer catch anything.",
+  "impact": {
+    "size": "none",
+    "basis": "E18:E20 are read by no formula. recalc.py: as the workbook stands E18, E19, E20 all read OK; with 'Baseline mortality'!B5 = 5580380.25 E18 stays OK; with B6 = 5106465 E19 turns to False. With E18 set to =IF(ABS(B18+C18+B5-C5)<0.02,\"OK\"): OK as the workbook stands, False with B5 = 5580380.25. Uduma CEA!C2:I2 are untouched by any change to these cells."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "id": "uduma-cea-f22-over-5-adjustment-omits-bundled-treatments",
+  "snapshot": "7bc238f20dda",
+  "unit": "baseline-mortality-r0001-r0042",
+  "category": "wrong-reference",
+  "cells": [
+    "Uduma CEA!F22:I22",
+    "Baseline mortality!B39:D39"
+  ],
+  "claim": "Uduma CEA!F22:I22, labelled 'Internal validity adjustment, over-5 mortality', read 'Internal validity adjustments'!C35:E35, which is only the Mills-Reincke component; the adjustment for bundled trial interventions (C24 = 0.751), which the tab's own row 8 and the November 2022 version of the model multiply in, is left out, so the over-5 deaths averted and, through 'Baseline mortality'!B39:D39, the 5-to-14 deaths averted are a third too high.",
+  "evidence": [
+    {
+      "cell": "Uduma CEA!B22",
+      "value": "Internal validity adjustment, over-5 mortality"
+    },
+    {
+      "cell": "Uduma CEA!G22",
+      "formula": "='Internal validity adjustments'!C35"
+    },
+    {
+      "cell": "Uduma CEA!G22",
+      "value": 0.5925730391
+    },
+    {
+      "cell": "Internal validity adjustments!B35",
+      "value": "Adjustment for smaller Mills-Reincke effect in over-5s"
+    },
+    {
+      "cell": "Internal validity adjustments!C35",
+      "formula": "=1-C31*C34"
+    },
+    {
+      "cell": "Internal validity adjustments!B8",
+      "value": "Internal validity adjustment for over-5 mortality"
+    },
+    {
+      "cell": "Internal validity adjustments!F8",
+      "formula": "=F5*F7"
+    },
+    {
+      "cell": "Internal validity adjustments!B5",
+      "value": "Adjustment for bundled interventions in Kremer et al."
+    },
+    {
+      "cell": "Internal validity adjustments!F5",
+      "formula": "=$C24"
+    },
+    {
+      "cell": "Internal validity adjustments!F7",
+      "formula": "=F35"
+    },
+    {
+      "cell": "Internal validity adjustments!C24",
+      "value": 0.7509372997
+    },
+    {
+      "cell": "Uduma CEA!G8",
+      "formula": "='Internal validity adjustments'!C24"
+    },
+    {
+      "cell": "Uduma CEA!G20",
+      "formula": "=G7"
+    },
+    {
+      "cell": "Uduma CEA!G25",
+      "formula": "=G18*G19*(1-G20)*G21*G22*G23*G24*100000"
+    },
+    {
+      "cell": "Uduma CEA!K22",
+      "formula": "='Internal validity adjustments'!F8"
+    },
+    {
+      "cell": "Baseline mortality!B39",
+      "formula": "='Uduma CEA'!G22"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "ILC_long term!B21",
+      "formula": "='Internal validity adjustment'!B$6"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Internal validity adjustment!B6",
+      "formula": "=B3*B4"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Internal validity adjustment!B6",
+      "value": 0.5289214218
+    }
+  ],
+  "expected": "F22:I22 should hold the full over-5 internal validity adjustment, the bundled-interventions adjustment times the Mills-Reincke adjustment for the column's country (0.751 x 0.593 = 0.445 for Mali), as row 8 of 'Internal validity adjustments' defines it.",
+  "proposed_fix": [
+    {
+      "cell": "Uduma CEA!F22",
+      "formula": "='Internal validity adjustments'!$C$24*'Internal validity adjustments'!C35"
+    },
+    {
+      "cell": "Uduma CEA!G22:I22",
+      "formula": "='Internal validity adjustments'!$C$24*'Internal validity adjustments'!C35"
+    }
+  ],
+  "explanation": "The under-5 chain multiplies the trials' effect (1 - relative risk) by the internal validity adjustment for bundled interventions: Uduma CEA!F8:I8 read 'Internal validity adjustments'!C24, 0.751, which removes the part of the trial effect owed to safe storage vessels, handwashing and so on. The over-5 chain starts from the same relative risk (row 20 is =F7) and multiplies it by row 22, 'Internal validity adjustment, over-5 mortality'. In the 'Internal validity adjustments' tab that quantity is defined in the Results block: row 8, 'Internal validity adjustment for over-5 mortality', is =F5*F7, the bundled-interventions adjustment (row 5, =$C24) times the 'Adjustment for smaller Mills-Reincke effect in over-5s' (row 7, =F35). The Uduma columns of the model do not read row 8. F22 and G22 are ='Internal validity adjustments'!C35, H22 is D35 and I22 is E35: row 35 is the Mills-Reincke adjustment alone (0.593, 0.645, 0.615), the second factor of the product. So in the over-5 chain the trial effect is never reduced for bundled interventions, although it is the same trial effect that the under-5 chain reduces by a quarter. How it happened is visible in the tab: the Mills-Reincke block (rows 26 to 35) was rebuilt with columns C:E for Uduma Mali, Burkina Faso and Cote d'Ivoire, but the Results block above it still has the old headers (ILC Kenya ... DSW Malawi) and rows 7 and 8 still point at columns F:H of row 35, which are now empty, so row 8 shows 0. The model was pointed straight at the rebuilt row 35 and the multiplication by row 5 was lost. The reference columns of the same model row still read the product (K22 is ='Internal validity adjustments'!F8). The earlier version of the model reads the product: in the November 2022 workbook (sources/1sppKf7uwB) all eight ILC and DSW tabs take row 'Internal validity adjustment, over-5 mortality' from 'Internal validity adjustment'!B6, which is =B3*B4 (0.751 x 0.704 = 0.529 for Kenya), and the September 2025 water quality model (target givewell-water-quality-2025) does the same with its row 6, =B3*B4. The 5-to-14 block of 'Baseline mortality' inherits the slip: B39:D39, 'Internal validity adjustment, 5 - 14 year old mortality', are ='Uduma CEA'!G22 filled across, so the deaths averted at ages 5 to 14 (row 42), which feed the income effects in Uduma CEA rows 48 to 52, are too high by the same factor; correcting row 22 corrects them too. I looked for an innocent explanation. No note on B22, on row 35 or on 'Baseline mortality'!A39 says the bundled adjustment is meant to be dropped for older ages, and there is no reason it would be: the adjustment is about what the trials measured, not about who benefits. The Mills-Reincke block does not already contain it (row 35 is 1 minus half the non-enteric share). The correction creates no circular reference: rows 28 and 30 of the adjustments tab read Uduma CEA rows 36 and 12, which do not depend on row 22. I came to this from 'Baseline mortality'!B39 in my unit; the cells to correct are in Uduma CEA.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with Uduma CEA!F22 and G22:I22 set to ='Internal validity adjustments'!$C$24*'Internal validity adjustments'!C35 (filled across): F22:G22 0.5925730391 -> 0.4449851978, H22 0.6445179901 -> 0.4839925991, I22 0.6147612258 -> 0.4616471348; over-5 deaths averted per 100,000, G25 27.13718946 -> 20.37832778, H25 21.43696311 -> 16.09781519, I25 12.53440945 -> 9.412555585 (-24.9%); 'Baseline mortality'!B42 6.016725557 -> 4.518183643, C42 4.8492524 -> 3.641484502, D42 2.824223459 -> 2.120814738. Output cells: Uduma CEA!C2 8.056379485 -> 7.351896911 (-8.74%), D2 11.32763834 -> 10.49890678 (-7.32%), E2 11.55660193 -> 10.6796274 (-7.59%), F2 13.68099203 -> 12.67109014 (-7.38%), G2 13.35604617 -> 12.31315445 (-7.81%), H2 9.545112868 -> 8.853607061 (-7.24%), I2 4.808782695 -> 4.264342612 (-11.3%). 'Uduma simple CEA'!I42:K42 move by the same amounts and its check row 43 stays at 0. Sized large because the worst column, Cote d'Ivoire, moves more than 10%; the overall figure moves 8.7%."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
