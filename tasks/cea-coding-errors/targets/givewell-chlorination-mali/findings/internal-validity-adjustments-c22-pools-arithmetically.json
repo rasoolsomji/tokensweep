@@ -1,0 +1,78 @@
+{
+  "id": "internal-validity-adjustments-c22-pools-arithmetically",
+  "snapshot": "7bc238f20dda",
+  "unit": "internal-validity-adjustments-r0001-r0044",
+  "category": "logic-slip",
+  "cells": [
+    "Internal validity adjustments!C22",
+    "Internal validity adjustments!C24"
+  ],
+  "claim": "C24, the adjustment for bundled treatments, divides a pooled figure built as a plain weighted average of the adjusted relative risks (C22) by one built on the log scale (C23, 'Mortality effect'!B12 = EXP of the weighted average of ln RR), so C24 is 0.909 and not 1 when every bundled-treatment contribution is zero; this is the slip filed as internal-validity-adjustment-b46-pools-arithmetically in givewell-water-quality-2025 and internal-validity-adjustment-b40-pools-arithmetically in givewell-chlorine-vouchers, measured here on this workbook.",
+  "evidence": [
+    {
+      "cell": "Internal validity adjustments!C22",
+      "formula": "=AVERAGE.WEIGHTED(J16:J20,K16:K20)"
+    },
+    {
+      "cell": "Internal validity adjustments!C22",
+      "value": 0.9134209085
+    },
+    {
+      "cell": "Internal validity adjustments!C23",
+      "formula": "='Mortality effect'!B12"
+    },
+    {
+      "cell": "Internal validity adjustments!C23",
+      "value": 0.8847052989
+    },
+    {
+      "cell": "Internal validity adjustments!C24",
+      "formula": "=(1-C22)/(1-C23)"
+    },
+    {
+      "cell": "Internal validity adjustments!C24",
+      "value": 0.7509372997
+    },
+    {
+      "cell": "Mortality effect!B11",
+      "formula": "=AVERAGE.WEIGHTED(L5:L9,Q5:Q9)"
+    },
+    {
+      "cell": "Mortality effect!B12",
+      "formula": "=EXP(B11)"
+    },
+    {
+      "cell": "Internal validity adjustments!I16",
+      "formula": "='Mortality effect'!K5"
+    },
+    {
+      "cell": "Internal validity adjustments!K16",
+      "formula": "='Mortality effect'!Q5"
+    },
+    {
+      "cell": "Internal validity adjustments!J16",
+      "formula": "=1-((1-I16)*(1-H16))"
+    },
+    {
+      "cell": "Uduma CEA!G8",
+      "formula": "='Internal validity adjustments'!C24"
+    }
+  ],
+  "expected": "C22 should pool the adjusted relative risks in J16:J20 the way 'Mortality effect'!B11:B12 pools the original ones (weighted average of the logarithms, then EXP), so that C24 measures only the removal of bundled treatments and equals 1 when there is nothing to remove.",
+  "proposed_fix": [
+    {
+      "cell": "Internal validity adjustments!C22",
+      "formula": "=EXP(SUMPRODUCT(LN(J16:J20),K16:K20))"
+    }
+  ],
+  "explanation": "Not an independent discovery: I filed the same point on the copy of this tab in givewell-water-quality-2025 and tested it here as a suspicion, since this copy is laid out differently. It holds. Rows 16 to 20 take each trial's relative risk and weight from 'Mortality effect' (K5:K9 and Q5:Q9; the weights sum to 1) and shrink each trial's effect by its bundled share (column J). Row 24 is the ratio of the pooled effect after that shrinking, 1-C22, to the pooled effect before it, 1-C23. The two pooled figures are pooled differently: C23 is the model's headline relative risk, a weighted geometric mean (EXP of the weighted mean of ln RR), and C22 is a weighted arithmetic mean. The trials are far apart (0.38 to 1.97), so the two kinds of mean differ even with no adjustment at all: the arithmetic mean of the unadjusted relative risks is 0.8951 against 0.8847. The test: with the three typed contributions G16, G18 and G20 set to 0, column J equals column I and C24 should be exactly 1; recalc.py gives 0.9094918405. About nine points of the 25% reduction therefore come from the change of averaging method and not from bundled treatments. No note on C22:C24 or B22:B24 says the adjusted figures are meant to be averaged differently. In this workbook the correction reaches the result through the under-5 mortality adjustment (Uduma CEA!F8:I8 read C24) and the income effects built on under-5 and 5-14 deaths; it does not reach over-5 mortality directly, for the reason filed separately as uduma-cea-f22-over-5-omits-bundled-adjustment. I propose the log-scale version because it leaves the headline relative risk untouched.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py. Demonstration: 'Internal validity adjustments'!G16, G18 and G20 set to 0: C22 0.9134209085 -> 0.8951404101, C23 unchanged, C24 0.7509372997 -> 0.9094918405 (should be 1). Correction, C22 set to =EXP(SUMPRODUCT(LN(J16:J20),K16:K20)): C22 -> 0.9039434071, C24 -> 0.8331397014; Uduma CEA!C2 8.056379485 -> 8.786416616 (+9.06%), D2 11.32763834 -> 12.11997613 (+6.99%), E2 11.55660193 -> 12.42456956 (+7.51%), F2 13.68099203 -> 14.65872208 (+7.15%), G2 13.35604617 -> 14.41729158 (+7.95%), H2 9.545112868 -> 10.19702705 (+6.83%), I2 4.808782695 -> 5.410844344 (+12.5%). Sized large on the worst column (Cote d'Ivoire); the overall figure moves 9.1%. The alternative correction, C23 set to =AVERAGE.WEIGHTED(I16:I20,K16:K20) in this tab only: C24 -> 0.8256668903, C2 -> 8.719629211 (+8.23%), I2 -> 5.355781181 (+11.4%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

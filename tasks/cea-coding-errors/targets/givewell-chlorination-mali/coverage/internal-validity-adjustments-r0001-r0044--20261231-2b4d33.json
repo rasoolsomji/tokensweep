@@ -1,0 +1,74 @@
+{
+  "unit": "internal-validity-adjustments-r0001-r0044",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes. Listed every formula in the workbook that reads this tab (search of snapshot/cells for the tab name) and checked each reader: Uduma CEA row 8 (F:I read C24), row 22 (F and G read C35, H reads D35, I reads E35), row 33 (C11), and the reference columns K:M (C6:E6, F8:H8, C42:C44). Rows 5 to 8: read the formulas and found C7:E8 empty and F7:H8 reading the empty F35:H35. Rows 16 to 24: checked I and K against 'Mortality effect' K5:K9 and Q5:Q9 trial by trial, the typed F and G against the notes on F15, G15 and F16, that the weights sum to 1, and recomputed C22, C23 and C24; tested the pooling point with recalc.py. Rows 27 to 35: traced rows 27, 28 and 30 with trace.py (each column reads its own country: C, D, E against Uduma CEA G, H, I and 'Over-5 mortality scaling' B, C, D), checked that row 30 reads the final (capped) under-5 reduction and row 28 the implied morbidity reduction, and recomputed rows 29 to 35. Rows 39 to 44: read the import formulas and confirmed that only the reference columns read them. Compared the over-5 adjustment with the November 2022 model in sources/1sppKf7uwB ('ILC_long term' rows 18 to 25 and its 'Internal validity adjustment' rows 3 to 6). Then git pull, unit.py --leads (no leads; one filed finding, on B27) and pick.py --existing on every cell I file.",
+  "not_checked": "The six plausibility caps in C39:C44 are imports from a workbook that is not public and show #REF!; they serve only the reference columns. The typed judgement values (C11 = 0.9, row 34 = 0.5, column G of rows 16 to 20) were checked against their notes only. I did not audit Uduma CEA rows 1 to 39 as a unit: I read them to follow this tab's readers.",
+  "findings": [
+    "uduma-cea-f22-over-5-omits-bundled-adjustment",
+    "internal-validity-adjustments-c22-pools-arithmetically",
+    "internal-validity-adjustments-b7-note-says-2-7",
+    "internal-validity-adjustments-b11-note-says-mortality"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Uduma CEA!F8:I8, Uduma CEA!F22:I22",
+      "suspicion": "Sister point from givewell-water-quality-2025: the model tabs read another programme's columns of this tab.",
+      "why_dismissed": "Not present here in that form. Row 8 reads the single bundled adjustment C24, and row 22 reads the Uduma columns C:E of row 35, each country its own (F and G both Mali). What row 22 does get wrong is the row it reads, filed as uduma-cea-f22-over-5-omits-bundled-adjustment."
+    },
+    {
+      "cells": "Uduma CEA!F11:I11",
+      "suspicion": "The plausibility cap row is empty for the Uduma columns, so MIN(F10,F11) never caps the under-5 effect, while the tab still carries six caps.",
+      "why_dismissed": "The caps in rows 39 to 44 are for Evidence Action's programmes in Kenya, Uganda and Malawi and their import is broken; no cap exists for the Uduma countries, and the README lists the rows as serving the reference columns only. Leaving the Uduma effect uncapped is a modelling choice I cannot show to be unintended. For a person: the uncapped under-5 reductions are 8.9%, 11.5% and 8.7%, below the 17% to 18% caps the November 2022 model held for in-line chlorination."
+    },
+    {
+      "cells": "Internal validity adjustments!F7:H8",
+      "suspicion": "Mechanical lead: =F35 and =F5*F7 read empty cells and return nothing or 0.",
+      "why_dismissed": "These are the old results block for the reference columns K:M of Uduma CEA, which are not part of the result. They matter here only as evidence of what row 8 is meant to hold; see the first finding."
+    },
+    {
+      "cells": "Internal validity adjustments!H17, Internal validity adjustments!H19",
+      "suspicion": "Mechanical lead: =F17*G17 and =F19*G19 read empty cells.",
+      "why_dismissed": "Boisson 2013 and Null 2018 have 'no' in column D, so the empty inputs are meant as zero."
+    },
+    {
+      "cells": "Internal validity adjustments!C6:H6",
+      "suspicion": "Mechanical lead: four formula patterns in one row and a label that differs from the row read.",
+      "why_dismissed": "All six cells return row 5, which is =$C24 in every column; the under-5 adjustment is the bundled adjustment alone. Only the reference columns read C6:E6."
+    },
+    {
+      "cells": "Internal validity adjustments!B4:H4",
+      "suspicion": "The results block is headed ILC and DSW Kenya, Uganda and Malawi in a model of Uduma's programme in three other countries.",
+      "why_dismissed": "The README records it as a known leftover and the Uduma columns do not read the block. It is the reason C7:E8 are empty, which the first finding covers."
+    },
+    {
+      "cells": "Internal validity adjustments!B39:B44",
+      "suspicion": "All six notes link the same sheet (gid=0) of the plausibility workbook although they name six sheets.",
+      "why_dismissed": "An imprecise link in notes on rows that reach no result, to a workbook that is not public."
+    },
+    {
+      "cells": "Internal validity adjustments!C28:E28",
+      "suspicion": "The Mills-Reincke block compares an all-ages morbidity reduction (Uduma CEA row 36) with an under-5 share of deaths.",
+      "why_dismissed": "The same construction as every version of the tab; a modelling approximation, not a slip."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Uduma CEA!F22:I22",
+      "note": "Filed from the Internal validity adjustments unit as uduma-cea-f22-over-5-omits-bundled-adjustment. Whoever audits Uduma CEA rows 1 to 39 should review that finding and not file it again."
+    },
+    {
+      "cells": "Uduma CEA!B20",
+      "note": "The note on the over-5 relative risk says 'We use the publication bias-corrected value reported in the Kremer et al. meta-analysis', but row 20 is =F7, the workbook's own pooled relative risk from 'Mortality effect'!B12. The same stale note is filed in givewell-water-quality-2025 as dsw-a21-note-describes-kremer-value. Not filed here: it is outside my unit and I only read it in passing."
+    },
+    {
+      "cells": "Baseline mortality!B39:D39",
+      "note": "These read Uduma CEA!G22:I22, so the 5-14 deaths that feed the income effects take whatever row 22 holds. If row 22 is corrected they follow; nothing more to do there, but the auditor of Baseline mortality rows 28 to 42 should know the adjustment is inherited."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) Three of the four findings repeat points filed on the copy of this tab in two sister targets; I filed them here with this workbook's own cells and figures and said in each that it is not an independent discovery. A maintainer may prefer one record per shared tab. (2) I sized the first two findings large because the worst column (Cote d'Ivoire) moves more than 10% while the overall figure moves under 10%; TASK.md says to size on the worst affected column. (3) The first finding is in a tab outside my unit, reached from the unit's readers; I checked pick.py --existing after a pull and nothing was filed on Uduma CEA row 22.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
