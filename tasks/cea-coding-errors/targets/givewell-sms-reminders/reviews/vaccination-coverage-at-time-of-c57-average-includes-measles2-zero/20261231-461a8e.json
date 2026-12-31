@@ -1,0 +1,56 @@
+{
+  "finding": "vaccination-coverage-at-time-of-c57-average-includes-measles2-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written while auditing vaccination-coverage-at-time-of-r0040-r0080, the unit that holds this row. The finding is by my own model and I had been told of it before I started, so this is a re-derivation, not a blind repeat find, and it does not count as a confirmation. I examined rows 40 to 80 myself before opening the finding. Rows 51 to 56 divide 2017 coverage (rows 41 to 46) by 2021 coverage (rows 17 to 22), the same way round in every row and each row paired with its own vaccine (trace.py --brief). C53, the Measles2 ratio, is 0 because C43 is =C29*(1+$B$39) and C29 is a typed 0 whose note says the second measles dose had not yet been introduced. C57 is =AVERAGE(C51:C56), so one of its six terms is that zero, and the only readers of C57 are C59:C61, which multiply 2021 PCV coverage by it to stand in for the missing 2017 PCV figures. The five ratios for doses given in both years lie between 0.584 and 0.717 and average 0.657; with the zero the figure is 0.548, below every one of them, so the extrapolated 2017 PCV coverage is lower relative to 2021 than that of any vaccine actually measured. Against the source: in both New Incentives models in sources/ the ratio block has five rows (BCG, Penta1 to 3, first measles dose) and the average covers exactly those: April 2024 'Vaccine coverage'!I77 =AVERAGE(I72:I76), and the July 2024 version's I80 =AVERAGE(I75:I79), where the same average still feeds the PCV extrapolation (I83 =I51*I$80). Neither has a Measles2 row; this workbook added one to every block and the average's range grew with it. I looked for a reason the zero might be meant: there is no note on rows 50 to 61; the label is 'Average across vaccines'; Measles2's own 2017-2021 average (C65) reads C43 and C19 directly and does not need row 53. I found none. Category (range-error), the proposed formula =AVERAGE(C51:C52,C54:C56) and the size (moderate) are right.",
+  "impact_check": "recalc.py --set 'Vaccination coverage at time of!C57==AVERAGE(C51:C52,C54:C56)' with the README's replacement formula for 'Aggregate coverage estimates'!D33: C57 0.5479113648 -> 0.6574936377; C59 0.3758818457 -> 0.4510582149; C69 0.5309542914 -> 0.5685424759; C146 and C147 0.3880029571 -> 0.4048891617; Aggregate coverage estimates!D33 0.6465920114 -> 0.6464606436; CEA - Main!B264 11.73348996 -> 11.86529401 (+1.12%); CEA - Main!B271 4689.330582 -> 4639.741267 (-1.06%). The same figures as the finding gives.",
+  "evidence": [
+    {
+      "cell": "Vaccination coverage at time of!C57",
+      "formula": "=AVERAGE(C51:C56)"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C53",
+      "formula": "=C43/C19"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C53",
+      "value": 0
+    },
+    {
+      "cell": "Vaccination coverage at time of!C29",
+      "value": 0
+    },
+    {
+      "cell": "Vaccination coverage at time of!C51",
+      "value": 0.7165908169
+    },
+    {
+      "cell": "Vaccination coverage at time of!C56",
+      "value": 0.5839336014
+    },
+    {
+      "cell": "Vaccination coverage at time of!C59",
+      "formula": "=C23*C$57"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Vaccine coverage!I77",
+      "formula": "=AVERAGE(I72:I76)"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Vaccine coverage!I80",
+      "formula": "=AVERAGE(I75:I79)"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Vaccine coverage!I83",
+      "formula": "=I51*I$80"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

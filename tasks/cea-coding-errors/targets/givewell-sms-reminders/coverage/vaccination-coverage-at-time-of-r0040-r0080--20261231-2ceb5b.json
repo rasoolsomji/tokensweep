@@ -1,0 +1,65 @@
+{
+  "unit": "vaccination-coverage-at-time-of-r0040-r0080",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "All 31 formula cells and the two typed cells of rows 40 to 80, each traced reference by reference (trace.py --brief on C41:C46, C51:C57, C59:C61, C63:C73, C75:C80), and each compared with its counterpart in the New Incentives source tab (sources/11WUg59i_k 'Vaccine coverage' rows 56 to 82 and 122 to 151) and with the July 2024 version (sources/1OJo6ncFor, rows 59 to 85). Rows 41 to 46: each reads its own vaccine's typed 2017 figure (rows 27 to 32) and the 2017 self-report adjustment $B$39, as the source's rows 65 to 69 do with $H$64. Rows 51 to 56: 2017 over 2021 in every row, each vaccine paired with its own row of the 2021 block (rows 17 to 22). Row 57: the average; see the review. Rows 59 to 61: 2021 PCV dose coverage (C23:C25) times C$57, as the source; the ratio is below 1, so the result cannot exceed the 2021 figure or go negative. Rows 63 to 71: average of the 2017 and 2021 figures for the same dose (PCV rows use the extrapolated 2017 rows 59 to 61), as the source's rows 123 to 129 and 132. Rows 72 and 73: typed 0 with a note, as the source's inputs (Inputs!H79:H80 = 0). Rows 75 to 80: each reads the row of 'Vaccine efficacy data'!B15:B20 with the same label. Downstream: C146 (=SUMPRODUCT(C63:C73,C126:C136)) pairs each coverage row with the weight of the same dose, in the same order, and goes to CEA - Main!B53; C139:C143 read the dose rows their labels name with the adjustment tab's row for that vaccine (15 Penta, 16 PCV, 18 measles); C147 ('Check') equals C146; C96:C101 multiply each vaccine's share by the efficacy in the same-named row of 75 to 80; Vaccine efficacy data!B36:B41 read C139:C144 in the same order; Aggregate coverage estimates!E18:E28 read C126:C136 row for row. Typed inputs that feed the unit: B13 and B37 (-0.03314) equal the cited Rapid Assessments!D64 of sources/1a-RBH0SSb (0.96685985) minus 1. Recalculated the filed C57 finding myself (+1.12% on CEA - Main!B264).",
+  "not_checked": "The typed MICS 2017 national figures in C27:C32 (rows of the unit above) against their source, a UNICEF report that is not in the repository; the New Incentives sources hold state figures only, so whence.py has nothing to match them to. The typed vaccine efficacies in 'Vaccine efficacy data'!B15:B20 and the dose weights in 'Adjustment for vaccines with mu' beyond confirming that my rows read the right cells: they belong to other units. Rows 81 to 147 of this tab were read and their references to my rows checked, not audited in full.",
+  "findings": [
+    "vaccination-coverage-at-time-of-c144-rotavirus-typed-zero"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccination coverage at time of!C57",
+      "suspicion": "The average of the 2017-to-2021 ratios takes in the Measles2 ratio, which is 0 because the dose did not exist in 2017.",
+      "why_dismissed": "Not dismissed: already filed as vaccination-coverage-at-time-of-c57-average-includes-measles2-zero. I reached the same point from the formulas and the source and wrote a review instead of a second finding; I knew of the finding beforehand, so it is a re-derivation."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C79",
+      "suspicion": "Mechanical lead: reads the empty cell 'Vaccine efficacy data'!B19 (BCG efficacy), so C100 multiplies by an empty cell.",
+      "why_dismissed": "Deliberate. The note on A79 and the README say tuberculosis and BCG are left out of this model; C93 is 0 as well, so C100 is 0 whatever C79 holds."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C65",
+      "suspicion": "Measles2 coverage at the time of the mortality data is the average of 0 (2017, dose not yet introduced) and 0.372 (2021), giving 0.186, while for PCV, also missing from the 2017 survey, a 2017 figure is extrapolated.",
+      "why_dismissed": "A modelling choice the notes explain: Measles2 was truly absent in 2017 (note on A29), PCV was only unreported. The formula does what the label says. Its weight in C146 is 0.005."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C72:C73",
+      "suspicion": "Rotavirus coverage typed as 0 while 'Aggregate coverage estimates'!V10:W10 impute rotavirus coverage of 0.69 and 0.63.",
+      "why_dismissed": "Different dates. These rows are coverage in 2017 to 2021, before the August 2022 introduction (note on A72; the source's Inputs!H79:H80 are 0 with the same reasoning); the other tab estimates present coverage."
+    },
+    {
+      "cells": "Vaccination coverage at time of!A40",
+      "suspicion": "The heading says '12-23-month-olds' only, while the headings of rows 2, 16 and 26 add 'or 24-35-month-olds' for Measles2.",
+      "why_dismissed": "Imprecise label only; Measles2 is 0 in this block, so nothing is misdescribed."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C51:C56",
+      "suspicion": "Ratios might divide the wrong way round in some rows, or pair a vaccine with a neighbour's row.",
+      "why_dismissed": "All six are 2017 over 2021 for the same vaccine, matching the heading and the source's rows 72 to 76."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vaccination coverage at time of!B13",
+      "note": "For the auditor of rows 1 to 39. B13 and B37 (-0.03314) match the cited workbook (sources/1a-RBH0SSb Rapid Assessments!D64 = 0.96685985, minus 1), so they are not mistyped. For information only: the April 2024 New Incentives model uses +0.006 for the same adjustment (its Inputs!H51), so the sign differs between the two models; that is a later revision of a judgement, not a slip I could show."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C27:C32",
+      "note": "For the auditor of rows 1 to 39. The typed MICS 2017 national figures (0.535, 0.417, 0, 0.487, 0.399, 0.333) feed every row of the unit below; I could not check them, because the cited report is not in the repository and the New Incentives sources hold state figures only."
+    },
+    {
+      "cells": "Aggregate coverage estimates!D6",
+      "note": "For the auditor of that tab. D6 is a typed 0.99274 for the MICS 2021 self-report adjustment that 'Vaccination coverage at time of'!B15 computes (1 + B15 = 0.99280) and that the cited sources/1a-RBH0SSb MICS!C6 gives as 0.992709167. The differences are under 0.01%, so not reportable; noted only because the same adjustment is held twice in this workbook, once typed and once computed."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C144",
+      "note": "For the auditor of rows 125 to 147. Filed from this unit as vaccination-coverage-at-time-of-c144-rotavirus-typed-zero (typed 0 where C139:C143 compute from the dose rows; latent). Please test it independently: the question is whether the note on A144 makes the typed zero deliberate."
+    }
+  ],
+  "feedback": "A choice the instructions left open: C144 is a typed zero whose note explains the value. TASK.md says not to report what a note explains, and also to file a typed number the model elsewhere computes when it will drift. I filed it as latent with medium confidence, because the workbook's own 'Check' row (C147 against C146) shows the two blocks are meant to agree and the note explains the value, not the typing; a reviewer who reads the note as covering the cell should refute it. recalc.py still prints its note that 'Aggregate coverage estimates'!D33 kept its stored value when D33 is itself replaced with the README's formula and visibly recomputes; the note is misleading in that case.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
