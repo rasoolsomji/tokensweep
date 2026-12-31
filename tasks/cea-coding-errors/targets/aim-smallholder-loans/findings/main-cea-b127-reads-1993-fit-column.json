@@ -1,0 +1,81 @@
+{
+  "id": "main-cea-b127-reads-1993-fit-column",
+  "snapshot": "dcd9e9381c93",
+  "unit": "main-cea-r0108-r0148",
+  "category": "wrong-reference",
+  "cells": [
+    "Main CEA!B127"
+  ],
+  "claim": "Main CEA!B127, the household size used for the girls' education effect, reads column G of 'Household size extrapolation' (the curve fitted to all six survey values since 1993, 3.52 people in 2045), while the income effect takes household size for every year from column H of the same table (the curve fitted to the last three values, 2.62 people in 2045).",
+  "evidence": [
+    {
+      "cell": "Main CEA!B127",
+      "formula": "='Household size extrapolation'!G79"
+    },
+    {
+      "cell": "Main CEA!B127",
+      "value": 3.523932373
+    },
+    {
+      "cell": "Household size extrapolation!C79",
+      "value": 2045
+    },
+    {
+      "cell": "Household size extrapolation!G26",
+      "value": "Exponential decay since 1993"
+    },
+    {
+      "cell": "Household size extrapolation!H26",
+      "value": "Exponential decay since 2008"
+    },
+    {
+      "cell": "Household size extrapolation!G79",
+      "value": 3.523932373
+    },
+    {
+      "cell": "Household size extrapolation!H79",
+      "value": 2.623080173
+    },
+    {
+      "cell": "Per-month farm economics!AA2",
+      "value": "Expected rural Kenyan household (HH) size this year"
+    },
+    {
+      "cell": "Per-month farm economics!AA3",
+      "formula": "=vlookup((A3+2024),'Household size extrapolation'!$C$26:$H$97,6)"
+    },
+    {
+      "cell": "Per-month farm economics!AA3",
+      "value": 4.101519679
+    },
+    {
+      "cell": "Household size extrapolation!H59",
+      "value": 4.101519679
+    },
+    {
+      "cell": "Main CEA!B128",
+      "formula": "=(B127-2)/2"
+    },
+    {
+      "cell": "Main CEA!B129",
+      "formula": "=B128*B125"
+    }
+  ],
+  "expected": "B127 should take the 2045 household size from the same projection the income effect uses, column H of 'Household size extrapolation' (H79).",
+  "proposed_fix": [
+    {
+      "cell": "Main CEA!B127",
+      "formula": "='Household size extrapolation'!H79"
+    }
+  ],
+  "explanation": "'Household size extrapolation' rows 26 to 97 hold two projections of rural household size side by side: column G, headed 'Exponential decay since 1993' (fitted to all six survey values), and column H, headed 'Exponential decay since 2008' (fitted to the last three, whose fall is much steeper). The income effect, which is the whole of today's result, uses column H: every month of 'Per-month farm economics' looks its year up in $C$26:$H$97 and returns the sixth column (AA3 is 4.1015, equal to H59 for 2025). The girls' education block needs the same quantity for one year. B127's description says it is 'provided for info - more precise calculation per-year in backend', and the author's reply in G127 says it was improved by 'arbitrarily using the 1945 forecast' (2045 must be meant: the table starts in 1993 and row 79 is 2045). It does read the 2045 row, 79, but from column G: 3.52 people, where the projection the model otherwise relies on gives 2.62 for that year. Nothing in the row says a different projection was wanted for education, and the two blocks are added together in B162. The number matters within the block because B128 takes two parents off and halves the rest: 0.76 girls per household with 3.52 people, 0.31 with 2.62, so the education effect per household is 2.4 times what it would be on the model's own household size. What I checked to rule out an innocent explanation: the notes and the reviewer exchange on rows 127 and 128 discuss which year to use, not which curve; the description still calls the value the 2022 census average, which it has not been since the reply; and the hidden blank copy of the extrapolation tab feeds nothing. I cannot exclude that the author preferred the longer fit here, which is why the confidence is medium; but the longer fit gives the larger benefit, so it is not the cautious choice that the rest of the model's notes favour. The block is switched off in B122 by default, so no published number is affected.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. As the workbook stands B122 is FALSE and B148 is 0, so B366 is 12.13999039 with or without the correction. With the education switch on (Main CEA!B122=1) and the workbook as written: B128 0.7619661866, B147 0.1197983971, B155 0 -> 0.2832113407, B162 2.214497389 -> 2.49770873, B366 12.13999039 -> 10.7634556. With the switch on and B127 reading H79: B127 3.523932373 -> 2.623080173, B128 -> 0.3115400867, B147 -> 0.04898118011, B155 -> 0.115794752, B162 -> 2.330292141, B366 -> 11.53674106, which is 7.2% higher (worse) than the 10.7634556 the switch gives as written."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

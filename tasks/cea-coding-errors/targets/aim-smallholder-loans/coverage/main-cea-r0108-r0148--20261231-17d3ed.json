@@ -1,0 +1,73 @@
+{
+  "unit": "main-cea-r0108-r0148",
+  "snapshot": "dcd9e9381c93",
+  "completed": true,
+  "checked": "Read every row of the unit with its descriptions, reviewer notes and replies, after reading rows 5 to 106 above it and rows 149 to 204 below it for context. Rows 108 to 116: worked the conversion from the effect per household offered a loan to the effect per borrower through from 'Per-month farm economics' (formulas of rows 3, 4, 30 and the totals row 364), and tested it with recalc.py with the milk effect set to zero and with the gain converted before the repayment is subtracted. Rows 121 to 148: recomputed each formula by hand (B128 0.762, B129 0.0152, B136 3.465, B138 38.7%, B139 0.472, B146 7.861, B147 0.1198), checked that B146 uses the income discount rate in B68 and the delay and duration its labels name, traced B127 into 'Household size extrapolation' and compared the column it reads with the column the monthly tab looks up, and traced B148 into rows 152 to 162 to see how the block reaches the result. Ran the block with the switch on (B122=1). Checked what reads B116, B119, B126 and B148. After a git pull ran unit.py --leads and tested the one lead.",
+  "not_checked": "The typed figures from Jack et al. (2023) (take-up rates, the two-point enrolment effect, the 97.5% baseline) and from Psacharopoulos and Patrinos (2018): neither paper is in the repository and the target has no sources folder. Column K of the optional uncertainty section, beyond noting what is recorded below. Rows 150 to 162 were read to follow the unit's results, not audited.",
+  "findings": [
+    "main-cea-b127-reads-1993-fit-column",
+    "main-cea-a147-per-loan-label-on-itt-figure"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!B110:B113",
+      "suspicion": "The conversion divides a figure that already contains one borrower's full repayment by the take-up difference, charging each borrower about 2.4 loans.",
+      "why_dismissed": "Real, but already filed as per-month-farm-economics-l3-itt-gain-less-full-repayment. I re-derived it and wrote a review saying it is a re-derivation by the author's model, not a blind repeat find."
+    },
+    {
+      "cells": "Main CEA!B112",
+      "suspicion": "Lead left by another agent, and my own first question: the 44.3% take-up is that of the 96% collateralised arm, while the 15% milk effect is for all arms offered an asset-collateralised loan, so the take-up used in the conversion may not match the effect.",
+      "why_dismissed": "The description on B112 states this itself and gives the authors' reasoning (the other arms have lower take-up, so the true effect per loan would be larger). A higher take-up gives a smaller effect per borrower, so the choice is the cautious one, and it is acknowledged in the row. Not checkable further without the paper."
+    },
+    {
+      "cells": "Main CEA!B111, Main CEA!B153",
+      "suspicion": "The control group's take-up rate is typed twice with different values: 0.024 here (citing p. 3155) and 0.02 in row 153 (citing p. 3163).",
+      "why_dismissed": "0.02 is 0.024 rounded, in a cell formatted without decimals; rounding of an entered value is excluded by the task. With the education switch on, using 0.024 in B153 moves B155 from 0.2832113407 to 0.2859150289 and B366 from 10.7634556 to 10.75181711 (0.11%). Left as a handoff for the unit that holds row 153."
+    },
+    {
+      "cells": "Main CEA!D127",
+      "suspicion": "The description calls B127 the average rural household size from the 2022 census, but the cell reads a 2045 projection.",
+      "why_dismissed": "The author's reply in G127 says the cell was changed to use the forecast (it says '1945', meaning 2045, which is the year of row 79). The row explains itself, so the stale description is not filed on its own; it is mentioned in the finding on which column B127 reads."
+    },
+    {
+      "cells": "Main CEA!K146",
+      "suspicion": "The uncertainty-column copy of B146 reads K132 and K$63, where the column B formula reads B139 and B$68: its references were not moved when rows were inserted, so it returns #DIV/0!.",
+      "why_dismissed": "Column K is the optional uncertainty section, which the README says has error cells and feeds no result; K110 and K116 are #REF! for the same reason. Nothing reads K146."
+    },
+    {
+      "cells": "Main CEA!A134, Main CEA!A135",
+      "suspicion": "The notes on these two rows are the template's notes on internal and external validity adjustments, while the rows hold adjustments for girls who do not finish school and girls who would have attended anyway.",
+      "why_dismissed": "Template rows reused with new labels; the labels and values are clear and the notes are generic guidance to reviewers. Too slight to file."
+    },
+    {
+      "cells": "Main CEA!B133, Main CEA!B145",
+      "suspicion": "Additional years of schooling and the delay before earnings start are the same expression (exit age minus mean age, 5.5), and the reviewer in F133 calls the first an overestimate.",
+      "why_dismissed": "Both follow from the stated assumption that a newly enrolled girl is at the mean school age and stays to the exit age; the reviewer's point is about the assumption and the author's reply accepts it as a known overestimate. A modelling choice in a block that is switched off."
+    },
+    {
+      "cells": "Main CEA!B146",
+      "suspicion": "The education benefit counts one person's income doublings (the girl's) while the income effect in B116 is multiplied by household size for income sharing, and the two are added in B162.",
+      "why_dismissed": "A choice about whose consumption a girl's later earnings raise, not a mechanical slip; the reviewer notes on row 139 discuss the same block's rough treatment of earnings."
+    },
+    {
+      "cells": "Main CEA!B119",
+      "suspicion": "The clean-water effect is a typed 0 that nothing reads.",
+      "why_dismissed": "Its description says it is not included in the formulas; a placeholder row."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA!B153",
+      "note": "The control group's take-up rate is 0.02 here and 0.024 in B111, for the same quantity, with different page numbers of the same paper cited. It looks like the same figure rounded. It matters only when the education switch (B122) is on, and then by about 0.1% on B366. B154 reads B36 as B112 does."
+    },
+    {
+      "cells": "Main CEA!A152:C155",
+      "note": "Rows 150 to 155 are a second copy of the take-up conversion in rows 108 to 113, for the education effect. The filed finding on the income side (per-month-farm-economics-l3-itt-gain-less-full-repayment) does not apply here, because the education figure has no per-borrower cost inside it; I checked that much while following B148, but did not audit the rows."
+    }
+  ],
+  "feedback": "The unit boundary falls between the education block (rows 121 to 148) and the six rows that convert its result (150 to 155), so the label finding filed here could only be seen by reading the next unit's rows. A choice the instructions left to me: I filed the B127 column finding at medium confidence although its only support is the inconsistency with the monthly tab; if a different projection for one block is to be treated as the author's choice absent a note, it should be dropped. I did not review the other six findings on file for this target, since none is in these rows.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
