@@ -1,0 +1,51 @@
+{
+  "unit": "suvita-ambassadors-r0001-r0046",
+  "snapshot": "5fea61ebb33d",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes, and traced every formula. Rows 8 to 16: the six shares of vaccine-preventable deaths sum to 1.0000; the array in row 16 pairs the three-dose adjustment with PCV, DTP and HiB, 1 with measles and BCG and the two-dose adjustment with rotavirus, as the labels and the note on A16 say; 1.1714 and 1.0929 are the cited New Incentives supplemental workbook's 'Adjustment for vaccines with mu'!B19 and B38 (1.171428571 and 1.092857143) rounded. Rows 22 and 27: whence.py matches 1.66 to 'GW cost per output estimate'!F30 (1.659754092) and the 847070.642070429 inside B27 to F29 of the same workbook (sources/1u7_q5B3Ko), the cells the notes name; the halving in row 27 agrees with the note on 'Overall summary'!B5 that the split between the two states is not known. Rows 28 to 33: recomputed by hand; row 33 adds the donation and the two counterfactual spending rows only. Rows 38 to 46: the six efficacies equal 'Vaccine efficacy'!B3:D8 of the supplementary workbook (sources/1-8qH7TbCC); row 45 pairs each efficacy with its own death share; row 46 is one minus row 45. Compared rows 1 to 46 with the same rows of 'Suvita - SMS' (same formulas in every row; the typed values differ only in rows 5, 22 and 27, each matching its own note and source cell) and with rows 19 to 66 of the New Incentives tab of the cited 2023 analysis (sources/1OnKTKE8x2): same formulas in rows 16, 31 to 33, 45 and 46, with the New Incentives enrolment terms deliberately dropped from the cohort row. Followed every reader of the unit's results with trace.py: rows 23, 29, 72, 91, 107 and 123 read row 18; rows 212 to 214 read rows 27, 31 and 32 under the matching labels; rows 137, 139, 170, 173, 205, 280 to 282 and 300 read the total in row 33; 'Simple version - Ambassadors'!B2:C3, B7 and B14 read rows 27, 22, 18 and 31:32, and its result B20:C20 equals 'Suvita - Ambassadors '!B290:C290 to every digit. The only reader that takes the wrong rows is row 297 (sum(B27:B32)), which is already filed. Then ran git pull, unit.py --leads and pick.py --existing: no leads and no findings on these rows.",
+  "not_checked": "Rows 24 and 25 (government and Gavi cost per additional immunisation) cite a workbook that is not public and could only be compared with the SMS tab, which holds the same two values. The 7 percentage point effect in row 5 rests on an unpublished note from Suvita. I did not audit rows below 46 beyond reading the formulas that read this unit.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Suvita - Ambassadors !B8:C13, Suvita - SMS!B8:D13",
+      "suspicion": "The six typed shares of vaccine-preventable deaths differ from the cells their note cites, 'Vaccine efficacy'!B31:B36 of the supplementary workbook (0.3386, 0.3930, 0.0432, 0.0823, 0.1323, 0.0105): five are 0.17% to 0.24% higher and the BCG share is 1.33% lower.",
+      "why_dismissed": "The typed shares sum to exactly 1 and all six moved together, the pattern of a source revised after the values were copied (the snapshot of the source was taken later than the model). The effect is far below the 0.1% line: with the source's current shares in both model tabs, 'Suvita - Ambassadors '!B16 1.134071712 -> 1.133797047, B45 0.7490507469 -> 0.7492276948, Overall summary!B3 +0.009%, B4 +0.031%, B5 +0.024%, B6 +0.014%. Recorded here as the task asks for small source drift."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B14:C15",
+      "suspicion": "The multi-dose adjustments 1.1714 and 1.0929 were derived for New Incentives' trial outcome (any dose of PENTA), and the notes on A7, A14 and A15 still describe that trial's 21 percentage point increase, while the effect they are applied to here is Suvita's 7 points from a different study.",
+      "why_dismissed": "A modelling choice carried over on purpose: the values equal the cited New Incentives workbook's, the note on A7 is a marked quotation with its source, and the SMS tab does the same. Whether the Haryana trial's outcome is an any-dose measure cannot be settled from the workbook. A person may want to look at it, since the adjustment raises the vaccination effect in row 18 by 13.4%."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B27:C27",
+      "suspicion": "Mechanical lead: a number typed inside the formula, =847070.642070429/2, the same in both states.",
+      "why_dismissed": "The number is the cited cell (total costs for the ambassadors programme, F29) and the equal split is explained by the note on Overall summary!B5. The donation size cancels out of the result in any case."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B22:C22",
+      "suspicion": "Both states use the same cost per infant, and the label says 'per enrolled infant' where the source row is 'Cost per child reached, ambassadors program'.",
+      "why_dismissed": "The source gives one figure for the programme, not one per state, and the value is that figure rounded (1.659754092 -> 1.66, under the rounding rule). The label is the template's wording; imprecise, not misleading about the number."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B23:C23",
+      "suspicion": "Mechanical lead: row 23 ('$/pp increase') is read by nothing.",
+      "why_dismissed": "A reference figure for readers; the formula does what the label says (cost per infant per percentage point) and no later row should read it."
+    },
+    {
+      "cells": "Suvita - Ambassadors !A28",
+      "suspicion": "The note says 'see calculations in next two rows', but only one row follows (row 29); the New Incentives model has two.",
+      "why_dismissed": "A leftover phrase from the New Incentives note; it misleads nobody about any number."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B28:C28",
+      "suspicion": "The cohort is the donation divided by the cost per child reached, where the New Incentives model divides by cost per enrolled infant times the share enrolled.",
+      "why_dismissed": "Deliberate adaptation: Suvita's cost figure is already per child reached, so no enrolment share applies. The SMS tab does the same."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "pick.py --existing on 'Suvita - Ambassadors !A1:C46' reports no finding, although suvita-ambassadors-b297-cost-sum-includes-infant-counts rests on rows 27 to 32 of this unit: a finding is matched only on its own `cells`, not on the cells it quotes as evidence. That is reasonable, but it means the auditor of the rows a filed sum wrongly takes in is not told of it. Also, this unit, like several others in this target, is a block carried over from the New Incentives model with only three typed values changed; the picker might rank such units last.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
