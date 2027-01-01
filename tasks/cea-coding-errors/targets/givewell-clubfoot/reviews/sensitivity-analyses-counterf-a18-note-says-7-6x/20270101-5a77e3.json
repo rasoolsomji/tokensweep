@@ -1,0 +1,29 @@
+{
+  "finding": "sensitivity-analyses-counterf-a18-note-says-7-6x",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding, so it does not count as a confirmation. I audited rows 158 to 199 of this tab, which hold the result the note quotes (E192) and the row it points to (E199). Reading the tab's notes before my rows, I set the A18 note's '7.6x cash for the grant period, a reduction in cost-effectiveness of about 10%' against E192 = 7.231471642 and E199 = 0.8922719011 and saw that the first figure does not fit; I had not read the finding then, though its id had been in front of me in the output of pick.py --status, so this is not a fully blind find. My own checks. (1) The tab does what the note describes and nothing else: I compared every cell of the tab with the main model one row up, and the only differences are B18:D18 (20% against 15%, 0% and 0%), column E being worked through instead of summed, and row 199. With B18:D18 put back to 0.15, 0 and 0, recalc.py gives B192:E192 equal to the main model's B191:E191 to every digit (B199:E199 all 1), so E192 is exactly the main result with 20% in row 18, and there is no stale input in the tab that could account for a different figure. (2) No nearby reading gives 7.6: the three countries are 8.77, 5.55 and 6.31; before leverage and funging E116 is 6.51; with 20% in Chad and Cote d'Ivoire only (B18 = 0.15) E192 is 7.38; with 20% in the Philippines only it is 7.96; with 10% everywhere it is 7.89. (3) 7.6 with 'about 10%' implies a main estimate near 8.4 when the note was written. That is what the short model shows today (Simple CEA!B22 = 8.402046949; 90% of it is 7.56), against 8.104560541 in the main model, so the figure may have been worked out from the rounded headline, or the main model stood near 8.4 at the time. Either way the note reports as the result of this sheet a number the sheet does not produce. The ratio is also slightly off now (a reduction of 10.8%, which the note calls about 10%), which I would not file on its own. I agree with label-mismatch on the note and impact none: the formulas are right and nothing reads the tab (no other tab refers to it).",
+  "impact_check": "recalc.py with no change: 'Sensitivity Analyses - counterf'!E192 = 7.231471642, E199 = 0.8922719011, 'Cost-effectiveness analysis (CE'!E191 = 8.104560541, Simple CEA!B22 = 8.402046949. With B18 = 0.15, C18 = 0, D18 = 0: B192:E192 8.769564411, 5.548477464, 6.314313897, 7.231471642 -> 9.096766022, 6.766411972, 7.723707514, 8.104560541, the main model's B191:E191 exactly. With B18 = 0.15 only: E192 -> 7.379173857. With C18 = D18 = 0 only: E192 -> 7.956858327. With 0.1 in B18:D18: E192 -> 7.889569413. No number depends on the note.",
+  "evidence": [
+    {
+      "cell": "Sensitivity Analyses - counterf!E192",
+      "value": 7.231471642
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!E199",
+      "formula": "=E192/'Cost-effectiveness analysis (CE'!E191"
+    },
+    {
+      "cell": "Sensitivity Analyses - counterf!E199",
+      "value": 0.8922719011
+    },
+    {
+      "cell": "Simple CEA!B22",
+      "value": 8.402046949
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

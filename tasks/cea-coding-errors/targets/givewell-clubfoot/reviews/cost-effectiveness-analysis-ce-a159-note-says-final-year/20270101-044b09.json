@@ -1,0 +1,45 @@
+{
+  "finding": "cost-effectiveness-analysis-ce-a159-note-says-final-year",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A review by the model that wrote the finding, so it does not count as a confirmation, and only partly a repeat find. The finding lists A160 of 'Sensitivity Analyses - counterf', which is in the unit I audited (rows 158 to 199). Tracing B160 there (=B149*B115*'Intraorg funging adjustment - P'!$B$11) I saw, before reading the finding, that the note on A160 says the 70% compares a programme at scale 'in the final year of the 5-year grant period' with the first year, while the note on the cell it reads, A11 of the supporting tab, says the comparison is year 1 'vs. the average cost per child treated over the GiveWell grant period'. Two notes on the same number that disagree; I had not yet worked out which the cells follow. After reading the finding I checked that for myself. 'Intraorg funging adjustment - P'!B11 is =B17/C17; column C of that block is headed 'Final year of grant' (C14) and takes its cost per child from C16 =B9, and B9 is ='Children treated by country'!G8, labelled 'Cost per child treated - whole grant period'. G8 is in the column headed 'Total - Grant Period' and is =G6/G5, the five-year budget over the five-year adjusted enrolment: 423.6891867, the same figure as row 8 of the model tabs (B8 in my tab). The final year is column F there ('2028 / Exit year'), 379.8308211. So the cells compare year 1 with the whole-period average, as the label on B9 and the note on A11 say, and the header on C14 and the parenthesis in the model tabs' note say 'final year'. On which side is the slip: the three pieces next to the formula (label, reference, A11 note) agree with one another, and the '70%' the note quotes is what the cells give (71%; the final year would give 64%), so I agree the wording is the stale side and that no number should change. I also agree with medium: 'a program operating at scale' describes the final year better than the five-year average, and the workbook cannot exclude that the header records the original intention. The finding's claim and figures are accurate; I would add only that the copy of the note in my tab is on A160, as the finding lists, and that in this tab the other reading would move the sensitivity result by about the same proportion as the main result (below).",
+  "impact_check": "My own recalc.py run of the other reading (not the one the finding proposes): 'Intraorg funging adjustment - P'!C16 set to ='Children treated by country'!F8 gives C16 423.6891867 -> 379.8308211, C17 8.687098643 -> 9.69018193, B11 0.7098936421 -> 0.636408701; in my tab B160 24561.01853 -> 22018.57429, B192 8.769564411 -> 9.059960936 (+3.31%), C192 +0.75%, D192 +0.76%, E192 7.231471642 -> 7.387381235 (+2.16%); in the main model B191 9.096766022 -> 9.40531233 (+3.39%), E191 8.104560541 -> 8.27486853 (+2.10%). On the reading the finding takes, only the note and the header change and no number moves.",
+  "evidence": [
+    {
+      "cell": "Sensitivity Analyses - counterf!B160",
+      "formula": "=B149*B115*'Intraorg funging adjustment - P'!$B$11"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!B11",
+      "formula": "=B17/C17"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!C14",
+      "value": "Final year of grant"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!C16",
+      "formula": "=B9"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!A9",
+      "value": "Cost per child treated - whole grant period"
+    },
+    {
+      "cell": "Intraorg funging adjustment - P!B9",
+      "formula": "='Children treated by country'!G8"
+    },
+    {
+      "cell": "Children treated by country!G3",
+      "value": "Total - Grant Period"
+    },
+    {
+      "cell": "Children treated by country!F3",
+      "value": "2028 / Exit year"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
