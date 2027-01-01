@@ -1,0 +1,73 @@
+{
+  "finding": "suvita-ambassadors-b297-cost-sum-includes-infant-counts",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Not a blind review, and a repeat by the model that wrote the finding: I audited the unit that holds the SMS cells it lists (Suvita - SMS rows 262 to 302), and the session that assigned the unit told me beforehand that this finding was on file, that it concerned sum(B27:B32) taking in rows of infant counts where the total cost is row 33, and that the overstatement in the SMS tab was stated as 48% to 127%. I opened the record only after my own pass over every row of the unit. This review covers the SMS tab's three columns. What I checked myself: (1) Suvita - SMS!B298, C298 and D298 each read their own column: =sum(B27:B32)/(B295*(1+B296)*(1+B297)) and likewise for C and D. In that range row 27 is the donation in dollars, row 28 is 'Size of cohort of infants' (=B27/B22, a count), row 29 is 'Number of infants in cohort counterfactually vaccinated' (=B28*B18, a count), row 30 is empty, and rows 31 and 32 are government and Gavi spending in dollars. Row 33, 'Total amount spent on program by all contributors', is =sum(B27,B31:B32) and skips the two count rows. (2) By hand: Bihar 444,482.17 + 259,931.09 + 5,895.61 + 60,145.20 + 47,962.13 = 818,416.20 against a total cost of 552,589.50, a ratio of 1.481; scaled-up Bihar 216,958.47 against 133,813.63, a ratio of 1.621; Maharashtra 9,440,800.5 against 4,160,810.94, a ratio of 2.269. Dividing the Bihar sum by 88.93307554 deaths and 1.061 gives the stored 8,673.52, so the stored results do contain the infant counts. The stated 48% to 127% is right (48.1%, 62.1%, 126.9%). The overstatement grows from column to column because the cost per enrolled infant falls (1.71, 1.23, 0.39), so the cohort count grows relative to the dollars. (3) The result contradicts row 170 in the same tab, =B33/B169, which gives 6,214, 4,811 and 4,350 per death averted; row 298 uses the same deaths (row 295 =B169), raises them by 6.1% and applies no funging adjustment (row 297 is 0), so it should be lower than row 170, and it is higher in every column. (4) What the numerator was meant to be: the sister tabs of GiveWell's template divide the total spent by all contributors by the adjusted deaths (AMF!B329 in this workbook is =B15/((B326)*(1+B327)*(1+B328)) with row 15 'Total spending by all contributors'; the Malaria Consortium and Helen Keller tabs of sources/1OnKTKE8x2 do the same with their total rows). Only the New Incentives tab, from which the Suvita tabs were built, has a range instead ('New Incentives'!B362 =sum(B44:B52)/...), and there too it runs across two percentages and three counts that its own total in row 53, =sum(B44,B51:B52), skips. So the slip was inherited, but it sits in this workbook's cells and is far larger here. I found no note on rows 294 to 298 and no reading of the label under which counts of infants belong in a cost. (5) Readers: only 'Simple version - SMS'!B21:D21, each of which copies its own column of row 298; the multiples do not depend on it. Category range-error and size large are right for a row the README names among the outputs.",
+  "impact_check": "My own recalc.py run, --set 'Suvita - SMS!B298:D298==B33/(B295*(1+B296)*(1+B297))': Suvita - SMS!B298 8673.522777 -> 5856.308331 (-32.5%), C298 7351.250867 -> 4534.036421 (-38.3%), D298 9303.306118 -> 4100.213519 (-55.9%); 'Simple version - SMS'!B21:D21 move identically; Suvita - SMS!B170:D170 (6213.54314, 4810.612642, 4350.326544) and Overall summary!B3:B6 and B8 are unchanged. Stored over corrected: 1.481, 1.621, 2.269, that is 48.1%, 62.1% and 126.9% too high. With the correction of suvita-ambassadors-b295-reads-new-incentives-block as well: B298 -> 4908.011959, C298 -> 3799.852008, D298 -> 3008.524581.",
+  "evidence": [
+    {
+      "cell": "Suvita - SMS!B298",
+      "formula": "=sum(B27:B32)/(B295*(1+B296)*(1+B297))"
+    },
+    {
+      "cell": "Suvita - SMS!C298",
+      "formula": "=sum(C27:C32)/(C295*(1+C296)*(1+C297))"
+    },
+    {
+      "cell": "Suvita - SMS!B298",
+      "value": 8673.522777
+    },
+    {
+      "cell": "Suvita - SMS!C298",
+      "value": 7351.250867
+    },
+    {
+      "cell": "Suvita - SMS!B28",
+      "formula": "=B27/B22"
+    },
+    {
+      "cell": "Suvita - SMS!B28",
+      "value": 259931.0914
+    },
+    {
+      "cell": "Suvita - SMS!C28",
+      "value": 81300.81301
+    },
+    {
+      "cell": "Suvita - SMS!B29",
+      "value": 5895.609956
+    },
+    {
+      "cell": "Suvita - SMS!B33",
+      "formula": "=sum(B27,B31:B32)"
+    },
+    {
+      "cell": "Suvita - SMS!B33",
+      "value": 552589.5014
+    },
+    {
+      "cell": "Suvita - SMS!C33",
+      "value": 133813.6319
+    },
+    {
+      "cell": "Suvita - SMS!B170",
+      "formula": "=B33/B169"
+    },
+    {
+      "cell": "Suvita - SMS!B170",
+      "value": 6213.54314
+    },
+    {
+      "cell": "AMF!B329",
+      "formula": "=B15/((B326)*(1+B327)*(1+B328))"
+    },
+    {
+      "cell": "AMF!A15",
+      "value": "Total spending by all contributors"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

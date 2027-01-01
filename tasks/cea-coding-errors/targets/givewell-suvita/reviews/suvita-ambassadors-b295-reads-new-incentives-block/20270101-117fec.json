@@ -1,0 +1,53 @@
+{
+  "finding": "suvita-ambassadors-b295-reads-new-incentives-block",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Not a blind review, and a repeat by the model that wrote the finding: I audited the unit that holds the SMS cells it lists (Suvita - SMS rows 262 to 302), and the session that assigned the unit told me beforehand that this finding was on file, that it concerned the SUMIF reading the New Incentives block, and that its fix was said to give 0.266 for SMS Bihar and 0.446 for SMS Maharashtra. I opened the record only after my own pass over every row of the unit. This review covers the SMS tab's three columns, which the earlier review (from the ambassadors side) did not trace separately. What I checked myself: (1) Suvita - SMS!B296:D296 is one pattern in all three columns, with both ranges fully $-anchored to 'Supplemental intervention-level' N90:N109 and M90:M109. I listed columns A, C, D, M and N of that tab: rows 90 to 109 carry the code NI under the heading 'New Incentives' (C89) and rows 112 to 129 carry SU under 'Suvita' (C111). The NI lines flagged Yes are 0.06, 0.125, 0.036, 0.04, 0.04, -0.04, -0.175, -0.02, -0.04 and 0.035, which sum to 0.061, the stored value in B296, C296 and D296. (2) The SMS tab's own adjustment rows 184 to 198 read the SU block (rows 184 to 197 match on \"SU\"; row 198 on \"NI\", the subject of another finding, with the same 0.035 either way), and line up one for one, in order, with rows 115 to 129 of the supplemental tab; I compared the fifteen labels. The SU lines flagged Yes are 0.06 (infecting others), 0.225 (breastfeeding reminders), 0.18 (pregnancy reminders), 0 (herd immunity), 0.036, 0.04, 0.04, -0.04, -0.07, -0.02, -0.04 and 0.035, which sum to 0.446. In the SMS tab B186 and C186 are typed 0 (the note on A186 says the pregnancy programme runs only in Maharashtra) while D186 looks the 0.18 up, so the flagged adjustments as each column applies them are 0.266 for Bihar and for the scaled-up Bihar column and 0.446 for Maharashtra. Both stated figures are right, and the third column, which the ambassadors tab does not have, behaves like the Bihar column as it should. (3) The formula is character for character the one in the cited GiveWell model ('New Incentives'!B360 in sources/1OnKTKE8x2), where rows 90 to 109 are that model's own block; here it was left pointing at the block of the model the tab was built from. (4) Innocent explanations: a deliberate borrowing of New Incentives' figure is not credible when the Suvita block has its own column N flags, set line by line, that nothing reads, and when the borrowed 6.1% includes 12.5% herd immunity that the workbook sets to 0 for Suvita and leaves out the two SMS lines that add 22.5% and 18% to the SMS tab's own row 201. The proposed formula, which sums the tab's rows 184 to 198 for the lines flagged Yes in N115:N129, is the right shape for the SMS tab because it respects the typed zeros in B186:C186; a plain SUMIF on the Suvita block would give 0.446 in all three columns and overstate Bihar. Category and size as filed are fair: the cost per life saved rows are named as output cells in the README, and the multiples do not read them.",
+  "impact_check": "My own recalc.py runs on the SMS tab. (a) The finding's formula in Suvita - SMS!B296:D296: B296 0.061 -> 0.266, C296 0.061 -> 0.266, D296 0.061 -> 0.446; B298 8673.522777 -> 7269.042391 (-16.2%), C298 7351.250867 -> 6160.88244 (-16.2%), D298 9303.306118 -> 6826.284779 (-26.6%); 'Simple version - SMS'!B21:D21, which copy row 298, move identically. (b) An independent formula of my own, SUMIF over N112:N129 and M112:M129 for D296 and the same less M117 for B296:C296, gives the same 0.266, 0.266, 0.446 and the same row 298. (c) With the numerator correction of suvita-ambassadors-b297-cost-sum-includes-infant-counts as well: B298 -> 4908.011959 (-43.4%), C298 -> 3799.852008 (-48.3%), D298 -> 3008.524581 (-67.7%). Overall summary!B3:B6 and B8 are unchanged in every run (26.40517863, 9.23517186, 21.60483606, 22.86578039, 12.78014832). The stated 16% and 27% reductions are confirmed.",
+  "evidence": [
+    {
+      "cell": "Suvita - SMS!B296",
+      "formula": "=sumif('Supplemental intervention-level'!$N$90:$N$109,\"Yes\",'Supplemental intervention-level'!$M$90:$M$109)"
+    },
+    {
+      "cell": "Suvita - SMS!C296",
+      "value": 0.061
+    },
+    {
+      "cell": "Suvita - SMS!B186",
+      "value": 0
+    },
+    {
+      "cell": "Suvita - SMS!C186",
+      "value": 0
+    },
+    {
+      "cell": "Suvita - SMS!D186",
+      "value": 0.18
+    },
+    {
+      "cell": "Supplemental intervention-level!C89",
+      "value": "New Incentives"
+    },
+    {
+      "cell": "Supplemental intervention-level!C111",
+      "value": "Suvita"
+    },
+    {
+      "cell": "Supplemental intervention-level!N116",
+      "value": "Yes"
+    },
+    {
+      "cell": "Supplemental intervention-level!N117",
+      "value": "Yes"
+    },
+    {
+      "cell": "Supplemental intervention-level!N129",
+      "value": "Yes"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
