@@ -1,0 +1,77 @@
+{
+  "id": "calc-short-term-warming-b8-reads-unused-tab",
+  "snapshot": "5aed9aae4cba",
+  "unit": "calc-short-term-warming-r0001-r0049",
+  "category": "wrong-reference",
+  "cells": [
+    "Calc Short-term warming!B8"
+  ],
+  "claim": "B8, 'SO2 emissions of poorly operating zigzag kilns', takes the SO2 figures from the hidden tab 'Calc DALY per kiln (not used)' (B36 and B34), where the same row of CEA-GHG (B42), from which this tab was copied, takes them from the live model ('CEA-Health'!B78 and B76); the two sets of cells are equal today, so a change to the SO2 inputs in CEA-Health would leave this tab behind.",
+  "evidence": [
+    {
+      "cell": "Calc Short-term warming!A8",
+      "value": "SO2 emissions of poorly operating zigzag kilns"
+    },
+    {
+      "cell": "Calc Short-term warming!B8",
+      "formula": "=('Calc DALY per kiln (not used)'!B36/'Calc DALY per kiln (not used)'!B34)/1000"
+    },
+    {
+      "cell": "CEA-GHG!A42",
+      "value": "SO2 emissions of poorly operating zigzag kilns"
+    },
+    {
+      "cell": "CEA-GHG!B42",
+      "formula": "=('CEA-Health'!B78/'CEA-Health'!B76)/1000"
+    },
+    {
+      "cell": "Calc DALY per kiln (not used)!B36",
+      "formula": "=AVERAGE(B30,B35)"
+    },
+    {
+      "cell": "Calc DALY per kiln (not used)!B36",
+      "value": 515.0668
+    },
+    {
+      "cell": "CEA-Health!B78",
+      "formula": "=AVERAGE(B72,B77)"
+    },
+    {
+      "cell": "CEA-Health!B78",
+      "value": 515.0668
+    },
+    {
+      "cell": "Calc DALY per kiln (not used)!B34",
+      "value": 0.115
+    },
+    {
+      "cell": "CEA-Health!B76",
+      "value": 0.115
+    },
+    {
+      "cell": "Calc Short-term warming!B67",
+      "formula": "='CEA-GHG'!B111"
+    },
+    {
+      "cell": "Calc Short-term warming!B33",
+      "formula": "='CEA-Health'!B102"
+    }
+  ],
+  "expected": "B8 should read the SO2 reduction and its relative reduction from the model in use, as CEA-GHG!B42 does: 'CEA-Health'!B78 divided by 'CEA-Health'!B76, over 1,000.",
+  "proposed_fix": [
+    {
+      "cell": "Calc Short-term warming!B8",
+      "formula": "=('CEA-Health'!B78/'CEA-Health'!B76)/1000"
+    }
+  ],
+  "explanation": "'Calc Short-term warming' is a copy of rows 37 to 127 of CEA-GHG (same labels, same order, same formulas moved up 30 rows or so) with two more time horizons added. Its row 8 has the label of CEA-GHG row 42 and the same arithmetic: an SO2 reduction in kg per kiln per year, divided by the relative reduction to get back to the kiln's total SO2, divided by 1,000 for tons. CEA-GHG!B42 takes both figures from CEA-Health (B78, 'SO2 emission reduction - average', and B76, 'Relative reduction in SO2'). B8 takes them from 'Calc DALY per kiln (not used)', a hidden tab whose name says it is not used and whose rows 30 to 36 are an older copy of CEA-Health rows 72 to 78 (compare.py: 7 pairs, 0 differ). B8 is the only formula in the workbook that reads that hidden tab (a search of every tab's formulas for its name finds this one cell). Everything else this tab takes from outside comes from the model in use: the discount rate (B15) and the three adjustments (B33:B35) from CEA-Health, and the SO2 reduction share (B67) from CEA-GHG!B111. So within one block the SO2 baseline in B8 is un-done with the hidden tab's 11.5% (B34 there) and then reduced again in B72 with CEA-GHG's 11.5% (B111), two cells that agree only because nobody has changed either. Innocent explanations considered: that the side calculation is meant to be frozen at the earlier estimate (no note says so, and the tab's other references are live); that the hidden tab is the master copy (its name and the README say the opposite, and CEA-Health rows 72 to 78 hold typed inputs of their own, not links to it). The likelier history is that the SO2 calculation was moved into CEA-Health, CEA-GHG!B42 was repointed and this copy was not. This tab feeds no result, so the effect is confined to its own total, B81.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. Correction alone (B8 set to =('CEA-Health'!B78/'CEA-Health'!B76)/1000): B8 stays 4.478841739 and this tab's total B81 stays -36.68270724; CEA-GHG!B321 and CEA-Health!B313 unchanged. With 'CEA-Health'!B72 (SO2 emission reduction, estimate 1) set to 600 and the workbook as it stands: CEA-GHG!B42 4.478841739 -> 5.131015652, but 'Calc Short-term warming'!B8 stays 4.478841739, B78 stays -2611.207715 and B81 stays -36.68270724. Same input with the correction: B8 -> 5.131015652, B78 -2611.207715 -> -2991.431365, B81 -36.68270724 -> -416.9063571. The tab feeds neither output cell, so CEA-GHG!B321 and CEA-Health!B313 move the same way with and without the correction (2.158609867 -> 2.222840499 and 314.558381 -> 309.9109778, both from the input change itself)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
