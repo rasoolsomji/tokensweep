@@ -1,0 +1,38 @@
+{
+  "finding": "vaccine-efficacy-and-deaths-amo-d45-header-says-ird-sindh",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Noticed independently, before reading the finding, while auditing rows 1 to 37 of 'Parameter checks' (unit parameter-checks-r0001-r0037) and looking for every place a coverage rate enters the model; I had not worked it up beyond the header and the formulas under it. This is a repeat find by the model that wrote the finding, so it is not an independent confirmation. What I checked: D45 reads 'Coverage according to IRD data for Sindh, with adjustments for partial vaccination'; D46:D51 are formulas on B18:B31 of the same tab and on the partial vaccination shares in B36:B42, nothing else; that block is headed 'Vaccination coverage in Pakistan at time of IHME data' with a note naming UNICEF coverage for 2015 to 2019 and the WHO profile for Pakistan. The 2021 model in sources/1VGE6PqqxZ has the same header over the same formulas, so the mismatch is not new. One more piece of evidence, from my unit: 'Parameter checks' varies the IRD coverage rates by district group and records a higher result when coverage is lower (E8 8.7 and F8 6.8, E23 10.3 and F23 5.5, around 7.7). Coverage entered through D46:D51 works the other way: in the 2021 model, setting B18:B31 to that tab's non high risk lower, current and upper values gives 'CEA Main'!C64 7.299313703, 9.258590596 and 11.86993129. So in August 2021 too, the IRD rates were not what drove this column; that is weak support for taking the header, not the values, as the stale side. The part about 'CEA Main'!A17 is weaker than the part about D45: a national figure may be used knowingly as a stand-in for Sindh, whereas D45 names a data source the column does not use. Impact 'none' is right: D45 is a text cell that no formula reads.",
+  "impact_check": "recalc.py --watch gives 'Vaccine efficacy and deaths amo'!B53 and 'CEA Main'!B17 as 0.7672404074; trace.py shows D45 as an entered text read by 0 cells, so rewording it changes no number.",
+  "evidence": [
+    {
+      "cell": "Vaccine efficacy and deaths amo!D45",
+      "value": "Coverage according to IRD data for Sindh, with adjustments for partial vaccination"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!D47",
+      "formula": "=B19*B36+B20*(B37-B36)+B21*(B38-B37)"
+    },
+    {
+      "cell": "Vaccine efficacy and deaths amo!A17",
+      "value": "Vaccination coverage in Pakistan at time of IHME data"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Vaccine efficacy and deaths amo!D45",
+      "value": "Coverage according to IRD data for Sindh, with adjustments for partial vaccination"
+    },
+    {
+      "cell": "Parameter checks!E8",
+      "value": 8.7
+    },
+    {
+      "cell": "Parameter checks!F8",
+      "value": 6.8
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

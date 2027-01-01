@@ -1,0 +1,25 @@
+{
+  "finding": "effect-size-mccts-c76-reads-high-coverage-adjustment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, before reading the finding or its reviews, while auditing rows 1 to 37 of 'Parameter checks' (unit parameter-checks-r0001-r0037): to test that tab's baseline coverage rows I listed every cell that reads 'Baseline vaccination coverage i'. This is a repeat find by the model that wrote the finding, and the third such review, so it adds no independent confirmation. Of the twelve column C cells in rows 74 to 79 and 98 to 103 of 'Effect size - mCCTs', eleven multiply by 'Baseline vaccination coverage i'!C$35 (1.025) and C76 alone multiplies by B$35 (1); its stored value 0.545392 equals the unadjusted coverage in 'Baseline vaccination coverage i'!C6, and the same cell of the next benchmark, C100, holds 0.5590268. No note on the row or cell. Category, fix and size are right.",
+  "impact_check": "My own recalc.py with C76 set to the formula of C100: 'Effect size - mCCTs'!C76 0.545392 -> 0.5590268; Costs!C13 0.5321367731 -> 0.5343448442; 'CEA Main'!C25 0.09702022412 -> 0.09690963722; 'CEA Main'!C68 9.264793619 -> 9.248989182 (-0.171%); 'CEA Main'!C88 4461.8954 -> 4470.032886 (+0.182%); 'CEA Main'!C77 11.98477005 -> 11.96491748 (-0.166%).",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!C76",
+      "formula": "=average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!B$35"
+    },
+    {
+      "cell": "Effect size - mCCTs!C100",
+      "formula": "=average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!C$35"
+    },
+    {
+      "cell": "Baseline vaccination coverage i!C6",
+      "value": 0.545392
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
