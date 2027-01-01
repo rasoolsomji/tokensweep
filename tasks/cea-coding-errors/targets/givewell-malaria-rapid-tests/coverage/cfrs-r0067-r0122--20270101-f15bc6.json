@@ -1,0 +1,64 @@
+{
+  "unit": "cfrs-r0067-r0122",
+  "snapshot": "12a05689a1e8",
+  "completed": true,
+  "checked": "All 50 formula cells of the unit, one by one, with trace.py --brief on B68:B122 and a reading of each formula against its label. Rows 68 to 71 and 73 to 76 (under-5 share of cases and of deaths): each is the under-5 row over the sum of its own pair, for its own place and source (IHME in column B, the World Malaria Report in column C). Rows 79 to 93 and 99 to 113 (case-fatality rates as fractions, deaths per case): each divides the deaths row by the cases row of the same place and the same age group (for example B83 =B44/B12, Akwa Ibom under 5; B113 =B65/B33, Zamfara over 5); the row pairs step by two without a skip or a repeat, and the place names in column E of the cases block (rows 4 to 33) and the deaths block (rows 36 to 65) are in the same order. Rows 94 and 114: AVERAGE over exactly the eleven state rows (83 to 93, 103 to 113), leaving out Nigeria, West Africa, Kaduna and Katsina; the eleven states are the ones the workbook itself lists under 'PMI average' in GBD 2021!C328:C338. Rows 95 to 97 and 115 to 117: all deaths times the WHO under-5 share of deaths (B74) or one minus it, over the matching IHME cases row, as the text in C95 and C115 describes; the share and its complement are used the right way round. Rows 119 to 122: all deaths over all cases. Upstream (outside the unit, because every row here depends on it): recomputed all 56 FILTER cells in B4:B5, B8:B33, B36:B37 and B40:B65 from the pasted GBD 2021 tab with a read-only script (under-5 value, or all ages less under 5, for the place in column E, measure Incidence or Deaths, unit Number); all 56 stored values match, each combination of age, place, measure and unit occurs once in GBD 2021!A2:L325, and every row there is 'Malaria', 'Both', 2021. whence.py on GBD 2021!I134:I137 finds the Nigeria figures in the cited CFR analysis (sources/1hVu4R14yL). recalc.py reproduces the stored B79, B80, B94, B99, B100 and B114. Downstream: every cell that reads the tab (a search of all tabs' formulas): Main!C63, C64, C66, C67 read B79, B99, B80, B100, which are the rows their labels name (IHME under 5 and over 5, WHO under 5 and over 5); Sensitivity analyses rows 60, 61, 63, 64 read Nigeria (B79, B99), Kaduna (B81, B101), Katsina (B82, B102) and the eleven-state average (B94, B114) under the matching column headers, and B80 and B100 in every column. Read Main rows 62 to 79 and Sensitivity analyses rows 59 to 76, where the rates are weighted 70/30, raised for indirect deaths and divided by one minus coverage times efficacy; the weights sum to one and the fractions are not mixed with percentages. Read the comments and hyperlinks of Main!D63:D78 from the cells file, which is where the finding came from. After my own examination: git pull, unit.py --leads (nothing for these rows), pick.py --existing on the cells I meant to file, and a search of the target's coverage records for handoffs naming this tab.",
+  "not_checked": "The World Malaria Report figures typed inside CFRs!C6:C7 and C38:C39 (24.7m, 123.9m, 66.9m, 17,100, 311,500, 25,600): the report is not in sources/, whence.py finds none of them in the three source workbooks, and the audit does not use the network. All five WHO rows of this unit (69, 74, 80, 100, 120) rest on them. The pasted GBD values themselves against IHME's site. The Malaria Atlas figures in column D (rows 4, 10, 36, 42), which nothing reads. The rest of Main and of Sensitivity analyses beyond the rows named above.",
+  "findings": [
+    "main-d66-link-opens-map-explorer"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CFRs!B94",
+      "suspicion": "The 'PMI average' rates in B94 and B114 are plain averages of eleven state rates, not the states' deaths over the states' cases, so a small state counts as much as a large one.",
+      "why_dismissed": "A choice of method, not a slip: the label says 'average' and the formula is an average of exactly the eleven rows. For a person, the figures: pooled (sum of deaths over sum of cases) B94 0.003921720522 -> 0.004002557473 (+2.06%), B114 0.002389811316 -> 0.002292317242 (-4.08%); Sensitivity analyses!F3 13.24492409 -> 13.10859689 (-1.03%); Main!C2 does not read these rows and stays 13.54545547."
+    },
+    {
+      "cells": "CFRs!B95:B97",
+      "suspicion": "Rows 95 to 97 and 115 to 117 (rates 'if using WHO age distribution for deaths') are read by nothing.",
+      "why_dismissed": "They are an alternative shown for comparison; each formula does what C95 and C115 say ('divide all deaths by under 5 cases (from IHME) and multiply with % of deaths that are under 5 (from WHO)'), with B74 for under 5 and 1-B74 for over 5. Nothing downstream looks as if it was meant to read them: Main weights the IHME and WHO rates 70/30 instead."
+    },
+    {
+      "cells": "CFRs!B68:B76",
+      "suspicion": "The shares in rows 68 to 71, 73, 75 and 76, and the overall rates in rows 119 to 122, are read by nothing (mechanical lead 8).",
+      "why_dismissed": "Descriptive rows of a triangulation table; only B74 is needed by later rows and it is read. The formulas are right for their labels."
+    },
+    {
+      "cells": "CFRs!B69",
+      "suspicion": "The WHO West Africa results (B69, B74, B80, B100, B120) sit in column B, which row 3 heads 'IHME'.",
+      "why_dismissed": "Layout: the row 3 headers belong to the cases and deaths blocks above; in rows 67 on, each row names its source in column A and reads column C for the WHO figures. No reader is misled: Main and Sensitivity analyses take B80 and B100 for their WHO rows."
+    },
+    {
+      "cells": "CFRs!B90",
+      "suspicion": "In Oyo and Akwa Ibom the over-5 rate (B110 0.39%, B103 0.33%) is above or close to the under-5 rate (B90 0.29%, B83 0.37%), unlike every other state.",
+      "why_dismissed": "The formulas read the right rows (B58/B26, B59/B27, B44/B12, B45/B13) and the stored inputs match the pasted GBD rows for those states. A feature of the pasted estimates, which I cannot check against their source."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CFRs!C38",
+      "note": "The finding cfrs-c38-note-quotes-case-figures is filed on this cell (I reviewed it as a repeat find). The earlier handoff that points to it lists three cells on three tabs, so unit.py --leads does not show it to whoever audits rows 1 to 66 of this tab. Please review it instead of filing it again."
+    },
+    {
+      "cells": "CFRs!C6:C7",
+      "note": "Repeats, in a form the tool shows, a handoff left by the auditor of main-r0054-r0108: the World Malaria Report figures typed in these formulas (24.7m under-5 confirmed and presumed cases, 66.9m confirmed and presumed cases, 123.9m estimated cases) were not checked against the report by that audit or by mine; it is not in sources/. They set the WHO case-fatality rates B80 and B100, which carry 30% of the weight in Main!C72:C73."
+    },
+    {
+      "cells": "CFRs!C38:C39",
+      "note": "As for C6:C7: the typed 17,100 reported under-5 deaths, 25,600 reported deaths and 311,500 estimated deaths were not checked against the World Malaria Report. The formulas' own figures are at least coherent (under-5 share of deaths 66.8%, all-ages rate 311,500 over 123.9m = 0.25%, against 0.32% from GBD for Nigeria in B119)."
+    },
+    {
+      "cells": "CFRs!D4",
+      "note": "The Malaria Atlas sense-check figures sit on the 'under 5' rows (D4, D10, D36, D42) but are all-ages totals: D4 is 69,776,358 cases for Nigeria against 30,236,548 under-5 and 71,275,230 all-ages in column B; D36 is 228,313 deaths against 125,988 under-5 and 227,361 all-ages; D42 (Katsina deaths, 11,184.59) is within 0.023% of the all-ages GBD figure in GBD 2021!I66 (11,187.13). Nothing reads column D and its header says 'as sense check only', so I did not file it; a reader comparing D4 with B4 on the same row would be misled. For whoever audits rows 1 to 66."
+    },
+    {
+      "cells": "Main!C63:C64",
+      "note": "Figures for a point the auditor of main-r0054-r0108 already left for a person (Main!D68 says IHME gets more weight 'because it's state-specific', but C63:C64 read the national rates B79 and B99, while the base column of Sensitivity analyses reads the eleven-state averages B94 and B114). The workbook does not settle which was meant for Main, whose column is headed 'Nigeria' and whose prevalence is also national, so I did not file it. With Main!C63 =CFRs!B94 and C64 =CFRs!B114: Main!C2 13.54545547 -> 13.23640872 (-2.28%), Main!C120 1520.316849 -> 1556.571753 (+2.38%), Simple BOTEC!C19 13.63073897 -> 13.31974643. The same change moves Sensitivity analyses!F3 from 13.24492409 to 13.23640872, which shows that the base column is not Main with the state rates swapped in: its row 149 takes the ACT-stock adjustment from Main!C153, which is built on Main's national rates."
+    }
+  ],
+  "feedback": "unit.py, rows.py and the view do not show hyperlinks; they are only in the last column of snapshot/cells. A wrong source link on a comment cell can therefore only be seen by reading the cells file; trace.py could print a cell's link next to its note. Choices the instructions left to me: (1) I filed the link on Main!D66:D67, which is outside my unit, because those rows are the direct readers of rows 80 and 100 and the mismatch is certain, with impact none; (2) the finding on CFRs!C38 was written by my own model, and I wrote a review of it as a repeat find because I reached it independently and no such review was on file; (3) no separate review step was done in this cycle. The tool gap that drops handoffs listing several cells hid both earlier handoffs for this tab from unit.py --leads; I found them by searching the coverage records and have restated them above as single ranges.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

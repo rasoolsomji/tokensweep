@@ -1,0 +1,60 @@
+{
+  "id": "main-d66-link-opens-map-explorer",
+  "snapshot": "12a05689a1e8",
+  "unit": "cfrs-r0067-r0122",
+  "category": "label-mismatch",
+  "cells": [
+    "Main!D66:D67"
+  ],
+  "claim": "The source cells Main!D66 and D67 read 'World Malaria Report 2024, West Africa' for the two WHO case-fatality rates, but the hyperlink attached to both opens the Malaria Atlas Project data explorer (Pf incidence counts, 2022, by state), which is the link of the unused sense-check column CFRs!D3; the figures in C66:C67 come from the World Malaria Report column, whose header CFRs!C3 links to the WHO report.",
+  "evidence": [
+    {
+      "cell": "Main!D66",
+      "value": "World Malaria Report 2024, West Africa"
+    },
+    {
+      "cell": "Main!D67",
+      "value": "World Malaria Report 2024, West Africa"
+    },
+    {
+      "cell": "Main!C66",
+      "formula": "=CFRs!B80"
+    },
+    {
+      "cell": "Main!C67",
+      "formula": "=CFRs!B100"
+    },
+    {
+      "cell": "CFRs!B80",
+      "formula": "=C38/C6"
+    },
+    {
+      "cell": "CFRs!B100",
+      "formula": "=C39/C7"
+    },
+    {
+      "cell": "CFRs!C3",
+      "value": "World malaria report"
+    },
+    {
+      "cell": "CFRs!D3",
+      "value": "MAP (as sense check only)"
+    },
+    {
+      "cell": "CFRs!C38",
+      "formula": "=17100*311500/25600"
+    }
+  ],
+  "expected": "The hyperlink on Main!D66 and D67 should open the source their text names and their numbers come from: the World Malaria Report 2024 (https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2024, the link on CFRs!C3).",
+  "proposed_fix": [],
+  "explanation": "Rows 66 and 67 of Main are the WHO case-fatality rates for under 5s and over 5s. C66 reads CFRs!B80 (=C38/C6) and C67 reads CFRs!B100 (=C39/C7); C6, C7, C38 and C39 are the World Malaria Report column of the CFRs tab, whose header C3 ('World malaria report') carries the link https://www.who.int/teams/global-malaria-programme/reports/world-malaria-report-2024 and a note naming Annex 3, p. 160 of that report. The text of D66 and D67 agrees: 'World Malaria Report 2024, West Africa'. The hyperlink attached to D66 and D67, however (last column of snapshot/cells/02-main.tsv, lines for D66 and D67), is https://data.malariaatlas.org/trends?metricGroup=Malaria&metricSubcategory=Pf&metricType=count&metricName=incidence&year=2022&geographicLevel=admin1. That is character for character the link on CFRs!D3, the header of the column 'MAP (as sense check only)', which sits next to the World Malaria Report column and which no formula reads. By its own parameters that address asks the Malaria Atlas for Pf incidence counts for 2022 at state level (metricName=incidence, year=2022, geographicLevel=admin1), whereas the figures typed in C6, C7, C38 and C39 are, by the notes on C3, C6 and C38, the World Malaria Report's 2023 totals of cases and deaths for the West Africa region. (I did not open either page: the audit does not use the network.) So a reader who follows the link from the model to check the WHO rates lands on a different source from the one named and used. I looked for an innocent reading: no other cell of Main links the WHO report, the neighbouring GBD rows (D63, D64) carry no link at all, and Main!D76, which does cite the Malaria Atlas, has its own different link (the effective-treatment series) and says 'Source: MAP data explorer' in its text. The link on D66:D67 therefore looks like the neighbouring column's link picked up when the row was filled in. Main rows 66 and 67 are the readers of rows 80 and 100 of my unit; I came to them by following those rows downstream. The view and unit.py do not show hyperlinks, so the link has to be read from the cells file.",
+  "impact": {
+    "size": "none",
+    "basis": "A hyperlink on two comment cells; no formula reads D66 or D67 and no number can change. recalc.py is not applicable to a link target."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
