@@ -1,0 +1,59 @@
+{
+  "unit": "intraorg-funging-whole-portfo-r0001-r0093",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "Read every row of the unit from the cells file, reduced to one relative-reference pattern per row, for the model columns (D:AM for FY 2023, AQ:CM for FY2023-2027, CO:CQ thresholds, CR) and for the pasted tables (CS:CY, DC:EY, FA:GW). Model rows 9 to 93: every row holds exactly one pattern across all 88 columns except row 8 (the lookups) and the typed rows 12 and 24; each formula was compared with the same row of the main model ('Cost-effectiveness analysis (CE' rows 3 to 86, seven rows higher) and is the same construction, and every typed constant (0.237, 0.75, 0.165, 66, 0.47, 0.05, 2.3, 0.25, 0.15, 0.04, 2, 1.44, 0.00335, 0.02, 0.02, 0.02, 0) equals the main model's grant-period value; whence.py on D62, D71 and D80 finds the cited 2022 top-charities values (discount rate 0.04, 1.442695041, 0.00335453394); for D55 (2.3) it finds no cell of that description in sources/, and the value is the main model's. Row 24: 0.2 everywhere except Philippines 0.15 (AB, BT), Chad 0 (AJ, CE) and Cote d'Ivoire 0 (BG), which are the main model's B17:D17 and what the note on A24 describes. Row 12: 1 in D:AM and 0.75 in AQ:CQ, as the note on A12 says. Row 8 and row 185 lookups: checked by script for all 85 country columns that the cell read sits under the heading 'Total <that country> Cost per Child' (row 8) or 'Total <that country> Budget' (row 185) of the right table; all match, and the 36 FY 2023 columns are exactly the 36 countries with an FY2023 figure in FA:GW (the 13 skipped columns hold '$ -'). Tables: the 49 country headings run in the same order in AQ2:CM2, DC8:EY8, DC10:EY10, FA8:GW8, FA10:GW10 and CS10:CS107; CY10:CY107 alternate =SUM(CTn:CXn) and AVERAGE.WEIGHTED(CTn:CXn,CTn-1:CXn-1) without exception; the typed DC9:EY9 and DC11:EY11 equal CY (all 49 countries, both rows) and the typed FA9:GW9 and FA11:GW11 equal CT (all 36). Budget divided by cost per child gives a whole number of children (to within the rounding of the cost per child to cents) in 216 of the 220 filled country-years and a half or quarter number in the other four (Senegal FY24, FY25 and FY27: 262.5, 393.75, 568.75; Philippines FY27: 2,073.5), so no budget or cost figure looks out of place. Summary cells: B4, B5 (plain averages of D:AM), C4, C5 (AVERAGE.WEIGHTED of D:AM by D6:AM6) and AP4, AP5 (of AQ:CM by AQ6:CM6) cover exactly the country columns, no helper column swept in (CO:CQ are outside); D6:AM6 and AQ6:CM6 each sum to 1; C5 recomputed by hand as 7.2554156 and AP5 as 5.7710774, matching. Worked Brazil (D) through independently from its inputs (cost per child 927.75, times 1.25, through DALYs, income, the supplemental adjustments and the two leverage scenarios) and got 3.092628012, which is D5. Downstream: C5 is read by row 130 of the main model and its copies (=B73*$C$5, units of value per NGO dollar), which is the right unit; recalc.py with Tanzania's FY2023 cost per child FM11 277.75 -> 300 moves C5 7.2554 -> 7.1636 and the headline 'Cost-effectiveness analysis (CE'!E191 8.1046 -> 8.0785 (-0.32%), B191 -0.49%, Simple CEA!B22 -0.34%, so the chain is live. Handoffs tested: CO8:CQ8 and CO185:CQ186 (confirmed and filed); GD9 (see leads_dismissed).",
+  "not_checked": "The pasted budgets and costs per child in CT10:CX107 against their source: CS6 links a MiracleFeet file (Country Cost Per Child and Budgets FY23-FY27) that is not in sources/, so they were checked only for internal consistency and, for the three grant countries, against 'Children treated by country' and the 3-country budget in sources/. Rows 94 to 190 were read only as far as rows 4 to 6 depend on them (rows 178, 185, 186); they belong to the tab's other units. 'Initial Correction'!B14 and 'Treatment of neglected cases'!B8 were not re-audited.",
+  "findings": [
+    "intraorg-funging-whole-portfo-co8-threshold-columns-read-fy2023",
+    "intraorg-funging-whole-portfo-cs7-notes-name-old-columns"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Intraorg funging - Whole portfo!CY11",
+      "suspicion": "The 'weighted cost per child average' in CY (odd rows 11 to 107) weights each year's cost per child by that year's budget. Total budget divided by total children, which is what the main model uses for its grant-period cost per child ('Children treated by country'!G7 is =G6/G4), needs the weights to be children, and a budget-weighted mean is always at least as high. For Brazil CY11 is 614.79 against 396,610.82 / 725 children = 547.05 (12% higher); Somalia 170.62 against 139.44 (22%); Myanmar 1,305.61 against 1,063.31 (23%); the median country is about 1% higher. The same weighting is used in the summary cells C4 and AP4: C4 shows 659 against 509 (FY2023 budgets 5,196,790 over 12,760 children, times 1.25), AP4 shows 770 against 632. With children-weighted costs AP5 would be about 5.88 instead of 5.77 (+1.9%).",
+      "why_dismissed": "Not filed. The headings say 'weighted cost per child average' and 'Weighted Average', and the cells do compute a weighted average, so there is a reading under which they are what was meant; the workbook cannot show that budget weights were unintended. C5, the only cell other tabs read, weights cost-effectiveness per dollar by dollars, which is the correct weighting, and does not use CY (the FY 2023 columns read single-year costs). C4, AP4, AP5 and the FY2023-2027 columns AQ:CM are read by nothing. Left for a person, with the figures."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!DC9:EY11",
+      "suspicion": "The model does not read the pasted table CS:CY. It reads typed transposed copies: DC9:EY9 and DC11:EY11 (copies of the CY totals and weighted averages) and FA9:GW9 and FA11:GW11 (copies of the FY2023 column CT). A change in the table does not reach the model: recalc.py with CT35 (Tanzania FY2023 cost per child) 277.75 -> 300 changes CY35 (282.09 -> 285.98) but leaves C5, BC5, AP5 and the main model's E191 unchanged, whereas the same change in the copy FM11 moves C5 by -1.27% and E191 by -0.32%.",
+      "why_dismissed": "The notes on DC6 and FA6 say the values were reproduced in their own section for ease of reference, so the copying is acknowledged, and all 170 copied values agree with the table today. Recorded so that anyone revising the table knows the copies must be revised too."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!CO9:CQ9",
+      "suspicion": "Under 'Threshold: 8x', '10x' and '12x' the typed costs per child 365, 290 and 235 give 7.55, 9.54 and 11.81 times cash in CO5:CQ5, not 8, 10 and 12.",
+      "why_dismissed": "These columns are an earlier state of the threshold analysis; 'Room for more funding (RFMF)'!K7:M7 holds the maintained values (347, 278, 232, giving 7.95, 9.96, 11.96), which its notes say were set by hand. Nothing reads CO4:CQ5. The ratios to the targets differ between the three columns (1.059, 1.048, 1.016), so no single later change of a parameter explains them; the values look like hand-rounded guesses. Mentioned in the filed finding on CO8:CQ8, not filed on its own."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!CT68:CX69",
+      "suspicion": "Handoff on GD9 from the 'Children treated by country' audit: compare the three grant countries' rows with that tab. Chad and Cote d'Ivoire agree: country plus programme-management budgets there (T7:W7 163,807.4 / 187,309 / 239,842.4 / 255,649.4; T9:W9 181,078 / 240,304 / 284,309 / 307,242; Chad 2023 26,250 + 48,205) equal CT90:CX90 and CU42:CX42 to within a dollar. The Philippines agrees for FY2023 only (206,700 + 45,913 = 252,613 against CT68 252,612.68); for FY24 to FY27 this table has 323,540.87 / 387,459.90 / 498,618.62 / 535,001.36 and 1,117 / 1,436 / 1,914 / 2,073.5 children, against 293,233 / 352,152 / 430,541 / 458,694 and 1,030 / 1,350 / 1,770 / 2,000 children in the 3-country budget (sources/1oCY-5TMbH, '3 Country Scenario' rows 4, 37, 43), 10% to 17% more money.",
+      "why_dismissed": "The two tabs cite different MiracleFeet documents (this table: Country Budgets FY23-FY27, linked in CS6 and not in sources/; the other: the 3-country budget of 9 December 2022), so a different Philippines plan in each is not a slip that the workbook can show. Only FY2023 figures reach C5, and those agree. The FY24 to FY27 Philippines figures feed only BT, which nothing reads. Chad's FY27 children also differ slightly (646 here, 670 in the 3-country budget) with the same budget."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!D93",
+      "suspicion": "=sum(D90:D92) starts at the section heading row 90 instead of row 91.",
+      "why_dismissed": "Row 90 holds only text in column A and is empty in the model columns, so the sum is of rows 91 and 92; the main model has the same construction (=sum(B83:B85)). Harmless."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!AO1",
+      "suspicion": "The block is headed 'Projections: FY 2023-2028' while the table it reads is headed FY23-FY27 and 'Total Budget 2023-27' (five financial years, the first marked 'for reference').",
+      "why_dismissed": "An imprecise heading; the formulas sum the five years the table has. Not a finding."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!CR2",
+      "suspicion": "CR2 =MID(GX8,6,8) and CR8 =GX11 read empty cells one column past the end of the FY 2023 table and show nothing.",
+      "why_dismissed": "Leftover helper formulas (CR2 would cut a country name out of a 'Total X Budget' heading); they display blank and nothing reads them. Untidy only."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Intraorg funging - Whole portfo!D139:CM139",
+      "note": "Seen while reading row 24. Row 24 gives the three grant countries the main model's own counterfactual-treatment values (Philippines 0.15, Chad 0, Cote d'Ivoire 0) and the note on A24 says so. Row 139 (probability that government would replace philanthropic costs) is 0.1 in every column, where the main model's row 133 has 0.1 for the Philippines and 0.05 for Chad and Cote d'Ivoire. Probably a deliberate simplification (no note either way); for whoever audits rows 94 onward to weigh. A change would move only the Chad and Cote d'Ivoire columns (AJ, BG, CE), and of those only AJ reaches C5."
+    }
+  ],
+  "feedback": "Choices made: (1) filed the two leftovers with impact 'none' because each names cells whose content is demonstrably not what the heading or note says, and kept the budget-weighted cost per child out of the findings because the headings say 'weighted average' and the workbook cannot settle which weights were meant. (2) unit.py's output for a unit this wide is dominated by the value lists (about 170 KB); I worked from the cells file with a read-only script that printed one relative-reference pattern per row, which is the same grouping. An option in unit.py to print patterns without values (as rows.py --no-values does) would help for wide tabs. (3) The notes on DC6 and FA6 cannot be quoted in 'evidence' in a form the validator checks; I quoted the cells' values and gave the note text in the explanation.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

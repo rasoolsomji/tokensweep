@@ -1,0 +1,41 @@
+{
+  "id": "intraorg-funging-whole-portfo-co8-threshold-columns-read-fy2023",
+  "snapshot": "789a52b44bda",
+  "unit": "intraorg-funging-whole-portfo-r0001-r0093",
+  "category": "wrong-reference",
+  "cells": [
+    "Intraorg funging - Whole portfo!CO8:CQ8",
+    "Intraorg funging - Whole portfo!CO185:CQ186"
+  ],
+  "claim": "In the three columns headed 'Threshold: 8x', 'Threshold: 10x' and 'Threshold: 12x', row 8 ('Weighted avg. cost per child') and rows 185 and 186 ('Total country budget' and its share) still hold the country columns' lookups, which from these columns land on Brazil's, Ecuador's and Nicaragua's FY2023 cost per child and budget; the threshold columns are not countries and these cells should be empty.",
+  "evidence": [
+    {"cell": "Intraorg funging - Whole portfo!CO2", "value": "Threshold: 8x"},
+    {"cell": "Intraorg funging - Whole portfo!CO8", "formula": "=FA11"},
+    {"cell": "Intraorg funging - Whole portfo!CP8", "formula": "=FB11"},
+    {"cell": "Intraorg funging - Whole portfo!CQ8", "formula": "=FC11"},
+    {"cell": "Intraorg funging - Whole portfo!CO8", "value": 927.75},
+    {"cell": "Intraorg funging - Whole portfo!FA10", "value": "Total Brazil Cost per Child"},
+    {"cell": "Intraorg funging - Whole portfo!FA11", "value": 927.75},
+    {"cell": "Intraorg funging - Whole portfo!CM8", "formula": "=EY11"},
+    {"cell": "Intraorg funging - Whole portfo!AQ8", "formula": "=DC11"},
+    {"cell": "Intraorg funging - Whole portfo!CO9", "value": 365},
+    {"cell": "Intraorg funging - Whole portfo!CO11", "formula": "=CO10/CO9"},
+    {"cell": "Intraorg funging - Whole portfo!CO185", "formula": "=FA9"},
+    {"cell": "Intraorg funging - Whole portfo!CO185", "value": 46387.44},
+    {"cell": "Intraorg funging - Whole portfo!FA8", "value": "Total Brazil Budget"},
+    {"cell": "Intraorg funging - Whole portfo!CO186", "formula": "=CO185/sum($AQ$185:$CM$185)"},
+    {"cell": "Intraorg funging - Whole portfo!CO186", "value": 0.001161944824}
+  ],
+  "expected": "CO8:CQ8, CO185:CQ185 and CO186:CQ186 empty. The threshold columns take their cost per child from the typed row 9 (365, 290, 235) and have no budget; the maintained version of the same three columns in 'Room for more funding (RFMF)'!K:M starts at the typed cost per child and has no such row above it.",
+  "proposed_fix": [],
+  "explanation": "Columns AQ:CM of this tab run the model once per country for FY2023-2027. Each takes its cost per child in row 8 from the pasted table sixty-four columns to its right (AQ8 is =DC11, and so on to CM8 =EY11, Lebanon), and its budget in row 185 the same way (=DC9 to =EY9). Columns CO:CQ use the same model to ask what cost per child would reach 8, 10 and 12 times cash: their cost per child is typed in row 9, and row 11 onward works from row 9 (=CO10/CO9), so row 8 plays no part. But row 8 was not cleared when the columns were made from a country column: CO8:CQ8 carry the same relative reference as AQ8:CM8, which from here lands past the end of the FY2023-2027 table (DC:EY) and in the first three columns of the separate FY 2023 table (FA:GW). So under 'Threshold: 8x' the row 'Weighted avg. cost per child' shows 927.75, which is Brazil's FY2023 cost per child; CP8 and CQ8 show Ecuador's and Nicaragua's (566.88 and 694.05). The same happened at the foot: CO185:CQ185 are =FA9, =FB9, =FC9, the three countries' FY2023 budgets, and CO186:CQ186 divide those by the FY2023-2027 portfolio total in $AQ$185:$CM$185, giving 'shares' of 0.1% to 0.3% that mean nothing. Row 6, which in the country columns shows row 186, is empty in CO:CQ, so the budget share is not carried to the top of these columns; rows 8, 185 and 186 look like what was left behind. I looked for a reading under which the cells are wanted: a threshold has no country and no budget, the numbers shown belong to three unrelated countries and to a different table and period from the one the neighbouring columns read, and trace.py shows nothing reads CO8:CQ8 or CO186:CQ186 (CO185:CQ185 are read only by CO186:CQ186). The weighted averages in AP4 and AP5 stop at column CM, so these cells do not leak into them. A coverage record for the room-for-more-funding tab had left this as a handoff for this tab's auditor; I confirmed it here. (Separately, and not part of this claim: the three typed thresholds here, 365, 290 and 235, give 7.6, 9.5 and 11.8 times cash in CO5:CQ5, not 8, 10 and 12; the room-for-more-funding tab holds later values, 347, 278 and 232. Nothing reads CO4:CQ5 either.)",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads the cells. recalc.py with CO8:CQ8 and CO185:CQ185 set to 0: CO4:CQ5, B4:C5, AP4:AP5 of this tab, 'Cost-effectiveness analysis (CE'!B191:E191 (9.096766022, 6.766411972, 7.723707514, 8.104560541) and 'Room for more funding (RFMF)'!P10:R10 all unchanged (+0%). The only wrong numbers are the displayed cells themselves."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
