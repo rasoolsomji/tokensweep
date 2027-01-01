@@ -1,0 +1,62 @@
+{
+  "unit": "per-month-farm-economics-r0001-r0092",
+  "snapshot": "dcd9e9381c93",
+  "completed": true,
+  "checked": "The tab is laid out one row per month (rows 3 to 362 are months 1 to 360 of one loan) with one quantity per column, so I checked it by column. A read-only script over the cells file put every formula of the tab in relative form and listed the patterns of each column: in my rows (3 to 92, months 1 to 90) every column A to AC holds a single pattern, apart from the first month, which differs only where it must (D3 is a typed 1 and D4 onward =D3+1; E3 reads the loan principal 'Main CEA'!B89 and E4 onward is the previous balance less the previous principal payment; I3 reads the installation cost 'Main CEA'!B90 and I4 onward is a typed 0). There is no typed number inside a run of formulas, no reference that stops sliding, and no formula reading the row above or below its own month except the two that should (D and E). I then read each column's heading against its formula and followed every reference with trace.py for rows 3 and 4: A year number, B month of year, C month name, D month counter, E remaining principal, F interest (=E*G, the balance at the start of the month times the monthly rate), G the monthly rate 'Main CEA'!$B$93 while a balance remains, H principal payment (the lesser of the balance and 'Main CEA'!$B$92), J total payment (=F+H+I), K the monthly milk gain 'Main CEA'!$B$86, L =K-J, M 'Main CEA'!$B$68/12, N, O, P and Y the discounted versions (divided by (1+M)^(D-1), so month 1 is undiscounted), Q to V the dollar versions through the name KSHtoUSD ('Main CEA'!B16), W =L/'Main CEA'!$B$76 (monthly household consumption), X =log(1+W, 2), AA the household size looked up for year A+2024 in column H of 'Household size extrapolation' (2025 for year 1, 4.1015; the table has every year to 2063), AB =AA/Z with Z a typed 1 that the note on Z2 explains, AC =Y*AB. Every $ anchor is right for a formula filled down. I recomputed all 28 columns of all 360 months in an independent script from the Main CEA inputs and the household table and compared them with the stored values: no difference beyond rounding, in my rows or the later ones, and the totals and averages in rows 364 and 365 (SUM and AVERAGE of rows 3 to 362 in every column) agree with my sums. Loan arithmetic: 24 payments of 1,500 sum to the principal of 36,000 (H364), interest is 1% of the 24 opening balances, 4,500 (F364), and total payments are 36,000 + 4,500 + 3,400 of installation = 43,900 (J364); the balance is 0 from month 25 (row 27, as its note says) and the last payment is in row 26, as its note says. With recalc.py the schedule responds as it should to its inputs: a 36-month term ('Main CEA'!B91 = 36) gives payments of 1,000 to month 36 and interest of 6,660; a 2% rate doubles the interest to 9,000. Readers: I searched every tab's formulas for the tab's name. Only Main CEA reads it, and only row 364: B94 (F364, total interest), B95 (J364, total payments), B96 (N364, discounted payments), B99 (X364), B100 (Y364) and B104 (AC364); each takes the column its label names. B94 to B96 and B99 to B101 are read by nothing further; B104 is divided by 12 in B105 (monthly doublings to doubling-years, correct for a sum of 360 monthly values) and goes through B106, B110, B113 and B116 to B162 and the result. The filed finding on this tab (per-month-farm-economics-l3-itt-gain-less-full-repayment, by my own model, with a re-derivation review by my model already on file): I agree with it and reproduced its figures (K3:K362 set to ='Main CEA'!$B$86/('Main CEA'!$B$112-'Main CEA'!$B$111) and B113 to =B110: B366 12.13999039 -> 5.071402893); I have nothing new to add to it and wrote no further review.",
+  "not_checked": "Rows 93 to 365 belong to the other three units of the tab; I looked at them only through the pattern listing and the recomputation above, and at row 364 as far as Main CEA reads it. The typed inputs in Main CEA rows 73 to 93 (the trial's figures) cannot be checked: the paper is not in the repository. The household-size table itself was audited by another unit; I checked only that the lookup takes the right year and column. recalc.py keeps stored values for column AA (the README says so), so the recalc figures above do not include any change in the lookup; none of my tests alters it.",
+  "findings": [
+    "per-month-farm-economics-t2-npv-label-on-undiscounted-sales"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Per-month farm economics!D3",
+      "suspicion": "Mechanical lead: entered numbers among formulas in every row (D3; I4 to I92; Z3 to Z92).",
+      "why_dismissed": "D3 is the seed of the month counter. Column I is the one-off installation cost, paid in month 1 (I3 reads 'Main CEA'!B90, whose label says it is paid during installation) and 0 afterwards. Column Z is 1 earner per household in every month, and the note on Z2 says why it is 1 and not the template's usual 1.5."
+    },
+    {
+      "cells": "Per-month farm economics!K3:K92",
+      "suspicion": "Mechanical lead: row labels do not match ('January' against 'Absolute monthly increase in milk sales'). Also: the milk gain is credited in full from month 1, the month the tank is installed.",
+      "why_dismissed": "The lead comes from the tab's layout, a month per row. The start month is a simplification by the authors, not a slip."
+    },
+    {
+      "cells": "Per-month farm economics!M3:M92",
+      "suspicion": "The monthly discount rate is the yearly rate divided by 12, not its twelfth root, and is applied as a division by (1+r)^(months-1) where Main CEA multiplies by (1-rate)^years.",
+      "why_dismissed": "Stated in the target's README as a known feature and dismissed by an earlier audit for the same reason; the heading says 'assumed constant'. The difference is small."
+    },
+    {
+      "cells": "Per-month farm economics!AA3:AA92",
+      "suspicion": "The lookup has no fourth argument (approximate match), its range starts on the header row, the start year 2024 is typed in the formula, and it takes column 6 of the range (H, the curve fitted to the last three survey values) where Main CEA!B127 takes column G.",
+      "why_dismissed": "The years are sorted and every key from 2025 to 2054 is present, so the match is exact in effect; I checked all 360 stored values against column H of the matching year. The typed start year and the choice of curve are the authors'. The B127 difference is already filed (main-cea-b127-reads-1993-fit-column)."
+    },
+    {
+      "cells": "Per-month farm economics!G2",
+      "suspicion": "Column G is headed 'Interest on remaining balance' but holds the monthly interest rate (1%, format 0%), not an amount.",
+      "why_dismissed": "An imprecise heading, not a misleading one: the format shows a percentage and the amount is the next column to the left, 'Interest (KSH)'."
+    },
+    {
+      "cells": "Per-month farm economics!J3:J92",
+      "suspicion": "The hidden Notes tab says loans are a cost to the recipient 'because they pay interest', but column J charges the farmer the principal and the installation as well as the interest.",
+      "why_dismissed": "As a cash flow it is right: the loan is spent on the tank at once, so what leaves the household each month is principal plus interest, and the return on the tank is the milk gain in column K. Main CEA!D159 says the cost to the beneficiary is 'Already included in income effect'."
+    },
+    {
+      "cells": "Per-month farm economics!X3:X92",
+      "suspicion": "A month's doubling is log2(1+W) with W the month's change in income over monthly consumption; in month 1 W is -49% (X3 = -0.974). If the first payment ever exceeded monthly consumption the logarithm would fail.",
+      "why_dismissed": "Not with plausible inputs: the first month's payment is 5,260 against consumption of 9,900 plus a gain of 399. The sum of monthly values is divided by 12 in Main CEA (B101, B105), which is the right conversion to years."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Per-month farm economics!A183:C362",
+      "note": "From row 183 (year 16) the year number, month of year and month name are typed values, where rows 3 to 182 compute them from the month counter in column D (=INT((D-1)/12)+1 and so on). Every typed value equals what the formula would give (I recomputed all 180 rows), and column A feeds the household-size lookup in AA, so nothing is wrong today and nothing can go wrong unless the counter in D3 is changed. Not filed; for whoever audits those rows."
+    },
+    {
+      "cells": "Main CEA!B12",
+      "note": "For a person, not a slip I can demonstrate. The tank price was brought up to today's prices (D12: 'In the original study, the price was Ksh24,000. However, water tanks appear to be pricier now (Ksh34,000-38,000 for 5000L)'), while the income figures it is set against in the monthly tab are the trial's own shilling amounts (B74 = 2,970 a month, giving consumption of 9,900 in B76 and a milk gain of 399 in B86), and D84 says the trial is more than ten years old. So column L nets a repayment at present prices against a gain at the trial's prices, and column W divides by consumption at the trial's prices. The workbook does not say whether this was intended as caution. By recalc.py: with B12 = 24000 (both at the trial's prices) B366 goes 12.13999039 -> 6.730083955; with B74 = 4455 (incomes raised by the same 50% as the tank) B366 -> 6.419368014."
+    }
+  ],
+  "feedback": "The coordinating session gave me this unit; I did not use the picker. unit.py groups identical formulas across a row, which does not help on a tab with one row per period and one quantity per column: the unit printed as 5,486 lines with 25 'patterns' in every row. A mode that groups down columns (one line per column pattern with the row ranges it covers) would show such a tab in about 60 lines; I used a short read-only script for that. The point in Main CEA!B153 (control take-up typed as 0.02 against 0.024 in B111) came up again while I followed row 113; three earlier records have it and none filed it as rounding, and I have no new evidence, so I left it. The T2 heading had been left as a handoff by the audit of Main CEA rows 60 to 106 and not filed; it is in my unit, I found it before reading that handoff and I am sure of it, so I filed it with impact none.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
