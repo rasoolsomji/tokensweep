@@ -1,0 +1,29 @@
+{
+  "finding": "main-model-b252-cost-sums-stop-at-year-27",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the author's model, written in place of a duplicate finding while auditing main-model-r0254-r0298, which contains B258 and the results that read both totals. How independent it is: I noted the short range of B258 from unit.py before reading this finding, but the session's brief lists sums that stop at year 27 as a known slip of this publisher's template and the finding's id was visible in pick.py --status. What I checked myself: rows 254, 255 and 257 hold one formula pattern from B to AF (year 30), B258 is =SUM(B257:AC257) and stops at AC (year 27), and unit.py's mechanical leads list AD257:AF257 as read by nothing; B252 is =SUM(B251:AC251) over a row also filled to AF. The impact total of the same block, B267, is =SUM(B266:AK266) and takes in every column. Both cost totals feed the final result through B281 =B$252+((1-B$116)/B$116)*B$258. The sister model does not settle it by itself (aim-kangaroo-care 'Main CEA'!B254 sums to AG but its B260 and B266 also stop at AC), but nothing in this workbook gives a reason to leave three filled years out of a total, and the check cell C252 turns to ERROR when those years hold costs. Nothing changes today: the costs end in year 6 (B156) and an unsuccessful charity stops in year 4 (B117), so AD251:AF251 and AD257:AF257 are 0, and 'latent' is the right size. For B258 the input that would have to change is B117, the last year an unsuccessful charity runs, and a value above 27 is not plausible; the finding says so. The latent case rests on B252 and the cost end year B156, whose label suggests 16 or 'ongoing'. I agree with the finding's remark that the cost rows here have no '31 +' column, unlike the sister model, so 'ongoing' costs could not be matched even with the range corrected.",
+  "impact_check": "recalc.py. Correction alone (B252 =SUM(B251:AF251), B258 =SUM(B257:AF257)): B252 2130074.622, B258 949343.8423 and B283 24.90734119 unchanged. With Main model!B156 = 30 as written: B252 -> 9401783.785 against the closed form B195 -> 10019582.08, C252 '$' -> 'ERROR please check formulas are corect', B283 -> 55.46330395. With B156 = 30 and B252 =SUM(B251:AF251): B252 -> 10019582.08 = B195, C252 stays '$', B283 -> 58.05931283.",
+  "evidence": [
+    {
+      "cell": "Main model!B258",
+      "formula": "=SUM(B257:AC257)"
+    },
+    {
+      "cell": "Main model!B252",
+      "formula": "=SUM(B251:AC251)"
+    },
+    {
+      "cell": "Main model!AF257",
+      "formula": "=AF254*(1-$B$135)^(AF$241-1) + AF255*(1-$B$164)^(AF$241-1)"
+    },
+    {
+      "cell": "Main model!B267",
+      "formula": "=SUM(B266:AK266)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
