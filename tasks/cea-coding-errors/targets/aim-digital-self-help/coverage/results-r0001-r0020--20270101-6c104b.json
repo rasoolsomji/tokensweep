@@ -1,0 +1,57 @@
+{
+  "unit": "results-r0001-r0020",
+  "snapshot": "4e8ac80051bb",
+  "completed": true,
+  "checked": "All 156 formula cells of Results (rows 5, 7 to 12 and 15 to 20, columns F to Q), every label, heading, unit and description in rows 1 to 20, and the one note (A6). The tab has no typed numbers. Row 5: F5:Q5 each read their own column of Costs!F3:Q3 ('Total cost at scale - discounted' = fixed F6 + variable F39); F5 takes Costs!F3, which is the sum of two AVERAGE(G:Q) cells and equals the mean of G5:Q5 (1348935.147, checked by hand). Rows 7 to 12: G:Q read Effects rows 75 to 80 in their own column and in the right order (DALYs Method 1, Method 2, average; WELLBYs Method 1, Method 2, average); row 9 equals the mean of rows 7 and 8 and row 12 the mean of rows 10 and 11 in India's column, and rows 10 to 12 are 3.82 times rows 7 to 9. F7:F12 are AVERAGE(G:Q) over all eleven countries. Rows 15 to 20: G:Q are (G$5/benefit row)*1/(chance of success*(1 - chance the change happens anyway)), each dividing by the benefit row its label names (15 by 7, 16 by 8, 17 by 9, 18 by 10, 19 by 11, 20 by 12), with 'Tractability & Counterfactuals'!$F$4 and $F$9 fixed and G$5 sliding by column only; F15:F20 are AVERAGE(G:Q) of the eleven ratios. trace.py --brief on rows 5, 7, 12, 15, 17 and 20 reports every cell reading its own column, and the country headers of Results, Costs and Effects are in the same order. Adjustments: searched Costs and Effects for every reference to the tractability tab; they read only F7 (years to scale), so the chance of success and the counterfactual enter once, in rows 15 to 20, and rows 5 to 12 are unadjusted as headed. Confirmed with recalc.py: with F4 = 0.5 and F8 = 0.02, Results!F5, G5, F9 and G9 do not move and F17, G17, H17, F20 and G20 all rise by 121% (1/(0.5*(1-0.0961))). Discounting: costs (Costs!G6, G39) and benefits (Effects!G54:Q59) are both discounted over the same 5 years to scale, at their own rates. Worked India through by hand: Costs!G6 583437.85 + G39 721189.68 = 1304627.53 = Results!G5; Effects!G45 0.15087 * 0.986^5 = 0.14060 = G56 = G69, times 100,000 recruited = 14060.26 = Results!G9; 1304627.53/14060.26 = 92.79 = G17; 1304627.53/53710.20 = 24.29 = G20. For that I read the whole Costs tab, Effects rows 24 to 80, Reach, Cost Conversions and the tractability tab, without auditing them. Readers: 'Results Table'!D4:E6 read Results!F15:F20 from the right rows (D4 F15, D5 F16, D6 F17, E4 F18, E5 F19, E6 F20); nothing else reads the tab. Tested the slips found in the sister workbook aim-maternal-care-training as suspicions: unadjusted rows that are net of the counterfactual (not present, see the recalc above); a headline average that leaves countries out (not present: all six averages of this tab run G:Q, eleven countries, and no note speaks of dropping any); overrides left in the wrong country column (none in this tab). After my own examination I ran unit.py --leads (no leads, no findings on these rows), read every handoff in the target's coverage records that names Results or the two report tables, and ran pick.py --existing on Results!A1:Q20 and 'Results Table'!D8:E16 (nothing filed).",
+  "not_checked": "I did not audit Costs, Effects, Reach, Cost Conversions or the tractability tab: I read them to follow my unit's references and to work one country through, and what I saw there is recorded below. I did not check the typed scenario block of the hidden report table ('Results Table'!H3:M5), which cites nothing in the workbook. I could not compare the tab with the published report, which is not in the repository.",
+  "findings": [
+    "results-a6-fourth-estimate-missing"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Results!F15:F20",
+      "suspicion": "The overall column averages the eleven countries' ratios; a reader who divides the overall cost in F5 by the overall benefit in F9 gets a different figure.",
+      "why_dismissed": "A choice of summary, not a slip: the header says 'Average / Overall', no label or note describes a ratio of totals, and an earlier coverage record of this target reached the same view. Figures for a person: recalc.py with F17 set to =F5/F9 and F20 to =F5/F12 gives Results!F17 97.25096175 -> 95.63935021 and F20 25.45836695 -> 25.03647911 (-1.66%)."
+    },
+    {
+      "cells": "Results!G17:Q17",
+      "suspicion": "Rows 17 and 20 are labelled 'Average of Methods 1 & 2' but are not the mean of the two rows above them: they divide cost by the averaged benefit (rows 9 and 12). 'Results Table'!C6 describes the figure as 'Average of two methods above', and the mean of its D4 and D5 is 100.96, not the 97.25 shown in D6; for India the mean of G15 and G16 is 96.33 against G17 = 92.79.",
+      "why_dismissed": "There is a reading of the label under which the formula is right and the workbook supports it: the two methods are averaged as effects (Effects!F26 = average(F5,F15), F29 = average(F6,F14)), carried through as a third benefit row, and rows 17 and 20 give the cost-effectiveness of that averaged effect. The note on Results!A6 also calls it 'an average of Methods 1 and 2'. Which average a reader expects is a matter of wording; no cell is wrong."
+    },
+    {
+      "cells": "Results!A1:A2",
+      "suspicion": "The first two cells of the tab read 'Tractability & Counterfactuals' and 'Effects', not 'Results'.",
+      "why_dismissed": "Layout carried in the template: the Results tab of the sister workbook aim-palliative-pain-relief has the same text in A1. No number or reading of a number depends on it."
+    },
+    {
+      "cells": "Results!G15:Q20",
+      "suspicion": "The counterfactual term is the probability that the change happens within the years to scale ('Tractability & Counterfactuals'!F9 = 1-(1-F8)^F7), applied to a single at-scale year.",
+      "why_dismissed": "This is how Ambitious Impact's template is built (the palliative-care workbook's Results row 10 has the same construction), the description in B17 and B20 states it, and F8 is 0, so nothing moves today."
+    },
+    {
+      "cells": "Results!F7:F12",
+      "suspicion": "These averages differ from the averages of the same rows in Effects!F75:F80 (11401.61 against 11393.29 in the first row).",
+      "why_dismissed": "The Results cells are the correct ones (G:Q, eleven countries); the Effects cells stop at column P and are filed as effects-f67-averages-stop-before-malaysia. The session that gave me this unit told me of that finding beforehand, so this is not an independent discovery; it already carries a repeat-find review by my model and I have no new figures, so I wrote no review. I agree with it: compare.py on the two ranges shows all six pairs differing by 0.073%, nothing in Results reads the Effects cells, and Results!F17 and F20 do not depend on them."
+    },
+    {
+      "cells": "Results!P5",
+      "suspicion": "Ethiopia has the lowest cost per DALY (P17 = 40.56) partly because three of its cost lines are exactly zero; and the cost side counts sessions where the benefit side counts people.",
+      "why_dismissed": "Both are slips in the tabs that feed Results and are already filed: cost-conversions-k9-ethiopia-price-level-missing, costs-g65-participant-cost-times-sessions, costs-g62-overhead-applies-to-one-term and costs-f56-ratio-14-described-as-15. I found those four independently while working the costs through and have written a repeat-find review of each with my own recalc figures. I also noticed that Costs takes the number of calls from two different Reach rows (F47 from F11, 450,000; F61 from F5, 177,005), which is filed as costs-f61-calls-read-from-sessions-row; I did not form my own view of which of the two cells is the wrong one and wrote no review of it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Results Table!H3:M5",
+      "note": "Hidden report table, right-hand block: typed scale scenarios (1,000, 10,000 and 50,000 people; 350, 41 and 15 dollars per DALY; 87 dollars per WELLBY; 52.63 dollars per person) that no formula produces and no source link supports. They sit beside D4:E6, which read the model's own results (97.25 dollars per DALY at 100,000 people a year). I could not check them against anything in the repository; not audited, the tab has no unit."
+    },
+    {
+      "cells": "Results Table!D8:E8",
+      "note": "Filed from results-r0001-r0020 as results-a6-fourth-estimate-missing together with D16:E16 and the note on Results!A6, which says what the deleted estimate was. Whoever looks at this table should review that finding and not file the #REF! cells again."
+    }
+  ],
+  "feedback": "1. Evidence items can quote a cell's value or formula but not its note, and the validator has no way to compare quoted note text. The finding filed here rests on the note on Results!A6, so the note is quoted in the explanation and the evidence quotes only the cell's label. A 'note' key checked against snapshot/notes would help. 2. Choice made: the coordinating brief said to skip the review step, meaning the review picker, which I did not call. TASK.md step 8 asks for a review in place of a duplicate finding whenever an auditor finds a filed slip independently, so I wrote four such reviews (all repeat finds of my own model's findings, none of which had a review yet) and none where a repeat-find review already existed. 3. Choice made: the finding's impact is given as 'none' although four cells of a hidden table show #REF!, because no output can change under either repair and the cells' values cannot be recomputed from the workbook; 'small' was used in this target for #REF! cells whose right reference could be named. 4. unit.py --leads printed nothing for the two handoffs in other coverage records that name 'Results Table' cells, because that tab has no unit; I found them only by reading the coverage records directly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

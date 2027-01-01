@@ -1,0 +1,42 @@
+{
+  "id": "results-a6-fourth-estimate-missing",
+  "snapshot": "4e8ac80051bb",
+  "unit": "results-r0001-r0020",
+  "category": "label-mismatch",
+  "cells": [
+    "Results!A6",
+    "Results Table!D8:E8",
+    "Results Table!D16:E16"
+  ],
+  "claim": "The note on Results!A6 says the tab presents four cost-effectiveness estimates, the fourth using the effect sizes from Kaya Guides' public CEA, but Results holds only three (Method 1, Method 2 and their average, rows 7 to 12 and 15 to 20), and the cells of the hidden report table that were to show the fourth ('Results Table'!D8:E8 and D16:E16) are =#REF!.",
+  "evidence": [
+    {"cell": "Results!A6", "value": "1.2 Benefits at scale - discounted, unadjusted"},
+    {"cell": "Results!A15", "value": "Cost-effectiveness at scale ($/DALY, Method 1)"},
+    {"cell": "Results!A16", "value": "Cost-effectiveness at scale ($/DALY, Method 2)"},
+    {"cell": "Results!A17", "value": "Cost-effectiveness at scale ($/DALY, Average of Methods 1 & 2)"},
+    {"cell": "Results!A20", "value": "Cost-effectiveness at scale ($/WELLBY, Average of Methods 1 & 2)"},
+    {"cell": "Results Table!D4", "formula": "=Results!F15"},
+    {"cell": "Results Table!D5", "formula": "=Results!F16"},
+    {"cell": "Results Table!D6", "formula": "=Results!F17"},
+    {"cell": "Results Table!B7", "value": "Kaya Guides Estimates"},
+    {"cell": "Results Table!C8", "value": "This has 4 ways Kaya Guide estimated overall effect (see Kaya Public CEA)"},
+    {"cell": "Results Table!D8", "formula": "=#REF!"},
+    {"cell": "Results Table!D8", "value": "#REF!"},
+    {"cell": "Results Table!E8", "formula": "=#REF!"},
+    {"cell": "Results Table!C16", "value": "This is a weighted average of 6 ways Kaya Guide estimated overall effects (see Kaya Public CEA)"},
+    {"cell": "Results Table!D16", "formula": "=#REF!"},
+    {"cell": "Results Table!E16", "formula": "=#REF!"}
+  ],
+  "expected": "The note and the tab should agree. Either Results (and the Effects rows behind it) should again hold the estimate built on Kaya Guides' effect sizes, with 'Results Table'!D8:E8 and D16:E16 pointed at it, or the note on Results!A6 should speak of three estimates and the two 'Kaya Guides Estimates' rows of the report table should be removed.",
+  "proposed_fix": [],
+  "explanation": "The note attached to Results!A6, the heading of the benefits block, reads: 'We present four cost-effectiveness estimates: an average of Methods 1 and 2 (our best guess), Method 1 alone (most conservative), Method 2 alone, and the effect sizes from Kaya Guides' public CEA. Using multiple estimates lets us test whether different approaches converge and whether the intervention remains competitive even under conservative assumptions.' It ends with a link to a spreadsheet (id 1qHi2WlZ..., gid 2118145882). The tab beneath it has three estimates and no more: benefits in rows 7 to 12 (Method 1, Method 2, average, in DALYs and in WELLBYs) and cost-effectiveness in rows 15 to 20 (the same three, per DALY and per WELLBY). The tab ends at row 20 and column Q; there is no row for Kaya Guides' effect sizes. Effects, which feeds every benefit row, has none either: its interim effects (F24:F29) are Method 1, Method 2 and their average, and the only use of Kaya Guides on that tab is the completion adjustment in row 11. The first three estimates in the note are accurate (Method 1 gives the highest cost per DALY, 120.30 against 81.61, so 'most conservative' fits), which makes the fourth the odd one out, not a loosely worded note. The hidden tab 'Results Table', which lays the results out for the report, shows where the fourth estimate used to be. Its rows 4 to 6 read the three estimates from Results (D4:E6 = Results!F15:F20, each from the right row). Its rows 7 and 8, 'Kaya Guides Estimates / Multiple Estimates', carry the same link as the note on Results!A6 and hold =#REF! in both result cells, and the second block of the table repeats this in D16:E16. A formula that is nothing but #REF! is what is left when the row or tab it pointed at is deleted. So the workbook once computed a Kaya-based estimate, the cells that held it were removed, and the note and the report table were left describing it. I looked for the estimate elsewhere: no other tab reads or holds it (the typed 350 and 87 in 'Results Table'!K3:L3 belong to a separate table of scale scenarios), and no note says it was dropped. Two earlier coverage records of this target list the four #REF! cells without filing them, because the formulas no longer say what they read; the note on Results!A6, which is in this unit, is what says what the missing quantity was. I cannot restore the number, since Kaya Guides' public CEA is not among the sources in the repository, so I propose no formula. The three estimates that are present are computed correctly.",
+  "impact": {
+    "size": "none",
+    "basis": "No formula is wrong in what remains: Results!F17 (97.25096175) and Results!F20 (25.45836695) do not depend on the missing estimate and cannot change under either repair. Four cells of a hidden table that nothing reads ('Results Table'!D8, E8, D16, E16) show #REF! today; their value cannot be recomputed from the workbook, so no before and after can be given with recalc.py."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

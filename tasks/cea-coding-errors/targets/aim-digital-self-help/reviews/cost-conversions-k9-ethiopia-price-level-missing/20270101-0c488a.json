@@ -1,0 +1,20 @@
+{
+  "finding": "cost-conversions-k9-ethiopia-price-level-missing",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing results-r0001-r0020. I reached this independently, before reading any record of this target and without having been told of it: Ethiopia has the lowest cost per DALY of the eleven countries in my unit (Results!P17 = 40.56 against an average of 97.25), so I read its column of Costs and found three cost lines at exactly zero (P49, P50, P62), then followed them to 'Cost Conversions'!K10 = K9/$B$9 with K9 empty. The author is my own model, so this is a repeat find and should not count as a confirmation. I agree with the claim and the size. One correction to the explanation, which does not change the slip: it says the lookup 'found no row for that name'. The same tab shows what a failed match looks like: where the salary import finds no row for China, Tajikistan and Malaysia, the stored result is #N/A (D2, J2, L2), and the note on A4 explains those three. K9 is not #N/A but empty, which is what INDEX returns when the matched cell is itself blank; so the price-level table more likely has a row for Ethiopia with nothing in the imported column. Either way an empty cell is being divided as if it were a price level of zero, and the model treats phones, phone bills and calls in Ethiopia as free. Nothing on the tab marks Ethiopia as a special case: the salary factors in the same column are filled (K4 = 0.39, K6 = 0.46), and Costs!P57 and P48, which use them, are positive. What reads the result: Results!P5 = Costs!P3 and through it P15:P20, and the all-country averages in column F. I also checked that no other country has an empty or zero factor in row 10 (B10:J10 and L10 run from 0.52 to 2.03).",
+  "impact_check": "recalc.py, with placeholders since the imported workbook is not public. 'Cost Conversions'!K10 set to =K4 (Ethiopia's salary factor): Costs!P49 0 -> 5.099853731, P50 0 -> 15.29956119, P62 0 -> 0.02132625667, P60 0 -> 3774.858765, Costs!P41 262879.035 -> 267869.5292, Costs!P3 594100.3008 -> 601247.3302, Results!P17 40.55651305 -> 41.0444081 (+1.2%), Results!F17 97.25096175 -> 97.29531584 (+0.05%). K10 set to =E10 (Nigeria's, 0.52, the lowest factor that is filled in): Costs!P60 0 -> 5010.651869, Results!P17 -> 41.20413257 (+1.6%), Results!F17 -> 97.30983625 (+0.06%). K10 set to 1: Results!P17 -> 41.8054918 (+3.08%), Results!F17 -> 97.36450527 (+0.12%), Results!F20 25.45836695 -> 25.48809038. Moderate for Ethiopia's own column under any of the three; Ethiopia remains the cheapest country in each.",
+  "evidence": [
+    {"cell": "Cost Conversions!K9", "value": ""},
+    {"cell": "Cost Conversions!D2", "value": "#N/A"},
+    {"cell": "Cost Conversions!K10", "formula": "=K9/$B$9"},
+    {"cell": "Cost Conversions!E10", "value": 0.5185192448},
+    {"cell": "Costs!P62", "value": 0},
+    {"cell": "Results!P5", "formula": "=Costs!P3"},
+    {"cell": "Results!P17", "value": 40.55651305}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

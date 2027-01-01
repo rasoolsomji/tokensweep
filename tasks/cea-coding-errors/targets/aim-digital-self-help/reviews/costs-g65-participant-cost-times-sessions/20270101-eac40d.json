@@ -1,0 +1,18 @@
+{
+  "finding": "costs-g65-participant-cost-times-sessions",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing results-r0001-r0020. I reached this independently, before reading any record of this target and without having been told of it (the session that gave me the unit listed the findings upstream of Results on the effects side, none on Costs): to check that cost and benefit in Results are for the same people, I worked India through from Costs to Results!G17 and read what each cost line is multiplied by. The author is my own model, so this is a repeat find and should not count as a confirmation. What I saw: Results!G7:Q12 read Effects rows 75 to 80, which are the benefit per person times Reach!$F$4, the 100,000 people recruited per year. On the cost side, row 65 adds four costs per head times a head count. Three of the counts are counts of the thing priced (F20 other staff, F42 guides, F55 supervisors); the fourth multiplies the cost per participant in row 69 by Reach!$F$5, which Reach labels 'Number of total sessions completed in the RCT' and computes as F6+F7*2+F8*3+F9*4+F10*5, that is sessions, 1.77 per person recruited. So the people whose benefit Results counts once are charged 1.77 times for being recruited. I tried the reading that the 0.67 dollars is a cost per session: row 69 is labelled 'Cost per participant' under '2.4 Recruitment costs', its three neighbours are per head, and nothing in the descriptions speaks of a per-session charge. I also checked the anchoring: $F20, $F42 and $F55 fix the column only, which is harmless since the formula stays in row 65. The proposed fix, Reach!$F$4, is the count the benefit side uses. One caution for a reader, not a disagreement: the finding on Costs!F61 concerns the same Reach!F5 and its proposed correction pulls the other way, so with both applied Results!F17 falls by less than with this one alone (figures below).",
+  "impact_check": "recalc.py with Costs!G65:Q65 set to =(G66*$F20)+(G67*$F42)+(G68*$F55)+(G69*Reach!$F$4), filled across: Costs!G65 121934.5123 -> 72552.70684 (-40.5%), Costs!P65 47673.13852 -> 28382.86784 (-40.5%), Costs!G3 1304627.534 -> 1264362.958 (-3.09%), Results!F17 97.25096175 -> 94.230485 (-3.11%), G17 92.78828277 -> 89.92456822 (-3.09%), I17 187.6757853 -> 181.5386419 (-3.27%), N17 188.6491538 -> 182.4925231 (-3.26%), P17 40.55651305 -> 39.48278247 (-2.65%), Results!F20 25.45836695 -> 24.66766623 (-3.11%). These agree with the author's figures; moderate is the right size. With this correction and the one proposed in costs-f61-calls-read-from-sessions-row (Costs!F61 set to =Reach!F11) applied together: Results!F17 97.25096175 -> 95.16957862 (-2.14%), Results!F20 25.45836695 -> 24.91350226 (-2.14%).",
+  "evidence": [
+    {"cell": "Costs!G65", "formula": "=(G66*$F20)+(G67*$F42)+(G68*$F55)+(G69*Reach!$F$5)"},
+    {"cell": "Reach!F5", "formula": "=F6+F7*2+F8*3+F9*4+F10*5"},
+    {"cell": "Reach!F4", "value": 100000},
+    {"cell": "Results!G9", "formula": "=Effects!G77"},
+    {"cell": "Effects!G77", "formula": "=G69*Reach!$F$4"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
