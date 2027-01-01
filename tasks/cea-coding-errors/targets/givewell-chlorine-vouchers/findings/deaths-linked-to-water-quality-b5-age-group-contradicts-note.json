@@ -1,0 +1,112 @@
+{
+  "id": "deaths-linked-to-water-quality-b5-age-group-contradicts-note",
+  "snapshot": "ef3019e47235",
+  "unit": "deaths-linked-to-water-quality-r0001-r0106",
+  "category": "transcription-error",
+  "cells": [
+    "Deaths linked to water quality!B5:E5",
+    "Deaths linked to water quality!D13:D17",
+    "External validity adjustment!A4"
+  ],
+  "claim": "The nine lookups behind the external validity adjustment (B5:E5 and D13:D17) take the 'All Ages' share of deaths due to enteric infections, while the note on every row that reads the result ('External validity adjustment'!A4, A9, A14, A19, A24) says it was estimated from 'the proportion of under-5 deaths'; the pasted table holds the 'Under 5' rows as well, and with them the ratio for low-SDI countries is 1.25 where the model uses 1.51. The workbook does not show which side was meant.",
+  "evidence": [
+    {
+      "cell": "Deaths linked to water quality!A5",
+      "value": "Percent of total mortality attributed to enteric infections in 2019"
+    },
+    {
+      "cell": "Deaths linked to water quality!E5",
+      "formula": "=SUMIFS($H$25:$H$696, $B$25:$B$696, \"Low SDI\", $G$25:$G$696, 2019, $A$25:$A$696, \"deaths\", $D$25:$D$696, \"All Ages\", $E$25:$E$696, \"Enteric infections\")"
+    },
+    {
+      "cell": "Deaths linked to water quality!D16",
+      "formula": "=SUMIFS(H$25:H$696, B$25:B$696, \"Kenya\", G$25:G$696, 2015, A$25:A$696, \"deaths\", D$25:D$696, \"All Ages\", E$25:E$696, \"Enteric infections\")"
+    },
+    {
+      "cell": "Deaths linked to water quality!D18",
+      "value": 0.06599833056
+    },
+    {
+      "cell": "Deaths linked to water quality!E6",
+      "value": 1.508435079
+    },
+    {
+      "cell": "Deaths linked to water quality!D95",
+      "value": "Under 5"
+    },
+    {
+      "cell": "Deaths linked to water quality!H95",
+      "value": 0.144913409
+    },
+    {
+      "cell": "Deaths linked to water quality!D96",
+      "value": "All Ages"
+    },
+    {
+      "cell": "Deaths linked to water quality!H96",
+      "value": 0.099554197
+    },
+    {
+      "cell": "External validity adjustment!A4",
+      "value": "Adjustment for proportion of deaths linked to water quality in Kremer et al. vs low SDI countries"
+    },
+    {
+      "cell": "External validity adjustment!B4",
+      "formula": "='Deaths linked to water quality'!E6"
+    },
+    {
+      "cell": "Internal validity adjustment!A19",
+      "value": "Percent of all-cause mortality caused by enteric infections, Kenya 2019"
+    },
+    {
+      "cell": "Internal validity adjustment!B19",
+      "value": 0.1735
+    },
+    {
+      "cell": "Deaths linked to water quality!H665",
+      "value": 0.1734761
+    },
+    {
+      "cell": "Deaths linked to water quality!B5",
+      "value": 0.076547203
+    },
+    {
+      "cell": "Adult mortality scaling factor!A14",
+      "value": "Percent of total under-5 mortality attributed to enteric infections in 2019"
+    },
+    {
+      "cell": "Adult mortality scaling factor!B14",
+      "value": 14.49
+    },
+    {
+      "cell": "Vouchers locations!O15",
+      "value": "% all-ages mortality from enteric infection"
+    },
+    {
+      "cell": "Vouchers locations!P15",
+      "formula": "=68.37/686.44"
+    },
+    {
+      "source": "1dxRfhPnTB",
+      "cell": "Deaths linked to water quality!B5",
+      "formula": "=SUMIFS($H$25:$H$552, $B$25:$B$552, \"Kenya\", $G$25:$G$552, 2019, $A$25:$A$552, \"deaths\", $D$25:$D$552, \"All Ages\", $E$25:$E$552, \"Enteric infections\")"
+    },
+    {
+      "source": "1pKXN3AxMQ",
+      "cell": "Cost-effectiveness VOUCHERS!F3",
+      "value": "% mortality from enteric infection (all ages)"
+    }
+  ],
+  "expected": "The notes and the lookups should name the same age group. Either the notes on 'External validity adjustment'!A4, A9, A14, A19 and A24 should say 'total deaths' (all ages), as the note on 'Deaths linked to water quality'!A6 does, and no number changes; or the criterion \"All Ages\" in B5:E5 and D13:D17 should be \"Under 5\", and the result falls by 18.3%. Which of the two is for the authors to say.",
+  "proposed_fix": [],
+  "explanation": "What the cells do. Row 5 looks up, for Kenya, Uganda, Malawi and low-SDI countries, the share of deaths in 2019 that were due to enteric infections. D13:D17 look up the same share for the country and years of each of the five trials, D18 weights them by the trials' weights in the meta-analysis, and row 6 divides row 5 by D18. 'External validity adjustment'!B4 reads E6 (1.51), and Vouchers!B8, B22 and B49 apply it through 'External validity adjustment'!B6. All nine lookups carry the criterion \"All Ages\". The pasted table (rows 25 to 696) holds every share twice, for 'Under 5' and for 'All Ages' (rows 95 and 96, low SDI in 2019: 14.5% and 10.0%), and each lookup matches exactly one row.\n\nWhat the notes say. The note on 'External validity adjustment'!A4 (the snapshot lists it for A4 and A9; A14, A19 and A24 have the same sentence) reads: 'I estimated this by determining the proportion of under-5 deaths that are attributed to enteric infections in the Global Burden of Diseases database, both at the time/location of the trials included in the Kremer et al. meta-analysis, and in Kenya as a whole in 2019. Data and calculations are in the \"Deaths linked to water quality\" tab.' The note on 'Deaths linked to water quality'!A6 is the same sentence with one word different: 'the proportion of total deaths'. So the workbook describes one calculation in two ways and the formulas follow the second. Both notes and the \"All Ages\" lookups are already in the first public model (sources/1dxRfhPnTB), so the disagreement is as old as the tab.\n\nEvidence that under-5 shares were meant. (1) The five notes on the rows that use the number. (2) The effect being adjusted is the trials' effect on under-5 mortality. (3) Where this workbook sets an enteric share against that effect elsewhere, it uses the under-5 one: 'Internal validity adjustment'!B19, labelled 'Percent of all-cause mortality caused by enteric infections, Kenya 2019' with no age named, holds 17.35%, the table's under-5 figure for Kenya (H665), where this tab's B5 gives 7.65% under a near-identical label; 'Adult mortality scaling factor'!B14 holds 14.49, the under-5 figure in H95. (4) The next two GiveWell models built from this one use under-5 shares for this adjustment. In the target givewell-chlorination-india (September 2023, three months after this workbook was published), Inputs!H156:H160 are labelled 'Proportion of all-cause mortality among children under five due to enteric infection during' each trial and hold 0.1625, 0.1109, 0.0519, 0.1919 and 0.0577, with a weighted average in H161 of 0.1162476841. Those are exactly the values this tab's D13:D18 take when \"All Ages\" is replaced by \"Under 5\" (recalc.py gives D18 = 0.1162476841): same data, countries, years and weights, with the other age group. In givewell-chlorination-mali, 'Water-linked mortality' uses under-5 shares and keeps the all-age average in D26 labelled '(old)'.\n\nEvidence that all ages was meant. (1) This tab's own words: A5 says 'Percent of total mortality', A10 says 'total deaths', and the note on A6 says 'total deaths'. ('Total mortality' alone does not settle the age: 'Adult mortality scaling factor'!A14 writes 'total under-5 mortality' for all causes among under-5s.) (2) The criterion is the same in all nine cells; none differs from its neighbours. (3) 'Vouchers locations'!O15 calls its base '% all-ages mortality from enteric infection' (P15, 9.96%, this tab's E5 to within 0.05%), and the workbook that tab was taken from (sources/1pKXN3AxMQ) heads the column '% mortality from enteric infection (all ages)' although its raw data hold the under-5 percentages too. Whoever built the country scaling knew the base was an all-age share. (4) The November 2022 model (sources/1sppKf7uwB) and the target givewell-water-quality-2025 have the same lookups and the same pair of notes. (5) The Mali model relabels the old column '% all deaths attributed to enteric infections (GBD 2019)' and calls its average '(old)', which reads as a change of method and not as a correction.\n\nI cannot tell from the repository which side was meant, so this is filed as TASK.md directs for a value and a note that contradict each other when the stale side cannot be shown: both readings, impact unknown. My confidence is that the authors would agree the notes and the lookups cannot both stand, not that the lookups are the side at fault; I put that second question near even. Two earlier audits by this same model (of 'External validity adjustment' in this target and of this tab in givewell-water-quality-2025) left the point in their coverage records. What is added here is the Indian model's figures, 'Internal validity adjustment'!B19, the pair of notes in the first model, and the all-ages heading in sources/1pKXN3AxMQ. This is a different point from the finding external-validity-adjustment-a4-note-says-kenya, which is about the place named in the same note.",
+  "impact": {
+    "size": "unknown",
+    "basis": "Reading 1, the notes are the side to change: no number moves (Vouchers!B125 stays 14.516). Reading 2, the lookups are: recalc.py with \"Under 5\" in place of \"All Ages\" in B5:E5 and D13:D17 gives D18 0.06600 -> 0.11625, E5 0.09955 -> 0.14491, E6 and External validity adjustment!B4 1.5084 -> 1.2466, External validity adjustment!B6 0.8801 -> 0.7274, Vouchers!B60 14.868 -> 12.317 (-17.2%), Vouchers!B125 14.516 -> 11.860 (-18.3%), Vouchers!B136 2,868 -> 3,470 (+21%), and Vouchers locations!K4:K73 each fall 18.3% (K4 47.82 -> 39.07). The cap in Vouchers!B10 (8.4%) binds in neither case. Columns B to D of row 5 (Kenya, Uganda, Malawi) change too but feed only the leftover ILC and DSW blocks, which nothing reads."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
