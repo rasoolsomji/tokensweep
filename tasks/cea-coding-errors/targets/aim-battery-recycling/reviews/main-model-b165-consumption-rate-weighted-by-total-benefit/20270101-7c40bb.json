@@ -1,0 +1,41 @@
+{
+  "finding": "main-model-b165-consumption-rate-weighted-by-total-benefit",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding: I reached this on my own while auditing rows 112 to 159, before reading the finding or any lead, by following what reads the counterfactual input B121 into B165 and B166. My reading of the cells agrees with the finding. AVERAGE.WEIGHTED takes its arguments as value, weight, value, weight, so the health rate B27 (1.4%) is weighted by B62, the health benefit per country per year (2,300.43), and the consumption rate B28 (4%) by B96 (5,563.18). B96 is =B62+B89, the total, so the health benefit is in both weights: (0.014 x 2,300.43 + 0.04 x 5,563.18) / 7,863.61 = 3.239%, and the stored B165 is that plus B121 (4%) less B163 (3%), 0.04239391841. With the consumption benefit B89 (3,262.74) as the second weight the average is (0.014 x 2,300.43 + 0.04 x 3,262.74) / 5,563.18 = 2.925%, which is also what the workbook's own health share in B98 (41.35%) gives. One thing the finding does not mention and which makes the slip easy to account for: the two rows carry almost the same label. A89 is 'Total net impact per country per year' (the consumption benefit alone, unit 'DEs/country') and A96 is 'Total net impact, per country per year, at scale' (the sum). Someone picking the consumption row by its label could take either. What I checked against an innocent reading: D165 describes 'a weighted average of the health and consumption discount rates, given that there are both health and consumption benefits' and names no weighting under which the total would be a weight; there is no note on B165 or B166; and a search of every aim- target in the repository for AVERAGE.WEIGHTED finds this blend only in this workbook (the sister models on the template use one rate in this row), so there is no template formula or sister to show a different intent. I do not question blending the two rates or weighting by first-year benefits, only which cell is the second weight. The category, the proposed formulas and the size (moderate) are right.",
+  "impact_check": "My own recalc.py run with Main model!B165 set to =AVERAGE.WEIGHTED(B27,B62,B28,B89) + B$121 - (B162+B163) and B166 to =AVERAGE.WEIGHTED(B27,B62,B28,B89) + B$121 - (B162): B165 0.04239391841 -> 0.03924872249, B166 0.07239391841 -> 0.06924872249, timeline impact B267 237980.0375 -> 251918.1353 (+5.86%), closed-form impact B201 341170.674 -> 372492.8279 (+9.18%), B283 24.90734119 -> 23.52927066 (-5.53%), B284 40.14880562 -> 42.50025486, B285 9.962936478 -> 9.411708266 (-5.53%), B286 100.372014 -> 106.2506372. The same figures as the finding.",
+  "evidence": [
+    {
+      "cell": "Main model!B165",
+      "formula": "=AVERAGE.WEIGHTED(B27,B62,B28,B96) + B$121 - (B162+B163)"
+    },
+    {
+      "cell": "Main model!B166",
+      "formula": "=AVERAGE.WEIGHTED(B27,B62,B28,B96) + B$121 - (B162)"
+    },
+    {
+      "cell": "Main model!A89",
+      "value": "Total net impact per country per year"
+    },
+    {
+      "cell": "Main model!B89",
+      "value": 3262.744413
+    },
+    {
+      "cell": "Main model!A96",
+      "value": "Total net impact, per country per year, at scale"
+    },
+    {
+      "cell": "Main model!B96",
+      "formula": "=B62+B89"
+    },
+    {
+      "cell": "Main model!B98",
+      "formula": "=B62/B96"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

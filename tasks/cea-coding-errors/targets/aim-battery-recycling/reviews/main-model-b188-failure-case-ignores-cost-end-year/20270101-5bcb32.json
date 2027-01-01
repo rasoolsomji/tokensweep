@@ -1,0 +1,33 @@
+{
+  "finding": "main-model-b188-failure-case-ignores-cost-end-year",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding. Auditing rows 112 to 159, I listed every reader of B156 (the typed end year of the ongoing fixed costs, 6) and found it read outside its own block by B187 and by E248:AF248, where every sister model on the template that I compared (aim-aid-quality, aim-air-quality-monitoring, aim-brick-kilns, aim-differentiated-learning, aim-kangaroo-care, aim-smallholder-loans) reads the end year of the impact period in both places. I took the repointing as deliberate for the reasons the finding gives (it is made in the closed form and in the timeline alike, and C252 shows '$'), and then saw for myself, before reading the finding, that B188 still tests B$117>=B183 with B183 = 'ongoing', so that a failure year after B156 is charged variable costs the timeline (row 255, B118 times row 249) does not have. I had not noticed the second half of the claim, that B187 goes negative when B156 is below B182-1; I have checked it and it is right: the subtracted annuity runs to year B182-1 = 6 whatever B156 is. Two points for whoever weighs this. First, the B188 half needs a failure year later than the year the successful charity stops spending (B117 > B156); with B156 at the template's suggested 16 and B117 = 8 the two forms agree (B196 = B258 = 2285119.459), so the input change that exposes it is an unusual one, though B117 is a free input. Second, in every case the result B283 reads the timeline and is the same with and without the correction; what changes is B196, B197, B200 and the check cells. So 'latent' is right and the finding should not be read as affecting the result. C248:D248 keeping $B$183 can never matter, since B155 is B138+1 and years 1 and 2 are always inside any B156; the finding says as much.",
+  "impact_check": "My own recalc.py runs. Main model!B117 = 8, as written: B188 0 -> 224294.8523, B196 949343.8423 -> 1855541.984, B258 949343.8423 -> 1631247.132, C258 '$' -> 'ERROR please check formulas are corect', B197 5927449.991 -> 9552242.56, B281 5927449.991 -> 8655063.151. Same input with B188 set to the finding's proposed formula: B188 stays 0, B196 -> 1631247.132 = B258, C258 stays '$', B197 -> 8655063.151 = B281; B283 is 36.36886203 in both runs. Main model!B156 = 5, as written: B187 0 -> -298010.8051, B195 2130074.622 -> 1603759.462 against the timeline B252 2130074.622 -> 1901770.267, C252 -> ERROR. Main model!B156 = 16 with B117 = 8: B187 2397203.903, B188 224294.8523, B196 = B258 = 2285119.459, both check cells '$'.",
+  "evidence": [
+    {
+      "cell": "Main model!B187",
+      "formula": "=(IF(B156=\"ongoing\", B185/B$164, B185*((1-(1-B$164)^B156))/(B$164)) - B185*((1-(1-B$164)^(B182-1)))/(B$164))"
+    },
+    {
+      "cell": "Main model!B188",
+      "formula": "=B$118* IF(B$117<B182,0,IF(B$117>=B183,B187, ( B185*((1-(1-B$164)^B$117))/(B$164) - B185*((1-(1-B$164)^(B182-1)))/(B$164) ) ))"
+    },
+    {
+      "cell": "Main model!E248",
+      "formula": "=IF(E$241>=$B$182,IF(E$241<=$B$156,$B$185,0),0)"
+    },
+    {
+      "cell": "Main model!B156",
+      "value": 6
+    },
+    {
+      "cell": "Main model!B155",
+      "formula": "=B$138+1"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

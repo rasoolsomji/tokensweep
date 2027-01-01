@@ -1,0 +1,56 @@
+{
+  "id": "main-model-d135-description-of-another-rate",
+  "snapshot": "18635f13e3e7",
+  "unit": "main-model-r0112-r0159",
+  "category": "label-mismatch",
+  "cells": [
+    "Main model!D135"
+  ],
+  "claim": "The description beside the discount rate for fixed costs (D135) says the rate is a weighted average of the health and consumption discount rates, but B135 is the template's typed 4%, labelled '[keep fixed in all CEAs]'; the text describes the blended rate for impacts in B165, whose own description repeats it, and does not describe this cell.",
+  "evidence": [
+    {
+      "cell": "Main model!A135",
+      "value": "Discount rate, for fixed costs [keep fixed in all CEAs]"
+    },
+    {
+      "cell": "Main model!B135",
+      "value": 0.04
+    },
+    {
+      "cell": "Main model!D135",
+      "value": "A weighted average of the two discount rates, given that there are both health and consumption benefits. Note that this will only generate an approximately correct result. It would have been preferable to model the health and consumption benefits separately, with separate discount rates."
+    },
+    {
+      "cell": "Main model!B27",
+      "value": 0.014
+    },
+    {
+      "cell": "Main model!B28",
+      "value": 0.04
+    },
+    {
+      "cell": "Main model!A165",
+      "value": "Effective discount rate, for impacts over time, <10 years"
+    },
+    {
+      "cell": "Main model!B165",
+      "formula": "=AVERAGE.WEIGHTED(B27,B62,B28,B96) + B$121 - (B162+B163)"
+    },
+    {
+      "cell": "Main model!B164",
+      "formula": "=B$135"
+    }
+  ],
+  "expected": "D135 should say what B135 is: the template's fixed 4% discount rate for costs. The sentence about a weighted average of the two rates belongs only with B165 and B166, where it already stands.",
+  "proposed_fix": [],
+  "explanation": "A135 labels the row 'Discount rate, for fixed costs [keep fixed in all CEAs]' and B135 is a typed 0.04. It is the rate for every cost in the model: the fixed-cost formulas in rows 143 to 159 read it directly, B164 ('Effective discount rate, for costs over time') is =B$135 and carries it to the variable costs, and rows 251 and 257 of the timeline use both. D135 describes it as 'A weighted average of the two discount rates, given that there are both health and consumption benefits', and goes on to regret that health and consumption benefits are not discounted separately. That cannot describe this cell. The two rates are B27 (1.4%, health) and B28 (4%, consumption); an average of them weighted by two non-zero benefits lies between them, and the only weighted average of the two rates in the workbook, the one inside B165 and B166, gives 3.24%, not 4%. B135 equals the consumption rate exactly and is a typed number, not a formula. And a cost has no health or consumption benefit to weight by: the sentence is about impacts. The same sentences, with 'the health and consumption discount rates' in place of 'the two discount rates', open the description of B165 ('Effective discount rate, for impacts over time, <10 years'), where the weighted average is in fact computed. To decide which of the value and the description is the stale side I compared the sister models on the same template: the cell with this label is a typed 0.04 in aim-air-quality-monitoring (two tabs), aim-brick-kilns, aim-differentiated-learning, aim-kangaroo-care and aim-smallholder-loans, and in every one of them the description cell beside it is empty. So the value is the template's default, kept as the label asks, and the description is this workbook's own text sitting on the wrong row (or left from a stage when the authors meant to blend the rates here). A reader who trusts D135 will believe that costs are discounted at a blended rate of about 3% when they are discounted at 4%. Innocent reading considered: that the authors regard 4% as an approximate blend. But 4% is the consumption rate itself, which a blend reaches only if the health benefit has no weight, and the label says the figure is kept fixed across CEAs. An earlier coverage record for this target (rows 161 to 201, by this model) noted the mismatch and did not file it, as not worth a finding; I file it because the row is in the unit I audited, TASK.md asks for a stale note over a correct value to be filed with impact 'none', and the sister comparison shows which side is stale. I do not propose changing B135.",
+  "impact": {
+    "size": "none",
+    "basis": "Nothing reads D135 and the value in B135 is the template default, so no number changes: B283 stays 24.90734119 and B285 9.962936478. For a person who would sooner make the value match the description, the other reading measured with recalc.py: B135 set to =AVERAGE.WEIGHTED(B27,B62,B28,B96), the blend as B165 has it (3.24%), moves B252 2130074.622 -> 2184317.417, B281 5927449.991 -> 6037834.818, B283 24.90734119 -> 25.37118189 (+1.86%) and B285 9.962936478 -> 10.14847276 (+1.86%); with the consumption benefit B89 as the second weight (2.92%, see finding main-model-b165-consumption-rate-weighted-by-total-benefit) B283 -> 25.56529901 (+2.64%) and B285 -> 10.2261196."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
