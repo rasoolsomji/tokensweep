@@ -1,0 +1,65 @@
+{
+  "unit": "inputs-r0059-r0113",
+  "snapshot": "d099fa4c0b32",
+  "completed": true,
+  "checked": "Every row of the unit: label, unit tag, value, note, source tag (column O) and link (column P), and for every input its readers in all tabs, found by searching the formulas of every tab for references to Inputs rows 59 to 113. The unit has one formula, H71 (=1/ln(2)); everything else is typed. Readers: H60, H61, H62, H63, H64 are each read once, by 'Income increases'!H31, H33, H34, H36, H38, and used there as the labels say (H35 = H32/(1+H34)^H33, H37 = pv(H34,H36,-H35,,1), H39 = H37*H38). H69 is read by CEA!H20 and used in CEA row 21; H70 by CEA!I29:M29 with $ on the column; H71 by 'Income increases'!H43 and I44:M44 ($H71); H76 by CEA!I26:M26 ($H76). CEA!H39 = sum(Inputs!H81:H91) takes in exactly the eight charity-level rows (sum -0.09) and CEA!H38 = sum(Inputs!H94:H101) exactly the eight intervention-level rows (sum 0.416); both enter CEA!I43 once. CEA!I44 reads H98:H101 without $ (filed by the CEA auditor). H111, H113, H112 are read by LeverageFunging!H32, H33, H34, each under its own label. H106, H107, H108 are read by nothing (filed). I also listed every typed number and every literal inside a formula on the six model tabs to look for typed copies of these inputs: the only one is LeverageFunging!H19 = 0.2 (filed). whence.py on H60:H113: H60 = sources/1zeVV1nDmM 'Main calcs'!D43 (0.006454265501, the 'for SMC' figure) rounded; H62 = 0.04 in the moral-weights workbook; H69 and H70 = sources/1GAcGQSyBQ H8 and H9 (116.2526158, 73.19140463); H76 = 0.0033545, equal to the cited GiveDirectly model's 'Main calcs'!H92 (0.003354557974) to 0.002%; H94 to H100 = the 'Weighted best guess' column M of the SMC tab of the cited adjustments workbook (sources/1YgMgML21R: M11 0.09, M12 0.09, M13 0.05, M17 0.2, M20 -0.006, M14 -0.04, M18 0.032), each against its own row label, and H101 = 0 where the source says 'Not specified'; H112 = sources/1W-_XtJPo2 Overall!C15 (0.015433); H113 = sources/1zl2r2tHhz F53 (0.007); H111 = F49 of the same workbook (0.00505715056) rounded to 0.0051. I read the cited cells' formulas in each source, not only the values. Every note in the unit was compared with the note on the matching row of targets/givewell-smc (Inputs rows 64 to 125) and of targets/givewell-malaria-vaccine-delivery (Inputs rows 128 to 184), and every value with both. Notes identical to the SMC model's over a value that matters: E60 and E61 (both filed). Notes on E63, E64, C80, E82 to E91, E106, E108 are generic template text; E107 is written for this grant. I agree with the four findings already filed on these rows and with the one on CEA row 44, having retraced each: inputs-e60-note-understates-adjustment (the cited D43 is =D37*(1+D38) with D38 = 0.4*0.75-1 = -70%; the SMC and later models' notes say -70%), inputs-h61-lag-carried-from-smc (reviewed, with one addition), leveragefunging-h19-typed-scenario-probability and leveragefunging-h20-scenario-inputs-unread (nothing reads H106:H108; LeverageFunging!H19 is typed), cea-j44-adjustment-range-slides (J44:M44 read Inputs!I98:I101 to L98:L101, which hold '-'). I wrote no review of the other four because I have no evidence or figures beyond what they and their reviews give, and I was told their claims before I started, so my agreement is not an independent find.",
+  "not_checked": "The charity-level guesses in H82 to H91 (-0.02 for false monitoring results, -0.02 for change of priorities, -0.05 for within-org fungibility) have no source in the repository; they differ from the SMC model's (-0.02, -0.01, -0.05) only in row 89, where the note says a higher value may be used for charities GiveWell has less experience with. The scenario probability H107 (0.3) rests on the grant investigation, which is not in the repository. Whether the SMC adjustment values suit a vaccine is a judgement the note on C93 makes explicitly. The formulas of the tabs that read these inputs were followed one step only; those tabs have their own units, all audited today.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Inputs!H98",
+      "suspicion": "CEA!I44 ('Final cost per life saved') divides by 1+sum(Inputs!H98:H101), and H98 is 'Serious adverse events due to side effects of treatment' (-0.006). The cited adjustments workbook (sources/1YgMgML21R, SMC tab, column N 'Impacts cost per life saved estimates?') marks that line '-' and marks rebound effects, subnational adjustments and marginal funding 'Yes'; the SMC model lists it under 'Adjustments not affecting cost per life saved' ('Main CEA' row 171) and sums four rows under 'affecting' (rows 174 to 177: rebound, drug resistance, subnational, marginal funding). Inputs here keeps the SMC order with drug resistance and failure-to-ingest removed, so three 'affecting' rows remain (99 to 101) and a four-row range ending at row 101 starts one row too high.",
+      "why_dismissed": "Not filed: I reached this independently, but the auditor of cea-r0001-r0044 left the same point in coverage at low confidence, and I have no evidence that settles it. I looked for some: the other tabs of the adjustments workbook have no adverse-events line to compare (in the Immunizations tab the harm lines, vaccine-derived polio outbreaks and serotype replacement, are marked 'Yes', which if anything fits a deliberate choice for a vaccine); the two later vaccine models compute 'cost per life-saved equivalent' with the whole intervention-level total, a different construction that says nothing about which rows were meant here. Two readings. Slip: the range should be H99:H101; recalc.py with that range, anchored, gives CEA!I44 3675.103512 -> 3652.875064 (-0.605%) and J44:M44 +0.806% against today, which is -0.6% against the anchored fix of finding cea-j44-adjustment-range-slides (+1.42%). Intended: adverse events of a vaccine are counted as lives lost, and nothing changes. CEA!I43:M43 do not move either way."
+    },
+    {
+      "cells": "Inputs!C93",
+      "suspicion": "The note says 'The \"Supplemental intervention-level adjustments\" tab of this spreadsheet includes more details on how these adjustments are calculated', and this workbook has no such tab.",
+      "why_dismissed": "Untidy only. The same sentence is in the SMC model (Inputs!C99) and the later vaccine model (Inputs!C163), neither of which has the tab; it is left over from GiveWell's older single-workbook model, and column P of rows 94 to 101 links the separate workbook that now holds the detail. No number is involved."
+    },
+    {
+      "cells": "Inputs!H94:H101",
+      "suspicion": "The intervention-level adjustments are the SMC tab's values, including ones specific to SMC drugs or SMC geography (serious adverse events -0.006, rebound effects -0.04, subnational adjustments 0.032), where the later vaccine model has -0.03 (with a note that vaccine side effects seem more severe), 0 and 0.",
+      "why_dismissed": "Acknowledged in the workbook: the note on C93 says 'We use the same adjustments here as for our SMC CEA because we think that the benefits and downsides of malaria prevention programs are similar. We exclude some SMC-specific adjustments such as drug resistance.' Every value matches its own row of the cited SMC tab, and the two SMC-only lines (drug resistance, failure to ingest) are the ones left out. A parameter choice, explained."
+    },
+    {
+      "cells": "Inputs!H111",
+      "suspicion": "0.0051 against 0.00505715056 in the cited workbook (sources/1zl2r2tHhz, F49), 0.85% higher; the SMC model types 0.005057.",
+      "why_dismissed": "Rounding of an entered value, already recorded by two earlier audits. recalc.py with the unrounded figure: CEA!I43:M43 +0.0445%, +0.0278%, +0.048%, +0.0514%, +0.0391%. The later vaccine model also types 0.0051."
+    },
+    {
+      "cells": "Inputs!H71",
+      "suspicion": "=1/ln(2) has the value of doubling consumption (1) typed inside the formula, where the SMC model has a row for it and =H76/ln(2).",
+      "why_dismissed": "The value of doubling consumption is the unit of account (Key row 32 defines it as 1), a structural constant, and the row was dropped on purpose; the later vaccine model has the same =1/ln(2). The row is tagged 'input' though it is a formula, which is only an imprecise tag."
+    },
+    {
+      "cells": "Inputs!H76",
+      "suspicion": "The cash benchmark 0.0033545 is typed; might it be stale against the cited GiveDirectly model, or restated elsewhere in the workbook?",
+      "why_dismissed": "The cited model's 'Main calcs'!H92 is 0.003354557974, the same to 0.002%, and the SMC model types the same figure. It is read only by CEA!I26:M26 and no other cell of the workbook holds a copy."
+    },
+    {
+      "cells": "Inputs!H107",
+      "suspicion": "The note on E107 says 'we've judged the risk of short-term crowdout as low' over a probability of 0.3, which is higher than most of the SMC model's per-country probabilities; does the note favour the 0.2 typed in LeverageFunging!H19?",
+      "why_dismissed": "Part of the filed finding leveragefunging-h19-typed-scenario-probability, whose review already weighs the note and finds it fits either number. I have nothing to add: 'low' is not quantified anywhere in the workbook."
+    },
+    {
+      "cells": "Inputs!H61",
+      "suspicion": "The typed 12 equals neither the '~12.5 years' its own note concludes nor the SMC model's 12.5.",
+      "why_dismissed": "Not dismissed: it belongs to the filed finding inputs-h61-lag-carried-from-smc, and I put it, with the recalc figures for 12.5, in a review of that finding."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!C55",
+      "note": "Tested the handoff left on this heading ('Malaria prevalence reduction among people under age 15' over the two population rows 56 and 57). The SMC model has the same heading over the same two population rows (targets/givewell-smc Inputs!C60, rows 61 and 62), so it is the template's own heading and was not misplaced when this workbook was made. Rows 56 and 57 are read by 'Income increases'!I21:M22. Untidy only; no number is involved. The row is in unit inputs-r0001-r0057, not mine."
+    },
+    {
+      "cells": "CEA!I44:M44",
+      "note": "Two open points on 'Final cost per life saved' that touch Inputs rows 81 to 101, both already in the coverage record of cea-r0001-r0044 and both still unsettled after my reading of those rows: whether H98 (serious adverse events) belongs in the range (figures under leads_dismissed above), and that the row applies none of the charity-level adjustments (CEA!H39, -9%) or the leverage and funging adjustment, which the SMC template's 'Final cost per life saved' does apply through 'Main CEA'!I206. A person who knows what the row was meant to show could settle both at once."
+    }
+  ],
+  "feedback": "The unit was assigned by a coordinating session, which also told me, before I began, the ids and claims of the findings already filed on these rows and the handoffs left for them; I did my own row-by-row examination first and did not open the target's findings, reviews or coverage folders until it was done, but my agreement with those findings cannot count as an independent find and I have said so where it matters. Choices the instructions left to me: I wrote one review (of inputs-h61-lag-carried-from-smc, where I had a figure to add) and none of the other filed findings on these rows, recording my agreement here instead; I did not call the review picker, as instructed. I did not file the H98 range point a second auditor has now reached, because the instructions say that a point left in coverage at low confidence needs new evidence, not a second opinion; a maintainer may want to know that two audits came to it separately from different tabs. A pair of handoffs is the only way I found to point at a cell outside the unit whose question depends on rows inside it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
