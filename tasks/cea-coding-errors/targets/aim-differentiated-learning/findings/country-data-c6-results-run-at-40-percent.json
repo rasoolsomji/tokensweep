@@ -1,0 +1,67 @@
+{
+  "id": "country-data-c6-results-run-at-40-percent",
+  "snapshot": "9fdab1602390",
+  "unit": "country-data-r0001-r0094",
+  "category": "stale-value",
+  "cells": [
+    "Country data!C6:C203"
+  ],
+  "claim": "The per-country results pasted in 'Country data'!C6:C203 are the model's output with Main CEA!B49 (income increase per SD of test scores) at 40%, not at the 10% the workbook now holds: all 198 reproduce to nine digits at 0.4, and every one is the current model's result for that country divided by 3.87 (the Philippines shows 11.60 in C145 against the headline 44.90 in J1 of the same tab).",
+  "evidence": [
+    {
+      "cell": "Country data!C5",
+      "value": "RESULTS"
+    },
+    {
+      "cell": "Country data!J1",
+      "formula": "='Main CEA'!$B$270"
+    },
+    {
+      "cell": "Country data!J1",
+      "value": 44.90226592
+    },
+    {
+      "cell": "Main CEA!B4",
+      "value": "Philippines"
+    },
+    {
+      "cell": "Country data!C145",
+      "value": 11.60137859
+    },
+    {
+      "cell": "Main CEA!B49",
+      "value": 0.1
+    },
+    {
+      "cell": "Main CEA!D49",
+      "value": "Using lower end estimate from most cited study on the income effects of improved test scores: 1 SD improvement in test scores leads to a 10-45% income increase. Consistent with approach used in the SP report."
+    },
+    {
+      "cell": "Country data!C6",
+      "value": 1.45978448
+    },
+    {
+      "cell": "Country data!C83",
+      "value": 7.848789973
+    },
+    {
+      "cell": "Country data!C94",
+      "value": 7.057738981
+    },
+    {
+      "cell": "Country data!C203",
+      "value": 5.858404194
+    }
+  ],
+  "expected": "Column C should hold each country's result from the model as published (B49 = 10%), which is what the script described in the note on G1 produces when run again; or, if the 40% run is meant to be kept, the column should say that it is a different scenario from the headline beside it.",
+  "explanation": "The note on G1 describes column C: a script sets each country of column A in Main CEA!B4 in turn and pastes the result shown in J1, which reads the final result Main CEA!B270. B4 is then reset to the country of interest, here the Philippines. So C145 and J1 are described as the same quantity for the same country, and they differ by a factor of 3.87 (11.60 against 44.90). I ran the model with recalc.py for every one of the 198 countries. As published (B49 = 0.1) none matches: the Philippines gives 44.90226592 against the pasted 11.60137859, India 30.37815306 against 7.848789973, Afghanistan 5.64998637 against 1.45978448, Kenya 27.31644951 against 7.057738981, Zimbabwe 22.67451415 against 5.858404194, each ratio 3.8704. With the single change B49 = 0.4 all 198 match, the largest relative difference being 5e-10. The factor is what B49 does to the effect per learner: log2(1 + 0.4 x 0.22995) / log2(1 + 0.1 x 0.22995) = 3.8704, and it is the same for every country because B49 enters nothing else. So the column was pasted when B49 was 40%, and B49 was lowered to 10% afterwards without the script being run again. 40% is not either end of the range the description on D49 gives for the cited estimate (10 to 45%; at 0.45 the Philippines would be 10.37, not 11.60), which is why I read the column as a leftover of an earlier setting and not as a deliberate upper-bound scenario; nothing in the tab labels it as one. The country data the runs used (columns D to F) and everything else in the model are unchanged since the paste, since the match is exact. The regional averages in C206:C221 are built on this column and carry the same factor. The ranking of countries is not affected, because the factor is uniform. An earlier audit of Main CEA rows 60 to 116 noticed that C145 reproduces at B49 = 0.4 and left it as a handoff for this tab; the check of all 198 rows and the uniform factor are from my own runs. The target's README mentions that the column does not match the current settings; there is no note in the workbook itself. A sister workbook, aim-brick-kilns, has a filed finding of the same kind (country-data-l6-health-results-not-rerun).",
+  "impact": {
+    "size": "small",
+    "basis": "Stored numbers are wrong today (each pasted result is 1/3.87 of what the published model gives for that country) but no output cell reads them, which neither 'none' nor 'latent' describes, so 'small' is used. recalc.py: with Main CEA!B49 = 0.4, B270 goes 44.90226592 -> 11.60137859, equal to Country data!C145; with B4 set to each of the 198 countries in turn and B49 = 0.4, B270 equals that country's cell in column C (largest relative difference 5e-10); with B4 set and B49 left at 0.1, India gives 30.37815306, Afghanistan 5.64998637, Albania 102.0662979, Kenya 27.31644951, Zimbabwe 22.67451415. Main CEA!B269:B270 for the Philippines do not depend on column C."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
