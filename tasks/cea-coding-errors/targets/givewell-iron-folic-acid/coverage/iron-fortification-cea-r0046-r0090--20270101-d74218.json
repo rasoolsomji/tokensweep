@@ -1,0 +1,48 @@
+{
+  "unit": "iron-fortification-cea-r0046-r0090",
+  "snapshot": "c2702c7b210b",
+  "completed": true,
+  "checked": "Read every row 46 to 90 with its note, and rows 1 to 45 and 91 to 129 of the tab for context. Development block (rows 47 to 69): recomputed each formula by hand from the stored inputs (3.5 mg x 1/3 = 1.167; (3/1.167 - 1) x 50% = +78.6%; 0.25% x 1.786 x 0.3 = 0.134%; ten years' delay at 4%; a 40-year annuity paid at the start of each year; household multiplier; number of iron-deficient children under 15; 1/ln(2)); all equal the stored values. Columns E and F of rows 47 to 54 hold the same formulas as D, each in its own column. Checked the population bases: row 64 is prevalence among children 0 to 14 ('GBD 2021 estimates'!J24 = 34905.005 per 100,000 for India) and row 65 is the share of the whole population aged 0 to 14, recomputed by hand from the cached QUERY as (AF10 + AF8)/AF7 = (117,070,761 + 259,080,626)/1,390,706,968 = 0.27047; both multiply row 11, which is people of all ages eating the flour, so here the shares are of the population they are applied to (unlike the copy of these rows in the supplementation tab, already filed). Neonatal block (rows 71 to 90): recomputed rows 72, 77, 81, 82, 83, 85 to 90 by hand; row 86 turns births per 1,000 into deaths per 100,000 people (x100) and row 87 back to per person; rows 78 to 82 apply each validity adjustment once and the right way up (India's prevalence of iron deficiency in women over the trials', minus one); 'Neonatal mortality supplemental'!B8 and B9 are the trial average and India, as row 74's label needs; row 84's two references were traced (this is the finding). Cost and benefit are both per person-year throughout. Typed values against notes: row 47 (14 - 10.5), row 73 (1 - 0.74), row 75 (44%), row 77. whence.py on the typed inputs: row 48's 1/3 equals WHO!C5 (electrolytic iron) of the cited bioavailability workbook; row 50's 3 is that workbook's 'Iron fortification trials'!E27 (2.95884 mg a day) rounded; row 88's 84 matches 'Units of value - averting neonatal death' in a cited GiveWell workbook. Readers: 'Iron supplementation CEA'!D39:F39, the Andersen copy and 'Simple iron supplementation CEA'!B15:D15 each read row 54 in their own column and give it the same label; 'Iron supplementation CEA'!D40:F40 read row 35 in their own column; every row of the hidden short fortification model that reads this unit (rows 16 to 34 there) takes the row its label names, and its recomputed total B56 equals D124. Compared the whole block with the same rows of the rice fortification model (rows 60 to 104 there): same construction except rows 74 and 84.",
+  "not_checked": "Typed judgement values (replicability -70%, self-report -25%, the three validity adjustments in rows 78 to 80, 40 years, multiplier 2) have no source in the repository. Row 71 (birth rate 16 per 1,000, World Bank) and row 72's 31,426 (GBD 2019 Results Tool) cite sources that are not in the repository; 31,426 deaths per 100,000 a year over 28 days gives 24 per 1,000 births, which is plausible for India. Rows 41 to 45 and 91 to 129 were read but belong to other units.",
+  "findings": [
+    "iron-fortification-cea-d84-ratio-keeps-weekly-dose-adjustment"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Iron fortification CEA!D47:F48",
+      "suspicion": "The cited bioavailability workbook has its own block for the Niemesh 2015 setting ('Iron fortification trials' rows 34 to 37 in sources/13Lh9ZjRi6) with different figures: 2.5 mg of extra iron a day as hydrogen-reduced elemental iron at an absorption factor of 1/15, giving 0.167 mg NaFeEDTA-equivalent, against this model's 3.5 mg as electrolytic iron at 1/3, giving 1.167 mg.",
+      "why_dismissed": "The model's values agree with their own notes and labels (14 - 10.5 from Niemesh Table 1; 1/3 is the source's WHO!C5 for electrolytic iron, which the rice model reads by formula), and nothing in the source reads its Niemesh block, so I cannot show which is meant. It is a choice of parameter, but a person should know the size: with 2.5 and 1/15 in rows 47 and 48, row 52 goes from +79% to +850%, D54 from 0.134% to 0.713%, and the headline 'Iron supplementation CEA'!E70:F70 from 17.28 and 17.02 to 49.91 and 49.22 (+189%)."
+    },
+    {
+      "cells": "Iron fortification CEA!D50:F50",
+      "suspicion": "Typed 3 mg a day where the cited workbook computes 2.95884 ('Iron fortification trials'!E27).",
+      "why_dismissed": "Rounding of an entered value. With 2.95884 the headline falls by 0.43% (E70 17.276 -> 17.201)."
+    },
+    {
+      "cells": "Iron fortification CEA!B55",
+      "suspicion": "Label says 'per anemia case averted' although the figure is per iron-deficient person per year of fortification; row 66 says 'number of children 0 to 14' where the figure counts only those with dietary iron deficiency; row 65 is tagged 'feed' but is a lookup.",
+      "why_dismissed": "Imprecise labels carried on the whole template (the supplementation tab and the rice model have the same wording); the formulas are right and the next rows' labels say what the numbers are."
+    },
+    {
+      "cells": "Iron fortification CEA!D51:F51",
+      "suspicion": "The income adjustment for iron dose uses row 31, the assumed effect of iron intake on anaemia prevalence.",
+      "why_dismissed": "Labelled 'feed' and done the same way in the rice model; a modelling choice."
+    },
+    {
+      "cells": "Iron fortification CEA!D56",
+      "suspicion": "Delay to benefits uses ages 0 to 14 (17 - average(0,14)) while row 41 describes exposure through ages 0 to 19.",
+      "why_dismissed": "Rows 55 to 69 are explicitly about children under 15; same in the supplementation tab and the rice model."
+    },
+    {
+      "cells": "Iron fortification CEA!D68",
+      "suspicion": "Row 68 is =1/ln(2) (1.4427) and row 111, the same quantity under the same label, is typed 1.44.",
+      "why_dismissed": "Rounding; putting 1.442695 in D111 changes D124 by 0.02%."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The id was given to me; I did not call the picker. unit.py --leads showed no handoffs for these rows and a search of the coverage records for handoffs naming this tab found none for rows 46 to 90. The finding rests partly on a formula in the sister target givewell-rice-fortification, which the validator gives no way to quote as evidence (only folders under sources/ can be named), so it is quoted in the explanation only. Impact is given as small on the convention for numbers that reach no output cell; the effect on the hidden fortification result is -10.4%.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

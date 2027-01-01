@@ -1,0 +1,89 @@
+{
+  "id": "iron-fortification-cea-d84-ratio-keeps-weekly-dose-adjustment",
+  "snapshot": "c2702c7b210b",
+  "unit": "iron-fortification-cea-r0046-r0090",
+  "category": "logic-slip",
+  "cells": [
+    "Iron fortification CEA!D84"
+  ],
+  "claim": "D84, the factor that scales results of iron supplementation trials down to fortification (neonatal deaths in row 85, work capacity through D93), divides the fortification effect by 'Iron supplementation CEA'!D34, which in this workbook includes the -41% adjustment for this programme's weekly dose relative to trials (row 30); the ratio is therefore 0.61 where it would be 0.36 against supplementation at trial dose, which is how the related rice fortification model writes the same cell.",
+  "evidence": [
+    {
+      "cell": "Iron fortification CEA!B84",
+      "value": "Adjustment for lower effectiveness of iron fortification vs. supplementation"
+    },
+    {
+      "cell": "Iron fortification CEA!D84",
+      "formula": "=D35/'Iron supplementation CEA'!D34"
+    },
+    {
+      "cell": "Iron fortification CEA!D84",
+      "value": 0.6088641452
+    },
+    {
+      "cell": "Iron fortification CEA!D35",
+      "value": 0.2454988362
+    },
+    {
+      "cell": "Iron supplementation CEA!D34",
+      "formula": "=D17*(1+D31)*(1+D32)"
+    },
+    {
+      "cell": "Iron supplementation CEA!D34",
+      "value": 0.4032079047
+    },
+    {
+      "cell": "Iron supplementation CEA!D32",
+      "formula": "=(1+D21)*(1+D27)*(1+D30)-1"
+    },
+    {
+      "cell": "Iron supplementation CEA!B30",
+      "value": "Adjustment for weekly iron doseage, relative to trials"
+    },
+    {
+      "cell": "Iron supplementation CEA!D30",
+      "formula": "=D28*D29"
+    },
+    {
+      "cell": "Iron supplementation CEA!D30",
+      "value": -0.41
+    },
+    {
+      "cell": "Iron supplementation CEA!D28",
+      "value": -0.82
+    },
+    {
+      "cell": "Iron fortification CEA!B73",
+      "value": "Impact of iron supplementation on neonatal mortality, % reduction"
+    },
+    {
+      "cell": "Iron fortification CEA!D85",
+      "formula": "=D83*D84"
+    },
+    {
+      "cell": "Iron fortification CEA!D93",
+      "formula": "=D84"
+    },
+    {
+      "cell": "Iron fortification CEA!D94",
+      "formula": "=D92*D93"
+    }
+  ],
+  "expected": "The ratio of the fortification effect to the effect of supplementation as given in the trials, that is with the programme-specific weekly-dose adjustment taken out of the denominator: D35 divided by ('Iron supplementation CEA'!D34 divided by (1 + 'Iron supplementation CEA'!D30)), which is 0.359.",
+  "proposed_fix": [
+    {
+      "cell": "Iron fortification CEA!D84",
+      "formula": "=D35/('Iron supplementation CEA'!D34/(1+'Iron supplementation CEA'!D30))"
+    }
+  ],
+  "explanation": "What the row is for. Row 73 is the reduction in neonatal mortality found in trials of iron supplements given to pregnant women, and row 92 is the productivity gain found in trials of iron supplements given to workers. Neither was measured for fortified flour, so the model multiplies each by row 84, 'Adjustment for lower effectiveness of iron fortification vs. supplementation' (D85 =D83*D84; D93 =D84, D94 =D92*D93). The factor is the fortification tab's adjusted anaemia reduction (D35, 24.5%) over the supplementation tab's (D34, 40.3%).\n\nWhat the denominator holds here. In this workbook the supplementation tab models Evidence Action's weekly tablets for people under 20. Its D34 is 50% x (1 - 10%) x (1 + D32), and D32 contains (1 + D30), where row 30 is 'Adjustment for weekly iron doseage, relative to trials', -41% (the programme gives 82% less absorbable iron than the supplementation trials, times 50%). So D34 is not the effect of supplementation as the trials gave it; it is the effect of one programme's much smaller weekly dose. Dividing by it says that fortification is 61% as effective as supplementation, and that figure is then applied to trials that gave supplements at full dose. The consequence is visible in the dependence: if the weekly programme's dose were lower still, D84 would rise and fortified flour would be credited with averting more neonatal deaths and raising work capacity more, although nothing about flour or about those trials had changed. With 'Iron supplementation CEA'!D28 set to -0.5 instead of -0.82, D84 moves from 0.609 to 0.479 and D90 from 5,726 to 4,505.\n\nWhy I think this is not intended. The rice fortification model built on the same template (target givewell-rice-fortification; this workbook is dated July 2024 and that model's grant September 2024) has the same row with the same label and takes the dose adjustment out of the denominator: its 'Iron fortification CEA'!E98 is =E49/('Iron supplementation CEA'!$D$33/(1+'Iron supplementation CEA'!$D$29)), where D33 and D29 are that workbook's counterparts of D34 and D30 here (same labels). Its other supplementation adjustments (iron-deficiency share, inflammation) are left in, so the proposed fix does the same and removes only row 30. With the fix applied here, changing 'Iron supplementation CEA'!D28 no longer moves D84.\n\nWhat I checked to rule out an innocent reading. The label is satisfied literally by any ratio of the two tabs' effects, so the formula is not a wrong reference: it reads the row it names, in its own column. The question is only which supplementation effect belongs there, and the uses of the factor (rows 85 and 94, both scaling full-dose supplementation trials) and the later sister model point the same way. The fortification effect in the numerator rightly keeps its own dose term (row 30 of this tab), since it describes the fortification programme being valued. The mirror-image cell in the main model, 'Iron supplementation CEA'!D40:F40 (=D34/'Iron fortification CEA'!D35), is different and is not part of this finding: there the weekly programme itself is being valued, so its dose adjustment belongs in the ratio. This tab is hidden and, from row 55 down, feeds only the hidden short fortification model, which may be why the formula was left as inherited when the supplementation tab was adapted to the weekly programme.",
+  "impact": {
+    "size": "small",
+    "basis": "The headline cells do not depend on this row: recalc.py with the proposed formula leaves 'Iron supplementation CEA'!E70:F70 at 17.27614705 and 17.01926537 and 'Simple iron supplementation CEA'!B30:D30 unchanged. Rated small on that ground, following the convention for a stored number that is wrong today but reaches no output cell. Within the hidden fortification model the effect is: D84 0.6088641452 -> 0.3592298456 (-41%), D85 0.07599333646 -> 0.04483606851, D90 (value from neonatal deaths averted) 5726.122024 -> 3378.411994, D113 (value from work capacity) 3970.863061 -> 2343.37865, D121 42010.07867 -> 37637.36478, and the fortification result D124 and 'Simple iron fortification CEA'!B56 12.52349938 -> 11.21996267 (-10.4%). Dependence test: setting 'Iron supplementation CEA'!D28 to -0.5 gives D84 0.4789731275 and D124 11.84526874 with the formula as it stands, and D84 0.3592298456 and D124 11.21996267 (no change) with the proposed formula."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
