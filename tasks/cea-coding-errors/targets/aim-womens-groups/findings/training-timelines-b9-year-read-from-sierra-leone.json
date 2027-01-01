@@ -1,0 +1,44 @@
+{
+  "id": "training-timelines-b9-year-read-from-sierra-leone",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "training-timelines-r0001-r0017",
+  "category": "wrong-reference",
+  "cells": [
+    "Training timelines!B9:DU10",
+    "Training timelines!B15:DU16"
+  ],
+  "claim": "Nigeria's and Guinea's timeline formulas (rows 9, 10, 15 and 16) take the year from row 2, the Year row of Sierra Leone's block, and not from the Year rows of their own blocks (rows 8 and 14), which nothing reads.",
+  "evidence": [
+    {"cell": "Training timelines!A1", "value": "Sierra Leone"},
+    {"cell": "Training timelines!A2", "value": "Year"},
+    {"cell": "Training timelines!A7", "value": "Nigeria"},
+    {"cell": "Training timelines!A8", "value": "Year"},
+    {"cell": "Training timelines!B8", "value": 1},
+    {"cell": "Training timelines!C8", "formula": "=B8+1"},
+    {"cell": "Training timelines!B9", "formula": "=if(B$2<'Nigeria CEA'!$B$26+1,0, if(and(B$2>='Nigeria CEA'!$B$26+1,B$2<='Nigeria CEA'!$B$27),'Nigeria CEA'!$B$31/'Nigeria CEA'!$B$124*('Nigeria CEA'!$B$48/1000)/'Nigeria CEA'!$B$109, if(B$2>'Nigeria CEA'!$B$27,0,)))"},
+    {"cell": "Training timelines!C10", "formula": "=if(C$2=\"ongoing\", if(C$2<'Nigeria CEA'!$B$26+2,0,SUM($B9:C9)*'Nigeria CEA'!$B134), if(C$2<'Nigeria CEA'!$B$26+2,0, if(and(C$2>='Nigeria CEA'!$B$26+2,C$2<='Nigeria CEA'!$B$36),SUM($B9:C9)*'Nigeria CEA'!$B134, if(C$2>'Nigeria CEA'!$B$36,0,))))"},
+    {"cell": "Training timelines!A13", "value": "Guinea"},
+    {"cell": "Training timelines!A14", "value": "Year"},
+    {"cell": "Training timelines!B14", "value": 1},
+    {"cell": "Training timelines!C14", "formula": "=B14+1"},
+    {"cell": "Training timelines!B15", "formula": "=if(B$2<'Guinea CEA'!$B$26+1,0, if(and(B$2>='Guinea CEA'!$B$26+1,B$2<='Guinea CEA'!$B$27),'Guinea CEA'!$B$31/'Guinea CEA'!$B$124*('Guinea CEA'!$B$48/1000)/'Guinea CEA'!$B$109, if(B$2>'Guinea CEA'!$B$27,0,)))"},
+    {"cell": "Training timelines!B16", "formula": "=if(B$2=\"ongoing\", if(B$2<'Guinea CEA'!$B$26+2,0,SUM($B15:B15)*'Guinea CEA'!$B134), if(B$2<'Guinea CEA'!$B$26+2,0, if(and(B$2>='Guinea CEA'!$B$26+2,B$2<='Guinea CEA'!$B$36),SUM($B15:B15)*'Guinea CEA'!$B134, if(B$2>'Guinea CEA'!$B$36,0,))))"}
+  ],
+  "expected": "Rows 9 and 10 should test the year in row 8 (B$8), and rows 15 and 16 the year in row 14 (B$14), as rows 3 and 4 test the year in row 2.",
+  "proposed_fix": [
+    {"cell": "Training timelines!B9:DU9", "formula": "=if(B$8<'Nigeria CEA'!$B$26+1,0, if(and(B$8>='Nigeria CEA'!$B$26+1,B$8<='Nigeria CEA'!$B$27),'Nigeria CEA'!$B$31/'Nigeria CEA'!$B$124*('Nigeria CEA'!$B$48/1000)/'Nigeria CEA'!$B$109, if(B$8>'Nigeria CEA'!$B$27,0,)))"},
+    {"cell": "Training timelines!C10:DU10", "formula": "=if(C$8=\"ongoing\", if(C$8<'Nigeria CEA'!$B$26+2,0,SUM($B9:C9)*'Nigeria CEA'!$B134), if(C$8<'Nigeria CEA'!$B$26+2,0, if(and(C$8>='Nigeria CEA'!$B$26+2,C$8<='Nigeria CEA'!$B$36),SUM($B9:C9)*'Nigeria CEA'!$B134, if(C$8>'Nigeria CEA'!$B$36,0,))))"},
+    {"cell": "Training timelines!B15:DU15", "formula": "=if(B$14<'Guinea CEA'!$B$26+1,0, if(and(B$14>='Guinea CEA'!$B$26+1,B$14<='Guinea CEA'!$B$27),'Guinea CEA'!$B$31/'Guinea CEA'!$B$124*('Guinea CEA'!$B$48/1000)/'Guinea CEA'!$B$109, if(B$14>'Guinea CEA'!$B$27,0,)))"},
+    {"cell": "Training timelines!B16:DU16", "formula": "=if(B$14=\"ongoing\", if(B$14<'Guinea CEA'!$B$26+2,0,SUM($B15:B15)*'Guinea CEA'!$B134), if(B$14<'Guinea CEA'!$B$26+2,0, if(and(B$14>='Guinea CEA'!$B$26+2,B$14<='Guinea CEA'!$B$36),SUM($B15:B15)*'Guinea CEA'!$B134, if(B$14>'Guinea CEA'!$B$36,0,))))"}
+  ],
+  "explanation": "The tab has three blocks built alike, each with its own Year row: row 2 for Sierra Leone, row 8 for Nigeria, row 14 for Guinea, each typed 1 in column B and counting up to 124. Sierra Leone's rows 3 and 4 compare the year in row 2 (B$2) with the start and end years in 'Sierra Leone CEA'. Nigeria's rows 9 and 10 and Guinea's rows 15 and 16 read their own country's CEA tab for every input, but still compare B$2: the row number was fixed with a $ in the Sierra Leone formulas, so it did not move when the block was copied down, and it was not changed by hand as the tab names were. The Year rows 8 and 14 are therefore read only by their own '+1' chain (the mechanical leads list their last cells as read by nothing). All 124 cells of each of the four rows are affected, six references per attrition cell and four per scaling cell. Nothing differs today because the three Year rows hold the same numbers. This is the same copying that left Nigeria's first attrition cell summing Sierra Leone's row, which is filed separately as training-timelines-b10-reads-sierra-leone-row (its explanation mentions the year row in passing and leaves it out of that finding). B10 needs the same change of year row as C10:DU10; its sum range is the subject of that other finding, so the fix here starts at C10.",
+  "impact": {
+    "size": "none",
+    "basis": "The Year rows are a fixed scale, identical in the three blocks, so no number can change. recalc.py with rows 9, 10, 15 and 16 pointed at B$8 and B$14: Training timelines!B9:C10 and Q10:R10, Nigeria CEA!B137 (654.880495), Guinea CEA!B137 (175.6664192) and Update change log!B20:G20 all unchanged. That rows 8 and 14 are wired to nothing: setting Training timelines!B8 and B14 to 3 (so the rows run 3, 4, 5, ...) leaves B9:C11, B15:C17, Nigeria CEA!B137 and Guinea CEA!B137 exactly as they were."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

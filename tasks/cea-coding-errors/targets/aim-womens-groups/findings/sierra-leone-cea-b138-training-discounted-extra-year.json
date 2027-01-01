@@ -1,0 +1,53 @@
+{
+  "id": "sierra-leone-cea-b138-training-discounted-extra-year",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "training-timelines-r0001-r0017",
+  "category": "other",
+  "cells": [
+    "Sierra Leone CEA!B138",
+    "wo <5 Sierra Leone CEA!B138",
+    "Nigeria CEA!B137",
+    "wo <5 Nigeria CEA!B137",
+    "Guinea CEA!B137",
+    "wo <5 Guinea CEA!B137"
+  ],
+  "claim": "The six 'Number of facilitators trained NPV' cells apply NPV() to the training timeline starting at year 1, which discounts year 1 by a full year, while every other net present value in the same tabs gives year 1 a weight of 1; the facilitators are so discounted one year more than the groups they are trained to run, and the cells should be multiplied by one plus the rate.",
+  "evidence": [
+    {"cell": "Sierra Leone CEA!B138", "formula": "=NPV(B23,'Training timelines'!B5:DU5)"},
+    {"cell": "Sierra Leone CEA!B138", "value": 160.4441919},
+    {"cell": "wo <5 Sierra Leone CEA!B138", "formula": "=NPV(B23,'Training timelines'!B5:DU5)"},
+    {"cell": "Nigeria CEA!B137", "formula": "=NPV(B21,'Training timelines'!B11:DU11)"},
+    {"cell": "wo <5 Nigeria CEA!B137", "formula": "=NPV(B21,'Training timelines'!B11:DU11)"},
+    {"cell": "Guinea CEA!B137", "formula": "=NPV(B21,'Training timelines'!B17:DU17)"},
+    {"cell": "wo <5 Guinea CEA!B137", "formula": "=NPV(B21,'Training timelines'!B17:DU17)"},
+    {"cell": "Training timelines!B2", "value": 1},
+    {"cell": "Training timelines!B5", "value": 7.485015111},
+    {"cell": "Sierra Leone CEA!B23", "value": 0.0283434},
+    {"cell": "Sierra Leone CEA!B28", "value": 0},
+    {"cell": "Sierra Leone CEA!B34", "formula": "=((B30*((1-(1-B$23)^(B29-B28+1))) + B33*((1-(1-B$23)^(B29-B28+1))/(B$23)-1-((B29-B28+1)-1)*(1-B$23)^(B29-B28+1))) /(B$23)) *(1-B$23)^(B28-1)"},
+    {"cell": "Sierra Leone CEA!B44", "value": 4165591.135},
+    {"cell": "Sierra Leone CEA!B140", "formula": "=B44*B49/1000"},
+    {"cell": "Sierra Leone CEA!B141", "formula": "=B132*B140"},
+    {"cell": "Sierra Leone CEA!B53", "value": 1},
+    {"cell": "Sierra Leone CEA!B57", "formula": "=B61*(1-B$17)^(B53-1)"}
+  ],
+  "expected": "The facilitators trained in year t weighted as the tab weights everything else in year t: year 1 at 1, later years discounted from there. With NPV() that means multiplying the result by (1 + rate), or taking the first year outside the function.",
+  "proposed_fix": [
+    {"cell": "Sierra Leone CEA!B138", "formula": "=NPV(B23,'Training timelines'!B5:DU5)*(1+B23)"},
+    {"cell": "wo <5 Sierra Leone CEA!B138", "formula": "=NPV(B23,'Training timelines'!B5:DU5)*(1+B23)"},
+    {"cell": "Nigeria CEA!B137", "formula": "=NPV(B21,'Training timelines'!B11:DU11)*(1+B21)"},
+    {"cell": "wo <5 Nigeria CEA!B137", "formula": "=NPV(B21,'Training timelines'!B11:DU11)*(1+B21)"},
+    {"cell": "Guinea CEA!B137", "formula": "=NPV(B21,'Training timelines'!B17:DU17)*(1+B21)"},
+    {"cell": "wo <5 Guinea CEA!B137", "formula": "=NPV(B21,'Training timelines'!B17:DU17)*(1+B21)"}
+  ],
+  "explanation": "The Training timelines tab lists, for years 1 to 124, the facilitators trained each year; its first column is year 1 (B2 = 1) and 7.485 facilitators are trained in it for Sierra Leone (B5). Each CEA tab turns that row into a present value with the spreadsheet function NPV(rate, values). NPV() treats its first value as arriving one period from now and divides it by (1 + rate), so year t is weighted 1/(1+r)^t. The rest of each CEA tab uses AIM's template formulas, which weight year 1 at 1 and year t at (1-r)^(t-1). That can be read off the formulas (the period 1 reach in B34 is a sum over k = 0 to B29-B28 of (B30 + k*B33)*(1-B23)^k, times (1-B23)^(B28-1), so with B28 = 0 the term for year 1 has exponent 0; the fixed costs in B57 are multiplied by (1-B17)^(B53-1), which is 1 for the cost period that begins in year 1), and I checked it by writing the reach out year by year: 47,155.5952 more people each year to year 10, then 471,555.952 a year to year 16, weighted (1-0.0283434)^(t-1), sums to 4,165,591.135, which is B44 to every stored digit; weighted as NPV() weights them the same years give 4,080,052. So the groups that run in year 1 are costed at full weight (B141 = B132*B140, and B140 comes from B44), while the training of the facilitators who run them, in the same year and with the same rate B23, is divided by 1.0283. No reading of the labels has training paid later than the sessions it makes possible; if anything it comes first. The facilitator count is therefore understated by a factor (1 + rate) against the tab's own convention: 2.8% in Sierra Leone, 3.1% in Nigeria, 2.5% in Guinea. (A remaining difference between 1/(1+r) and (1-r) compounding is a matter of approximation and not part of this finding: weighting the Sierra Leone row by (1-r)^(t-1) gives 164.05, by 1/(1+r)^(t-1) 164.99, against the stored 160.44.) Other AIM workbooks use NPV() too, but for costs and benefits alike, so they are consistent within themselves; here the function is mixed with the closed-form template rows. An earlier audit of 'wo <5 Nigeria CEA' saw the same point from the other side and left it in its coverage record as a convention of the template; I reached it independently from the timeline before reading that record, and file it because the year-by-year check shows the template's convention is the other one. The effect is very small because training is between 0.6% and 1.4% of total costs.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with all six cells multiplied by (1 + rate): Sierra Leone CEA!B138 160.4441919 -> 164.9917258 and B139 (training costs) 30119.45997 -> 30973.14787 (+2.83%); Nigeria CEA!B137 654.880495 -> 675.0888395 and B138 185496.6237 -> 191220.6905 (+3.09%); Guinea CEA!B137 175.6664192 -> 180.086413 and B138 55325.55087 -> 56717.61312 (+2.52%). Update change log!B20:G20: 56.11036581 -> 56.11998495 (+0.0171%), 98.71881948 -> 98.73574309 (+0.0171%), 27.266983 -> 27.27833672 (+0.0416%), 45.67999248 -> 45.69901322 (+0.0416%), 66.31769567 -> 66.33096961 (+0.02%), 111.8552152 -> 111.8776038 (+0.02%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

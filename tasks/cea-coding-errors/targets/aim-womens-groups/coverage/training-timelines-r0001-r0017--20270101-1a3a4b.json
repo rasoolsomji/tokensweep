@@ -1,0 +1,51 @@
+{
+  "unit": "training-timelines-r0001-r0017",
+  "snapshot": "a5f8e8b0c53e",
+  "completed": true,
+  "checked": "All 17 rows, using unit.py's grouping: every row holds one pattern across B:DU except row 10 (B against C:DU, the filed finding on B10) and the three Year rows (typed 1, then the previous cell plus 1). Traced with trace.py --brief the first two cells of rows 3, 4, 9, 10, 15 and 16: each country's block reads its own CEA tab, and the rows it reads are the right quantities (start and end year of impact period 1, increase in people reached per year, participants per 1000, group size, groups per facilitator, turnover, end year of period 2; rows 28, 29, 33, 49, 125, 110, 135, 38 in Sierra Leone and 26, 27, 31, 48, 124, 109, 134, 36 in Nigeria and Guinea). Checked the anchoring ($ on every CEA reference except the row of the turnover cell, which is harmless in a one-row fill; the running sum anchored at column B). Worked Sierra Leone by hand for years 1 to 5 and for the whole row: 7.485 a year for years 1 to 10 (= B33/B125*(B49/1000)/B110 = 47155.5952*0.1/30/21), attrition 0 in year 1 and 15% of the running total from year 2 to year 16, totals 7.485, 9.7305, 10.8533, 11.976, 13.0988, and NPV at 2.83434% of the 124 totals = 160.4442, all equal to the stored values. Downstream: the six cells that read the tab (B138 of the two Sierra Leone tabs, B137 of the other four) each take their own country's total row (5, 11, 17), the full range B:DU, and the effective cost discount rate of their own tab (B23 or B21); the next cell multiplies by that tab's training cost per facilitator. Compared the discounting of the timeline with the template's by writing the reach out year by year (see the finding on B138). Tested with recalc.py: the period-end cell set to \"ongoing\", a non-zero starting reach, attrition on the previous year's stock, the Year rows of Nigeria and Guinea shifted, and each proposed fix. Then read the leads and the coverage records of the target for handoffs naming this tab, and tested the three that were open.",
+  "not_checked": "The values of the CEA-tab inputs the timeline reads (turnover, group size, groups per facilitator and so on) beyond confirming the rows: they belong to the CEA units. The training cost per facilitator (row 98 or 97) that multiplies the result. Columns C to L of the CEA tabs (the Monte Carlo distributions): whether AIM's simulation software recalculates the timeline with non-integer start and end years was not examined. No source workbook bears on this tab, so whence.py was not needed (the only typed numbers are the three 1s that start the Year rows).",
+  "findings": [
+    "sierra-leone-cea-b138-training-discounted-extra-year",
+    "training-timelines-b9-year-read-from-sierra-leone",
+    "training-timelines-b4-ongoing-test-on-year"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Training timelines!C4:DU4",
+      "suspicion": "Handoff from two earlier audits, and seen independently: attrition in year t is the turnover rate times the facilitators trained up to and including year t (SUM($B3:C3) in C4; the same in rows 10 and 16), so the current year's trainees are replaced at the full yearly rate in the year they are trained, while year 1 has no attrition at all (the test starts at the start year plus 2).",
+      "why_dismissed": "Not settled by the workbook, so not filed. Under one reading the row is right: in year t the facilitators in post are the running total, and 15% of those in post leave and are replaced during the year; the first year is then the odd one out (its 7.485 facilitators lose nobody). Under the other reading, replacement in year t makes up the losses of year t-1, which fits the 'plus 2' start but would need the sum to stop one column earlier. There is no note, and all three blocks are built alike. For a person to judge, recalc.py with the sum stopped at the previous year in all three rows: Training timelines!C4 2.2455 -> 1.1228, C10 9.349 -> 4.6745; facilitators trained NPV Sierra Leone 160.44 -> 151.88, Nigeria 654.88 -> 619.71, Guinea 175.67 -> 166.35 (-5.3%); Update change log!B20:G20 -0.03% to -0.07%."
+    },
+    {
+      "cells": "Training timelines!B9:DU9",
+      "suspicion": "Handoff: the scaling row trains only the yearly increase in facilitators, so the facilitators needed for a non-zero starting reach ('Nigeria CEA'!B28, 'Sierra Leone CEA'!B30) are never trained or costed.",
+      "why_dismissed": "True as a description and latent, but I could not say what the cells should hold, so it stays here for a person. The starting reach is 0 in all six tabs and its label suggests 0. Shown with recalc.py: with 'Sierra Leone CEA'!B30 set to one year's increase (47155.5952), people reached NPV B44 rises 4165591 -> 4411053 (+5.9%) while facilitators trained NPV B138 falls 160.44 -> 144.40 (-10%), because row 3 now trains 6.7365 a year for ten years and nobody for the 7.485 needed at the start. The same in Nigeria with B28 = 196329.2218: B42 +6.0%, B137 654.88 -> 589.39. The model has no year in which to put them (the timeline begins at year 1 and the impact period at year 0), and the CEA tab's own row 'to be trained each year during scaling' also counts only the increase, so the omission may be the intended meaning of 'during scaling'. The training cost missed would be about 10% of 0.6% to 1.4% of costs."
+    },
+    {
+      "cells": "Training timelines!DU4",
+      "suspicion": "With the period-end cell set to \"ongoing\" the reach formulas use a perpetuity, but the timeline stops at year 124, so replacement training after year 124 is left out.",
+      "why_dismissed": "An approximation, not a slip, and it needs an input the workbook does not use today. Size: with \"ongoing\" the NPV through year 124 is 401.36 for Sierra Leone, 1551.41 for Nigeria and 473.87 for Guinea, and the omitted tail (yearly attrition / rate, discounted 124 years) is about 12.4, 35.0 and 21.9 facilitators, that is 3%, 2% and 4% of the training count, itself around 1% of costs."
+    },
+    {
+      "cells": "Training timelines!B3:DU3",
+      "suspicion": "Row 3 recomputes the facilitators trained per year from the increase in people reached, and does not read the CEA tab's own cell for the same quantity (B137 in Sierra Leone, B136 elsewhere), so the two could disagree.",
+      "why_dismissed": "They agree today (7.485015111, 31.16336853, 7.990270076). The CEA cell is the one that goes wrong when the starting reach is not zero (filed as wo-5-nigeria-cea-b136-people-subtracted-from-facilitators); the timeline's version converts people to facilitators before dividing and is the sound one."
+    },
+    {
+      "cells": "Training timelines!B4:DU4",
+      "suspicion": "The turnover cell is referenced with a fixed column but a free row ('Sierra Leone CEA'!$B135), unlike every other CEA reference in the tab.",
+      "why_dismissed": "The formula is only filled across a row, so the row never moves. Untidy, no effect."
+    },
+    {
+      "cells": "Sierra Leone CEA!B138",
+      "suspicion": "The training timeline is discounted at the effective rate for costs (the cost discount rate less population growth and the change in the rural share), although the timeline is computed from today's population and does not grow.",
+      "why_dismissed": "Consistent with the rest of the tab: the participants whose running costs are charged (B140, from B44) are treated the same way, a constant count discounted at the rate net of growth. A convention of the template."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "1. Two of the three findings have impact none (a year row read from the neighbouring block; a test on the wrong cell whose branch is dead and whose live branch gives the same numbers). An earlier audit of another unit by this model had noted both in its coverage record and chosen not to file them. TASK.md says to file a slip that changes nothing when sure of it, and separately not to file what is merely untidy; I took the test 'can you name the cell and what it should contain' and filed both as the auditor of the tab. If maintainers would sooner not have such findings, a line in TASK.md on dead branches and references to identical scale rows would settle it. 2. The third finding (NPV() discounting year 1) had likewise been dismissed in an earlier coverage record as a template convention; I filed it at medium confidence because the year-by-year check shows the template weights year 1 at 1. A pointer from unit.py --leads to earlier dismissed leads on the cells that read the unit would have shown this sooner; at present only handoffs and findings are shown. 3. I did not write a review of training-timelines-b10-reads-sierra-leone-row: I confirmed what it says (unit.py shows B10 as its own pattern) but had been told of it beforehand, so it was not an independent find, and the finding is by this model."
+  ,
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
