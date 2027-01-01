@@ -1,0 +1,65 @@
+{
+  "unit": "malawi-r0001-r0053",
+  "snapshot": "a534d086679b",
+  "completed": true,
+  "checked": "Every formula row of the Malawi tab (the unit is the whole tab, rows 1 to 53), read pattern by pattern from unit.py and compared with the formulas of the Rwanda, Burundi, Ethiopia and Kenya tabs printed with rows.py, matching rows by label. Inputs block: H7:L7 divide each local price by the exchange rate C6 (anchored); L8 is 1 less the trader-sale share; J15 halves a typed daily wage and converts it; H17, J17 and L17 total the three costs per tree, and L17 includes the displacement share L16 (as Burundi and Kenya do; the filed Ethiopia slip is not present here). Timeline: rows 21 to 24 each read their own product's share, start year and units (K, H, I, J) with all references anchored, so the filed Burundi slip of a sliding reference is not present; rows 26 to 29 multiply each quantity by its own product's price; row 30 sums the four revenue rows; rows 33 and 34 read J17 and L17; row 35 sums rows 32 to 34; row 38 is revenue less cost; rows 42, 43, 45, 47, 48 and 51 are single patterns across C:W; the discount row starts at year 0 with factor 1 and uses C46 (6.5%), identical in value to Rwanda's row 45 (compare.py, 21 pairs, 0 differ); row 50 steps household members down by one at years 4 and 8, the same columns as Rwanda, Burundi and the typed rows of Kenya and Ethiopia; C52 sums C51:R51 and C53 sums C51:M51, the same ranges as the four sister tabs. Row 44 reads 'Household Income'!G6, which is Malawi's row, and multiplies by 12 once. Worked by hand against stored values: the first harvest year (year 6, column I: 1.75 bundles of firewood at 0.2864864865, cost 0.6512494841, profit -0.1498981328, times 3.242228323 trees, log change -0.0005325379871, discount 0.6853341188, times 3.5 members = -0.001277382582) and the sale year (year 12, column O: revenue 6.737702703, profit 6.412077961, final 0.02644132712); all agree. Typed numbers: whence.py on C5:L17 finds no outside source for them (the only workbook in sources/ holding them is the 2023 version of this one), and their notes cite unpublished One Acre Fund data, so they were checked only against their notes and neighbours: household size 4.5 and the 4.71 and 3.56 trees agree with the notes on B50 and B41. Downstream: 'Cost-effectiveness analysis'!K12 and L12 read Malawi!C52 and M12 reads Malawi!C53, matching the 15, 15 and 10 year scenario headers; 'Cost-effectiveness analysis at '!E12 reads Malawi!C52; K7, L7, M7 there and E7 of the at-scale tab read row 8 of 'Program costs and room for more', which is labelled Malawi in each block; Summary Tables!F4:F15 read the Malawi cells whose labels match its rows. I followed column M (the only negative benefit in the workbook) through rows 19 to 133 of 'Cost-effectiveness analysis': rows 12 to 41 are single patterns across B:P apart from the country references in row 12, and in rows 43 to 133, where I read column M only, the leverage and funging block carries the negative value through with the same arithmetic as a positive one (in the scenario where another funder would have paid, the result is the value of that funder's freed money, 270 or 1670, whatever the sign of the programme's value). Other filed findings that name only sister tabs (typed zero uncut share in Ethiopia, land cost without displacement share in Ethiopia, sliding woodboard reference in Burundi, unread wait period in Kenya) were each looked for in Malawi and are not there. The one slip I found, the minus sign in Malawi!C32, is already filed as rwanda-c30-input-cost-negated, which lists Malawi!C32 among its cells; I wrote a review of it with Malawi's own recalc figures and did not file it again.",
+  "not_checked": "The typed inputs in rows 5 to 16 and row 40 against their source, which is One Acre Fund's unpublished model: exchange rate 740, local prices, shares, start years, units per tree, maintenance days, the 1916 daily wage and the 106.63 profit per acre. The 'Household Income' and 'Substitution Evidence' tabs behind rows 41 and 44 beyond confirming the right cell is read. Rows 43 to 133 of the analysis tabs beyond following column M. The two points recorded as open for a person in earlier coverage records (whether baseline income is per person or per household; Kenya harvest quantities) were left as they are.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Malawi!C41:W41",
+      "suspicion": "Handoffs from the Ethiopia and Rwanda audits: the substitution discount is multiplied by a typed 3.56/4.71, where 4.71 is also the incremental trees typed in row 40, so the ratio would not follow if row 40 were revised; one of the handoffs says the note does not mention the ratio.",
+      "why_dismissed": "The note on Malawi!B41 does explain it: One Acre Fund's Malawi model already allows for some substitution, 4.71 trees before and 3.56 after, and the authors add this to their own adjustment. The ratio (0.7558) is a documented parameter of its own, the share of trees left after One Acre Fund's substitution estimate for 2021. Today row 42 equals 'Substitution Evidence'!B22 times 3.56 (3.242228323). If row 40 were revised to another year's figure, the workbook cannot show whether the authors would keep the 2021 ratio or retype both numbers, so this is not a demonstrable slip."
+    },
+    {
+      "cells": "Malawi!C33:W34",
+      "suspicion": "Labour and land costs switch to the uncut share (times L8) in the sale year itself (K9 <= year, year 12), while the firewood, poles and timber quantities in rows 22 to 24 stay at the full rate in year 12 and switch a year later.",
+      "why_dismissed": "All five country tabs are built this way, and the tabs are adapted from One Acre Fund's own model; a convention of the template, not a slip of this tab."
+    },
+    {
+      "cells": "Malawi!C52:C53",
+      "suspicion": "The total labelled '15 year' sums 16 columns (years 0 to 15) and the one labelled '10 years' sums 11 (years 0 to 10).",
+      "why_dismissed": "Same ranges in all five tabs; year 0 holds only the first year's costs. A convention about whether year 0 counts, not a range that stops short."
+    },
+    {
+      "cells": "Malawi!H10:J10",
+      "suspicion": "Units per tree per year are 3.5 for all three products although their units differ (bundles of firewood, poles, bundles of timber), which could be one value copied across.",
+      "why_dismissed": "Cannot be checked: the source is One Acre Fund's unpublished model, and nothing in the workbook contradicts the values. For a person to confirm if the source is to hand."
+    },
+    {
+      "cells": "Malawi!J15",
+      "suspicion": "The daily wage 1916 is typed inside the formula and halved with no note: =(1916/2)/C6.",
+      "why_dismissed": "Kenya!J16 does the same with a visible 50% (=(400/C6)*50%), so valuing farm labour at half the wage is the model's practice. The figure itself is from the unpublished source."
+    },
+    {
+      "cells": "Malawi!C5",
+      "suspicion": "A 7.5% discount rate sits beside the 6.5% used for the results (C46).",
+      "why_dismissed": "C5 feeds only C10, One Acre Fund's net present value per tree, which nothing reads; all five tabs keep it. The note on B46 explains the 6.5%."
+    },
+    {
+      "cells": "Malawi!L7",
+      "suspicion": "Mechanical lead: L7 reads the empty cell L6.",
+      "why_dismissed": "The 'Uncut Trees' column has no price; L7 is 0 and nothing reads it. Ethiopia!J7 is the same."
+    },
+    {
+      "cells": "Malawi!C50:W50",
+      "suspicion": "Mechanical lead: the formula changes partway across (G and K are the previous cell less 1, the rest copy the previous cell).",
+      "why_dismissed": "Deliberate steps at years 4 and 8, described in the note on B50 and matching the typed 5, 4, 3 of Kenya and Ethiopia."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Cost-effectiveness analysis!M133",
+      "note": "For the audit of cost-effectiveness-analysis-r0112-r0133. '% change in cost-effectiveness from leverage/funging' is =(M132-M41)/M41. Malawi's 10-year column is the only one where M41 is negative (-0.8040700775, fed by Malawi!C53 = -0.03024891996), so the cell shows -1.079970179, a fall of 108%, although the result rose from -0.80 to 0.06430162818. Nothing reads the cell and the formula is the same in every column; I did not file it because I could not show it is more than a limit of a percentage change on a negative base."
+    },
+    {
+      "cells": "Summary Tables!B22:E24",
+      "note": "On the earlier handoff about these rows (16 year columns divided by 15, and no Malawi column): seen from the country tabs, revenue in year 0 is zero in every tab because no product starts before year 2, so the sums are in effect years 1 to 15; and the block is headed 'Grevillea Tree Revenues' while Malawi's species is Albizia Lebbeck (Malawi!C4). I saw nothing to file."
+    }
+  ],
+  "feedback": "The coordinating session told me to file a sister tab's slip for Malawi only if the filed finding named the sister tab alone. The Rwanda finding already lists Malawi!C32 in its cells, so I took the cautious reading of TASK.md and wrote a review instead of a second finding; it is by the finding's own model and will count as a repeat find. unit.py --leads showed the two single-range handoffs on Malawi!C41:W41 but not the handoff whose cells field lists several addresses including Malawi!C32; I found that one with a read-only script over the coverage records.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
