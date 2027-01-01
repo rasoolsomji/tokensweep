@@ -1,0 +1,93 @@
+{
+  "id": "paint-market-b71-litres-divided-by-kg",
+  "snapshot": "d8aba7130eaf",
+  "unit": "paint-market-r0001-r0039",
+  "category": "unit-mismatch",
+  "cells": [
+    "Paint market!B71"
+  ],
+  "claim": "In the Nigeria cross-check, B71 divides a quantity of paint in litres (B70) by the paint needed per house in kilograms (B12 = 7.28) where the litres-per-house figure is B11 = 5.6, so the houses, children and exposure of rows 71 to 73 are 23% too low; the Kenya/Tanzania block below divides its litres by B11.",
+  "evidence": [
+    {
+      "cell": "Paint market!A62",
+      "value": "Amount of paint (litres)"
+    },
+    {
+      "cell": "Paint market!B66",
+      "formula": "=B62*B63*B64*(B65/B61)"
+    },
+    {
+      "cell": "Paint market!A68",
+      "value": "Decorative lead paint in country X (litres)"
+    },
+    {
+      "cell": "Paint market!B68",
+      "formula": "=B66*B67"
+    },
+    {
+      "cell": "Paint market!B70",
+      "formula": "=B69*B68"
+    },
+    {
+      "cell": "Paint market!B70",
+      "value": 168730.4348
+    },
+    {
+      "cell": "Paint market!B71",
+      "formula": "=B70/B12"
+    },
+    {
+      "cell": "Paint market!B71",
+      "value": 23177.25753
+    },
+    {
+      "cell": "Paint market!A11",
+      "value": "Paint needed per house (litres)"
+    },
+    {
+      "cell": "Paint market!B11",
+      "value": 5.6
+    },
+    {
+      "cell": "Paint market!A12",
+      "value": "Paint needed per house (kg)"
+    },
+    {
+      "cell": "Paint market!B12",
+      "formula": "=B11*1.3"
+    },
+    {
+      "cell": "Paint market!A82",
+      "value": "Household lead paint in country X (litres)"
+    },
+    {
+      "cell": "Paint market!B83",
+      "formula": "=B82/B11"
+    },
+    {
+      "cell": "Paint market!B13",
+      "formula": "=B9/B12"
+    },
+    {
+      "cell": "Paint market!B73",
+      "value": 0.001978021978
+    }
+  ],
+  "expected": "Litres of household lead paint divided by litres of paint per house: B70/B11 = 30,130 houses, giving 60,261 children in B72 and 0.257% in B73.",
+  "proposed_fix": [
+    {
+      "cell": "Paint market!B71",
+      "formula": "=B70/B11"
+    }
+  ],
+  "explanation": "The tab estimates the number of houses newly painted with lead paint three times, each time as a quantity of paint over the paint needed per house. The main estimate starts from kilograms (B3, B9 are labelled kg) and B13 divides by B12, kilograms per house. The Kenya/Tanzania estimate starts from litres (A79 'Amount of paint (litres)', A82 '(litres)') and B83 divides by B11, litres per house. The Nigeria estimate also starts from litres (A62 'Amount of paint (litres)', A68 '(litres)'; B70 is B68 times a share, so still litres), but B71 divides by B12, the kilogram figure, which is 1.3 times B11. The formula looks like B13's carried into a block whose input is in another unit. Nothing in the block converts litres to kilograms first (B66, B68 and B70 only multiply by shares and a population ratio), and the note on C62 doubts what the 40 million litres cover, not their unit. B73 is the end of the block and nothing reads it: the three CEA tabs take 'Paint market'!B20 from the main estimate, so this is a stored cross-check figure that is wrong today without reaching a result.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py --set 'Paint market!B71==B70/B11': Paint market!B71 23177.25753 -> 30130.43478 (+30%); Paint market!B72 46354.51505 -> 60260.86957; Paint market!B73 0.001978021978 -> 0.002571428571; CEA point estimate!B59 53.89851098 -> 53.89851098; CEA point estimate!B60 203.5900399 -> 203.5900399; CEA with counterfactuals!B65 13.47196455 -> 13.47196455; CEA with counterfactuals!B66 814.5211455 -> 814.5211455. The stored numbers of rows 71 to 73 are wrong today but nothing reads them, so no output cell moves; 'small' is used for that case."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

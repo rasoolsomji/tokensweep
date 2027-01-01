@@ -1,0 +1,88 @@
+{
+  "unit": "paint-market-r0001-r0039",
+  "snapshot": "d8aba7130eaf",
+  "completed": true,
+  "checked": "The whole 'Paint market' tab, not only this unit: it is one small tab split into two units (rows 1 to 39 and rows 60 to 88, 30 formula cells together), and I examined both in one pass. Rows 3 to 20 (the main estimate): read every label, note and formula, followed every reference, and recomputed each step by hand (B4 market per country, B9 kilograms of household lead paint, B10 to B12 paint per house, B13 houses, B15 children, B17 share of population, B19 growth term, B20 total). Rows 24 to 39 (the table of growth estimates): read every row, recomputed C35 and the average of C25:C35 against B18. Rows 60 to 73 (Nigeria) and 76 to 88 (Kenya/Tanzania): read every formula, checked each reference to the main block (B64=B6, B69=B7, B81=B5, B86=B18, B65 and B16 both 'CEA point estimate'!B20) and compared the three blocks step by step for unit (kg or litres) and for the factors applied. Readers: searched every tab's formulas for the tab's name; the only cells that read it are CEA!B33, 'CEA point estimate'!B33 and 'CEA with counterfactuals'!B37, all ='Paint market'!B20, and I followed those into rows 29 and 40 to 47 of the CEA tabs (B33 is compounded as a yearly rate). No CEA tab holds a typed copy of a figure computed here. Ran whence.py on the typed values: the three source workbooks are GiveWell models cited elsewhere and hold nothing this tab cites (the matches on 0.83, 0.9, 0.26, 0.25, 0.6 are coincidences); every typed figure here cites a web page that is not in the repository. Measured both findings with recalc.py. After my own examination: unit.py --leads for both units (no handoffs, no findings), pick.py --existing on each cell concerned (none), and a search of the target's coverage records for entries naming this tab.",
+  "not_checked": "No typed figure of this tab could be compared with its source, since the sources are web pages and a report that are not in the repository: the 1.7 billion kg market (B3), the shares 83%, 26% and 25% (B5, B7, B8), the house sizes in B10, 10 m2 per litre (B11), 1.3 kg per litre (B12), 2 children per household (B14), the growth estimates C25:C39, and the Nigerian and East African volumes and populations (B61, B62, B67, B77:B79). I did not write a separate coverage record for unit paint-market-r0060-r0088; this record covers its rows. The CEA tabs' own use of B33 (a share of population per year compounded as a growth rate of the burden, and added to income growth in row 29 and rows 45 to 47) I read but did not audit: it belongs to the CEA units and is a modelling choice.",
+  "findings": [
+    "paint-market-b19-growth-term-not-converted",
+    "paint-market-b71-litres-divided-by-kg"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Paint market!B8",
+      "suspicion": "The 25% 'Proportion of paint with lead above 10000ppm' is credited to 'IPEN data'. IPEN's country studies report the share of sampled paints or brands above a lead threshold, usually of solvent-based decorative paints only; B9 multiplies it by kilograms of all decorative paint, as a share of volume. If so, a share of samples is applied to a volume (and water-based paint, a large part of decorative volume, is treated as leaded at the same rate).",
+      "why_dismissed": "The label does not say what the 25% is a share of and the IPEN figure is not in the repository, so the workbook cannot show a mismatch. For a person: the result is proportional to B8 through B17 (B17 is 1.79% at 25%)."
+    },
+    {
+      "cells": "Paint market!B6",
+      "suspicion": "The typed 90% is derived in its note from the leaded share ('40% painted ... 25% of them'), that is 1 - 0.4*B8, but does not follow B8 if B8 is changed; and the 40% painted share is held in no cell.",
+      "why_dismissed": "The two agree today (1 - 0.4*0.25 = 0.9) and the note gives the arithmetic. A typed judgement, not a slip."
+    },
+    {
+      "cells": "Paint market!B64",
+      "suspicion": "The label 'Currently unpainted households' sits over =B6, which is 'Current houses not painted with lead paint' (90%); by the note on C6 the unpainted share is 60%.",
+      "why_dismissed": "The value is the one the block needs (it mirrors B6's role in B9); only the wording is loose, and nothing reads the block. Not filed as a label finding."
+    },
+    {
+      "cells": "Paint market!B18",
+      "suspicion": "'Rough average of growth numbers from below' is typed as 5%; the plain mean of the eleven estimates C25:C35 is 5.75% (5.67% with the urbanization and construction rates in C38:C39).",
+      "why_dismissed": "The note says rough, and the table mixes global and national figures the authors may have weighted. A judgement value."
+    },
+    {
+      "cells": "Paint market!B4",
+      "suspicion": "Paint sales are Africa's divided by 54 countries while the population in B16 is sub-Saharan Africa's divided by 46, so the numerator and denominator of B17 are averages over different sets of countries (North Africa and South Africa buy much of the continent's paint).",
+      "why_dismissed": "Stated openly in C4 and in the README; a modelling choice."
+    },
+    {
+      "cells": "Paint market!B17",
+      "suspicion": "Children under 5 in newly painted houses are divided by the whole population, and the CEA tabs then compound this share of population as a yearly growth rate of the lead-paint burden.",
+      "why_dismissed": "The note on C17 says exactly what is divided by what; how the rate is used is the CEA tabs' modelling."
+    },
+    {
+      "cells": "Paint market!B16",
+      "suspicion": "The population is read from 'CEA point estimate'!B20, so the random draw of population in CEA!E20 does not reach CEA!B33.",
+      "why_dismissed": "CEA!B33 is a best guess with its own range in C33:D33; the three typed populations are equal. Already noted by an earlier auditor."
+    },
+    {
+      "cells": "Paint market!C35",
+      "suspicion": "=0.8/12.4 annualises the rise from 12.4 to 14 million over two years as a simple rate (6.45%); compounded it is 6.26%.",
+      "why_dismissed": "Nothing reads the cell and the difference is within the rounding of the 5% it informs."
+    },
+    {
+      "cells": "Paint market!B11",
+      "suspicion": "Litres per house are the floor area divided by 10, so the painted area is taken to equal the floor area, with one coat.",
+      "why_dismissed": "The note on C11 states the one-coat assumption; the rest is a modelling choice."
+    },
+    {
+      "cells": "Paint market!B87",
+      "suspicion": "The Kenya/Tanzania growth term reads the main block's leaded share B8 where its own block uses B63; and the Nigeria block has no growth term at all.",
+      "why_dismissed": "B8 and B63 are both typed 25%; the missing rows in the Nigeria block change nothing that is read. B87's real problem is in the filed finding on B19."
+    },
+    {
+      "cells": "Paint market!C25:C39",
+      "suspicion": "Mechanical leads: entered numbers that no formula reads.",
+      "why_dismissed": "The table is the evidence for the typed B18, as its note says."
+    },
+    {
+      "cells": "Paint market!B69",
+      "suspicion": "Mechanical leads: B69 and B81 carry shorter labels than the rows they read (B7, B5).",
+      "why_dismissed": "Same quantities, shortened wording."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA with counterfactuals!A37",
+      "note": "The label 'Paint market growth rate' sits over ='Paint market'!B20 (2.03%, total annual additional exposure); the sister tabs label the row 'Additional lead paint impact per year'. Two earlier coverage records dismissed it as wording. One fact they did not give: the paint market tab does hold a growth rate of the paint market, B18 = 5%, and a table headed with the same words (A23), so the label names a different number that exists in the workbook. The description in C37 beside it says what the value is, which is why I did not file it; impact would be none."
+    },
+    {
+      "cells": "CEA point estimate!B33",
+      "note": "If the finding on 'Paint market'!B19 is accepted, this cell and its copies (CEA!B33, 'CEA with counterfactuals'!B37) fall from 2.03% to 1.88%, and CEA!C33:D33 (B33 minus and plus 0.015) move with it; the 1,000 stored results in 'Uncertainty analysis' would need to be drawn again."
+    }
+  ],
+  "feedback": "I was asked to examine the whole tab under the first of its two units, so paint-market-r0060-r0088 has no coverage record of its own although its rows were read here, and the finding on B71 lies in that unit's rows but is filed under this unit. The picker will still show that unit as unaudited. recalc.py notes that CEA!E33 keeps its stored draw; that is expected for this target. whence.py cannot help on a tab whose sources are all web pages; it might say so when none of a tab's cited links is a workbook in sources/.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
