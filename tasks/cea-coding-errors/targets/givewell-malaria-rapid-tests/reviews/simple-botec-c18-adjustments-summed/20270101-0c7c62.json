@@ -1,0 +1,37 @@
+{
+  "finding": "simple-botec-c18-adjustments-summed",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the model that wrote the finding, but a blind one: I was auditing gw-adjustments-r0001-r0036, had not seen this record or its title, and reached the cell by following 'GW adjustments'!B26, B28 and B29 through Main!C149, C151 and C152 to everything that reads them. The question I was asking was whether the adjustments are combined the same way wherever they are restated. 'GW adjustments'!B30 and Main!C155 both multiply the factors, with leverage and funging added to each other inside one factor. Simple BOTEC!C18 is =sum(Main!C148:C153), a plain sum of six percentages (+11.9%, +39.2%, -40%, -3.0%, -16.8%, +9.8%) that gives +1.1%. It sits under the label 'Adjustments' between an initial estimate of 16.46 and a final one of 13.63, and the step between those two is negative. On its own I would have left that as an informal tally. What makes it a slip is its one reader: 'ACT stock savings'!C22 copies it with the note 'From Simple CEA', and C23 =C21*(100%+C22) applies it as a single net factor, which is only right if C18 is the product of the factors minus 1. So the finding's claim and category hold. Two remarks on the record. First, the proposed fix =C19/C17-1 gives -17.2% because C19 itself compounds leverage and funging separately (the sister finding simple-botec-c19-leverage-and-funging-compounded); the net adjustment as Main!C155 applies it is -17.7%, so if both are corrected C18 should show -17.7% and 'ACT stock savings'!C23 2.03. The difference is small and does not change the finding. Second, the list C18 sums includes Main!C153, the adjustment for ACT stocks that is itself the average of this approach's C24 and approach 2's C57, so C23 applies the ACT-stock adjustment to the ACT-stock estimate; the auditor of that tab looked at this and left it as a point the workbook cannot settle, and I agree it is separate from the arithmetic here. Neither C18 nor C23 reaches a result: Main!C153 reads C24 and C57 only. My confidence is medium for the same reason as the author's: the arithmetic is certain, but the authors may regard both lines as rough side figures.",
+  "impact_check": "recalc.py with Simple BOTEC!C18 set to =(1+Main!C148)*(1+Main!C149)*(1+Main!C150)*(1+SUM(Main!C151:C152))*(1+Main!C153)-1: Simple BOTEC!C18 0.01075477622 -> -0.1772172261; 'ACT stock savings'!C22 the same; 'ACT stock savings'!C23 2.490115499 -> 2.027023949 (-18.6%); 'ACT stock savings'!C24, Main!C153, Main!C2 and Simple BOTEC!C19 unchanged. No output cell named in the README moves, so 'small' in the sense the author gives it (a stored number that is wrong today but feeds no result) is fair.",
+  "evidence": [
+    {
+      "cell": "Simple BOTEC!C18",
+      "formula": "=sum(Main!C148:C153)"
+    },
+    {
+      "cell": "Simple BOTEC!C18",
+      "value": 0.01075477622
+    },
+    {
+      "cell": "ACT stock savings!C22",
+      "formula": "='Simple BOTEC'!C18"
+    },
+    {
+      "cell": "ACT stock savings!C23",
+      "formula": "=C21*(100%+C22)"
+    },
+    {
+      "cell": "Main!C155",
+      "formula": "=C123*(1+C148)*(1+C149)*(1+C150)*(1+SUM(C151:C152))*(1+C153)"
+    },
+    {
+      "cell": "GW adjustments!B30",
+      "formula": "=(1+B26)*(1+B27)*(1+SUM(B28:B29))-1"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

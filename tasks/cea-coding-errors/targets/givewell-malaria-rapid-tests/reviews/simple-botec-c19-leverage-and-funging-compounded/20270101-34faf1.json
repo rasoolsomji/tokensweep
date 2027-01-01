@@ -1,0 +1,38 @@
+{
+  "finding": "simple-botec-c19-leverage-and-funging-compounded",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, but a blind one: I was auditing gw-adjustments-r0001-r0036, had not seen this record or its title, and reached the cell by following 'GW adjustments'!B28 (leverage) and B29 (funging) through Main!C151 and C152 to every formula that reads them. There are three places in the live model where these two adjustments are applied. 'GW adjustments'!B30 uses (1+SUM(B28:B29)). Main!C155 uses (1+SUM(C151:C152)), and Sensitivity analyses!F150:U150 use (1+SUM(F147:F148)). Simple BOTEC!C19 alone uses (1+Main!C151)*(1+Main!C152). Every other term of C19 is the same as in Main!C155: C17 equals Main!C123 (16.46297893 in both) and the income, other-benefits, grantee and ACT-stock factors are the same four cells. Adding leverage and funging is also how the models these figures were averaged from combine them: in the nets model in sources/1VEtie59Tg, 'Main CEA'!I195 is =SUM(I192:I193) and I200 applies (1+I195) once; the typed nets figures in 'GW adjustments'!C4:J5 are rows 192 and 193 of that model rounded to two decimals, so the two numbers were built to be added. I looked for a reason the one-page version would differ on purpose and found none: the tab has no note on row 19, the formula is no shorter than Main's, and the README describes the tab as a restatement. The finding's category, fix and impact are right.",
+  "impact_check": "recalc.py with Simple BOTEC!C19 set to =C17*(1+Main!C148)*(1+Main!C149)*(1+Main!C150)*(1+SUM(Main!C151:C152))*(1+Main!C153): Simple BOTEC!C19 13.63073897 -> 13.54545547 (-0.626%), equal to Main!C2, which is unchanged at 13.54545547.",
+  "evidence": [
+    {
+      "cell": "Simple BOTEC!C19",
+      "formula": "=C17*(1+Main!C148)*(1+Main!C149)*(1+Main!C150)*(1+Main!C151)*(1+Main!C152)*(1+Main!C153)"
+    },
+    {
+      "cell": "Main!C155",
+      "formula": "=C123*(1+C148)*(1+C149)*(1+C150)*(1+SUM(C151:C152))*(1+C153)"
+    },
+    {
+      "cell": "GW adjustments!B30",
+      "formula": "=(1+B26)*(1+B27)*(1+SUM(B28:B29))-1"
+    },
+    {
+      "cell": "Main!C151",
+      "formula": "='GW adjustments'!B28"
+    },
+    {
+      "cell": "Main!C152",
+      "formula": "='GW adjustments'!B29"
+    },
+    {
+      "source": "1VEtie59Tg",
+      "cell": "Main CEA!I195",
+      "formula": "=SUM(I192:I193)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
