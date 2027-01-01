@@ -1,0 +1,59 @@
+{
+  "unit": "iron-fortification-cea-r0091-r0129",
+  "snapshot": "c2702c7b210b",
+  "completed": true,
+  "checked": "Every row of the unit, reference by reference (trace.py --brief on D92:D129, then the formulas read in full). Rows 92 to 113, the work-capacity stream: D92 and D98 read 'Work capacity supplementary cal'!B11 and B35, whose labels fit, and I read the formulas behind them (B8 to B11, B14 to B19, B24 to B35). D95 is a QUERY that recalc.py cannot recompute, so I did the sum by hand from 'GBD 2021 estimates'!Z4:AF12 (India, 2019: 759588607 + 63656761.2 + 53187839.6 + 44957955.6 over 1390706968 = 0.66253, the stored value; only India rows exist in that table, so each QUERY returns one cell). D96 likewise by hand: anaemia cases in rows 6562 to 6564 and 6567 (371760738) over the same 921391163.4 people = 0.40348, the stored value. Rows 94, 97, 99, 104 to 106, 109, 110, 112 and 113 multiply the quantities their labels name; the stream is converted to units of value once (D111), multiplied by people once (D11, a count per year against an annual cost per person in D8), and is not discounted, which fits a same-year benefit. Rows 116 to 119 are applied once, as 1 + their sum, to the total of the four streams in D121; D121 and D126:D129 take each stream once (D38, D69, D90, D113). D122 to D124 divide by the grant and by the benchmark once. Typed values: whence.py on D100:D123. D123 (0.0033545) matches GiveDirectly!B87 of the cited 2023 model (0.00335453394) and equals 'Iron supplementation CEA'!D67:F67; D111 (1.44) is the cited moral-weights workbook's H20 (=H5/ln(2), 1.442695041) to two decimals and equals the figure in the Fortify Health model in sources/15h60n8jDS (B35, B51). D100 to D103, D107, D108 and D116 to D119 cite the unpublished intervention report or are explained in their notes; they agree with the notes (D102 is 1.155 against the note's rounded 1.16; D107 is the 4.4 quoted from NFHS-5). Comparison with the sister model: rows.py --no-values on targets/givewell-rice-fortification 'Iron fortification CEA' rows 105 to 150, label by label. The formulas are the same apart from that model's extra row 112 (trend adjustment) and its rows 140 to 144 (programme adjustments, leverage, funging), which this tab has no counterpart for; it also types 1.44 in its row 126. The Fortify Health model in sources/15h60n8jDS is an older design with no work-capacity stream; its 1.44 and 2.3 agree with this tab. Downstream: nothing outside the hidden short version reads rows 91 to 129 (the main model reads only rows 35 and 54). I read every cell of 'Simple iron fortification CEA' against the full-model row its label names: all references land on the right rows, and B56 equals D124 today (12.52349938). I then changed 56 cells of the full model's column D one at a time (every typed input and every cell fed from another tab, rows 4 to 123) and compared D124 with B56 after each: they stayed equal except for D37 and D6, which are the two findings. After my own examination: unit.py --leads shows no handoff and no finding on these rows; pick.py --existing shows nothing on the short tab and, on the full tab, only the filed D84 finding; I searched all coverage records of this target, and the short-tab records of the rice target, for these cells.",
+  "not_checked": "The values of D100, D101, D103, D108 and D116 to D119 against GiveWell's intervention report, and D100 against the unpublished eyeglasses analysis: not in the repository. The DHS figures typed in 'Work capacity supplementary cal' and the three trial effects there: I read the formulas that lead to B11 and B35 but that tab is its own unit and the DHS report is not in sources/. Rows 37 to 49 of that tab (15 to 19 year-olds) are read by nothing and I only glanced at them. I did not re-examine rows 1 to 90 of this tab beyond following D11, D38, D69, D84 and D90 into the unit.",
+  "findings": [
+    "simple-iron-fortification-cea-b12-yld-value-typed",
+    "simple-iron-fortification-cea-b5-omits-grantee-cost-share"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Iron fortification CEA!D111",
+      "suspicion": "The value of one unit of ln(consumption) is typed 1.44 here and computed as =1/ln(2) (1.442695041) in D68 of the same tab under the same label; the cited workbook (sources/1GAcGQSyBQ, H20) holds 1.442695041.",
+      "why_dismissed": "Rounding of an entered value, which the task does not count; the earlier audit of rows 46 to 90 reached the same view and I agree. Figures: with D111 set to =D68, D113 3970.863061 -> 3978.294755 (+0.19%) and D124 and 'Simple iron fortification CEA'!B56 12.52349938 -> 12.52593636 (+0.02%). The rice model and the Fortify Health model type the same 1.44."
+    },
+    {
+      "cells": "Iron fortification CEA!D93",
+      "suspicion": "D93 =D84 carries into the work-capacity stream the ratio that the filed finding iron-fortification-cea-d84-ratio-keeps-weekly-dose-adjustment says is too high.",
+      "why_dismissed": "Not a second slip: D93 reads the right row, and the filed finding already names D93, D94 and D113. I was told of that finding before I started, so this is not an independent find and I wrote no review. For the record, the rice model's counterpart (E107 =E98) is built the same way on a ratio that takes the dose adjustment out, which agrees with the filed finding."
+    },
+    {
+      "cells": "Iron fortification CEA!D96",
+      "suspicion": "The share of 15 to 64 year-olds with anaemia divides GBD 2021 case counts for 2021 by the GBD 2019 population for 2019 (the population table is headed 'GBD 2019 population size estimates', year 2019).",
+      "why_dismissed": "A choice of data, not a mechanical slip: the pasted tables hold no other population counts, and the rice model does the same. For a person to weigh: the GBD 2021 rates in the same table (rows 9114 to 9116 and 9119) imply a 2021 population of 950.6 million in these age bands, against the 921.4 million used, and a prevalence of 0.3911, not 0.4035. With D96 = 0.39107807274, D113 3970.863061 -> 3848.901595 (-3.1%) and D124 12.52349938 -> 12.48350605 (-0.32%)."
+    },
+    {
+      "cells": "Iron fortification CEA!D116",
+      "suspicion": "A -10% adjustment for wastage is applied to all benefits while the note on B8 says the cost per person 'is intended to account for wastage', which could count wastage twice.",
+      "why_dismissed": "The row is 'Risk of wastage and ineffective fortification' and cites the intervention report, which is not in the repository; the rice model carries the same -10%. Whether the two overlap is a judgement the workbook cannot settle."
+    },
+    {
+      "cells": "Iron fortification CEA!D109",
+      "suspicion": "The household multiplier here is 4.4 x 50% = 2.2, while the development stream of the same tab uses a multiplier of 2 (D61) for the same idea.",
+      "why_dismissed": "Two inputs with different stated sources (NFHS-5 household size and an assumption in the note on B108; the deworming default in the note on B61). The rice model has the same 4.4 x 50% with a note explaining the 2.2. Not a slip."
+    },
+    {
+      "cells": "Iron fortification CEA!D106",
+      "suspicion": "D106 is read by nothing, and D124 is read by nothing (the short version rebuilds the result and does not read it).",
+      "why_dismissed": "D106 is a display row, present in the rice model as well. D124 is the tab's result; the README explains that the tab is the older fortification model kept beside the supplementation model."
+    },
+    {
+      "cells": "Iron fortification CEA!D121",
+      "suspicion": "The four supplemental adjustments are summed and applied as one factor (1.10), not multiplied one by one (0.9 x 1.1 x 1.05 x 1.05 = 1.091).",
+      "why_dismissed": "GiveWell's usual construction, repeated in the rice model (E136) and in the short version (B54, B56)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Work capacity supplementary cal!B43",
+      "note": "For whoever audits work-capacity-supplementary-cal-r0001-r0049. B43 is =0.421*(0.322/sum(0.322,0.055,0.2)) and its counterpart for women, B42, is =0.279*(0.206/sum(0.206,0.041,0.03)). For women the three typed shares sum to 0.277, close to the 0.279 they apportion; for men they sum to 0.577 against 0.421, and would sum to 0.397 if the last were 0.02. That makes me wonder whether 0.2 is a slip for 0.02 (B43 would be 0.3415, not 0.2349), but the DHS tables are not in sources/ and I could not check. Rows 37 to 49 are read by nothing in this workbook, so no result depends on it here."
+    }
+  ],
+  "feedback": "1. The point behind the finding on Simple iron fortification CEA!B12 (a typed 2.3 for the value of a YLD) is also present in targets/givewell-rice-fortification, Simple iron fortification CEA!B16:C16, where an earlier audit left it in coverage. If a maintainer accepts it here, the rice target has the same cell and nothing filed on it; I did not file there because this cycle is for this target. 2. Two earlier audits by this model had left the B12 point unfiled (one as too slight, one as possibly deliberate). I filed it on new evidence (the linked cell in Simple iron supplementation CEA!B12 and the recalculation), at medium confidence; the finding says so. That choice was mine and a maintainer may prefer to fold it back into coverage. 3. The hidden 'Simple iron fortification CEA' tab has no units, so nobody is assigned to read it; this record covers it as the downstream of this unit. A one-unit entry for it would make that coverage visible in pick.py --status. 4. recalc.py took about 25 seconds a run on this target, so the 56-run comparison of the short and full versions took over 20 minutes; a flag to try several --set scenarios in one load of the workbook would make that kind of test cheap.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "simple-iron-fortification-cea-b12-yld-value-typed",
+  "snapshot": "c2702c7b210b",
+  "unit": "iron-fortification-cea-r0091-r0129",
+  "category": "hardcoded-value",
+  "cells": [
+    "Simple iron fortification CEA!B12"
+  ],
+  "claim": "Simple iron fortification CEA!B12 ('Units of value assigned to 1 YLD averted') is a typed 2.3, the only typed number in that tab, while the full model holds the same input in 'Iron fortification CEA'!D37; every other input of the short version is read from the full model, so the short version's result B56 stops matching the full result D124 as soon as D37 is revised.",
+  "evidence": [
+    {
+      "cell": "Simple iron fortification CEA!A12",
+      "value": "Units of value assigned to 1 YLD averted"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B12",
+      "value": 2.3
+    },
+    {
+      "cell": "Iron fortification CEA!B37",
+      "value": "Units of value assigned to 1 YLD averted"
+    },
+    {
+      "cell": "Iron fortification CEA!D37",
+      "value": 2.3
+    },
+    {
+      "cell": "Simple iron fortification CEA!B13",
+      "formula": "=(B11*B12)/B2/'Iron fortification CEA'!D123"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B22",
+      "formula": "='Iron fortification CEA'!D68"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B34",
+      "formula": "='Iron fortification CEA'!D88"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B46",
+      "formula": "='Iron fortification CEA'!D111"
+    },
+    {
+      "cell": "Simple iron supplementation CEA!B12",
+      "formula": "='Iron supplementation CEA'!D36"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B56",
+      "formula": "=sum(B13,B23,B35,B47)*(1+B54)"
+    },
+    {
+      "cell": "Iron fortification CEA!D124",
+      "value": 12.52349938
+    },
+    {
+      "cell": "Simple iron fortification CEA!B56",
+      "value": 12.52349938
+    }
+  ],
+  "expected": "B12 should read the full model's cell, ='Iron fortification CEA'!D37, as the tab's other three value-per-outcome rows (B22, B34, B46) read D68, D88 and D111.",
+  "proposed_fix": [
+    {
+      "cell": "Simple iron fortification CEA!B12",
+      "formula": "='Iron fortification CEA'!D37"
+    }
+  ],
+  "explanation": "The short version of the fortification model rebuilds the full model's result (D124) in B56 from four benefit streams. I went through it because it reads rows 94 to 129 of the unit. Every number it uses is a reference into 'Iron fortification CEA' or a formula on such references, with one exception: B12, the units of value per YLD averted, is typed. The full model has that input in D37 under the same label and uses it in D38. The three other moral-weight rows of the short version are linked (B22 to D68, B34 to D88, B46 to D111), and the short version of the supplementation model in this same workbook links the same quantity (Simple iron supplementation CEA!B12 ='Iron supplementation CEA'!D36). So the typed cell is the odd one out both within its tab and against its sibling tab.\n\nThe two values agree today (2.3 and 2.3), so no number is wrong now. The slip shows when D37 is revised: the anaemia stream of the full model moves and the short version's B13 and B56 do not.\n\nWhat I checked against an innocent reading. There is no note on B12 or A12. 2.3 is GiveWell's standard value and the cell may have been typed for that reason, but the same is true of the 84 units per neonatal death and the value of ln(consumption), which this tab links. The related rice fortification model (target givewell-rice-fortification) has the same typed 2.3 in its own short version (Simple iron fortification CEA!B16:C16), so the typed cell came with the template and could in principle be deliberate. What speaks against that is the short version of the supplementation model: it was laid out from the same short template (the same sequence of rows 2 to 13, row 12 under the identical label) and there the authors linked the cell, so linking is what they do when they write the row afresh.\n\nEarlier passes. Nothing is filed on this point in either target. Two earlier audits by this same model recorded it in coverage and did not file: the audit of rows 1 to 45 of this workbook's full tab ('too slight to file'), and the audit of the rice model's short tab, which was not sure the typed value was unintended because this workbook's B12 types it too. Neither compared it with Simple iron supplementation CEA!B12, which is the new evidence here, together with the recalculation below for this workbook.\n\nScope. The tab is hidden and no other tab reads it; its result restates the hidden fortification model, which the headline cells do not use.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: recalc.py with B12 set to ='Iron fortification CEA'!D37 leaves Simple iron fortification CEA!B13 at 4.979366281 and B56 at 12.52349938, equal to 'Iron fortification CEA'!D124 = 12.52349938. With 'Iron fortification CEA'!D37 set to 2.5 and the tab as it stands: D124 12.52349938 -> 12.99978659 (+3.8%) while B13 stays 4.979366281 and B56 stays 12.52349938. With D37 = 2.5 and the proposed formula in B12: B13 -> 5.412354653 and B56 -> 12.99978659, equal to D124 again. The headline cells 'Iron supplementation CEA'!E70:F70 do not read either tab's result."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
