@@ -1,0 +1,45 @@
+{
+  "finding": "effects-who-step-by-step-ag3-reads-3-month-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing effects-r0001-r0049. Not an independent discovery: the session that gave me the unit told me beforehand that a summary cell on this tab was on file as reading a 3-month row, and the author is my own model, so this is a repeat find and should not count as a confirmation. My own tracing reached it because Effects!F7, in my unit, reads AJ3, the last of the four pooled figures AG3:AJ3, and to check that F7 takes the right one I listed the rows each of the four reads against the trial (column A), follow-up (column D) and specification (column E) of those rows. AJ3, '3 months (Multiple imputation)', reads rows 12, 21, 33 and 39: the four trials' PHQ-9 rows, all with follow-up 3, and the multiple-imputation specification in each; that is the figure Effects uses, and it is built correctly. AH3 reads rows 6, 15, 27, 39 (all 3 months; lower bound where the trial has one) and AI3 rows 9, 24, 36, 42 (all 0 months). AG3, headed '0 months (lower)', reads rows 3, 15, 30 and 42: rows 3, 30 and 42 show follow-up 0, row 15 shows 3 (Cuijpers et al. 2022b, whose 0-month lower-bound row is row 18). Row 15 is also the row AH3 uses for 3 months. The finding's label-free check holds on my reading too: the lower-bound and multiple-imputation rows carry the same group means in this tab, so AH3 equals AJ3 (0.1252543677 both) and AG3 should equal AI3, but is 0.1068 against 0.1318. No note explains it. AG3 is read by the hidden 'Results Table 2'!AE3 and AG9 repeats the formula; neither reaches Effects or Results, so the size given (small, a stored number wrong today that reaches no output cell) is right.",
+  "impact_check": "My own recalc.py with 'Effects WHO Step-by-Step'!AG3 set to =(Z3*AC3)+(Z18*AC18)+(Z30*AC30)+(Z42*AC42): AG3 0.1068400666 -> 0.131847122 (+23.4%), now equal to AI3 (0.131847122); AH3 and AJ3 unchanged at 0.1252543677; Results!F17 97.25096175 and Results!F20 25.45836695 unchanged.",
+  "evidence": [
+    {
+      "cell": "Effects!F7",
+      "formula": "='Effects WHO Step-by-Step'!AJ3"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AJ3",
+      "formula": "=Z12*AC12+Z21*AC21+Z33*AC33+Z39*AC39"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AH3",
+      "formula": "=Z6*AC6+Z15*AC15+Z27*AC27+Z39*AC39"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AG3",
+      "formula": "=(Z3*AC3)+(Z15*AC15)+(Z30*AC30)+(Z42*AC42)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D15",
+      "value": 3
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D18",
+      "value": 0
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AH3",
+      "value": 0.1252543677
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AJ3",
+      "value": 0.1252543677
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

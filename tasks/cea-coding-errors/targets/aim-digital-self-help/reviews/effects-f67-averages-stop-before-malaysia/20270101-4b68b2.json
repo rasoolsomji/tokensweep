@@ -1,0 +1,45 @@
+{
+  "finding": "effects-f67-averages-stop-before-malaysia",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing effects-r0001-r0049, the rows of the same tab just above these. I reached this independently, before reading any record of this target and without having been told of it, when I followed my unit's totals (rows 43 to 48) down through rows 54 to 59, 67 to 72 and 75 to 80 to the Results tab. The author is my own model, so this is a repeat find. What I checked: in my own unit every country average in column F is =AVERAGE(G:Q) of its row (F34, F36:F41, F43:F48), and so are F54:F59. From row 67 on the twelve averages are =AVERAGE(G67:P67) and so on, ending one column short, while the country formulas in those rows are a single pattern across G:Q, so column Q (Malaysia, header Q2) is filled with ordinary values in all twelve rows. Two checks that need no judgement: rows 67 to 72 equal rows 54 to 59 cell for cell in G:Q, because the two amounts they subtract (F62 and F63) are both 0, yet F54 is 0.1140161231 and F67 is 0.1139328791; and Results!G7:Q12 copy Effects!G75:Q80 and Results!F7:F12 average them over G:Q, giving 11,401.6 in Results!F7 where Effects!F75, the average of the same row, gives 11,393.3. I looked for a reason to leave Malaysia out and found none: no note, no dash in column Q, and the Results tab includes it. Readers: F75:F80 are read by nothing (Results copies the country columns G75:Q80 and averages them itself); F67:F72 are read only by the hidden 'Results Table'!D12:E14. So the headline results do not move, and the finding's size (small, with the basis saying that a stored number is wrong today but reaches no output cell) follows the convention earlier audits used.",
+  "impact_check": "My own recalc.py with Effects!F67:F72 set to =AVERAGE(G67:Q67) and F75:F80 to =AVERAGE(G75:Q75), filled down: F67 0.1139328791 -> 0.1140161231, F68 0.1679490612 -> 0.1680717715, F69 0.1409409701 -> 0.1410439473, F70 0.4352235981 -> 0.4355415901, F71 0.6415654136 -> 0.6420341673, F72 0.5383945059 -> 0.5387878787, F75 11393.28791 -> 11401.61231, F77 14094.09701 -> 14104.39473, F80 53839.45059 -> 53878.78787 (each +0.0731%); 'Results Table'!D12 0.1139328791 -> 0.1140161231 and E14 0.5383945059 -> 0.5387878787; Results!F17 97.25096175 and Results!F20 25.45836695 unchanged.",
+  "evidence": [
+    {
+      "cell": "Effects!F48",
+      "formula": "=AVERAGE(G48:Q48)"
+    },
+    {
+      "cell": "Effects!F59",
+      "formula": "=AVERAGE(G59:Q59)"
+    },
+    {
+      "cell": "Effects!F72",
+      "formula": "=AVERAGE(G72:P72)"
+    },
+    {
+      "cell": "Effects!F80",
+      "formula": "=AVERAGE(G80:P80)"
+    },
+    {
+      "cell": "Effects!Q72",
+      "value": 0.5427216068
+    },
+    {
+      "cell": "Results!F12",
+      "formula": "=AVERAGE(G12:Q12)"
+    },
+    {
+      "cell": "Results!F12",
+      "value": 53878.78787
+    },
+    {
+      "cell": "Effects!F80",
+      "value": 53839.45059
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

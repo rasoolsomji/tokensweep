@@ -1,0 +1,53 @@
+{
+  "finding": "attrition-rates-discount-from-r-t2-response-rates-headed-attrition",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing effects-r0001-r0049, the unit that holds Effects!B9 and F9. I reached this independently, before reading any record of this target and without having been told of it: the description in Effects!B9 says attrition is higher in the control group, and when I followed F9 into 'Attrition Rates Discount from R'!AD4 the cells said the opposite. The author is my own model, so this is a repeat find, not a second opinion. What I checked. (1) What the counts are: P:S read columns BR and BS of 'HLI data on Kaya Guides', whose note on BR2 says they hold the n used for the effect size, 'the detailed sample size after attrition', and row 3 of the attrition tab itself calls them '# Responders'. For Cuijpers 2022a that is 142 of 283 in treatment and 180 of 286 in control at 0 months, 121 and 159 at 3 months. (2) That each trial reads its own rows and follow-up: row 4 takes BR4 (0 months) and BR7 (3 months); row 5 BR19 and BR16; row 6 BR31 and BR28; row 7 BR43 and BR40; row 8 BR46 and BR47; column BI of the data table gives 0 and 3 months respectively in every case, allowing for the three middle trials being stored 3 months first. (3) What T:U and W:X compute: =P4/N4 and =R4/N4, filled across, so responders over baseline n, the share still responding. Under a header reading 'Percent Attrition (Non Response)' that is one minus what the header says. (4) The sign that reaches Effects: Y = W - X is treatment minus control of the responding shares, AC = AA*Y with sample-size weights AA that add up to 1 over the five trials (AB4 = 2,210), and AD4 = sum(AC4:AC8) = -6.1%. Adding up the cells, 430 of 1,079 treatment participants and 516 of 1,131 controls responded at 3 months (39.9% against 45.6%), so the treatment arms lost more. Effects!B9 says 'there is more attrition in the control group'. So the headers and B9 do not describe the cells; on that I agree with the finding without reservation. On the two readings: I think the wording is the stale side and the number is as intended. The note on V4 and Y4 keys the rule to the sign of the computed figure ('Negative means we might be overestimating effect, so we could apply a discount'), the figure is negative, and Effects!F5 and F14 apply it as (1+F9), a discount; and the substantive reason for a discount, that people who drop out of the treatment arm are likelier to be those it did not help, goes with more loss from the treatment arm, which is what the cells show. But that is my inference and the workbook does not state it, so 'unknown' with both readings given is the right way to file it, and I would not propose changing any number. The category (label-mismatch) fits reading 1; under reading 2 it would be a sign-error. The two smaller header slips the finding lists are also as described: R3:S3 say '0 mo' over counts read from the 3-month rows, and V2 says '3 months' over T - U, which are the 0-month shares.",
+  "impact_check": "Reading 1 (wording corrected): no cell changes. Reading 2, my own recalc.py with 'Attrition Rates Discount from R'!T4:U8 set to =1-P4/N4 and W4:X8 set to =1-R4/N4, filled across: W4 0.4275618375 -> 0.5724381625, X4 0.5559440559 -> 0.4440559441, Y4 -0.1283822185 -> 0.1283822185, AD4 -0.06115565447 -> 0.06115565447; Effects!F5 0.0785749578 -> 0.08881159178 and Effects!F14 0.4424620505 -> 0.5001053785 (+13%); Results!F17 97.25096175 -> 86.04158603 and Results!F20 25.45836695 -> 22.5239754 (-11.5%). These match the finding's figures.",
+  "evidence": [
+    {
+      "cell": "Effects!B9",
+      "value": "There is differential attrition between treatment and control groups in the study, where there is more attrition in the control group, which can bias the results"
+    },
+    {
+      "cell": "Effects!F9",
+      "formula": "='Attrition Rates Discount from R'!AD4"
+    },
+    {
+      "cell": "Effects!F9",
+      "value": -0.06115565447
+    },
+    {
+      "cell": "Attrition Rates Discount from R!R4",
+      "value": 121
+    },
+    {
+      "cell": "Attrition Rates Discount from R!S4",
+      "value": 159
+    },
+    {
+      "cell": "Attrition Rates Discount from R!N4",
+      "value": 283
+    },
+    {
+      "cell": "Attrition Rates Discount from R!O4",
+      "value": 286
+    },
+    {
+      "cell": "Attrition Rates Discount from R!W4",
+      "formula": "=R4/N4"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!AB4",
+      "formula": "=sum(N4:O8)"
+    },
+    {
+      "cell": "Attrition Rates Discount from R!AB4",
+      "value": 2210
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
