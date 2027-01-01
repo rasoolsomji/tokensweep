@@ -1,0 +1,55 @@
+{
+  "unit": "future-growth-rates-r0001-r0091",
+  "snapshot": "04aefacff052",
+  "completed": true,
+  "checked": "The tab is one pasted table: two header rows, one row per country in rows 3 to 197, one row per IMF country group in rows 198 to 229, and a copyright line in row 231. Columns D to AX hold typed yearly real GDP growth in percent under typed year headers; column A holds the only formulas. Headers: D2:AX2 are 47 consecutive years, 1980 to 2026, so AU2:AX2 are 2023, 2024, 2025 and 2026, which is what A2 ('2023-2026') and the description beside the CEA cells ('predicted growth 2023-2026 average') name. Formulas: every cell of A3:A91 is =AVERAGE(AUr:AXr) on its own row (one pattern, first cell A3 reads AU3:AX3, last cell A91 reads AU91:AX91), a plain average of four yearly rates over exactly the four years named. Because the tab is one table I also checked the pattern beyond my rows: it is the same single pattern in all 227 rows, 3 to 229, with no typed cell among them and no summary row computed from other rows. I recomputed all 227 averages from the typed cells with a read-only script: each equals the stored value and each averages four numbers, except rows 98, 170 and 192 (Lebanon, Syria, Venezuela), where all four forecast cells are the text 'no data' and the result is #DIV/0!, as the README says. Data area, whole tab: no cell of D:AX is empty (so nothing is averaged in as zero), 844 cells are the text 'no data', no row has 'no data' in only some of AU:AX, and no row has a gap between two runs of numbers; the only typed 0 in AU:AX is Puerto Rico's 2023 (AU142), beside -0.3, -0.4 and -0.4. Names in C3:C229 have no duplicates and no leading or trailing spaces, and run alphabetically apart from the two accented names, which sit where the IMF sorts them. What reads the tab: I searched every formula of the workbook for the tab's name. Two cells read it, 'CEA - Mongolia (50% tax increas'!B25 and 'CEA - Mongolia (75% tax)'!B24, both =(INDEX('Future growth rates'!A:A,MATCH(B$1,'Future growth rates'!C:C,0)))/100. B1 is 'Mongolia' in both; the exact match lands on C117 ('Mongolia', the only cell containing that name), column A of that row is 5.25, the average of 6, 5, 5 and 5 under 2023 to 2026, and dividing by 100 gives the stored 0.0525. Country, column, years and the percent-to-fraction step are all right. The two Lebanon tabs type 0.025 with a link to another forecaster; a lookup there would return #DIV/0!. With recalc.py I set AU117 to 10: A117 goes 5.25 -> 6.25, both growth cells 0.0525 -> 0.0625, the cost per DALY cells do not move (38.63470472 and 51.01984792 in the 50% tab, 34.10011496 and 45.03160286 in the 75% tab), and the benefit-cost ratios rise by 18.7% (50% tab B62 691.4302542 -> 820.8678166, B63 523.8272935 -> 621.843697; 75% tab B61 783.4183958 -> 930.0684, B62 593.4851782 -> 704.535678); the Lebanon tabs do not move. So the growth rate reaches only the ratios, through the health benefit in dollars and the economic benefit rows, and the link is live. Sister copy: the tab in aim-road-safety is identical cell for cell (11,178 cells; type, value, formula, number format and link all equal, no difference). I also checked that the six lookups of that workbook land on their own countries (Egypt C53, Mexico C114, Sudan C166, Indonesia C80, Brazil C26 twice). After my own examination I read the leads and the two coverage records on file: no handoff names this tab and no finding is filed on any of its cells.",
+  "not_checked": "The typed IMF figures against the IMF's table: it is not in sources/ (the one source workbook there is cited only for the moral weight), so no value in D3:AX91 could be compared with its source. For what it is worth, the 2020 to 2022 figures of eight rows spread over the table (China, France, Germany, India, Japan, the United Kingdom, the United States and World) are the ones I remember from the April 2021 edition, which is also the edition whose forecasts end in 2026; that is recollection, not a check against a file. I did not read the typed values of rows 92 to 229 beyond the scans described above; those rows belong to the tab's other two units. Of the CEA tabs I looked only at the growth-rate cells, the two timeline rows that read them and the result rows those feed.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Future growth rates!A3:A91",
+      "suspicion": "Slips found in the data tabs of other Ambitious Impact workbooks, each tested here: summary rows that stop one row short of the list; regional averages filled down with ranges that slide; a lookup that searches one name column with another column's spelling; the first country row reading the next country's row; an empty cell averaged in as zero; a spelling that defeats an exact match; an average over one year more or fewer than described.",
+      "why_dismissed": "None applies. The tab computes no summary over rows: its group rows (198 to 229) are IMF aggregates, typed like the country rows. The one formula pattern reads its own row in every row from 3 to 229, first and last included. The only lookup key in use, 'Mongolia', matches C117 exactly. No forecast cell is empty. The average takes four cells under the four years the header names."
+    },
+    {
+      "cells": "Future growth rates!B3:B91",
+      "suspicion": "Mechanical lead: column B is empty in every otherwise filled row.",
+      "why_dismissed": "B is an unused spacer column in the whole tab, in this workbook and in the road safety copy; nothing reads it."
+    },
+    {
+      "cells": "Future growth rates!A3:AX91",
+      "suspicion": "Mechanical leads: the typed figures for 1980 to 2022 are read by no formula, and the averages in column A are read by nothing.",
+      "why_dismissed": "The years before 2023 are the rest of the pasted IMF table and are not used by design. Column A is read through whole-column INDEX and MATCH by the two Mongolia tabs, which the lead does not see; only row 117 is selected, so the other 226 averages, including all of my rows, reach no result in this workbook."
+    },
+    {
+      "cells": "Future growth rates!C2",
+      "suspicion": "The table is growth of real GDP as a whole, and the CEA tabs use it to grow income per person (the dollar value of a DALY is per capita income times the moral weight times (1 + growth) to the power of the year), so population growth is carried into a per-person figure. The same rate is rightly applied to the economic benefit, which is a share of GDP.",
+      "why_dismissed": "The CEA row is labelled only 'Country growth rate' and cites this table for it, and the road safety model does the same, so this is how the template was meant to work: a simplification, not a slip. It cannot touch the cost per DALY; one percentage point of growth moves the Mongolia benefit-cost ratios by 18.7% (recalc above). Left for a person who wants a per capita series."
+    },
+    {
+      "cells": "Future growth rates!A2",
+      "suspicion": "A four-year forecast average is applied as the growth rate for all 47 benefit years of the timeline.",
+      "why_dismissed": "The description in the CEA tabs says exactly what the number is. A modelling choice."
+    },
+    {
+      "cells": "Future growth rates!E1",
+      "suspicion": "The source is given as 'World Economic Outlook 2021' without saying which of that year's two editions, and the link in G1 is to the IMF's live data page, which now shows a later edition.",
+      "why_dismissed": "Imprecise, not wrong: the figures end in 2026, which fits the April 2021 edition. Nothing in the workbook contradicts the label, and no figure can be checked here."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Future growth rates!A117",
+      "note": "Mongolia's average (5.25), in unit future-growth-rates-r0092-r0181, is the only cell of this tab that any result reads: 'CEA - Mongolia (50% tax increas'!B25 and 'CEA - Mongolia (75% tax)'!B24 look it up by the name in B1. I checked the lookup, the range (AU117:AX117 = 6, 5, 5, 5 under 2023 to 2026) and the division by 100 and found them right; I could not check the four typed forecasts against the IMF, whose table is not in sources/. They move only the benefit-cost ratios, not the cost per DALY."
+    },
+    {
+      "cells": "Future growth rates!A198:A229",
+      "note": "Not audited as a unit. The 32 group rows (Africa (Region) to World) are typed IMF aggregates carrying the same own-row average as the country rows; none is computed from member rows, so there is no regional range to test. Nothing reads them. A98, A170 and A192 show #DIV/0! because Lebanon, Syria and Venezuela have no forecast; the README says so and no formula looks those rows up."
+    }
+  ],
+  "feedback": "A unit with nothing to report. Two remarks on the tools. For a pasted table like this one, unit.py prints one 'B empty' lead per row (89 lines for 89 rows) and the 'read by nothing' leads for a column that is read through whole-column INDEX and MATCH; a lead that recognised whole-column readers would save each auditor the search. trace.py shows such a lookup as 'Future growth rates!A:A (whole columns)' without saying which row the stored result comes from; resolving the MATCH would make the most important check on a data tab a single command. I was given this unit by a coordinating session and did not call the picker. The tab's three units share one formula pattern and one reader, so I checked the pattern and the reader for the whole tab and said so above, while recording only my own unit as audited.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
