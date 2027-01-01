@@ -1,0 +1,90 @@
+{
+  "id": "sierra-leone-cea-b89-transport-holds-price-ratio",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "wo-5-guinea-cea-r0150-r0201",
+  "category": "transcription-error",
+  "cells": [
+    "Sierra Leone CEA!B89",
+    "wo <5 Sierra Leone CEA!B89"
+  ],
+  "claim": "The one-off transport cost per person at training in the two Sierra Leone tabs is $1.41 (B89 = 1.40740740740741), which is not a cost but the ratio of Nigeria's price level to Sierra Leone's (0.38/0.27, the two figures in 'Other data tables'!R134 and R162); the cost its own note describes, and from which the Nigeria and Guinea tabs' figures were converted, is $15.13.",
+  "evidence": [
+    {
+      "cell": "Sierra Leone CEA!B89",
+      "value": 1.40740740740741
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B89",
+      "value": 1.40740740740741
+    },
+    {
+      "cell": "Sierra Leone CEA!O89",
+      "value": "Took MHI's pilot costs in Ghana: 270 GHC for transport when training CHWs. I then adjusted for PPP using the 'standard intputs/tools/resources' tab. Lafiya's training costs in Nigeria averaged $20 USD per person, or $14.21 in Sierra Leone PPP. I used the Ghana value which is slightly higher, for conservatism."
+    },
+    {
+      "cell": "Sierra Leone CEA!B88",
+      "value": 11.21
+    },
+    {
+      "cell": "Other data tables!R134",
+      "value": 0.38
+    },
+    {
+      "cell": "Other data tables!R162",
+      "value": 0.27
+    },
+    {
+      "cell": "Other data tables!R77",
+      "value": 0.41
+    },
+    {
+      "cell": "Nigeria CEA!B87",
+      "value": 15.777037037037
+    },
+    {
+      "cell": "Nigeria CEA!B88",
+      "value": 21.2940740740741
+    },
+    {
+      "cell": "Guinea CEA!B87",
+      "value": 17.0225925925926
+    },
+    {
+      "cell": "Guinea CEA!B88",
+      "value": 22.9751851851852
+    },
+    {
+      "cell": "Standard inputs  tools  resourc!B6",
+      "value": 21.2940740740741
+    },
+    {
+      "cell": "Standard inputs  tools  resourc!B8",
+      "formula": "=(B6/INDEX('Other data tables'!R:R,MATCH(B5,'Other data tables'!Q:Q,0)))*INDEX('Other data tables'!R:R,MATCH(B7,'Other data tables'!Q:Q,0))"
+    },
+    {
+      "cell": "Sierra Leone CEA!B93",
+      "formula": "=(B87*B90+B88*if(B90>1,B90-1,B90)+B89)*B92"
+    }
+  ],
+  "expected": "B89 of 'Sierra Leone CEA' and of 'wo <5 Sierra Leone CEA' should hold the transport cost in dollars per person: 15.13, the Ghana figure adjusted to Sierra Leone's price level, which is the number the Nigeria figure was converted from (15.13 x 0.38/0.27 = 21.2940740740741).",
+  "proposed_fix": [
+    {
+      "cell": "Sierra Leone CEA!B89",
+      "value": 15.13
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B89",
+      "value": 15.13
+    }
+  ],
+  "explanation": "Row 89 ('One-off transport (there and back)', $ per person at training) is one of three stipend inputs taken from a pilot in Ghana (150, 200 and 270 GHC for food, accommodation and transport) and adjusted for price levels with the converter in the standard inputs tab, which multiplies a cost by the ratio of two countries' price levels in 'Other data tables' column R (Sierra Leone 0.27, Nigeria 0.38, Guinea 0.41). The three country tabs can be reconciled exactly with those ratios. Accommodation: Sierra Leone 11.21; Nigeria 15.777037037037 = 11.21 x 0.38/0.27; Guinea 17.0225925925926 = that x 0.41/0.38. So the Sierra Leone tab was written first and the other two were converted from it. Transport: Nigeria 21.2940740740741 and Guinea 22.9751851851852 = Nigeria x 0.41/0.38 (the converter still shows this last conversion in B6 and B8). Converting Nigeria's figure back gives 21.2940740740741 x 0.27/0.38 = 15.13 exactly, a round two-decimal figure like the 11.21 beside it, and transport is then 1.35 times accommodation in all three countries, as 270 GHC is 1.35 times 200 GHC. But the Sierra Leone tabs hold 1.40740740740741 in B89, a tenth of that, and 1.40740740740741 is exactly 0.38/0.27: the conversion factor from Sierra Leone to Nigeria, not a cost. The cell's own note confirms the intended size: it says a comparison figure of $20 in Nigeria is $14.21 at Sierra Leone prices (20 x 0.27/0.38 = 14.21) and that the Ghana value was used because it is 'slightly higher'. 15.13 is slightly higher than 14.21; 1.41 is ten times lower. The most likely history is that the factor was worked out in this cell when the Nigeria tab was being made and was left there. Innocent explanations considered: that transport is meant to be much cheaper in Sierra Leone (the note says the opposite, and food and accommodation carry the ordinary price ratio of 0.71 to Nigeria while transport would carry 0.066); that the value is a different unit (the unit column says $/person, as in the other tabs, and B93 and B95 add it to dollar amounts). I found it by comparing the 'wo <5' tabs with each other row by row while auditing the Guinea tab; the row is outside my unit.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py --set 'Sierra Leone CEA!B89=15.13' --set 'wo <5 Sierra Leone CEA!B89=15.13': Sierra Leone CEA!B93 (stipend to train a facilitator) 153.6304815 -> 168.7253333 (+9.83%), B95 (stipend to train a supervisor) 195.7140741 -> 209.4366667 (+7.01%), B98 (recruitment and training cost per facilitator) 187.7254615 -> 203.9638627 (+8.65%), B139 (training costs, NPV) 30119.45997 -> 32724.81713 (+8.65%), the same in the 'wo <5' tab. Update change log!B20 56.11036581 -> 56.13972231 and C20 98.71881948 -> 98.77046838 (both +0.0523%); D20:G20 unchanged. Training is a small part of total cost, so the headline moves little."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

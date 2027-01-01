@@ -1,0 +1,33 @@
+{
+  "finding": "nigeria-cea-b19-rural-change-not-a-cagr",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the model that wrote the finding. I came to row 19 of the Guinea tabs before reading any filed finding, while comparing 'wo <5 Guinea CEA' with the other country tabs cell by cell, and worked out the same discrepancy: the description in N19 says '2012-2022 CAGR', the formula =(B18-0.66)/10 gives the change in percentage points per year (-0.4 points), and the compound yearly rate of the share is (0.62/0.66)^(1/10)-1 = -0.62%. The use settles which is needed: B21 =B47-(B17+B19) and B22 =B168+B8-(B17+B20+B19) add row 19 to the population growth rate to get the growth of the number of people reached, and B30 =B16*B18*B29 makes that number proportional to population times rural share, so its growth rate is the population growth rate plus the relative rate of change of the share. Percentage points of the whole population are not that rate. I looked for a reason to read it otherwise: the label in column A ('Change in rural % of population') could by itself mean points per year, and the Sierra Leone tabs hold a typed -0.0045 that cannot be decomposed, so a looser intent cannot be excluded; but no reading of the label makes a points-per-year figure the right addend in rows 21 and 22. I agree with medium confidence for that reason, and with the category. I did not check the typed 2012 shares (0.66, 0.56), which are not in the repository.",
+  "impact_check": "recalc.py with B19 ==(B18/0.66)^(1/10)-1 in the two Guinea tabs and ==(B18/0.56)^(1/10)-1 in the two Nigeria tabs: 'wo <5 Guinea CEA'!B19 -0.004 -> -0.006232532389, B21 0.02516129032 -> 0.02739382271, B22 0.01916129032 -> 0.02139382271; Update change log!D20 27.266983 -> 27.74975461 (+1.77%), E20 45.67999248 -> 46.48877296 (+1.77%), F20 66.31769567 -> 66.839708 (+0.787%), G20 111.8552152 -> 112.735671 (+0.787%); B20 and C20 unchanged. Moderate, as the finding says.",
+  "evidence": [
+    {
+      "cell": "wo <5 Guinea CEA!B19",
+      "formula": "=(B18-0.66)/10"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!N19",
+      "value": "2012-2022 CAGR"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B21",
+      "formula": "=B47-(B17+B19)"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B22",
+      "formula": "=B168+B8-(B17+B20+B19)"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B30",
+      "formula": "=B16*B18*B29"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
