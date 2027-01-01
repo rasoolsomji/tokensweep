@@ -1,0 +1,72 @@
+{
+  "unit": "other-data-tables-r0001-r0090",
+  "snapshot": "a5f8e8b0c53e",
+  "completed": true,
+  "checked": "The tab is seven pasted tables side by side and one calculated column. Rows 1 to 4 are headings, links and three inputs (weights W3 = 0.6 and AE3 = 0.4, multiple AH4 = 2). I read what each block claims: A:D population by country, 2021 (Our World in Data); F:I births per 1,000, 2021; K:O population growth in percent a year, medium projection, for Guinea (rows 5 to 83), Nigeria (84 to 162) and Sierra Leone (163 to 241) only, 2022 to 2100; Q:R price level ratio, 2021; T:Y and Z:AF two median-income tables from websites; AG:AH a 'market salary' per country. With a read-only script over the whole tab (not only rows 1 to 90) I checked: that every population and birth-rate row is for 2021 and no country appears twice in A, F, Q, U, AA or AG; that the growth table has 79 consecutive years per country with no empty rate; that the rank columns T and Z run 1 to 162 and the incomes fall in rank order (no out-of-place figure); that AC6:AC167 is =AB*365.25 in every row (per day to per year, the right way up) and AH6:AH167 is one formula in every row; and I recomputed all 162 salaries from the pasted cells, which reproduces every stored value. The salary is AH4 x the 60/40 weighted average of V (matched on U) and AC (matched on AA) x the price level R (matched on Q): income in PPP dollars times the price level gives dollars at market rates, so the units are consistent. For the three countries of this workbook every lookup lands on its own row: Sierra Leone U146, AA147, R162 (481.38624); Nigeria U143, AA148, R134 (703.7562); Guinea U142, AA130, R77 (870.0036; 'Guinea' matches exactly and not Guinea Bissau or Equatorial Guinea). Readers of the tab: I searched every tab's formulas for the tab's name, because trace.py reports no reader for cells reached through whole-column references. There are twelve: 'Sierra Leone CEA'!B18 (population, filter on A = 'Sierra Leone', returns D210 = 8420642, year 2021 as N18 says); B17 of the Nigeria and Guinea tabs and their 'wo <5' tabs (growth, see the review below); B164 of the Nigeria and Guinea tabs and B161 of their 'wo <5' tabs (birth rate, filter on F, returns I171 = 37.117 and I96 = 34.425, divided by 1,000); and in the standard inputs tab B8 (price converter), B10 (text) and B13 (salary calculator). The typed counterparts agree with the table: Nigeria population 213401328 = D169, Guinea 13531909 = D100, Sierra Leone birth rate 0.03136 = I210/1000, Sierra Leone growth 0.0161566 = the 2022 to 2051 average of O163:O192. Then I looked for typed copies of what the two tools show. The price converter is set to Nigeria -> Guinea with B6 = 21.2940740740741 and B8 = 22.97518519: those are the typed transport stipends 'Nigeria CEA'!B88 and 'Guinea CEA'!B88, and following that row back led me to 'Sierra Leone CEA'!B89, which is already filed (sierra-leone-cea-b89-transport-holds-price-ratio); I wrote a review of it as a repeat find, with a check from the Ghana side. The growth formulas' 31-year window is also already filed (wo-5-nigeria-cea-b17-growth-average-takes-31-years); I had found it independently from the table and wrote a review as a repeat find. The salary calculator is set to Sierra Leone (B13 = 481.38624, B12 = 240.69312). No CEA tab takes a salary from it, by formula or as a typed copy: nothing reads B12, B13 or column AH outside these cells, and the typed salaries in the six tabs (rows 80/81, 103/104, 113/114) are in local currency from a salary website and come to $3,805, $1,079 and $2,366 a year in Sierra Leone (trainer, facilitator, supervisor), $5,676, $1,498 and $3,490 in Nigeria, $11,700, $3,058 and $6,953 in Guinea, none of which is the calculator's 481, 704 or 870, half of it or a round multiple. recalc.py confirms: setting AH129 to 1000 moves only the standard inputs B12, B13 and D12, and Update change log!B20:G20 stay at 56.11036581, 98.71881948, 27.266983, 45.67999248, 66.31769567, 111.8552152.",
+  "not_checked": "The pasted figures themselves against Our World in Data, the World Bank and the two websites: none is in the repository, and the full growth table cited in K3 is not public. I did not judge the choice of sources, weights or the multiple. Rows 91 onwards belong to another unit; I covered them only as far as described above (uniformity of AC and AH, the recomputation of AH, the three countries' rows and the growth table).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Other data tables!AH32",
+      "suspicion": "Known from the sister workbook aim-kangaroo-care (finding data-other-data-tables-ah32-blank-income-averaged-as-zero), and I saw it here in my own recomputation before comparing: the fallback to the other income table fires only on an error, so an empty income cell is averaged in as zero. China: V167 is empty, AC73 = 3915.48, R42 = 0.65, stored AH32 = 2036.0496, where the second table alone would give 2 x 3915.48 x 0.65 = 5090.124. India (AH67): V166 empty, AC129 = 1420.8225, R85 = 0.31, stored 352.36398 against 880.90995.",
+      "why_dismissed": "Present in this workbook, cell for cell as in the sister, but it changes no number outside this tab today: the calculator reads Sierra Leone's row, which has both incomes, and nothing reads the calculator. Under the rule for the template's shared data tabs I recorded it here and did not file it. It would matter only if someone set 'Standard inputs  tools  resourc'!B11 to China or India."
+    },
+    {
+      "cells": "Other data tables!AH61",
+      "suspicion": "Known from the sister workbook (finding data-other-data-tables-ah61-country-spelled-two-ways): the exact-match lookups miss a country spelled two ways. AG61 and U161 read 'Guinea Bissau', AA138 reads 'Guinea-Bissau' (AC138 = 1208.9775), so the second table is not used: stored 388.8 = 2 x 486 x 0.4, against 620.1528 with both.",
+      "why_dismissed": "Present, not filed, for the same reason: no number outside this tab depends on it today. It does not touch Guinea's own row (AH60), which matches 'Guinea' exactly in all three tables."
+    },
+    {
+      "cells": "Other data tables!AH35",
+      "suspicion": "Congo, Kiribati (AH79) and, past my rows, Samoa, Tonga and Tuvalu use one income table only.",
+      "why_dismissed": "These countries are simply absent from the second table (no row under any spelling that I could find), and for them the error fallback does what it was written to do: the first table's income gets both weights."
+    },
+    {
+      "cells": "Other data tables!AG6:AG90",
+      "suspicion": "The list of countries in AG is exactly the first income table's list (U), so seven countries that appear only in the second table have no salary row: Palestine, Marshall Islands, Kosovo, Nauru, Indonesia, Somalia and Guinea-Bissau under its hyphenated spelling.",
+      "why_dismissed": "A limit of the tool's design and not a wrong formula; the calculator would return #N/A for Indonesia or Somalia. None is a country of this workbook."
+    },
+    {
+      "cells": "Other data tables!AC6:AC90",
+      "suspicion": "A typed 365.25 in each formula (the mechanical lead).",
+      "why_dismissed": "Days in a year, converting income per day to income per year; the same in all 162 rows."
+    },
+    {
+      "cells": "Other data tables!M5:M90",
+      "suspicion": "The growth table's years could have a gap, a repeat or a historical row that the '<2053' filters would take in, and the 'estimates' column N is empty.",
+      "why_dismissed": "Each country has exactly 2022 to 2100 once each, all in the 'medium' projection column O that the filters read; nothing before 2022. The only defect is the bound itself, which is the filed finding I reviewed."
+    },
+    {
+      "cells": "Other data tables!D6:D90",
+      "suspicion": "The population and birth-rate filters could return more than one row (aggregates such as 'Africa' and 'Africa (UN)' are in the tables) or the wrong year.",
+      "why_dismissed": "The filters test the name for equality, each name appears once, and every row of both tables is for 2021."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sierra Leone CEA!B87",
+      "note": "Daily food is a typed 7.473333333, described as 150 GHC from a pilot in Ghana adjusted for price levels. The accommodation row below it (B88 = 11.21, from 200 GHC) fits 200 GHC x 0.27/0.4 at about 0.08304 dollars per cedi, and the transport row fits 270 GHC the same way (15.13, see finding sierra-leone-cea-b89-transport-holds-price-ratio). At that rate and ratio 150 GHC would be 8.4075, but the cell holds exactly two thirds of 11.21, which is 133.33 GHC at the same conversion, or 150 GHC with a ratio of 0.6 in place of 0.675. The Nigeria and Guinea figures were converted from it ('Nigeria CEA'!B86 = 10.52, which is 7.4733 x 0.38/0.27 rounded; 'Guinea CEA'!B86 = 11.35052632 = 10.52 x 0.41/0.38). Two readings: the note's 150 GHC is right and the value is about 11% low, or the value rests on a figure the note does not give. The workbook cannot settle it and the pilot's costs are not in the repository, so I did not file it. Under the first reading (8.4075, 11.83277778 and 12.76694444 in the three pairs of tabs) Update change log!B20:G20 move by +0.0292%, +0.0292%, +0.0608%, +0.0608%, +0.0348%, +0.0348%, and 'Sierra Leone CEA'!B98 goes 187.7254615 -> 196.8024476."
+    },
+    {
+      "cells": "Other data tables!AH135",
+      "note": "South Sudan's salary is 0 because its price level R171 is empty (incomes are present: V145 = 793, AC164 = 555.18). The same as in the sister workbook aim-kangaroo-care (part of finding data-other-data-tables-ah32-blank-income-averaged-as-zero). Nothing outside the tab depends on it today, so not filed."
+    },
+    {
+      "cells": "Other data tables!AH147",
+      "note": "'Timor Leste' returns #N/A because the price-level table spells it 'East Timor' (Q57, R57 = 0.5); with the match it would be 2 x 970 x 0.5 = 970. The same as in the sister workbook (finding data-other-data-tables-ah61-country-spelled-two-ways). The other four #N/A rows (Syria AH142, Taiwan AH143, Venezuela AH163, Yemen AH165) have no row in Q under any name: missing data, not spelling. Nothing outside the tab depends on these today, so not filed."
+    },
+    {
+      "cells": "Standard inputs  tools  resourc!B12",
+      "note": "'Median wage' is =B13/2, a typed 2 where the multiple is the input 'Other data tables'!AH4 (2 today). The same as in the sister workbook (finding data-standard-inputs-tools-re-b12-divides-by-typed-two). With AH4 = 3, recalc.py gives B13 481.38624 -> 722.07936 and B12 240.69312 -> 361.03968, where the median itself has not changed; Update change log!B20:G20 do not move, and nothing reads B12 but D12. Not filed: it reaches no result."
+    },
+    {
+      "cells": "Standard inputs  tools  resourc!C12",
+      "note": "The typed 644.9412 beside the Sierra Leone median wage is half of Ghana's salary row ('Other data tables'!AH57 = 1289.8824), so D12 (37.3%) compares Sierra Leone's median wage with Ghana's. It has no label and nothing reads C12 or D12; I found no cell in the CEA tabs that uses 0.373 (the stipend rows use the price-level ratio 0.27/0.4 = 0.675). Recorded so that nobody takes it for an input."
+    }
+  ],
+  "feedback": "trace.py shows 'read by 0 cell(s)' for any cell that is read only through a whole-column reference (FILTER or INDEX/MATCH over A:A, R:R, AH:AH and so on), which in this tab is every cell that is read at all: 'Other data tables'!D210, O84, R77 and AH129 all show no reader although CEA tabs and the standard inputs tab read them. A search of the other tabs' formulas for the tab name is needed, and it would help if trace.py listed whole-column readers for a cell in the column. A choice the instructions left to me: both things I found that reach a result were already filed by this model in this target and neither had a review, so I wrote a repeat-find review of each and filed nothing; the three slips known from the sister workbook are present here but change nothing outside the data tab, so by the coordinator's rule for the template's shared data tabs they are in this record (with cells and figures) and not filed. The point about 'Sierra Leone CEA'!B87 I left as a handoff because the workbook cannot show which of the note and the value is out of step.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

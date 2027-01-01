@@ -1,0 +1,57 @@
+{
+  "finding": "wo-5-nigeria-cea-b17-growth-average-takes-31-years",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding. I came to it independently, before reading the finding, from the data side: auditing 'Other data tables' rows 1 to 90, I checked every formula that reads the growth table (columns K to O) against the table itself. The table holds three countries and nothing else, each with one row per year from 2022 to 2100 and no gaps, repeats or empty rates: Guinea in rows 5 to 83, Nigeria in rows 84 to 162, Sierra Leone in rows 163 to 241. The filters in B17 of the Nigeria and Guinea tabs test the country name for equality (so 'Guinea' cannot pick up another country; there is none in the table anyway) and the year with M:M<2053, which keeps 31 rows, 2022 to 2052. I recomputed the averages from the pasted rows: Nigeria 1.9141935% over those 31 rows (the stored result) and 1.9323333% over the 30 rows to 2051; Guinea 1.8838710% (stored) and 1.9003333%; Sierra Leone 1.5980645% over 31 rows and 1.6156667% over 30. The Sierra Leone tabs' typed 0.0161566 is the 30-row figure, cut off after the seventh decimal. I also tried the two other windows that could be called 'the next 30 years': 2023 to 2052 gives 1.5800% for Sierra Leone and 2024 to 2053 gives 1.5440%, so neither is what the Sierra Leone tabs used. The description in N17 is word for word the one in 'Sierra Leone CEA'!N19. So the same quantity is worked out over 30 years in two tabs and 31 in four, and the text says 30. I looked for a reason for the difference and found none: no note on the cells, and the uncertainty bounds beside them (B17 minus and plus 0.011) match the Sierra Leone tabs' typed 0.005 and 0.027, which are 0.0161566 minus and plus 0.011 rounded, so the rows were meant to be the same construction. The proposed bound of 2052 is the right fix. The effect is small, as the finding says.",
+  "impact_check": "My own run, setting B17 of the four tabs to the 30-year averages (Nigeria 0.01932333333, Guinea 0.01900333333): Update change log!D20 27.266983 -> 27.25811782 (-0.0325%), E20 45.67999248 -> 45.66514077 (-0.0325%), F20 66.31769567 -> 66.27959771 (-0.0574%), G20 111.8552152 -> 111.790957 (-0.0574%); B20 and C20 unchanged. Nigeria CEA!B21 0.03085806452 -> 0.03067666667, B22 0.02485806452 -> 0.02467666667. The same figures as the finding.",
+  "evidence": [
+    {
+      "cell": "Nigeria CEA!B17",
+      "formula": "=average(filter('Other data tables'!O:O,'Other data tables'!K:K=\"Nigeria\",'Other data tables'!M:M<2053))/100"
+    },
+    {
+      "cell": "Nigeria CEA!B17",
+      "value": 0.01914193548
+    },
+    {
+      "cell": "Guinea CEA!B17",
+      "value": 0.01883870968
+    },
+    {
+      "cell": "Other data tables!M5",
+      "value": 2022
+    },
+    {
+      "cell": "Other data tables!M35",
+      "value": 2052
+    },
+    {
+      "cell": "Other data tables!O35",
+      "value": 1.39
+    },
+    {
+      "cell": "Other data tables!M114",
+      "value": 2052
+    },
+    {
+      "cell": "Other data tables!M192",
+      "value": 2051
+    },
+    {
+      "cell": "Sierra Leone CEA!B19",
+      "value": 0.0161566
+    },
+    {
+      "cell": "Sierra Leone CEA!D19",
+      "value": 0.005
+    },
+    {
+      "cell": "Sierra Leone CEA!E19",
+      "value": 0.027
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

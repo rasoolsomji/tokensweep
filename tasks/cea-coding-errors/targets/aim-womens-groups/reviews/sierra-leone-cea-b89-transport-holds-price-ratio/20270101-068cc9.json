@@ -1,0 +1,61 @@
+{
+  "finding": "sierra-leone-cea-b89-transport-holds-price-ratio",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding. I reached the same cell from the other end, without having read the finding, while auditing 'Other data tables' rows 1 to 90: I followed the price-level column (R) to its one reader, the cost converter in 'Standard inputs  tools  resourc'!B8, and then searched the CEA tabs for typed copies of what the converter shows. Its input B6 (21.2940740740741) is the typed value of 'Nigeria CEA'!B88 and its output B8 (22.97518519) is the typed value of 'Guinea CEA'!B88, so the converter still holds the last conversion made with it (Nigeria to Guinea, 0.41/0.38), and the stipend rows 86 to 88 are where the price-level table reaches a result. Working back: Nigeria's 21.2940740740741 x 0.27/0.38 = 15.13 exactly, and the Sierra Leone cell that should hold 15.13 holds 1.40740740740741, which is 0.38/0.27 to every digit, that is, what the converter returns for a cost of 1 converted from Sierra Leone to Nigeria. What I can add to the finding is a check from the Ghana side, which the finding reaches only through the 1.35 ratio. The converter's lookups land on the right rows: R73 is Ghana (0.4), R162 Sierra Leone (0.27), R134 Nigeria (0.38), R77 Guinea (0.41, the exact match, not Guinea Bissau in row 78 or Equatorial Guinea). Sierra Leone's accommodation figure 11.21 is 200 GHC x 0.27/0.4 at an exchange rate of about 0.08304 dollars per cedi (12.04 cedis per dollar); the same rate and the same ratio applied to the 270 GHC the transport note names give 15.1335, which rounds to the 15.13 recovered from the Nigeria tab. So two independent routes, back from Nigeria and forward from Ghana, give 15.13, and neither gives anything near 1.41. The note's own comparison figure confirms the method and the size: 20 x 0.27/0.38 = 14.21, and the Ghana-based value is said to be slightly higher. Innocent readings I tried: that transport is charged per day and 1.41 is a daily share (B93 and B95 add B89 once, not per day, and the other two tabs carry the full figure in the same formula); that Sierra Leone's figure was deliberately replaced in the August 2024 update (column P records the replaced values and has no entry for row 89, and the change log lists only the stillbirth and maternal mortality data and a unit label). Neither holds. The category, the proposed value and the size are right. One related point I could not settle and have left as a handoff in my coverage record, not as part of this finding: the food row above it (B87, 7.473333333) is two thirds of the accommodation figure, where 150 GHC is three quarters of 200 GHC.",
+  "impact_check": "My own run: recalc.py --set 'Sierra Leone CEA!B89=15.13' --set 'wo <5 Sierra Leone CEA!B89=15.13': Update change log!B20 56.11036581 -> 56.13972231 (+0.0523%), C20 98.71881948 -> 98.77046838 (+0.0523%), D20:G20 unchanged. Sierra Leone CEA!B93 153.6304815 -> 168.7253333 (+9.83%), B95 195.7140741 -> 209.4366667 (+7.01%), B96 169.9399877 -> 186.1783889 (+9.56%), B98 187.7254615 -> 203.9638627 (+8.65%), B139 30119.45997 -> 32724.81713 (+8.65%); wo <5 Sierra Leone CEA!B98 187.7254615 -> 203.9638627. The same figures as the finding; small is right.",
+  "evidence": [
+    {
+      "cell": "Sierra Leone CEA!B89",
+      "value": 1.40740740740741
+    },
+    {
+      "cell": "Nigeria CEA!B88",
+      "value": 21.2940740740741
+    },
+    {
+      "cell": "Guinea CEA!B88",
+      "value": 22.9751851851852
+    },
+    {
+      "cell": "Standard inputs  tools  resourc!B6",
+      "value": 21.2940740740741
+    },
+    {
+      "cell": "Standard inputs  tools  resourc!B5",
+      "value": "Nigeria"
+    },
+    {
+      "cell": "Standard inputs  tools  resourc!B7",
+      "value": "Guinea"
+    },
+    {
+      "cell": "Standard inputs  tools  resourc!B8",
+      "value": 22.97518519
+    },
+    {
+      "cell": "Other data tables!Q73",
+      "value": "Ghana"
+    },
+    {
+      "cell": "Other data tables!R73",
+      "value": 0.4
+    },
+    {
+      "cell": "Other data tables!R162",
+      "value": 0.27
+    },
+    {
+      "cell": "Other data tables!R134",
+      "value": 0.38
+    },
+    {
+      "cell": "Sierra Leone CEA!B88",
+      "value": 11.21
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
