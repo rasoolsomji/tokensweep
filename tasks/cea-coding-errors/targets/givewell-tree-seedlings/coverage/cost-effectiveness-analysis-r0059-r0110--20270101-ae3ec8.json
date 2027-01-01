@@ -1,0 +1,66 @@
+{
+  "unit": "cost-effectiveness-analysis-r0059-r0110",
+  "snapshot": "a534d086679b",
+  "completed": true,
+  "checked": "Every row of the unit, in order, from unit.py, before reading any record of this target. The 300 formula cells are 20 rows of one pattern each across the 15 columns B:P, and every typed row holds one value across B:P. Row 62 is one minus rows 60 and 61, so the three scenario weights sum to one (0, 0.15, 0.85) and row 126 pairs rows 123:125 with rows 60:62 in the same order. Rows 72 and 76 take the philanthropic spending sum(B46:B47), which leaves out the government row 48, times the fraction of their own scenario (row 65 for scenario 1, row 66 for scenario 2). Rows 81 and 83 are minus rows 47 and 48, once each. Rows 87 to 99 each read the row 16 above (71 to 73, 76 to 78, 81 to 83) times B$40; rows 103 to 110 read the same rows with one minus sign, the other-philanthropic rows (71, 76) at B$57 and the government rows (72, 73, 77, 78) at B$56. trace.py --brief on rows 62, 72, 76, 81, 83, 87 to 99 and 103 to 110: every cell reads its own column, with only the row anchored; no formula in the unit leaves the tab, so no column can read another country's block or another horizon's. Worked the logic by hand in columns B and M: scenario 1 gives 270 (100,000 x 0.0027), scenario 2 gives 1,670 (100,000 x 0.0167), scenario 3 gives row 39, and B126 = 0.15 x 1670 + 0.85 x 2955.640165 = 2762.79414. Tested the fractions with recalc.py: B66 = 0.5 moves B124 from 1670 to 2312.820082 (half of row 39 plus 835), as the construction should. Comparison with the at-scale tab by a read-only script over the cells files, label-matched and with each country's three columns mapped to its one at-scale column: 450 cells of rows 59 to 110 compared (labels, formulas, typed values, number formats), no difference; the notes on A60 to A67 and A80 are the same text on both tabs. Comparison with the 2023 workbook (sources/1GEQDO03Zt): the cells files of both analysis tabs are identical to it. Comparison with the template in sources/1tytvmV_32 (END Fund rows 101 to 194, Malaria Consortium rows 186 to 257, Helen Keller International rows 105 to 247): same construction. Typed values: whence.py on B56:B57, B60:B61 and B65:B67; rows 56 and 57, which rows 103 to 110 read, are the cited cells rounded to four decimals ('Value of counterfactual spendin'!B38 = 0.002691557949 and B44 = 0.01665469029); 0.15 in row 61 is described in its note as loosely based on sources/1yWneQFeOr, which holds priors of 15% to 25% (rows 4 and 5) and final probabilities of 20% to 70% (rows 25 and 26) for malaria programmes and no figure for this one. Downstream: read rows 112 to 133 with values (rows 118 to 120 sum the two blocks of their own scenario, rows 123 to 125 subtract the matching row, row 126 weights them); searched 'Updated VOI' and 'Program costs and room for more' for any restated leverage or funging figure and found none that reads or copies these rows. Then git pull, unit.py --leads, pick.py --existing on A59:P110, A40:P58 and A111:P133 of this tab and A43:F133 of the at-scale tab, and a search of every coverage record's handoffs for either analysis tab. The one handoff for these rows (that they are identical to the at-scale tab's) I had already tested and agree with.",
+  "not_checked": "The judgement values themselves (0% and 15% probabilities, the 100% fractions, the typed zeros) beyond consistency across the 15 columns, with their notes and with the at-scale tab. Rows 1 to 57 and 112 to 133 were read as inputs to and readers of the unit, not audited row by row. The country tabs behind row 12 were not opened. The document and the probability workbook's reasoning cited in the notes were not compared beyond the figures whence.py searches.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Cost-effectiveness analysis!B40:P40",
+      "suspicion": "While testing rows 87 to 99 with a non-zero government cost I found that they value other actors' dollars at B40 = B39/B6, the donation, while rows 123 to 125 split row 39 by shares of total expenditure (row 49); with B48 = 20000 scenario 1 turns negative (B123 270 -> -222.6066942) where it must stay 270.",
+      "why_dismissed": "Not dismissed as wrong: it is already filed as cost-effectiveness-analysis-at-b40-divides-by-donation, which lists these cells. I wrote a review of that finding in place of a second finding (a repeat find by the same model, with this tab's figures for Rwanda). Nothing needs adding to its cells."
+    },
+    {
+      "cells": "Cost-effectiveness analysis!B67:P67",
+      "suspicion": "Mechanical lead: the scenario 3 fraction (0%) is an entered number read by nothing, while rows 65 and 66 are read by rows 72 and 76.",
+      "why_dismissed": "Nothing of the programme happens in scenario 3 by definition, and rows 81 and 83 release the other actors' spending in full without a fraction. The template has the same unread row (END Fund B126:F126 in sources/1tytvmV_32, typed 0). recalc.py with B67 = 0.5 changes nothing. I agree with the earlier audit of the at-scale tab."
+    },
+    {
+      "cells": "Cost-effectiveness analysis!A69",
+      "suspicion": "The headings in A69 and A85 say 'funding spent on Community Health Program' in a model of a tree seedlings programme, a label carried over from the model this block was copied from.",
+      "why_dismissed": "Seen independently; not filed. The target's README records it, the rows hold what they would under the right name, and the earlier audit of the at-scale tab made the same cautious choice for its A69 and A85. I have no new evidence, so I follow it. A person may still want the four labels corrected to name the seedlings programme."
+    },
+    {
+      "cells": "Cost-effectiveness analysis!A65",
+      "suspicion": "The note on A65 says the government would 'partially cover the intervention' while B65:P65 are 100% and the note on A60 says 'fully cover'. The note on A80 speaks of leveraging the Global Fund's costs, which this model does not have.",
+      "why_dismissed": "Template notes; the workbook cannot show the value to be stale, and it cannot reach a result while row 60 is 0%: recalc.py with B65:P65 = 0.5 moves B123 from 270 to 1612.820082 and leaves B132 unchanged."
+    },
+    {
+      "cells": "Cost-effectiveness analysis!B81:P81",
+      "suspicion": "Scenario 3 releases other philanthropic actors' spending (=-B47) as leveraged, while rows 52 and 123 to 125 count the same spending as upstream and philanthropic, so a non-zero row 47 would be credited twice. recalc.py with B47 = 20000 and row 40 corrected to =B39/B49: B125 2955.640165 -> 3114.246859, which is the whole of row 39 plus a sixth of it again less 334.",
+      "why_dismissed": "Row 47 is 0 in all 15 columns and the workbook cannot say which treatment is meant (row 47 sits where the template had a Global Fund row in some tabs and other philanthropic actors in others). Same point as the earlier coverage record's on the at-scale tab's B81:F81; no new evidence, left for a person. Nothing changes today."
+    },
+    {
+      "cells": "Cost-effectiveness analysis!B73:P73",
+      "suspicion": "In scenarios 1 and 2 the government in-kind rows (73 and 78) are typed 0. If the fraction in row 65 or 66 were below 100%, the part of the programme that no longer happens would release a share of the government's downstream costs, as Helen Keller International B170 =-B128*(1-B150) does in the template; here nothing would.",
+      "why_dismissed": "Both fractions are 100% and row 48 is 0, so the rows are rightly 0 today, and the seedlings block is the template's simpler three-scenario form. A simplification, not a slip I can demonstrate."
+    },
+    {
+      "cells": "Cost-effectiveness analysis!B82:P82",
+      "suspicion": "Government financial costs in scenario 3 are a typed 0 while the in-kind row 83 is a formula (=-B48).",
+      "why_dismissed": "The model has one government expenditure row (48), released once through row 83; a formula in both rows would release it twice."
+    },
+    {
+      "cells": "Cost-effectiveness analysis!M92",
+      "suspicion": "For Malawi with 10 years of benefits the replacing funder's 100,000 dollars are valued at a negative amount (M92 = -269.363476) and the adjustment turns a negative result positive (M132 = 0.06430162818).",
+      "why_dismissed": "It follows from the inputs: M40 is negative because Malawi's 10-year benefit is negative, and with 15% probability another donor would have paid, in which case the donation frees 1,670 units elsewhere. M126 = 0.15 x 1670 + 0.85 x -269.363476 = 21.54104544. The same formula in all 15 columns."
+    },
+    {
+      "cells": "Cost-effectiveness analysis!B61:P61",
+      "suspicion": "15% might be a miscopy of a particular cell of the cited probability workbook.",
+      "why_dismissed": "The note says 'loosely based'; sources/1yWneQFeOr holds priors of 15% to 25% and final probabilities of 20% to 70% for malaria programmes and no figure for this one; 15% sits at the low end, as 'loosely' allows. A judgement, the same in all 20 columns of the two tabs."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Cost-effectiveness analysis!B56:P57",
+      "note": "For the audit of rows 1 to 57, a check already made while following rows 103 to 110 upstream: 0.0027 and 0.0167 are the cells their notes cite in sources/1tytvmV_32, 'Value of counterfactual spendin'!B38 = 0.002691557949 and B44 = 0.01665469029, rounded to four decimals (0.3% above each). Rounding of an entered value, not a slip; both are the same in all 15 columns and on the at-scale tab."
+    }
+  ],
+  "feedback": "Choices made where the instructions left room. (1) The row 40 point was on file, by my own model, with this tab's cells already listed and no review. I had been told before starting only that some point about row 40 existed, and came to the substance of it myself while testing rows 87 to 99, so I wrote a repeat-find review with this tab's figures and said there exactly how independent it is. (2) I did not file the 'Community Health Program' headings (A69, A85), following the earlier audit's cautious reading; carried-over labels have been filed in other targets, so a maintainer may prefer the other reading. (3) unit.py --leads showed the one handoff addressed to this tab's rows; the handoff on row 131 was addressed to the at-scale tab and I found it only by searching the coverage records. Tools: compare.py shows values, so to compare formulas across two tabs with different column layouts I used a short read-only script over the cells files; a formula mode for compare.py with a column mapping would save that.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
