@@ -1,0 +1,37 @@
+{
+  "finding": "nepal-self-develop-video-super-b138-adherence-not-applied",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "Not a repeat find and not a review the picker gave me: while auditing rows 1 to 52 of the India tab I compared that tab cell by cell with the Nepal and Thailand partnership tabs, and the comparison turned up a note that this finding did not see. The finding's facts are right: in all four tabs the result row adds the two effects without the adherence rate (India B133 =B131+B120+B102), the row above it that includes adherence (B123 =(B120+B102)*B94) is read only by the two share rows, and B94 has no other reader. The finding then says it checked for an innocent explanation and that no note on rows 127, 128 or 138 says adherence is left out on purpose. That is true of the self-develop tab, which the author was auditing, and of the India tab. But the description of the adherence input itself, in two of the four tabs the finding names, says exactly that: 'Nepal myCOPD partnership model'!N94 and 'Thailand myCOPD partnership mod'!N94 both read '93% of people completed the program for telerehabilitation (not used because it's baked into effect sizes of RCT)'. The India tab's N94 and the self-develop tab's N99 have the same sentence without the words in brackets. The description of the mortality reduction in every tab (India N97) says the same thing from the other side: 'In theory this accounts for poor adherence'. So the authors state that the adherence rate is deliberately not used in the result, and the formulas in rows 123 and 133 are the same in all four tabs. Under the task's rules a point that a note on the row acknowledges is not reportable, and the proposed fix (=B131+B123) would apply an adjustment the authors say they chose not to apply, raising cost per DALY by 7.53% in every tab. The two tabs whose note lacks the bracketed words were either copied before it was added or not updated afterwards; the notes differ, the construction does not, and I do not think a different intent for India and the self-develop model can be read into that. What is left is untidy and not an error in the result: row 123, 'Sum of effects per person reached', still multiplies by the unused rate, so it shows 0.684 beside the 0.736 the results use, and a reader of the India or self-develop tab is not told why. The share rows below it are the subject of a separate finding (shares adding to 107.5%), which stands either way. Medium and not high because the note is absent from two of the four tabs and because the authors kept a distribution on the unused input.",
+  "impact_check": "recalc.py on the India tab. With B133 set to =B131+B123 as the finding proposes: B133 0.7355499676 -> 0.6840614699, B201 7.265485075 -> 7.812349543 (+7.53%), B202 137.6370593 -> 128.0024651; these match the finding's figures. As the workbook stands, setting B94 to 0.8 changes B123 (0.6840614699 -> 0.5884399741) and the two share rows, and leaves B133 (0.7355499676) and B201 (7.265485075) unchanged, which is what 'not used' in the Nepal and Thailand descriptions says.",
+  "evidence": [
+    {
+      "cell": "Nepal myCOPD partnership model!N94",
+      "value": "93% of people completed the program for telerehabilitation (not used because it's baked into effect sizes of RCT)"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!N94",
+      "value": "93% of people completed the program for telerehabilitation (not used because it's baked into effect sizes of RCT)"
+    },
+    {
+      "cell": "India myCOPD partnership model!N94",
+      "value": "93% of people completed the program for telerehabilitation"
+    },
+    {
+      "cell": "Nepal self-develop (video super!N99",
+      "value": "93% of people completed the program for telerehabilitation"
+    },
+    {
+      "cell": "India myCOPD partnership model!B123",
+      "formula": "=(B120+B102)*B94"
+    },
+    {
+      "cell": "India myCOPD partnership model!B133",
+      "formula": "=B131+B120+B102"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

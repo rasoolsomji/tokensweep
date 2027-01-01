@@ -1,0 +1,29 @@
+{
+  "finding": "nepal-self-develop-video-super-d35-period-end-range-1-to-4",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find: auditing rows 1 to 52 of the India tab, I noted the same contradiction in D33:E33 before reading any record of this target. Row 33, 'Cost period 2 ends on year ___', has 10 in column B and a LogNormal distribution with 1 at the 5% point and 4 at the 95% point; the spilled mean and median in K33 and L33 are 2.19 and 2. The period begins in year 4 (B32 =B21+1), so nine tenths of the entered range lies before the period starts, and the expected value of 10 is far outside it. Row 33 is identical in the Nepal, Thailand and India partnership tabs, so all three carry it, as the finding says. I checked the finding's statement about the template against the other Ambitious Impact targets in this repository: the 'old 2023 CEA' tabs of twelve other targets have 16 in column B with 5 and 35 in D and E, and the two salt-reduction tabs have 7 with 5 and 8, so 1 and 4 is not a template default that was left alone; it was typed for this workbook and does not go with the 10 beside it. I could not find a row whose range it might have been meant for (row 12, the last year if unsuccessful, has 1 to 6; row 21, the end of period 1, has 2 to 4). What the range should be is the authors' to say, which is why I would not put this above medium, but a range for an end year that ends where the period begins is not something they can have meant. The size is rightly 'unknown': no formula reads D33:E33.",
+  "impact_check": "recalc.py on the India tab. Setting D33 to 5 and E33 to 35 changes no formula cell: B35 stays 1460141.981 and B201 stays 7.265485075 (K33 is a stored spill of the array formula in K4 and does not recalculate in the tool). To show what a draw from the entered range does to the formulas: with B33 set to the entered distribution's mean 2.18566878511299, B35 goes from 1460141.981 to -198568.6839, B36 from 234983.2494 to -175680.8631, B79 from 2137598.336 to 478887.6707 and B201 from 7.265485075 to 1.717203397 (-76.4%): a negative period 2 cost.",
+  "evidence": [
+    {
+      "cell": "India myCOPD partnership model!B33",
+      "value": 10
+    },
+    {
+      "cell": "India myCOPD partnership model!D33",
+      "value": 1
+    },
+    {
+      "cell": "India myCOPD partnership model!E33",
+      "value": 4
+    },
+    {
+      "cell": "India myCOPD partnership model!B32",
+      "formula": "=B21+1"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

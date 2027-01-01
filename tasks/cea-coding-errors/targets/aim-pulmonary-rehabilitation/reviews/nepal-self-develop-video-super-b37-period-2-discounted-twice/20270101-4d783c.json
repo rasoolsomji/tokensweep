@@ -1,0 +1,29 @@
+{
+  "finding": "nepal-self-develop-video-super-b37-period-2-discounted-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written while auditing rows 1 to 52 of the India tab, which contain two of the cells this finding names (B35:B36). Not an independent discovery: I was told before starting that this slip of the publisher's timeline template is on file for other targets, though not whether it was filed here, and I checked the India cells myself before reading this record. In the India tab the model gives year t the factor (1-rate)^(t-1): period 1's total (B28, B24) is the sum of (a+kb)*0.96^k for k = 0 to 2, so year 1 is undiscounted. B35 takes the annuity for years 1 to 10 less the annuity for years 1 to 3, which is already the cost of years 4 to 10 at that same present value, and then multiplies by (1-B$16)^(B32-1) = 0.96^3 = 0.884736 a second time. Year-by-year check: 300199.1836 times the sum of 0.96^(t-1) for t = 4 to 10 is 1,650,370.26, which is the formula without the trailing factor; the stored 1,460,141.98 is that figure times 0.884736. The reach formula for the same period, B172, has the same two annuity terms and no trailing factor, so the tab itself shows the intended form. B36 (the unsuccessful case) repeats the extra factor, and in its branch that returns B35 it would apply it a third time. I found no note on rows 31 to 36 that explains the factor, and the three partnership tabs hold character-for-character the same formulas in these rows. The finding's India figure (+8.68% on B201) matches mine.",
+  "impact_check": "recalc.py on the India tab with the trailing *(1-B$16)^(B32-1) removed from B35 and B36: B35 1460141.981 -> 1650370.259 (+13%), B36 234983.2494 -> 265597.0249, B79 2137598.336 -> 2327826.613, B81 2231836.383 -> 2425466.191, B201 (dollars per DALY) 7.265485075 -> 7.895824508 (+8.68%), B202 137.6370593 -> 126.6492181, B195 (with one-off costs) 7.861663213 -> 8.492002647 (+8.02%), B210 6.958704017 -> 7.577970161 (+8.9%).",
+  "evidence": [
+    {
+      "cell": "India myCOPD partnership model!B35",
+      "value": 1460141.981
+    },
+    {
+      "cell": "India myCOPD partnership model!B36",
+      "formula": "=IF(B$12<B32,0,IF(B$12>B33,B35, B34*((1-(1-B$16)^B$12))/(B$16) - B34*((1-(1-B$16)^(B32-1)))/(B$16) )) *(1-B$16)^(B32-1)"
+    },
+    {
+      "cell": "India myCOPD partnership model!B32",
+      "formula": "=B21+1"
+    },
+    {
+      "cell": "India myCOPD partnership model!B33",
+      "value": 10
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

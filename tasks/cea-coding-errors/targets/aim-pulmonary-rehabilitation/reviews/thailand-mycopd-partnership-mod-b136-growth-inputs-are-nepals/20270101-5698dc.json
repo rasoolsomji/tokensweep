@@ -1,0 +1,41 @@
+{
+  "finding": "thailand-mycopd-partnership-mod-b136-growth-inputs-are-nepals",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written while auditing rows 1 to 52 of the India tab. Two of the five cells this finding names are in the India tab, and I found both myself before reading any record of this target: A4 of the India tab reads 'Modelled for Nepal' where the Thailand tab's A4 reads 'Modelled for Thailand' (A4 is the only cell of rows 1 to 52 whose content differs in substance between the three partnership tabs), and B129 of the India tab is labelled 'Nepal average salary' and holds 757.8396, which is Nepal's row of the wage table (Other data tables!AH105); India's row of the same table (AH67) is 352.36398. The Thailand part I saw only in passing in the same cell-by-cell comparison of the three tabs, so I re-derived it for this review. B136 of the Thailand tab is 0.009073333, the Nepal tab's digits; the pasted growth table holds rows for Afghanistan, Nepal and India only (79 each), and the average of Nepal's figures for 2022 to 2036 is 0.9073%, so the number is Nepal's and cannot have been taken from a Thailand row. B137 is 0.0182 with the description still saying 'in NEPAL'. In the India tab both were replaced: 0.0072, which I reproduce as the average of India's rows for 2024 to 2038 (0.7233%), and 0.012787 with a description rewritten for India (1.15^(1/11) = 1.012787). So these are country inputs, the India tab shows they were meant to be replaced, and the Thailand tab's description of B137 names the wrong country. The one innocent reading, that Nepal's rates stand in for Thailand on purpose, has nothing in the workbook to support it, but it cannot be excluded, and the workbook cannot supply Thailand's figures; medium is right, and so is 'unknown' for the size. The two India cells are correctly described as changing no number today: A4 is read by nothing, and B129 only matters if a cost to beneficiaries is entered in B128, which is 0.",
+  "impact_check": "recalc.py. Thailand tab: with B136 set to 0, B140 -0.01996003303 -> -0.01088670003 and B201 2.653810858 -> 2.781928989 (+4.83%); with B137 set to India's 0.012787, B201 -> 2.729548552 (+2.85%). India tab, row 129 (latent): with B128 set to 10 and B129 as typed (757.8396), B133 0.7355499676 -> 0.7298128353 and B201 7.265485075 -> 7.322599786 (+0.786%); with B128 = 10 and B129 set to India's 352.36398, B133 -> 0.7232109479 and B201 -> 7.389444707 (+1.71%).",
+  "evidence": [
+    {
+      "cell": "India myCOPD partnership model!A4",
+      "value": "Modelled for Nepal"
+    },
+    {
+      "cell": "India myCOPD partnership model!A129",
+      "value": "Nepal average salary"
+    },
+    {
+      "cell": "India myCOPD partnership model!B129",
+      "value": 757.8396
+    },
+    {
+      "cell": "Other data tables!AG67",
+      "value": "India"
+    },
+    {
+      "cell": "Other data tables!AH67",
+      "value": 352.36398
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B136",
+      "value": 0.009073333
+    },
+    {
+      "cell": "India myCOPD partnership model!B136",
+      "value": 0.0072
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
