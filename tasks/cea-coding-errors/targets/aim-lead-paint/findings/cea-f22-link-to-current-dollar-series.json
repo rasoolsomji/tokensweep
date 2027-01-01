@@ -1,0 +1,63 @@
+{
+  "id": "cea-f22-link-to-current-dollar-series",
+  "snapshot": "d8aba7130eaf",
+  "unit": "cea-r0001-r0034",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA!F22",
+    "CEA point estimate!C22",
+    "CEA with counterfactuals!C26"
+  ],
+  "claim": "The description of the country income per capita (3,919) gives as its source the World Bank series NY.GDP.PCAP.CD, which is GDP per capita in current US dollars, while the figure is the one in international dollars (series NY.GDP.PCAP.PP.CD), as the workbook's overview says of all its money figures and as the publisher's alcohol-tax model says of the same 3,919; the link in all three CEA tabs should point to the PP.CD series.",
+  "evidence": [
+    {
+      "cell": "CEA!A22",
+      "value": "Country income per capita ($)"
+    },
+    {
+      "cell": "CEA!B22",
+      "value": 3919
+    },
+    {
+      "cell": "CEA!F22",
+      "value": "Per capita income country X - https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=ZG"
+    },
+    {
+      "cell": "CEA point estimate!C22",
+      "value": "Per capita income country X - https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=ZG"
+    },
+    {
+      "cell": "CEA with counterfactuals!C26",
+      "value": "Per capita income country X - https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=ZG"
+    },
+    {
+      "cell": "Overview of workbook!A4",
+      "value": "This workbook estimates the cost-effectiveness of introducing lead paint regulation in an average sub-Saharan African country without existing regulations. All monetary figures cited in the workbook are in international dollars. See main report for full details of the cost-effectiveness analysis. To edit the workbook, please make a copy. The workbook is organized as follows:"
+    }
+  ],
+  "expected": "The three description cells should cite https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD?locations=ZG and say that the figure is in international dollars, as the sister model does. The value 3,919 stays as it is.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!F22",
+      "value": "Per capita income country X in international dollars - https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD?locations=ZG"
+    },
+    {
+      "cell": "CEA point estimate!C22",
+      "value": "Per capita income country X in international dollars - https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD?locations=ZG"
+    },
+    {
+      "cell": "CEA with counterfactuals!C26",
+      "value": "Per capita income country X in international dollars - https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD?locations=ZG"
+    }
+  ],
+  "explanation": "Row 22 of the CEA tab (and of the point estimate tab; row 26 of the counterfactuals tab) holds the income per person of the average country, 3,919, which the model multiplies by the moral weight to value a DALY (row 44 of each timeline, and the cost per DALY equivalent). The description gives one source, a World Bank link whose indicator code is NY.GDP.PCAP.CD. In the World Bank's naming that code is 'GDP per capita (current US$)'; the series in international dollars is NY.GDP.PCAP.PP.CD, 'GDP per capita, PPP (current international $)'. Two things in the repository show that 3,919 is the PPP figure and the link is the side that is off. The overview tab of this workbook says all monetary figures are in international dollars. And the publisher's alcohol-tax model of the same year, built on this template for the same average country (target aim-alcohol-tax, tab CEA, row 26), holds the same typed 3,919 with the description 'Per capita income country X in international dollars - https://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD?locations=ZG'. The two models also share the population (1,078,000,000) and both growth rates, so the inputs were taken together and the figure is the same figure. A reader who follows this workbook's link lands on the other series, in US dollars at market exchange rates, which for a low-income region is far below the purchasing-power figure, and would conclude that the input is wrong, when it is the link that is. I cannot show the two World Bank series from inside the repository (neither is in sources/), so the statement about what each indicator code means rests on the World Bank's published naming, not on a cell; the sister model's description is the checkable part. Innocent explanation considered: that the authors meant current US dollars here. That contradicts the overview, and it would make the typed 3,919 the wrong figure, which the sister model's wording for the same number rules out. The sister workbook is not under this target's sources/ folder, so its cell is described and not quoted as evidence. Following the rule for a value and note that disagree, I propose changing the note, not the value.",
+  "impact": {
+    "size": "none",
+    "basis": "Only text cells are concerned; no formula reads them, so no number in the workbook can change. recalc.py is not applicable to a description."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

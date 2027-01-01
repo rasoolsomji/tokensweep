@@ -1,0 +1,78 @@
+{
+  "unit": "cea-r0001-r0034",
+  "snapshot": "d8aba7130eaf",
+  "completed": true,
+  "checked": "Every row of the unit, in order. Column B: compared all 33 cells of B2:B34 with 'CEA point estimate'!B2:B34 using compare.py (0 differ; typed values equal, formulas built alike) and read the same rows of 'CEA with counterfactuals'. Columns C and D: for each of the 25 drawn rows, whether the minimum and maximum sit either side of the best guess, at what distance, in the same unit as column B, and whether they are typed or formulas; compared the typed ranges with the same rows of the sister model aim-alcohol-tax (row 3 filed). Column E: read each of the 25 NORMINV formulas and confirmed that each reads its own row's B, C and D; read the eight calculated cells (E8, E11, E15, E20, E26, E29, E31, E32) against their column B counterparts. Then set all 25 drawn cells to their best guesses with recalc.py and compared E2:E34 with B2:B34 row by row: all equal except E31 (2083990272 against 1566564817) and E32 which follows it; in that state 'Uncertainty analysis'!B2 and E2 equal 'CEA point estimate'!B54 and B57 exactly, and with the filed fix to E31 the benefit-cost ratio F2 equals 'CEA point estimate'!B59 exactly (53.89851098), so the timeline rows 37 to 50 and the four NPVs of the CEA tab are the same model as the point estimate's apart from E31 (reviewed). Read rows 37 to 50 of the CEA tab formula by formula against the point estimate's for which inputs they take: all from column E; the CEA tab applies compliance and probability of success inside rows 45 to 47 where the point estimate applies them in row 48, which is equivalent. Traced B25 to DALYs!I29 (the 2017 row for Sub-Saharan Africa, all ages, both sexes, number), B33 to 'Paint market'!B20 and B32 to 'Other economic impacts'!B12, and read those two tabs' formulas without auditing them. whence.py on B9 and B34: the 50% discount matches the cited pesticide model's 'Discount of government costs' (Scenarios row 9), and 2.8 is the cited moral-weights tab's 2.844535114 as the description rounds it. Tested the three handoffs that name this tab (two of them are not shown by unit.py --leads because they list several cells): see leads_dismissed for CEA!B28 and CEA!E24. Tested the sister model's finding about a cost per DALY for the current draw: this workbook has no such cell; see CEA!B61 below.",
+  "not_checked": "The typed inputs against their outside sources (World Bank pages, the Attina and Trasande paper, the expert conversations): none is in sources/. The 1,000 stored trials in 'Uncertainty analysis' beyond their means. The formulas of 'Paint market' and 'Other economic impacts' beyond a reading. Whether a normal distribution is the right shape for any input, which is the authors' choice. No simulation was run: recalc.py cannot redraw column E, so the effect of anything in columns C and D on the stored results is reasoned, not measured.",
+  "findings": [
+    "cea-d3-range-left-from-other-model",
+    "cea-f22-link-to-current-dollar-series"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!E27",
+      "suspicion": "The draw of the Africa-wide earnings cost (E27) is read by nothing: E28, the SSA figure, is not =E27-53300000000 as B28 is built from B27 but its own draw around B28 with its own range (C28:D28, plus and minus half of B28). Chaining the rows would give the SSA figure a standard deviation of 38.1 billion (half of B27 each way) where the separate draw gives 24.5 billion.",
+      "why_dismissed": "Row 28 was given its own minimum and maximum formulas on purpose, and the tab draws another derived row separately in the same way (row 4, as does the sister model), so the separate draw looks intended and E27 is a harmless leftover. The mean is the same either way. Left for a person: if the wide interval the description of row 27 speaks of was meant to carry through, E28 should read E27."
+    },
+    {
+      "cells": "CEA!C32:D32",
+      "suspicion": "Row 32 (other economic impacts) is the only row with a minimum and a maximum (B32 minus and plus half) and no draw: E32 is =E31*'Other economic impacts'!B12, so the range is read by nothing and the share of 17.1% is never varied in the simulation.",
+      "why_dismissed": "The workbook cannot say which side is unfinished: the range may be a leftover, or E32 may have been meant to be drawn. A draw around B32 would also cut the link to the drawn earnings cost in E31. The mean is unaffected either way, and since other impacts are about 15% of the income benefit, a 50% range on them would add very little to a spread that is already about 87% of the mean. Not filed because I cannot say what the cell should contain."
+    },
+    {
+      "cells": "CEA!B28",
+      "suspicion": "Handoff from the audit of cea-point-estimate-r0036-r0060, tested: the formula subtracts a typed 53,300,000,000 for North Africa and the description says 'Minus 48.8bn from North Africa, in 2020 prices'. Row 27 uprates the same paper's 134.7bn to 149,163,552,500, a factor of 1.107376; 53.3 over 48.8 is 1.0922.",
+      "why_dismissed": "Read like row 27's description ('$134.7bn ... uprated to 2020 prices'), 48.8bn is the paper's figure and 53.3bn its 2020-price value, so note and value do not contradict; what differs is the uprating factor, and the paper is not in sources/, so I cannot tell whether 48.8bn is in the same year's dollars as 134.7bn. Figures for a person, measured on the point estimate tab with recalc.py: with the same factor as row 27 (=B27-48800000000*(B27/134700000000)) B28 falls 0.772%, B59 53.89851098 -> 53.5405594 (-0.664%), B60 203.5900399 -> 204.9511646; if 48.8bn were already in 2020 prices (=B27-48800000000) B28 rises 4.69%, B59 -> 56.07538858 (+4.04%), B60 -> 195.6865619. The same constant is in all three CEA tabs."
+    },
+    {
+      "cells": "CEA!B29",
+      "suspicion": "The uplift for growth runs over 9 years ('to 2020'), which puts the paper's figures in 2011. The price uprating in row 27 (factor 1.107376) is 1.14% a year if it covers the same nine years and 1.47% a year over seven (the paper's file name says 2013), and the factor implied for the North Africa figure in row 28 is smaller again (1.0922), so the three steps may start from three different years.",
+      "why_dismissed": "Not checkable here: neither the paper nor the inflation series is in the repository, and the choice of base years is partly the authors' reading of the paper. Noted for a person with access to the paper: which year's dollars its 134.7bn is in decides both the price factor and whether 9 is the right exponent."
+    },
+    {
+      "cells": "CEA!B61",
+      "suspicion": "Suggested by a finding in the sister model aim-alcohol-tax (a cost per DALY for the current draw mixing best-guess and drawn inputs): B61 divides the mean cost by the mean benefit of the stored trials and converts with the best-guess moral weight and income (B34*B22), although each trial's health benefit was turned into dollars with that trial's drawn E22 and E34.",
+      "why_dismissed": "This workbook has no cost per DALY for the current draw; B61 is a summary over the trials, the draws of E22 and E34 are centred on B22 and B34, and 'CEA point estimate'!B60 is built the same way on best guesses. A defensible summary, as the earlier audit also concluded for B58 against B61."
+    },
+    {
+      "cells": "CEA!E24",
+      "suspicion": "Handoff from the audit of cea-point-estimate-r0036-r0060, tested: the drawn year inputs (E5, E6, E10, E13, E14, E24) are not whole numbers and the timeline rounds some and not others (row 37 rounds E14+E24, rows 49 and 50 compare the year with the unrounded E24, row 38 rounds E10 but compares with E6 and E5 unrounded).",
+      "why_dismissed": "For rows 37, 49 and 50 the effect is that a trial's benefit period can be a year longer or shorter than its drawn time horizon (stored draw: E14 = 17.02, benefits run from year 22 to year 39, 18 years), in either direction and with no bias I can show; a continuous draw has to be cut to whole years somewhere. The row 38 part is already in the filed finding cea-point-estimate-c38-full-cost-ends-at-regulation-year, which also covers the ROUND calls wrapped around the comparisons."
+    },
+    {
+      "cells": "CEA!E4",
+      "suspicion": "The reduced ongoing cost is drawn on its own (around B4 = B3*0.5) and not as half of the drawn E3, so a trial can have a reduced cost above its full cost.",
+      "why_dismissed": "Row 4 has its own typed range and the sister model does the same; a modelling choice. It does mean the fix proposed in cea-d3-range-left-from-other-model changes only E3's spread."
+    },
+    {
+      "cells": "CEA!B34",
+      "suspicion": "The moral weight is typed as 2.8 and the cited tab has 2.844535114.",
+      "why_dismissed": "The description itself says 2.8; rounding of an entered value, not reportable."
+    },
+    {
+      "cells": "CEA!B45:BU47",
+      "suspicion": "The economic cost rows of the CEA tab multiply by compliance and probability of success (E17, E18) where the same rows of the point estimate tab do not, so rows labelled 'total' economic cost are already probability-weighted here.",
+      "why_dismissed": "The point estimate applies the same two factors in row 48, and the CEA tab's row 48 leaves them out; the products are equal (with best-guess draws and E31 corrected the two tabs give the same benefit-cost ratio to every digit). Only the row labels are looser here."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA point estimate!B28",
+      "note": "Re-issued as a single cell so that the tool shows it (the earlier handoff listed three cells). The typed 53,300,000,000 deducted for North Africa is 1.0922 times the 48.8bn in the description, while row 27 uprates the same paper's 134.7bn by 1.107376. With row 27's factor B28 falls 0.772% and B59 goes 53.89851098 -> 53.5405594; if 48.8bn is already in 2020 prices B59 goes to 56.07538858. Needs the paper (not in sources/) to settle. See leads_dismissed of cea-r0001-r0034 for the formulas used."
+    },
+    {
+      "cells": "CEA with counterfactuals!B32",
+      "note": "The same typed 53,300,000,000 against a description of 48.8bn as in 'CEA point estimate'!B28; see the handoff on that cell."
+    },
+    {
+      "cells": "Uncertainty analysis!E3:E1002",
+      "note": "If cea-d3-range-left-from-other-model is accepted: the draw of the ongoing charity cost (CEA!E3) is negative in about 2.5% of trials and below its stated minimum in about 26%, so some of the stored discounted costs are lower than any the stated ranges allow. I could not isolate those trials from the stored totals: each total also holds the fixed and the government costs, none of the 1,000 is negative and the lowest is 591,531. Whoever audits these rows might check the lowest stored costs against the lowest cost the stated ranges permit."
+    }
+  ],
+  "feedback": "Before I started, the session that handed me this unit told me in general terms what was already on file for this tab (a draw-column cell that skips two factors; the row 38 boundary), so my review of cea-e31-randomized-earnings-skip-uplift-and-discount says it is not an independent discovery. The row 3 and row 22 findings rest partly on the sister model aim-alcohol-tax, which is another target and not under this target's sources/, so validate.py cannot check a quotation from it; I described its cells in the explanations and named where they are. It would help if evidence could quote a sister target the way it quotes a source folder. Choices not covered by the instructions: for cea-d3-range-left-from-other-model I used impact 'unknown', because the cells feed only the stored simulation results, which recalc.py cannot redraw, and gave single-trial figures instead; I left the row 28 constant and the unused range in row 32 in this record instead of filing them, because the workbook cannot settle which side is wrong. unit.py --leads did not show two of the three handoffs naming this tab, as the known gap predicts."
+  ,
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
