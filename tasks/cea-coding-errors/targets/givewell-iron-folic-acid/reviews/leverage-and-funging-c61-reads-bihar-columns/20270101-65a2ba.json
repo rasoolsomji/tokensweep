@@ -1,0 +1,52 @@
+{
+  "finding": "leverage-and-funging-c61-reads-bihar-columns",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding: I audited the unit that holds this cell (leverage-and-funging-r0001-r0065) without having read the finding, and reached C61 on my own from unit.py's grouping, which shows row 60 with two patterns (B60 =$B$2*$B$5-B54, C60 =$C$2*$C$5-C54) and row 61 as one pattern, =$B$2*$B$5-B55 across B:C, so that C61 is =$B$2*$B$5-C55. Column C is Uttar Pradesh; C2 equals B2 (both typed 0.3381955908) but C5 reads 'Iron supplementation CEA'!F66 (0.02878834798) while B5 reads E66 (0.02947093121). Every other formula row of the tab reads its own column (trace.py --brief on B2:C65; rows 60 and 61 are the only ones with $-fixed references, which the tool does not flag), C63 weights C61 by C13 = 0.9, and C65 is what 'Iron supplementation CEA'!F70 copies. One thing the finding does not give: where the absolute references come from. The tab is a copy of the 'Leverage and funging' tab of GiveWell's 2022 Evidence Action IFA model (sources/1H2titzaTS, the workbook the notes on A2 and A3 link to), which has a single column B. There B59 is =B2*B5-B53 and B60 and B61 are =$B$2*$B$5-B54 and =$B$2*$B$5-B55. With one column the anchors did no harm; when a second state column was added here the anchored cells kept pointing at B, and C60 was then changed by hand while C61 was not. The hidden Andersen copy has both C60 and C61 still on $B$. That settles for me that the anchor in C61 is an inheritance and not a choice: nothing in the 2022 tab or in this one gives a reason for Uttar Pradesh's scenario 3 to use Bihar's value per dollar. I looked for an innocent reading (a note on rows 58 to 63, a label tying the two states, equal values by design) and found none; rows 2, 3, 8 and 11 to 18 are the same in both columns, but row 5 is not. Category, cells, fix and size (moderate, 1.08% on the Uttar Pradesh result) are right.",
+  "impact_check": "recalc.py with 'Leverage and funging'!C61 set to =$C$2*$C$5-C55: C61 0.021236631 -> 0.02100578437 (-1.09%), C63 0.0192820657 -> 0.01907430373 (-1.08%), C65 and 'Iron supplementation CEA'!F70 17.01926537 -> 16.83588481 (-1.08%), E70 unchanged at 17.27614705; 'Simple iron supplementation CEA'!D28 0.9831330969 -> 0.9617650728 and D30 17.01926537 -> 16.83588481. A different dependence test from the finding's: with Bihar's value per dollar alone overridden ('Iron supplementation CEA'!E66 = 0.035), F70 for Uttar Pradesh moves 17.01926537 -> 18.50468684 (+8.73%) as the workbook stands, and is 16.83588481 with the correction, the same as without the override. Hidden copy: 'Andersen Leverage and funging'!C60:C61 set to =$C$2*$C$5-C54 filled down: C60 0.007774955382 -> 0.00759488217, C61 0.01604521468 -> 0.01586514147, C65 and 'Andersen Iron supplementation C'!F70 12.89529421 -> 12.75224717 (-1.11%).",
+  "evidence": [
+    {
+      "cell": "Leverage and funging!C61",
+      "formula": "=$B$2*$B$5-C55"
+    },
+    {
+      "cell": "Leverage and funging!C60",
+      "formula": "=$C$2*$C$5-C54"
+    },
+    {
+      "cell": "Leverage and funging!B60",
+      "formula": "=$B$2*$B$5-B54"
+    },
+    {
+      "cell": "Leverage and funging!C5",
+      "formula": "='Iron supplementation CEA'!F66"
+    },
+    {
+      "source": "1H2titzaTS",
+      "cell": "Leverage and funging!B59",
+      "formula": "=B2*B5-B53"
+    },
+    {
+      "source": "1H2titzaTS",
+      "cell": "Leverage and funging!B60",
+      "formula": "=$B$2*$B$5-B54"
+    },
+    {
+      "source": "1H2titzaTS",
+      "cell": "Leverage and funging!B61",
+      "formula": "=$B$2*$B$5-B55"
+    },
+    {
+      "cell": "Andersen Leverage and funging!C60",
+      "formula": "=$B$2*$B$5-C54"
+    },
+    {
+      "cell": "Andersen Leverage and funging!C61",
+      "formula": "=$B$2*$B$5-C55"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
