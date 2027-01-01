@@ -1,0 +1,61 @@
+{
+  "finding": "sensitivity-analyses-f132-links-to-main-calc",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a second finding: a row of the unit I audited (sensitivity-analyses-r0057-r0119) has the same construction, and the finding should take its cells. Not an independent discovery of either row: the message that started my audit described this finding and the row 66 point the auditor of rows 121 to 150 had handed over; I then checked both from the snapshot myself. Row 132 first. The facts are as the finding gives them: F132:U132 are =Main!$C136, Main!C136 is =C133/(1+C135)^C134, the older columns of the same row compute from their own cells (C132 =C129/(1+C131)^C130), and trace.py shows F129 and F130 read by nothing, so a value typed into a column's rows 128 or 130 reaches no result. My own list of every cell in column F that is a bare link to a formula cell of Main gives fifteen rows; in eleven of them the column does not hold the inputs of Main's formula (the budget and cost in rows 5 and 6, the GBD lookups, the two averages of study results, 1/ln(2), the 'supp' adjustments), so a link is the only way to hold them. Four are different: rows 40, 54, 66 and 132 link to a Main result although the input Main computes it from sits in the same column (rows 35, 49, 65 and 129 to 131). Row 66 is the one in my unit. F66:U66 ('Weight on WHO estimates') are =Main!$C69, where Main!C69 is =1-C68 and the older columns of the same row are =1-C65 (C66). The column's own weight on IHME, F65 (=Main!$C68), is read by rows 69 and 70 together with F66, so a value typed into F65 for a scenario, which is how every scenario in this tab is made, changes one weight and leaves the other at Main's: the two weights no longer total 1 and nothing in rows 69 and 70 rescales them. I judge this the same cause as row 132, not a different kind of slip: the same tab, the same columns, the same difference between C:E and F:U in the row, a link to a Main formula cell that bypasses the input held in the column, and the same consequence (a typed scenario value is not carried through, or only half). The one difference is the tag: row 66 is tagged 'input' where row 132 is 'calc'. The tag is carried over from Main, where the cell is tagged 'input' and is nonetheless the formula =1-C68; it does not make the second weight a free input, since two weights on two estimates of one rate have to total 1 and both Main and the older columns enforce that by formula. The tab itself shows the intended way to hold such a complement in the live columns: row 19 ('% of people over the age of 14') is =1-sum(F17:F18) in F to U, and column T's typed T17 = 0.19 flows through it. Innocent reading considered for row 66: that every 'input' row in F to U was linked to Main on purpose and anyone adding a weight scenario is expected to type both cells. That is possible, and is why my confidence is medium and not high, but it would be the only pair in the tab that has to be typed twice to stay coherent while its sister rows compute the complement. Rows 40 and 54 (non-malaria treatment rate, =Main!$C43 and =Main!$C57, where Main has =C38 and =C52 and the older columns =C35 and =C49) are the same construction again, but there the scenarios (columns I, J, P, R) type straight into rows 40 and 54, so those rows act as the inputs proper and rows 35 and 49 are left as display; they lie in the unaudited unit sensitivity-analyses-r0001-r0055 and I have left them as handoffs, not added them here. Proposed addition to the finding: cells 'Sensitivity analyses'!F66:U66, fix =1-F65 filled across. Latent in both rows: no scenario types into rows 65, 128, 130 or 131 today, and a change made in Main (Main!C68 = 0.5) does reach both F65 and F66 correctly.",
+  "impact_check": "My own recalc.py runs. Row 132: the proposed formula alone leaves Sensitivity analyses!F3:U3 and Main!C2 unchanged; with F130 = 15 typed, as the sheet is F132 0.003912863593, F144 0.1222503773 and F3 13.24492409 do not move, and with the proposed formula F132 -> 0.003216088652, F144 -> 0.1004808989, F3 -> 12.98799827 (-1.94%). Row 66: =1-F65 in F66:U66 alone leaves F3:U3 unchanged. With F65 = 0.5 typed: as the sheet is, F66 stays 0.3 (weights total 0.8), F69 0.006164649717 -> 0.004988133561, F70 0.003104815758 -> 0.002387872363, F3 13.24492409 -> 11.27184897 (-14.9%); with =1-F65, F66 -> 0.5, F69 -> 0.006352695674, F70 -> 0.002784881614, F3 -> 12.77445423 (-3.55%). With F65 = 0.9 typed: as is (weights total 1.2) F3 -> 15.2179992 (+14.9%); with =1-F65, F66 -> 0.1 and F3 -> 13.71539394 (+3.55%). So a weight scenario typed in the usual way would show about four times the true movement, with the right sign. With Main!C68 = 0.5 instead, F65 and F66 both follow (0.5 and 0.5) and F3 -> 12.75544262, so nothing is wrong today. The finding's size 'latent' holds for row 66 as well.",
+  "evidence": [
+    {
+      "cell": "Sensitivity analyses!F132",
+      "formula": "=Main!$C136"
+    },
+    {
+      "cell": "Sensitivity analyses!C132",
+      "formula": "=C129/(1+C131)^C130"
+    },
+    {
+      "cell": "Sensitivity analyses!A66",
+      "value": "Weight on WHO estimates"
+    },
+    {
+      "cell": "Sensitivity analyses!B66",
+      "value": "input"
+    },
+    {
+      "cell": "Sensitivity analyses!C66",
+      "formula": "=1-C65"
+    },
+    {
+      "cell": "Sensitivity analyses!F66",
+      "formula": "=Main!$C69"
+    },
+    {
+      "cell": "Sensitivity analyses!U66",
+      "formula": "=Main!$C69"
+    },
+    {
+      "cell": "Sensitivity analyses!F66",
+      "value": 0.3
+    },
+    {
+      "cell": "Main!C69",
+      "formula": "=1-C68"
+    },
+    {
+      "cell": "Sensitivity analyses!F65",
+      "formula": "=Main!$C68"
+    },
+    {
+      "cell": "Sensitivity analyses!F69",
+      "formula": "=(F60*F$65+F63*F$66)*(1+F$67)"
+    },
+    {
+      "cell": "Sensitivity analyses!F19",
+      "formula": "=1-sum(F17:F18)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
