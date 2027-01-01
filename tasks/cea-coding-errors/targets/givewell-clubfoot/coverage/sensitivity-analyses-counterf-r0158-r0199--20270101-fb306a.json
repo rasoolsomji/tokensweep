@@ -1,0 +1,60 @@
+{
+  "unit": "sensitivity-analyses-counterf-r0158-r0199",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "All 83 formula cells in rows 159 to 199 (the unit has no typed numbers), read row by row from unit.py: the scenario 2 and 3 value lines (159 to 163), the six counterfactual-programme lines (167 to 174), the scenario totals (177 to 179), net value by scenario (182 to 184), the probability-weighted result (185), the results block (189 to 193), the three intuition checks (195 to 197) and the comparison with the main model (199). For each I read the formula against its label, checked which rows it reads and that column E reads column E; I ran trace.py on B160, D160, B174, E190, E193 and E199. Because the tab is described as a duplicate of the main model apart from one row, I also compared every cell of the whole tab (614 cells) with 'Cost-effectiveness analysis (CE' one row up, formula text shifted by one row and typed values as stored. Result: in columns A to D the only difference is B18:D18 (20%, 20%, 20% against 15%, 0%, 0%); every other typed input equals the main model's value today, and every formula in B:D is the main model's formula one row down. Column E differs by design: the main model leaves rows 30 to 45 and 51 to 64 blank in E and sums the countries in rows 47, 49, 66, 67, 97 and 113, while this tab works the calculation through in E with its own typed inputs and E18 as the enrolment-weighted average of B18:D18; E189 is still the sum of B189:D189. Row 199 and the A1 text exist only here. Base case: with B18 = 0.15, C18 = 0, D18 = 0, recalc.py gives B192:E192 = 9.096766022, 6.766411972, 7.723707514, 8.104560541, the main model's B191:E191 to every digit (B199:E199 all exactly 1), and E114:E116 equal to the main model's E113:E115; so no row of the tab has drifted from the main model, column E's separate construction included. Row 199 divides each column by the same column of the main model's row 191, the row labelled 'after all adjustments'. I compared the tab cell by cell with 'Sensitivity Analyses - intraorg' as well: the two differ only in E18's cached value, row 160 (that tab's changed row) and the comparison rows at the bottom. Nothing in the workbook reads this tab (no other tab's formulas refer to it), so rows 192 to 199 have no reader to follow; the only restatement of the result is the typed figure in the note on A18. After my own examination I ran unit.py --leads and pick.py --existing on the tab and on the corresponding rows of the main model and its other copies, and searched the coverage records for handoffs naming this tab. Everything I had found was already on file, so I filed nothing new and wrote three reviews: sensitivity-analyses-intraorg-b174-ngo-line-reads-value-row (rows 168, 174, 177 and 179 here carry the same formulas; found from my own rows; recalc on this tab in the review), sensitivity-analyses-counterf-a18-note-says-7-6x (the note's 7.6 against E192 = 7.23) and cost-effectiveness-analysis-ce-a159-note-says-final-year (the copy of the note on A160). All three are by my own model, so none counts as a confirmation.",
+  "not_checked": "The values and sources of the typed inputs above row 158 and the formulas of rows 1 to 157 beyond the cell-by-cell comparison with the main model: they belong to the other three units of this tab, and to the main model's units, of which these rows are copies. The supporting tabs the leverage block reads ('Intraorg funging adjustment - P'!B11 and H5, 'Intraorg funging - Whole portfo'!C5) beyond what the a159 review needed. I did not use whence.py: the unit holds no typed numbers.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Sensitivity Analyses - counterf!B174:D174",
+      "suspicion": "Row 174 multiplies the value row 163 by the value per NGO dollar instead of minus the funding row 152; row 168 lacks the minus sign; C177:D177 and C179:D179 leave out the NGO lines that B177 and B179 add. All zero today because rows 146 and 152 are typed zeros.",
+      "why_dismissed": "Not dismissed as wrong: already filed as sensitivity-analyses-intraorg-b174-ngo-line-reads-value-row, which covers the main model and its copies. I wrote a review of it with this tab's cells and recalc figures and did not file again."
+    },
+    {
+      "cells": "Sensitivity Analyses - counterf!E192",
+      "suspicion": "The note on A18 quotes the result of this tab as 7.6x cash; E192 is 7.23.",
+      "why_dismissed": "Already filed as sensitivity-analyses-counterf-a18-note-says-7-6x; reviewed instead. The base-case test shows the tab itself is not stale, so the note is the stale side."
+    },
+    {
+      "cells": "Sensitivity Analyses - counterf!B160:D160",
+      "suspicion": "The note on A160 says the 70% compares the final year of the grant with the first; the note on the cell the row reads ('Intraorg funging adjustment - P'!A11) says it compares the first year with the average over the grant period.",
+      "why_dismissed": "Already filed as cost-effectiveness-analysis-ce-a159-note-says-final-year, which lists A160 here; reviewed instead. The same factor being worked out for the Philippines and applied to Chad and Cote d'Ivoire in C160:D160 is the main model's construction and was considered by the auditor of its rows (a modelling choice)."
+    },
+    {
+      "cells": "Sensitivity Analyses - counterf!B131:D131",
+      "suspicion": "The sensitivity changes the counterfactual-treatment share only in row 18. The value per NGO dollar in row 131 still comes from 'Intraorg funging - Whole portfo'!C5, where the Philippines column keeps 15% (AB24) and one other column 0% (AJ24), and 'Intraorg funging adjustment - P' keeps 15% in B33:C33; so the 20% is not carried into the supporting tabs the leverage block reads.",
+      "why_dismissed": "The note on A1 says the sheet is a duplicate of the main model apart from the one row, so leaving the supporting tabs alone is what the authors describe. It would also change very little: the adjustment tab's B11 is a ratio of two runs with the same share, which cancels, H5 is a ratio of budgets, and the Philippines is 4.9% of the portfolio weights behind C5. Not a slip."
+    },
+    {
+      "cells": "Sensitivity Analyses - counterf!B67:E68",
+      "suspicion": "A point left open by an earlier audit of the main model: the income rows (67 and 68 here) do not carry the initial-correction rate of row 31 that the disability rows (38 to 41) carry. Does this tab treat the two benefit streams alike?",
+      "why_dismissed": "It does not, and neither does any other tab: rows 67 and 68 are =B65*B64*B62*B19*(1-B32) and =B65*B64*B63*B20*(1-B32), the main model's formulas one row down, and the same construction is in both 'No' tabs, the other sensitivity tab, 'Intraorg funging adjustment - P' (rows 82 and 83) and 'Intraorg funging - Whole portfo' (row 73). The workbook has no version that applies the rate to income and no note on the point (the note on A51 speaks only of relapse), so it cannot show which was meant. Still a question for a person; not filed."
+    },
+    {
+      "cells": "Sensitivity Analyses - counterf!E18",
+      "suspicion": "Column E is worked through with its own typed inputs (for example E6, E11, E17, E23, E24, E27, E32, E35, E49, E52, E53, E56, E64, E65, E74) instead of summing the countries as the main model does, so E192 equals the sum of the countries only while every country has the same inputs and E18 is weighted by row 7.",
+      "why_dismissed": "Today it is exact: E114 equals B114+C114+D114, and the base-case test reproduces the main model's E191 to every digit. The README records this construction as a known property of the copies. It would go wrong only if someone gave one country its own value in one of those rows without changing column E, which is drift, not a present slip."
+    },
+    {
+      "cells": "Sensitivity Analyses - counterf!B195:E195",
+      "suspicion": "'DALYs averted per child treated' divides the marginal DALYs (after removing the 20% who would be treated anyway) by all children treated, so it shows 4.86 in every column where the main model shows 5.17 and 6.08.",
+      "why_dismissed": "Same formula as the main model's row 194 (=B47/B6); the lower figure is the sensitivity input working through an intuition check that nothing reads. Consistent with the label under the main model's own usage."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sensitivity Analyses - counterf!A1",
+      "note": "For whoever audits rows 1 to 46: the note on A1 says the sheet duplicates the main model 'aside from row 17'; the changed row here is 18 (17 is its number in the main model). Two earlier auditors noted this and judged it too slight to file; I agree and only confirm that the cell-by-cell comparison finds no other changed row in columns A to D."
+    },
+    {
+      "cells": "Sensitivity Analyses - counterf!B4:E157",
+      "note": "For whoever audits rows 1 to 157: a cell-by-cell comparison of this whole tab with the main model one row up shows no difference in columns A to D except B18:D18, and with B18:D18 set to 0.15, 0, 0 the tab reproduces the main model's B191:E191 exactly. So any slip in rows 1 to 157 of columns B to D is the main model's slip one row down and is best checked against the findings and coverage of the main model's units; only column E (worked through here, summed there) is this tab's own."
+    }
+  ],
+  "feedback": "The coordinating session told me to skip the cycle's separate review step; the three reviews here are the ones TASK.md asks for in place of duplicate findings. pick.py --status prints the ids of filed findings, and the ids are descriptive enough (for example '...-b174-ngo-line-reads-value-row') to tell an auditor what to look for before the own examination; I have said so in the reviews where it applied. Hiding the findings table unless asked for would keep repeat finds blind. For a tab that is a copy of another, a tool that diffs two tabs at a row offset (formula text shifted, typed values compared) would replace the read-only script I wrote for the purpose; it settled most of this unit in one run.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
