@@ -1,0 +1,29 @@
+{
+  "finding": "main-cea-b38-staff-salaries-left-out-of-fixed-costs",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently, from the other end: I audited the first unit of 'Data Median salaries' (data-median-salaries-r0001-r0090) and followed the tab's only reader forward before looking at what was on file. This is a repeat find by the model that wrote the finding, not a second opinion from another model. What I did myself: trace.py shows that the whole salaries tab is read by one cell, Main CEA!B18 (three staff at twice the chosen country's median salary), that B18 is read only by the average in B20, B20 only by B22 (=B20+B14) and B23 (=B20+B15) under the heading 'Total fixed costs', and that B22 and B23 are read by nothing. The cells that carry fixed costs onward read the lines without salaries: B38 'Total fixed costs when at scale' is =B15, B120 is =B$14, B121 and B132 are =B$15. So the workbook gives two figures for total fixed costs at scale, 303,472 in B23 and 280,000 in B38, and uses the lower. I confirmed the effect on my own correction to the salaries tab as well: changing every salary in 'Data Median salaries'!R3:R199 moves B18, B20, B22 and B23 and leaves B269 and B270 untouched, for the Philippines and for India, Kenya, Nigeria and Niger. I checked the sister the finding names: in aim-air-quality-monitoring the cell 'Total fixed costs when at scale' (B27 of the first model tab) is =B12+B18, so a model that added a fixed-cost line did carry it through. The sister tabs that take a figure from the same salaries table (aim-battery-recycling, aim-brick-kilns, aim-aid-quality) have no block like rows 17 to 23, so they neither support nor contradict it. Refutation tried: that rows 17 to 23 are a cross-check on the suggested $130,000 and $280,000, which would then already include staff. Rows 22 and 23 add the salaries to those figures, which is not what a cross-check does, and the description in D18 presents the three staff as this programme's. That reading cannot be excluded from the workbook alone, which is why I keep the confidence at medium, as filed. Category, cells, fix and size are right as filed.",
+  "impact_check": "recalc.py with Main CEA!B38 =B23, B120 =B$22, B121 =B$23, B132 =B$23: B38 280000 -> 303471.6172; B87 72219639.97 -> 72243111.59 (+0.0325%); B93 0.003877061698 -> 0.0042006997; Main CEA!B269 22.27059102 -> 22.26255876 (-0.0361%); B270 44.90226592 -> 44.9184665 (+0.0361%); the check cell C243 stays '$'. These are the filed figures. With the salaries also corrected as in data-median-salaries-r3-dependency-ratio-as-share, B270 is 44.91629508.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B22",
+      "formula": "=B20+B14"
+    },
+    {
+      "cell": "Main CEA!B23",
+      "formula": "=B20+B15"
+    },
+    {
+      "cell": "Main CEA!B38",
+      "formula": "=B15"
+    },
+    {
+      "cell": "Main CEA!B120",
+      "formula": "=B$14"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

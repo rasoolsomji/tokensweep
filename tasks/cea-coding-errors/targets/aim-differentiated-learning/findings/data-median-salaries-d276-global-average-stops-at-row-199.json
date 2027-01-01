@@ -1,0 +1,102 @@
+{
+  "id": "data-median-salaries-d276-global-average-stops-at-row-199",
+  "snapshot": "9fdab1602390",
+  "unit": "data-median-salaries-r0001-r0090",
+  "category": "range-error",
+  "cells": [
+    "Data Median salaries!D276:F277",
+    "Data Fertility rate (2022)!D276:F277"
+  ],
+  "claim": "The 'GLOBAL AVERAGE' and 'Global median' cells of both data tabs take rows 3 to 199 of the matched country column, but the country list runs to row 200 (Zimbabwe) and beyond, so Zimbabwe's figure is left out of both statistics; the regional averages just below take rows 3 to 275.",
+  "evidence": [
+    {
+      "cell": "Data Median salaries!B276",
+      "value": "GLOBAL AVERAGE"
+    },
+    {
+      "cell": "Data Median salaries!D276",
+      "formula": "=IF(D$2=\"\",\"\",AVERAGE(D$3:D$199))"
+    },
+    {
+      "cell": "Data Median salaries!D276",
+      "value": 16228.26431
+    },
+    {
+      "cell": "Data Median salaries!D277",
+      "formula": "=IF(D$2=\"\",\"\",MEDIAN(D$3:D$199))"
+    },
+    {
+      "cell": "Data Median salaries!D277",
+      "value": 8883.287219
+    },
+    {
+      "cell": "Data Median salaries!D280",
+      "formula": "=IF(D$2=\"\",\"\",IFERROR(AVERAGEIF($B$3:$B$275, $B280, D$3:D$275),D$276))"
+    },
+    {
+      "cell": "Data Median salaries!A200",
+      "formula": "=Countries!B199"
+    },
+    {
+      "cell": "Data Median salaries!A200",
+      "value": "Zimbabwe"
+    },
+    {
+      "cell": "Data Median salaries!D200",
+      "value": 1674.565289
+    },
+    {
+      "cell": "Data Fertility rate (2022)!D276",
+      "formula": "=IF(D$2=\"\",\"\",AVERAGE(D$3:D$199))"
+    },
+    {
+      "cell": "Data Fertility rate (2022)!D276",
+      "value": 2.540882928
+    },
+    {
+      "cell": "Data Fertility rate (2022)!D277",
+      "formula": "=IF(D$2=\"\",\"\",MEDIAN(D$3:D$199))"
+    },
+    {
+      "cell": "Data Fertility rate (2022)!A200",
+      "value": "Zimbabwe"
+    },
+    {
+      "cell": "Data Fertility rate (2022)!D200",
+      "value": 3.437
+    },
+    {
+      "cell": "Data Fertility rate (2022)!K16",
+      "value": "Use global average"
+    }
+  ],
+  "expected": "The global average and median should cover every row of the country list, as the regional averages in rows 280 to 292 do (rows 3 to 275).",
+  "proposed_fix": [
+    {
+      "cell": "Data Median salaries!D276:F276",
+      "formula": "=IF(D$2=\"\",\"\",AVERAGE(D$3:D$275))"
+    },
+    {
+      "cell": "Data Median salaries!D277:F277",
+      "formula": "=IF(D$2=\"\",\"\",MEDIAN(D$3:D$275))"
+    },
+    {
+      "cell": "Data Fertility rate (2022)!D276:F276",
+      "formula": "=IF(D$2=\"\",\"\",AVERAGE(D$3:D$275))"
+    },
+    {
+      "cell": "Data Fertility rate (2022)!D277:F277",
+      "formula": "=IF(D$2=\"\",\"\",MEDIAN(D$3:D$275))"
+    }
+  ],
+  "explanation": "Both data tabs are copies of one template. Columns A to G hold one row per entry of the Countries tab (A3 =Countries!B2 down to A272 =Countries!B271); column D looks each country up in the pasted source table, and column G fills a country that has no figure with a fallback chosen in K16: the regional average (rows 280 to 292), the global average (row 276) or the global median (row 277). The regional averages are AVERAGEIF over rows 3 to 275 of column D. The global average and median are AVERAGE and MEDIAN over D$3:D$199 only. The Countries list has 199 entries (Countries!B2:B200), so the country rows run from 3 to 201: row 200 is Zimbabwe, with a figure of its own on both tabs (median salary 1,674.57; fertility 3.437), and row 201 is the European Union, which has no figure on the salaries tab and no formula in column A on the fertility tab. Row 200 therefore falls outside the two global statistics and inside the regional ones. Nothing marks Zimbabwe for exclusion; a range that ends short of a list that was at some point shorter is the ordinary explanation. Columns E and F, for further data headings, carry the same formulas and are empty. Found while following column G's fallback from my unit's rows (G3, Afghanistan, has no figure of its own and takes a fallback). Where the cells are read: on the salaries tab K16 is 'Use regional average', so D276 and D277 are read only if that choice is changed or a region has no data at all (none today); on the fertility tab K16 is 'Use global average', so the 24 listed countries without a matched figure (G6, Andorra, is the first) show 2.540882928 where the full list gives 2.546033026, but no other tab reads the fertility tab. Refutations tried: that rows 200 and 201 are not countries (row 200 is Zimbabwe, and the regional average for Sub-Saharan Africa includes it); that the statistic is meant to be taken over the pasted source block, which on the salaries tab ends at row 199 (the formula reads column D, the matched country column, not the source columns M to R, and on the fertility tab the source block runs to row 268); that a note explains the range (there are no notes on these rows). I did not check whether other workbooks on the same template have the same range.",
+  "impact": {
+    "size": "small",
+    "basis": "Stored numbers are wrong today but reach no output cell, so 'small'. recalc.py with rows 276 and 277 of both tabs set to AVERAGE and MEDIAN over D$3:D$275: 'Data Median salaries'!D276 16228.26431 -> 16136.73161 (-0.56%), D277 8883.287219 -> 8718.471298 (-1.86%); 'Data Fertility rate (2022)'!D276 2.540882928 -> 2.546033026 (+0.20%), D277 2.092 -> 2.1095 (+0.84%), and its fallback cells such as G6 2.540882928 -> 2.546033026. Main CEA!B269 22.27059102 and B270 44.90226592 do not move: the fertility tab feeds nothing, and the salaries tab uses regional averages. To show the salaries range mattering: with 'Data Median salaries'!K16 set to 'Use global average' and Main CEA!B4 set to Afghanistan (a country with no figure of its own), Main CEA!B18 is 97369.58587 as the workbook stands and 96820.38968 with the correction; B269:B270 are the same in both, because the staff salaries in B18 do not reach the result (filed as main-cea-b38-staff-salaries-left-out-of-fixed-costs)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
