@@ -1,0 +1,75 @@
+{
+  "unit": "supplementary-r0002-r0055",
+  "snapshot": "72551f244028",
+  "completed": true,
+  "checked": "Read the README, the whole Supplementary tab (rows 2 to 94) and the whole CEA tab with their notes before judging any cell. Every formula row of the unit was read and traced (trace.py --brief on F5:F7, B11:F11, B25, B30, B36, B38, B47, B52:B55). Cost block, rows 4 to 11: worked by hand. F5 is the facility-weighted mean (194*10+117*16+136*8+110*6)/40 = 139; F6 = 1668; F7 = 40; B10 = 287.504/237.017-1 = 21.30%, which is what its note describes and quotes; F11 = 823134/(40*1668)*1.21301 = 14.965075, and the per-wave cells B11:E11 use the same pattern with $B$10 fixed. F11 is read once per country by CEA!B18:K18 and by RFMF column M through CEA!$B$18. Rows 14 to 17: B17:BE17 are one pattern, row 15 over row 16 in the same column. Row 14 holds 56 different country names; all 56 names in RFMF!A2:A57 and all ten in CEA!B1:K1 are found in it by exact match (MATCH(...,0)), and I confirmed that each of CEA!B36:K36 shows the row-17 value under its own country's name (Afghanistan U, Central African Republic AS, Cote d'Ivoire BA, Guinea-Bissau Y, Lesotho D, Liberia I, Nigeria V, Pakistan Z, Sierra Leone S, South Sudan AJ). To test whether the pasted counts sit under the right names I compared row 16 (GBD neonatal deaths) with births times neonatal mortality rate from RFMF columns C and E (UNICEF) for all 56 countries: the ratio runs from 0.52 to 2.8 with no outlier that would suggest a shifted or swapped column, and the ten CEA countries lie between 0.55 and 1.17. The early share in row 17 runs from 0.68 to 0.89, as a first-week share should. Downside adjustments, rows 22 to 38: B25 = 0.02, B30 = 0.02, B36 = 0.07, B38 = 1-0.11 = 0.89; read once by CEA!B84:K84, which is applied once (rows 86 and 88). Excluded effects, rows 41 to 47: B47 = 1+0.25 = 1.25; read by CEA!B94:K94, applied once (row 96). Rows 52 to 55 read CEA!B20, B21, B22 (NGO, other philanthropic, government annual cost) under matching labels. Downstream: followed rows 52 to 54 through rows 58 to 94 of this tab and into CEA rows 102 to 120; CEA!B102, B103, B104 read B92, B93, B94 in the right order, and B108 reads B63 while B109 and B110 both read B62. That is where the filed finding comes from. whence.py was run on all typed values of the unit and on B62:B63; the cost-study and GBD figures have no source in sources/. The handoffs left for these rows (B30, F9) were tested and are under leads_dismissed. The value of a maternal death, which another target cites, is not in this tab: see the handoff on CEA!B68.",
+  "not_checked": "The typed study figures in rows 5, 7 and 9 (births per month, facilities and costs per wave) against Gomez et al. 2018 and Willcox et al. 2017, the three CPI figures inside B10 against the BLS series, and the 112 GBD counts in rows 15 and 16 against the two GBD permalinks in BF15 and BF16: none of these sources is in the repository, so they were checked only for internal consistency (above). Whether the two GBD downloads are for the same year and sex cannot be seen from the workbook. Whether one year of births is the right denominator for the study's total cost is a modelling question and was not examined. The adjustment percentages in rows 22 to 45 are described as guesses by the notes on A38 and A47 and were not second-guessed. Rows 57 to 94 were read and followed only as readers of this unit's rows, not audited cell by cell.",
+  "findings": [
+    "supplementary-b87-scenario-3-sign"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Supplementary!B52:B54",
+      "suspicion": "The leverage and funging block reads only column B of CEA (Afghanistan's costs), and CEA!B102:K104 give that one result to all ten countries, although CEA rows 3, 4 and 8 are typed separately in each column.",
+      "why_dismissed": "Not filed: the README describes this as how the workbook is built, every CEA reference to the block is $-fixed on purpose, the block has a single unlabelled column, and today rows 20 to 22 of CEA are identical in all columns, so nothing is wrong. It is a trap rather than a slip, recorded here with figures for a person: with CEA!C3 set to 0.5 for one country only, CEA!C120 goes 13.30687356 -> 9.586226946, where the block fed from column C would give 12.51042119; with CEA!C8 (the pregnancy count its note calls arbitrary) doubled in column C only, CEA!C120 goes 13.30687356 -> 12.30125846 although the result should not depend on the cohort size."
+    },
+    {
+      "cells": "Supplementary!B30",
+      "suspicion": "Handoff from the CEA rows 1 to 50 audit, also seen in my own reading: =sum(B27:B29) starts at the heading row 27, where B25 and B36 start at their first item.",
+      "why_dismissed": "B27 is empty (row 27 has text in column A only), so the sum is 0 + 0.02 = 0.02 as intended; a heading cell is not a plausible place for an input. Untidy, not an error."
+    },
+    {
+      "cells": "Supplementary!F9",
+      "suspicion": "Handoff from the CEA rows 1 to 50 audit, also seen in my own reading: the typed total 823134 is one dollar more than the sum of the four typed wave costs B9:E9 (823133).",
+      "why_dismissed": "Rounding in the cited table. Measured: with F9 = 823133, F11 goes 14.965075 -> 14.96505682 (-0.00012%) and CEA!B120 12.05357353 -> 12.05358783. Far below anything reportable."
+    },
+    {
+      "cells": "Supplementary!V15:V16",
+      "suspicion": "Nigeria (V: 222358.2 and 277187.0164) and Pakistan (Z: 222278.8 and 277160.1956) hold almost the same pair of GBD counts, which could mean one column was pasted from the other country.",
+      "why_dismissed": "The values are close but different in both rows (0.04% and 0.01% apart), which a paste slip would not produce, and each is plausible against UNICEF births times neonatal mortality rate from RFMF (Nigeria 274,776; Pakistan 244,348). Cannot be checked further without the GBD download."
+    },
+    {
+      "cells": "Supplementary!B53",
+      "suspicion": "Mechanical lead 3b: B53 reads CEA row 21 although CEA rows 102 and 108 carry the label 'Other philanthropic actors' exactly.",
+      "why_dismissed": "CEA row 21 is the annual cost of other philanthropic actors, which is what the 'Total expenditure attributable to different actors' block needs; rows 102 and 108 of CEA are results of this block and a counterfactual value per dollar."
+    },
+    {
+      "cells": "Supplementary!B17:BE17",
+      "suspicion": "Mechanical lead 8 lists rows 11 (B:E), 17 and 55 as calculated numbers that nothing reads.",
+      "why_dismissed": "Row 17 is read by CEA!B36:K36 and RFMF!J2:J57 through INDEX(Supplementary!17:17, MATCH(...)), which the script does not count. B11:E11 are per-wave figures shown beside the total F11, which is the cell CEA reads; B55 is a display total (row 58 sums B52:B53 and row 59 reads B54 directly)."
+    },
+    {
+      "cells": "Supplementary!F11",
+      "suspicion": "F11 is the study's whole cost per delivery, but CEA!B20 treats it as the implementing organisation's 70% share and adds the government's 30% on top (CEA!B22 = B20/B3*B5), so the total cost per delivery in CEA is 14.97/0.7 = 21.38.",
+      "why_dismissed": "The label on CEA!A18 says 'Cost per delivery, NGO implementer' and the shares in CEA rows 3 to 5 are guesses about who pays what beyond it: a modelling choice, stated in the labels, and in the CEA unit in any case."
+    },
+    {
+      "cells": "Supplementary!A13",
+      "suspicion": "The note on A13 says the reduction applies to deaths 'during the first week' while the note on CEA!A36, otherwise the same text, says 'in first 3 days'.",
+      "why_dismissed": "Already filed as cea-a36-note-says-three-days. I was told of that finding before I started, so this is not an independent find and I have not written a review of it. From this tab's side the filed reading holds: row 15 is the early neonatal count, the label on A17 says 'early', and the A13 note fits the data."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Supplementary!A75",
+      "note": "The heading reads 'Expected change in amount of funding spent on community health program by other actors in absence of philanthropic spending' in a model of facility-based training; the same words stand in the sister target givewell-ors-zinc-bauchi (CEA!A123), so the phrase comes with the template. The heading also describes the opposite sign convention from the one the rows below it use (see the finding supplementary-b87-scenario-3-sign). No number depends on it; left for the auditor of rows 57 to 94 to judge whether it is worth filing as a label."
+    },
+    {
+      "cells": "Supplementary!A67",
+      "note": "The notes on A67 and A72 (Scenario 2, 'Other philanthropic actors would replace philanthropic costs') speak of 'The Global Fund and/or PMI' providing the funding, and the note on A68 of 'the Global Fund's costs'; these read as carried over from a malaria model (compare sources/1Kq6iHSQFr, Malaria Consortium!A214). The spreadsheet the A67 note links for the probabilities is in sources/1yWneQFeOr; I did not compare B66:B68 with it."
+    },
+    {
+      "cells": "Supplementary!B78",
+      "note": "B78 and B82 take the amount another funder would have replaced as -sum(B52:B53), the NGO's and the other philanthropic actors' costs together, where the sister target givewell-ors-zinc-bauchi (CEA!B126, B130) takes the NGO's cost alone (-sum(B100)). Equal today because B53 is 0. With CEA!B4 above zero this also makes the NGO's result carry the funging of the other donors' share; I could not tell which was meant and have left it out of the finding on B87."
+    },
+    {
+      "cells": "CEA!B68",
+      "note": "For the auditor of CEA rows 52 to 98, because the target givewell-contraception-value cites this workbook for its value of a maternal death (Model!B52 and B60 there are typed 125). The value is the typed 125 in CEA!B68:K68. It is not derived anywhere in this workbook: the note on CEA!A68 gives it as a direct value of 110 plus an indirect value of 15, which adds up; Summary!B35:K35 read it; the hidden tab 'Backup of BOTEC' has the same typed 125 in B54:E54 with a link in F54 to a 'Maternal death moral weight' spreadsheet (1iYEiZfFRO...), which sources/README.md lists as not downloadable. So the derivation (the assumed ages at pregnancy and the 15 for indirect effects) cannot be checked from the repository. The moral weights tabs of the two GiveWell analyses in sources/ hold no weight by single age band (their nearest row, deaths at 15 to 49 from vaccine-preventable diseases, is 104 in the 2021 version and 103.59 in the 2022 version), so the 110 cannot be matched there either."
+    }
+  ],
+  "feedback": "1. The mechanical 'calculated numbers that nothing else reads' lead does not count whole-row references inside INDEX/MATCH (Supplementary!17:17), so it listed the most-read row of this unit. 2. Evidence entries can quote a cell of sources/ but not a cell of a sister target, so the sister formulas that support the finding (givewell-ors-zinc-bauchi CEA!B135 =B101 and B137 =B102) are quoted in the explanation only and the validator has not compared them. 3. Choice made: the launch message told me of the finding on CEA!A36 before I read the workbook, so I did not write an 'independent find' review of it. 4. Choice made: the finding is on a cell outside the unit (row 87) that reads row 53 of the unit; I filed it under this unit as TASK.md step 6 says, on the strength of the sister workbook, instead of leaving a handoff.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
