@@ -1,0 +1,35 @@
+{
+  "id": "children-vaccinated-i14-typed-counterfactual-rate",
+  "snapshot": "d099fa4c0b32",
+  "unit": "children-vaccinated-r0001-r0047",
+  "category": "hardcoded-value",
+  "cells": ["Children vaccinated!I14"],
+  "claim": "'Children vaccinated'!I14, Burkina Faso's 2027 coverage rate if a grant is made, is a typed 0.64, while the other four countries in the row (J14:M14) and all five in rows 15 and 16 read the matching rate without the grant (=J22, =I23, =I24); the row's note says it is set equal to the counterfactual rate, so I14 should be =I22.",
+  "evidence": [
+    {"cell": "Children vaccinated!I14", "value": 0.64},
+    {"cell": "Children vaccinated!J14", "formula": "=J22"},
+    {"cell": "Children vaccinated!K14", "formula": "=K22"},
+    {"cell": "Children vaccinated!L14", "formula": "=L22"},
+    {"cell": "Children vaccinated!M14", "formula": "=M22"},
+    {"cell": "Children vaccinated!I15", "formula": "=I23"},
+    {"cell": "Children vaccinated!I16", "formula": "=I24"},
+    {"cell": "Children vaccinated!I22", "value": 0.64},
+    {"cell": "Children vaccinated!I31", "formula": "=I14-I22"},
+    {"cell": "Children vaccinated!I42", "formula": "=I31*I$8"},
+    {"cell": "Children vaccinated!I46", "formula": "=SUM(I39:I44)"}
+  ],
+  "expected": "I14 should hold =I22, the same construction as J14:M14, so that Burkina Faso's rate with the grant in 2027 follows the rate without it.",
+  "proposed_fix": [
+    {"cell": "Children vaccinated!I14", "formula": "=I22"}
+  ],
+  "explanation": "Rows 14 to 16 are the coverage rates with the grant for 2027, 2028 and 2029. The note on E14 (shared with E15 and E16) says 'Set equal to counterfactual coverage rate for this threshold analysis (grant activities will end in 2026)'. Fourteen of the fifteen cells do that by formula: J14:M14 are =J22 to =M22, I15:M15 are =I23 to =M23, and I16:M16 are =I24 to =M24, each reading its own country and its own year in the block of rates without the grant. Only I14 is a typed number. It holds 0.64, which is what I22 holds today, so the year 4 difference in I31 (=I14-I22) is 0 like the others and no result is affected. The two are not linked, though: the rates without the grant in row 22 are entered guesses ('GW guesstimate'), and if Burkina Faso's 2027 figure were revised, I14 would stay at 0.64 and the model would show a difference in coverage in 2027, a year in which the note says there is none. That difference goes through I42 into the total of extra children vaccinated (I46) and from there into the cost per child and the result, for Burkina Faso only; the same change in any other column has no effect (recalc.py with J22 set to 0.41: J14 follows to 0.41, J31 stays 0, CEA!J43 unchanged). I looked for a reason why Burkina Faso would differ. The note on I11 explains why its 2024 rate is higher (it uses RTS,S and starts earlier), and says nothing about 2027; there is no note on I14; and I15 and I16 in the same column are formulas. The likeliest history is visible in the tab: the note on E23 and the stray formulas in H23 and H24 describe an earlier design in which the 2027 rate with the grant was an entered value, and when the row was rewired for the threshold analysis the first cell was left as it was. The target's README mentions that I14 is typed, and the auditor of the CEA tab left it as a handoff; I came to it independently from the cells file.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: recalc.py with I14 set to =I22 leaves 'Children vaccinated'!I46 at 132965.76 and CEA!I43:M43 at 10.0437047, 9.981619047, 10.04361381, 10.02276912, 10.01910219. With the input 'Children vaccinated'!I22 changed from 0.64 to 0.66 and the sheet as it stands: I31 0 -> -0.02, I42 0 -> -16620.72, I46 132965.76 -> 116345.04 (-12.5%), CEA!I43 10.0437047 -> 8.903258757 (-11.4%), CEA!I44 3675.103512 -> 4200.1183 (+14.3%). With I22 changed to 0.62: I31 0 -> 0.02, I46 132965.76 -> 149586.48, I47 3 -> 4, CEA!I43 10.0437047 -> 11.18415065 (+11.4%). With the same changes and I14 set to =I22: I14 follows to 0.66 or 0.62 and I31, I46, I47, CEA!I43 and CEA!I44 do not move."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
