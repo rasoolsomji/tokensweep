@@ -1,0 +1,52 @@
+{
+  "unit": "external-validity-adjustment-r0001-r0049",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "All 26 formula cells, reference by reference, and every note on the tab. The tab has no typed numbers (whence.py: 'no entered numbers'). Vouchers blocks (the only rows anything reads): B4 reads 'Deaths linked to water quality'!E6, the low-SDI column, as its label says; B5 and B32 both read 'Adherence adjustments'!B13 and are equal; B6 is their product; B33 is the adherence factor alone. Readers, found with trace.py and by searching every tab's formulas for this tab's name (only Vouchers reads it): Vouchers!B8 (under-5 deaths), B22 (over-5 deaths) and B49 (development effects, with a note saying the mortality adjustment is used on purpose) read B6; Vouchers!B33 (morbidity) reads B33. Each stream multiplies the factor in once (B9, B24 and B25, B50, B34 and B35). Morbidity carries no burden ratio because Vouchers!B30 is already the low-SDI rate. Leftover blocks (rows 8 to 26 and 35 to 49, read by nothing): each reads its own place's column of 'Deaths linked to water quality' row 6 (Kenya B, Uganda C, Malawi D) and its own programme's row of 'Adherence adjustments' (B45 for ILC Kenya, B28, C28, D28 for DSW). One step upstream, because the tab only passes numbers on: 'Deaths linked to water quality' rows 5 to 18. The ratio is the right way up (programme place over the weighted trial average, B5:E5 over $D18). Each trial row looks up its own country and the years in column C; by a read-only script every SUMIFS term matches exactly one of the 672 pasted rows (no repeats of measure, place, age, cause and year). The weights E13:E17 read 'Mortality effect size'!Q5:Q9, which are Reller, Boisson, Luby, Null and Humphrey in the same order as rows 13 to 17 and are each P over SUM(P$5:P$9), so they sum to one and the SUMPRODUCT in D18 needs no divisor; no trial is blank. 'Adherence adjustments'!B13 is B12/$B$3, the rise in treatment from vouchers over the trials' weighted average adherence, also the right way up. Compared row for row with the same tab in givewell-water-quality-2025 and in the two earlier public models in sources/ (1dxRfhPnTB, 1sppKf7uwB): the same construction throughout (the sisters read Q4:Q8 because their trial table starts one row higher; the values are identical). After my own examination I read the two handoffs left for this tab (A4 and E35) and tested both.",
+  "not_checked": "The rest of 'Adherence adjustments' behind B13 and B28/B45 (other units, with findings on file), the pasted GBD table beyond the uniqueness check, and the values of the moral weights and cost rows that the Vouchers readers combine with this tab's factors.",
+  "findings": [
+    "external-validity-adjustment-a4-note-says-kenya"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "External validity adjustment!A4",
+      "suspicion": "The notes on A4, A9, A14, A19 and A24 all say the adjustment compares 'the proportion of under-5 deaths that are attributed to enteric infections', but every lookup behind it ('Deaths linked to water quality'!B5:E5 and D13:D17) takes the 'All Ages' rows. The pasted table also holds the 'Under 5' rows for every place and year, the effect being adjusted is under-5 mortality, and 'Adult mortality scaling factor'!B14 uses the under-5 share for low-SDI countries (14.49, the table's 0.1449). With 'Under 5' in E5 and D13:D17, recalc.py gives D18 0.0660 -> 0.1162, E5 0.0996 -> 0.1449, E6 1.508 -> 1.247, External validity adjustment!B6 0.880 -> 0.727, Vouchers!B60 14.868 -> 12.317, Vouchers!B125 14.516 -> 11.860 (-18.3%), Vouchers!B136 2,868 -> 3,470.",
+      "why_dismissed": "Not filed: the workbook does not settle which side was meant, and the calculation tab describes what the formulas do. 'Deaths linked to water quality' row 5 is labelled 'Percent of total mortality', the heading in row 10 says 'total deaths', the note on A6 says 'the proportion of total deaths', and 'Vouchers locations'!O15 scales countries on '% all-ages mortality from enteric infection'. The same all-age lookups are in givewell-water-quality-2025 and both earlier models in sources/. The later model givewell-chlorination-mali does use under-5 shares ('Water-linked mortality' columns E to H) and keeps the all-age average in D26 labelled '(old)', which reads as a later change of method, not as proof that all ages was a slip here. Left for a person: if the authors meant the note, the result falls by 18.3%."
+    },
+    {
+      "cells": "External validity adjustment!E35",
+      "suspicion": "A stray formula, ='Deaths linked to water quality'!G6, beside the 'ILC Kenya' heading of the morbidity section (handoff from the audit of adherence-adjustments-r0001-r0040).",
+      "why_dismissed": "Confirmed as described and not filed: G6 is empty, E35 shows nothing and nothing reads it. The first public model (sources/1dxRfhPnTB) has the same formula at E26, in the same place beside its ILC Kenya morbidity heading, so it is a remnant that came with the template. Untidy, with no number involved."
+    },
+    {
+      "cells": "External validity adjustment!A15",
+      "suspicion": "One note is shared by A10, A15, A20, A25, A36, A40, A44 and A48: 'adherence/coverage is higher for ILC than the trials'. Six of those rows are dispenser (DSW) rows, and two of the three DSW factors are below 1 (Kenya 0.81, Uganda 0.96, Malawi 1.05). The same wording is on file in givewell-water-quality-2025 as external-validity-adjustment-a15-note-says-higher.",
+      "why_dismissed": "Not filed here: in this workbook the ILC and DSW blocks (rows 8 to 26 and 35 to 49) are leftovers that no formula reads, as the target's README says, so the notes describe numbers that are not part of the vouchers model. Recorded in case a maintainer wants the leftover notes listed."
+    },
+    {
+      "cells": "External validity adjustment!B33",
+      "suspicion": "unit.py flags B33, B37, B41, B45 and B49 ('External validity adjustment') as reading the row above ('Adherence adjustment') and not a row with their own label; and the morbidity factor leaves out the burden ratio that the mortality factor has.",
+      "why_dismissed": "Deliberate: for morbidity the only external validity factor is adherence, so the total equals that one row. The morbidity stream starts from the low-SDI YLD rate (Vouchers!B30), so no ratio of settings is needed. Both sisters and both earlier models do the same."
+    },
+    {
+      "cells": "External validity adjustment!B6",
+      "suspicion": "The same factor, which contains the all-age enteric share ratio (1.51), is applied to over-5 deaths (Vouchers!B22) together with the over-5 scaling factor, and to development effects (Vouchers!B49).",
+      "why_dismissed": "The over-5 scaling factor is a ratio of over-5 to under-5 shares within low-SDI countries and the external validity ratio is programme setting over trial settings, so neither repeats the other; the note on Vouchers!A49 says the mortality adjustment is applied to development effects as a rough approximation. Modelling choices."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Deaths linked to water quality!E5",
+      "note": "The lookups in row 5 and in D13:D17 take the 'All Ages' share of deaths from enteric infections; the notes on the rows that read the result ('External validity adjustment'!A4, A9, A14, A19, A24) say 'under-5 deaths', and the table holds the 'Under 5' rows too. This tab's own labels say 'total mortality', so I left it unfiled; figures for the under-5 reading are in the coverage record of external-validity-adjustment-r0001-r0049 (Vouchers!B125 14.516 -> 11.860, -18.3%). For the auditor of this tab to weigh with whatever else the tab shows."
+    },
+    {
+      "cells": "Deaths linked to water quality!A6",
+      "note": "The note says the trial settings are compared with 'Kenya as a whole in 2019', over a row that holds Kenya, Uganda, Malawi and low-SDI countries, and the heading D12 says 'diarrhea' where the lookups take 'Enteric infections'. Same carried-over wording as the finding external-validity-adjustment-a4-note-says-kenya; not examined beyond that."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) The target already holds findings about notes carried over from earlier versions on other tabs (for example vouchers-locations-j3-notes-name-malawi-and-kenya). I treated the note on A4 as its own cause, because it is a different note with a different origin (the ILC Kenya row of this tab), and filed it; if maintainers see all carried-over notes in a target as one cause, it can be merged into one of those. (2) The note on A4 disagrees with the formulas in a second way (under-5 against all ages). TASK.md says to file a value and note that contradict as impact 'unknown' when the stale side cannot be told; the helper brief says a point the workbook cannot settle belongs in coverage. I took the cautious course and left it in leads_dismissed with the figures. (3) unit.py --leads did show both handoffs for this tab; each named a single cell.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
