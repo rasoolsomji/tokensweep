@@ -1,0 +1,55 @@
+{
+  "unit": "suvita-sms-r0262-r0302",
+  "snapshot": "5fea61ebb33d",
+  "completed": true,
+  "checked": "Read every row of the unit, with the rows it reads (cost rows 18 to 33, results rows 160 to 208, the leverage inputs in rows 210 to 260) and ran trace.py --brief over B264:D302: every formula row is a single pattern across B, C and D and every reference stays in its own column or is $-fixed, including the third column that the ambassadors tab lacks. Rows 264 to 273: each scenario's counterfactual value is minus its own scenario's spending change (rows 238/239, 242/243, 246/247) times the government value (row 223) or the Gavi value (row 224); signs checked by hand for scenario 1 (government steps in, value lost elsewhere, negative) and scenario 3 (government and Gavi money freed, positive). Rows 276 to 278: each sum takes its own scenario's two programme rows and two counterfactual rows, once each. Rows 281 to 283: Suvita's share of the value (row 27 over row 33, times row 205) less its own scenario's net row; recomputed by hand for Bihar (2,254, 12,621, 15,049). Row 284: sumproduct of the three probabilities (rows 227 to 229, which sum to 1) with rows 281 to 283. Rows 288 to 292: row 289 divides by Suvita's spending (row 213), row 291 by the GiveDirectly value found by label (the label occurs once, GiveDirectly!A87, value 0.00335453394), row 292 compares with row 208. Rows 295 to 298 and 301 to 302 traced to rows 169, 292, 27 to 33, 29 and 58. Tested the wiring with recalc.py: with scenario 2 alone rows 291 and 208 coincide and row 292 is 0 in all three columns; with scenario 1 alone every column gives 1.5116969 (the government value over the GiveDirectly value), row 292 turns negative and row 297 picks it up; doubling C27 moves only column C's totals and no per-dollar result; changing D224 moves only column D. Compared the unit formula by formula with rows 263 to 301 of the ambassadors tab (rows.py --no-values): identical one row up, apart from the extra column. Compared it with rows 326 to 362 of 'New Incentives' in sources/1OnKTKE8x2: the same formulas at other addresses. Downstream: 'Simple version - SMS'!B19:D19 read row 292, B21:D21 row 298, and B20:D20 reproduce row 291 exactly, each in its own column; Overall summary!B3 reads D291 (Maharashtra), B4 reads B291 (Bihar), B8 reads C291 (scaled-up), B29 reads D288/D205 and B30 reproduces D291 exactly (26.40517863); the typed spending weights C3 and C4 equal D27 and B27. Then pulled main, ran unit.py --leads and pick.py --existing, searched the coverage records for handoffs naming this tab, tested the handoff on B296:D298, and wrote reviews of the two filed findings that list this unit's cells, with my own figures for the SMS columns.",
+  "not_checked": "The typed inputs the unit reads from outside its rows (the scenario probabilities in rows 227 to 229, the Gavi value in row 224, the government and Gavi costs per immunisation in rows 24 and 25, which cite a workbook that is not public) were not audited as values; they belong to other units. The GiveDirectly and Value of counterfactual spendin tabs were looked at only for the two cells the unit reaches (B87 and B42). Rows 201 to 260 of this tab were read as context, not audited row by row.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Suvita - SMS!B298:D298",
+      "suspicion": "The numerator sum(B27:B32) takes in the infant counts in rows 28 and 29; the stored cost per life saved is 48.1%, 62.1% and 126.9% above what row 33 gives.",
+      "why_dismissed": "Real, and already filed as suvita-ambassadors-b297-cost-sum-includes-infant-counts, which lists these cells. I was told of it before starting, so I wrote a review with my own recalc for the three SMS columns instead of filing again."
+    },
+    {
+      "cells": "Suvita - SMS!B296:D296",
+      "suspicion": "The SUMIF reads rows 90 to 109 of the supplemental tab, the New Incentives block, not Suvita's rows 112 to 129; the tab's own flagged adjustments come to 0.266 (Bihar and scaled-up Bihar) and 0.446 (Maharashtra) against the stored 0.061.",
+      "why_dismissed": "Real, and already filed as suvita-ambassadors-b295-reads-new-incentives-block, which lists these cells. I was told of it before starting; reviewed with my own figures instead of filing again."
+    },
+    {
+      "cells": "Suvita - SMS!B297:D297",
+      "suspicion": "=if(B292<0,B292,0) passes only a negative change on to the cost per life saved, and row 292 mixes two cost bases (per Suvita dollar over per dollar from all contributors), so the adjustment is 0 today although leverage raises cost-effectiveness by 9% to 76%.",
+      "why_dismissed": "The same formula is in 'New Incentives'!B361 of the cited model and the row is labelled 'Funging adjustment'; a convention of GiveWell's template, not something this tab introduced. With scenario 1 forced (recalc) the row does pick up the negative change in all three columns."
+    },
+    {
+      "cells": "Suvita - SMS!B281:D283",
+      "suspicion": "=(B$27/B33)*B$205-B276 anchors rows 27 and 205 but not row 33, which looks like a formula that would slide if filled down.",
+      "why_dismissed": "All three rows read row 33 as written, in their own column; the mixed anchoring is harmless and identical in the New Incentives model (B345:B347 there)."
+    },
+    {
+      "cells": "Suvita - SMS!B301:D302",
+      "suspicion": "Mechanical lead: the two sense-check rows are read by nothing.",
+      "why_dismissed": "End-of-tab display rows, also unread in the New Incentives model. Row 301 divides total cost (row 33) by infants counterfactually vaccinated (row 29) and row 302 copies row 58, each in its own column; the scaled-up column shows Bihar's mortality (0.012087556) as it should."
+    },
+    {
+      "cells": "Suvita - SMS!B288:D288",
+      "suspicion": "Mechanical leads: row 288 reads a row labelled 'Overall' and row 295 reads 'Expected deaths averted in cohort due to program', whose labels differ from the reading rows.",
+      "why_dismissed": "Row 284 'Overall' is the probability-weighted net value, which is what 'total units of value after leverage/funging' means; row 169 is the deaths after the charity-level adjustment factor (row 166), which is what row 295's label says."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Suvita - SMS!A219:A220",
+      "note": "For whoever audits suvita-sms-r0201-r0260. The notes on these two labels say government financial costs are 'upstream' with philanthropic costs and government staff costs are 'downstream', but the tab has a single 'Domestic government' line (row 214) and puts all of it downstream: B219 is =B213 (Suvita alone) and B220 is =sum(B214:B215). The wording is that of the deworming and vitamin A tabs of GiveWell's template; the 2023 New Incentives tab (sources/1OnKTKE8x2, notes on A283 and A284) says only 'Assumes philanthropic actors are upstream' and 'government costs and Gavi's costs are downstream', which is what the formulas here do. Probably a note carried over from an earlier template; no number depends on it. I did not file it because the workbook cannot show whether any of row 24's government cost is 'financial'. The ambassadors tab has the same notes on A218:A219."
+    },
+    {
+      "cells": "Suvita - SMS!B232:D234",
+      "note": "For whoever audits suvita-sms-r0201-r0260. The typed 'fraction of the program that would still happen' (1, 0, 0) is read by no formula; the spending changes in rows 238 to 247 are written out per scenario. The same rows are typed and unread in the New Incentives model (rows 296 to 298), and the ambassadors audit dismissed its twin on that ground. Mentioned so that it is not rediscovered as a new lead."
+    }
+  ],
+  "feedback": "The launch message for this cycle described what earlier audits of the target had reported, including the two findings that list this unit's cells and their stated figures, so my examination of rows 296 and 298 was not blind; the two reviews say so. Both findings were written by my own model and each already had one review from it; I wrote a second because the assignment asked for a recalc of the SMS columns specifically, knowing it does not count towards their status. Choice made: the stale-looking notes on A219:A220 are left as a handoff, not filed, since they lie outside the unit and the workbook cannot settle what 'government financial costs' would be here. Tool note: compare.py compares stored values, so for two tabs that should share formulas at a row offset it marks every cell as different; a mode that compares formulas after shifting references by the row offset would make the sister-tab check mechanical (I did it by reading rows.py --no-values side by side). unit.py --leads did show the one handoff addressed to this unit, which was given as a single range.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
