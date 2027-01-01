@@ -1,0 +1,40 @@
+{
+  "id": "cost-effectiveness-analysis-m133-change-sign-reversed",
+  "snapshot": "a534d086679b",
+  "unit": "cost-effectiveness-analysis-r0112-r0133",
+  "category": "sign-error",
+  "cells": [
+    "Cost-effectiveness analysis!M133"
+  ],
+  "claim": "M133, '% change in cost-effectiveness from leverage/funging' for Malawi with 10 years of benefits, divides the change by a base that is negative (M41 = -0.80), so it shows -108% although the leverage and funging adjustment raised the result from -0.80 to 0.06 multiples of cash; it should show +108%, as K133 and L133 show +139% and +110% for the same country.",
+  "evidence": [
+    {"cell": "Cost-effectiveness analysis!A133", "value": "% change in cost-effectiveness from leverage/funging"},
+    {"cell": "Cost-effectiveness analysis!M133", "formula": "=(M132-M41)/M41"},
+    {"cell": "Cost-effectiveness analysis!M133", "value": -1.079970179},
+    {"cell": "Cost-effectiveness analysis!M41", "value": -0.8040700775},
+    {"cell": "Cost-effectiveness analysis!M132", "value": 0.06430162818},
+    {"cell": "Cost-effectiveness analysis!K41", "value": 0.4864192943},
+    {"cell": "Cost-effectiveness analysis!K132", "value": 1.161217594},
+    {"cell": "Cost-effectiveness analysis!K133", "value": 1.387277001},
+    {"cell": "Cost-effectiveness analysis!L133", "value": 1.097940293},
+    {"cell": "Cost-effectiveness analysis!M39", "formula": "=if(M25>0, M25*M35, M25+(M25*(1-M35)))"},
+    {"cell": "Cost-effectiveness analysis!M25", "value": -285.0407153},
+    {"cell": "Cost-effectiveness analysis!M39", "value": -269.363476},
+    {"source": "1tytvmV_32", "cell": "Deworm the World!B219", "formula": "=(B218-B112)/B112"},
+    {"source": "1tytvmV_32", "cell": "Deworm the World!B112", "value": 30.46126026}
+  ],
+  "expected": "The change relative to the size of the base, so that a rise shows as positive whatever the sign of the base: 1.079970179 (+108%) in M133.",
+  "proposed_fix": [
+    {"cell": "Cost-effectiveness analysis!B133:P133", "formula": "=(B132-B41)/ABS(B41)"}
+  ],
+  "explanation": "Row 133 reports how much the leverage and funging adjustment changed each column's result: (row 132 - row 41)/row 41. In 14 of the 15 columns row 41 is positive and the sign of the cell is the direction of the change. In column M (Malawi, costs on the 3 year base, benefits over 10 years) the programme's value before the adjustment is negative, M41 = -0.8040700775, because Malawi's 10-year change in income is negative. The adjustment raises the result by 0.87 multiples, to M132 = 0.06430162818 (with 15% probability another donor would have paid, and the donation is then worth what that donor's money does elsewhere). Dividing the rise of 0.8683717057 by the negative base gives -1.079970179, and the cell reads -108%: a fall larger than the whole base, for a result that went up. The two neighbouring Malawi columns, whose results rose by 0.67 and 0.66 multiples from positive bases, read +139% and +110%. So the formula, not only the number format, is at fault in this column: it needs the size of the base as its divisor. What I checked before filing. (1) The arithmetic of rows 113 to 132 in column M is the same as in the other columns and M132 is right by the block's own logic (M123:M125 are 270, 1670 and -269.363476; M126 = 0.15 x 1670 + 0.85 x -269.363476 = 21.54104544), so the rise is real and only its description in M133 is wrong. (2) The formula is inherited unchanged from GiveWell's 2022 cost-effectiveness analysis (Deworm the World B219, Helen Keller International B247, Malaria Consortium B257 in sources/1tytvmV_32), where every base is positive, so it was never written with a negative base in mind. (3) The authors did deal with the sign of this very column two steps upstream: M39 applies the adjustment for excluded effects with an IF so that, for a negative total, the positive adjustment moves the value towards zero (-285.0407153 to -269.363476) where a plain multiplication would have made it more negative. Row 133 has no such guard. (4) A note could have explained it; there is none on row 133. An earlier audit of the Malawi tab left this cell as a handoff without filing it, because it could not show more than the limit of a percentage change on a negative base; points (2) and (3) are what I add. A reader could hold that no percentage change is defined from a negative base and the cell should then be blank in this column; under that reading too the -108% is not what the cell should show. Nothing reads row 133, so no result depends on it. The same formula is in 'Cost-effectiveness analysis at '!B133:F133, where every base is positive today (Malawi's E41 is 0.7694530214) and the correction would change nothing; the 2023 version of the workbook (sources/1GEQDO03Zt) has the same M133.",
+  "impact": {
+    "size": "small",
+    "basis": "A stored number that is wrong today but reaches no output cell: nothing reads row 133. recalc.py with 'Cost-effectiveness analysis'!B133:P133 set to =(B132-B41)/ABS(B41): M133 -1.079970179 -> 1.079970179; the other 14 cells of the row are unchanged (for example K133 1.387277001, B133 -0.06524678715), as are 'Cost-effectiveness analysis'!B132:P132, 'Cost-effectiveness analysis at '!B132:F132, Updated VOI!B44 (17.83825255) and Updated VOI!B51 (9.919126274)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
