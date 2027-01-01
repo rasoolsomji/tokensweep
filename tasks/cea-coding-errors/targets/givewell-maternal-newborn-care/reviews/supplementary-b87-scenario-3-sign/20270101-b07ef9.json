@@ -1,0 +1,39 @@
+{
+  "finding": "supplementary-b87-scenario-3-sign",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that filed it, written only because I have two pieces of evidence the finding and its first review do not have; it is not a second opinion. I was auditing Supplementary rows 57 to 94 (the unit B87 sits in) and had read no record of the target. For each scenario I wrote out from its description which actor's spending the donation changes and in which direction, then compared cell by cell. Scenario 3 ('Program would go unfunded'): the donation brings in both the other donors' money and the government's, so both rows should be positive; B89 is =B54 and B87 is =-B53. Same cell, same fix (=B53) as the finding.\n\nNew evidence 1, a whole-programme check. If nobody else would fund the programme and the other actors' money is worth nothing elsewhere, the donation is responsible for the whole programme's value. So with Scenario 3 certain (B66 = 0, B67 = 0, B68 = 1) and both counterfactual values at zero (B62 = 0, B63 = 0), CEA!B118, the value credited to the donation, must equal CEA!B96, the value of the programme. With CEA!B4 = 0 it does (73111.95073 both). With other donors at 10% of costs it is 58489.56059 as built, 20% short (their share taken off where it should be added), and 73111.95073 again with B87 =B53. This is a test of the sign that does not lean on any other workbook.\n\nNew evidence 2, the same block in its older layout. The target givewell-tree-seedlings (another GiveWell workbook in this repository, tab 'Cost-effectiveness analysis', rows 69 to 126) has this block with the same headings, 'Community Health Program' included, and the same three actors, in the layout where the rows are changes 'in absence of philanthropic spending' and are subtracted later (B125 =(sum(B$46:B$47)/B$49)*B$39-B120). There Scenario 1 is positive (B72 =sum(B46:B47)*B65) and both Scenario 3 rows are negative: B81 =-B47 for other philanthropic actors and B83 =-B48 for government in-kind costs. This workbook's block is that one with the signs turned round for the '$ crowded in (out)' layout: B78 and B82 gained a minus, B89 lost its minus (=B54), and B87 still reads =-B53, character for character the older layout's formula. In the tree seedlings workbook and in givewell-ors-zinc-bauchi (B135 =B101, B137 =B102) the two Scenario 3 rows have the same sign as each other; only here do they differ. The cited GiveWell model shows the older convention too (sources/1Kq6iHSQFr, New Incentives, 'Scenario 3: Distributions would go unfunded': B310 =-B278, B311 =-B279).\n\nI looked again for a reading under which the minus is meant and found none beyond the one the finding already gives (a literal reading of the heading in A75, under which three other cells would be wrong). The finding's caveat stands: under the note on A49 the cell could be 0 in place of =B53, and the whole-programme check above favours =B53, since CEA!B114 credits the NGO's share only. Category and latent size are right.",
+  "impact_check": "My own runs. Fix alone (--set 'Supplementary!B87==B53'): no change, B53 is 0. With --set 'CEA!B4:K4=0.1': as built Supplementary!B92 -224476.125 -> -427573.5714, CEA!B112 9249.816163 -> 755.7333049, CEA!B120 12.05357353 -> 10.35926386; with B87 =B53, Supplementary!B92 -> -85514.71429, CEA!B112 -> 6411.871472, CEA!B120 -> 11.48749039; with B87 = 0, CEA!B120 -> 10.92337712. These match the finding. The whole-programme check (--set 'Supplementary!B66=0' 'Supplementary!B67=0' 'Supplementary!B68=1' 'Supplementary!B62=0' 'Supplementary!B63=0' and 'CEA!B4:K4=0.1'): CEA!B96 = 73111.95073; CEA!B118 = 58489.56059 as built and 73111.95073 with B87 =B53 (CEA!B120 11.66687793 against 14.58359741).",
+  "evidence": [
+    {
+      "cell": "Supplementary!B87",
+      "formula": "=-B53"
+    },
+    {
+      "cell": "Supplementary!B89",
+      "formula": "=B54"
+    },
+    {
+      "cell": "CEA!B118",
+      "formula": "=B114"
+    },
+    {
+      "cell": "CEA!B114",
+      "formula": "=(B96*B3)+B112"
+    },
+    {
+      "source": "1Kq6iHSQFr",
+      "cell": "New Incentives!B310",
+      "formula": "=-B278"
+    },
+    {
+      "source": "1Kq6iHSQFr",
+      "cell": "New Incentives!B311",
+      "formula": "=-B279"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

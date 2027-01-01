@@ -1,0 +1,86 @@
+{
+  "id": "supplementary-b78-replaced-cost-includes-other-donors",
+  "snapshot": "72551f244028",
+  "unit": "supplementary-r0057-r0094",
+  "category": "range-error",
+  "cells": [
+    "Supplementary!B78",
+    "Supplementary!B82"
+  ],
+  "claim": "Supplementary!B78 and B82 take the cost that another funder would have replaced as -sum(B52:B53), the NGO's cost plus the other philanthropic actors' cost, while the result rows (CEA!B114, B119) credit and divide by the NGO alone; as soon as other donors pay anything, a fully funged donation is no longer worth what the block's own notes say (0.0056 per dollar in the government scenario becomes 0.0015). B78 and B82 should take the NGO's cost alone, =-B52*B71 and =-B52*B72, as GiveWell's later workbook on the same layout does. Nothing changes today because B53 is 0.",
+  "evidence": [
+    {
+      "cell": "Supplementary!B78",
+      "formula": "=-sum(B52:B53)*B71"
+    },
+    {
+      "cell": "Supplementary!B82",
+      "formula": "=-sum(B52:B53)*B72"
+    },
+    {
+      "cell": "Supplementary!B52",
+      "formula": "=CEA!B20"
+    },
+    {
+      "cell": "Supplementary!B53",
+      "formula": "=CEA!B21"
+    },
+    {
+      "cell": "Supplementary!B53",
+      "value": 0
+    },
+    {
+      "cell": "CEA!B4",
+      "value": 0
+    },
+    {
+      "cell": "CEA!B112",
+      "formula": "=(PRODUCT(B105,B97)-(SUMPRODUCT(B108:B110,B102:B104)))"
+    },
+    {
+      "cell": "CEA!B114",
+      "formula": "=(B96*B3)+B112"
+    },
+    {
+      "cell": "CEA!B119",
+      "formula": "=B118/B20"
+    },
+    {
+      "cell": "Supplementary!B62",
+      "value": 0.0056
+    },
+    {
+      "cell": "Supplementary!B63",
+      "value": 0.01766296596
+    },
+    {
+      "cell": "Supplementary!A66",
+      "value": "Scenario 1: Government costs would replace philanthropic costs"
+    },
+    {
+      "cell": "Supplementary!A67",
+      "value": "Scenario 2: Other philanthropic actors would replace philanthropic costs"
+    }
+  ],
+  "expected": "The amount replaced in Scenarios 1 and 2 should be the cost of the donor whose result is being worked out: the NGO's cost, B52, since CEA!B114 credits only the NGO's share of the value (row 3) and CEA!B119 divides by the NGO's cost (row 20). So B78 =-B52*B71 and B82 =-B52*B72. (The other consistent arrangement keeps the range and widens the result rows to the NGO and the other donors together; see the explanation.)",
+  "proposed_fix": [
+    {
+      "cell": "Supplementary!B78",
+      "formula": "=-B52*B71"
+    },
+    {
+      "cell": "Supplementary!B82",
+      "formula": "=-B52*B72"
+    }
+  ],
+  "explanation": "Rows 76 to 89 of Supplementary give, per scenario, the dollars other actors spend more (positive) or less (negative) on the programme because of the donation; rows 92 to 94 weight them by the scenario probabilities, and CEA!B112 multiplies each amount by the programme's value per dollar less that actor's counterfactual value. CEA!B114 adds this to the NGO's share of the programme's value (=(B96*B3)+B112, row 3 being the share of costs the NGO pays) and CEA!B119 divides by the NGO's cost (=B118/B20). In Scenario 1 the government, and in Scenario 2 other philanthropic actors, would have paid in the donation's place, so B78 and B82 are negative: minus the replaced cost times the fraction of the programme that would still happen. Both take the replaced cost as sum(B52:B53), the NGO's cost and the other philanthropic actors' cost together.\n\nA test the block supplies itself. The notes on A66 and A67 say what a replaced donation is worth: 'The philanthropic donation therefore funges with the government and value of donating is equivalent to the marginal value of government funds', and the same for the other funder. So with Scenario 1 certain and the programme fully replaced (B66 = 1, B67 = 0, B68 = 0, B71 = 1), the result per dollar, CEA!B119, must equal the government's value per dollar, B62 = 0.0056; and with Scenario 2 certain (B67 = 1; B72 is already 1) it must equal B63 = 0.01766296596. With CEA!B4 = 0, as today, it does: recalc.py gives CEA!B119 = 0.0056 and 0.01766296596 exactly. With the other philanthropic actors paying 10% of costs (CEA!B4:K4 = 0.1) it does not: CEA!B119 = 0.001514494867 in the government scenario, a donation worth less than the government money it frees (CEA!B120 0.45 where 1.67 is the answer), and 0.01530074168 in the other-funder scenario. With B78 =-B52*B71 and B82 =-B52*B72 both come back to 0.0056 and 0.01766296596.\n\nWhy. In the government scenario CEA!B114 works out to B97*B52 - (B52+B53)*(B97-B62), that is B52*B62 less B53*(B97-B62): the NGO is charged for the funging of the other donors' share of the cost without being credited with their share of the value. (0.0056 - (0.1/0.7)*(0.03419853593 - 0.0056) = 0.0015145, the figure above.) In Scenario 2 there is a plainer objection as well: the funder who steps in is the other philanthropic actors themselves, who pay B53 with or without the donation, so what they would add without it is B52 only.\n\nWhat the sister workbooks show. Two other GiveWell workbooks in this repository carry the same block, and in each the replaced cost and the credited share cover the same group, where here they do not. givewell-ors-zinc-bauchi (tab CEA) has the same condensed layout as here, a '$ crowded in (out)' block feeding rows built like CEA!B112, B114 and B119 (its B150, B152 =(B94*(B29/B32))+B150, B157 =B156/B29): its replaced cost is the NGO alone, B126 =-sum(B100)*B119 and B130 =-sum(B100)*B120, matching its NGO-only result rows. givewell-tree-seedlings (tab 'Cost-effectiveness analysis') has the older, longer layout: its replaced cost is the wide one, B72 =sum(B46:B47)*B65 and B76 =sum(B46:B47)*B66, but its result rows credit the same wide group, B123 =(sum(B$46:B$47)/B$49)*B$39-B118 (its other-donor cost is a typed 0, so I did not look further into how it divides). This workbook pairs the older layout's wide replaced cost with the condensed layout's NGO-only credit. That is the same kind of leftover as the sign in B87 (finding supplementary-b87-scenario-3-sign): a cell of the block that kept the older layout's form when the rest was rebuilt.\n\nThe other possible repair, and why I propose this one. Keeping sum(B52:B53) and changing CEA!B114:K114 to =(B96*(B3+B4))+B112 and CEA!B119:K119 to =B118/(B20+B21) also passes the test (0.0056 and 0.01766296596 in the two pure scenarios); it is the tree seedlings arrangement and fits the note on A49, which counts other philanthropic costs with the charity's. I propose the narrow range because the later workbook with this same layout made that choice, because two cells of this workbook (CEA!B114 and B119) are already NGO-only against one range that is not, and because rows 77, 82 and 87 treat the other philanthropic actors as a separate actor who is crowded in or out, which has no meaning if their cost is the donor's own. Which repair the authors would pick I cannot show; that the cells as they stand do not fit together I can.\n\nRuled out: a note explaining the range (none; row 58, 'Expenditure causally upstream of our donation', is =sum(B52:B53) but nothing reads it); a reading of the labels under which the pair is right (the result would have to be allowed to fall below the replacing funder's own value per dollar, against the notes on A66 and A67). The audits of Supplementary rows 2 to 55 and of CEA rows 100 to 121 noticed the difference from the ORS workbook and left it as a handoff because they could not tell which side was meant; the test against the notes and the tree seedlings pairing are what I add.\n\nLatent: Supplementary!B53 reads CEA!B21, which is 0 while CEA!B4 ('Percentage of total costs covered by other philanthropic actors', a typed guess, one per country) is 0 in every column.",
+  "impact": {
+    "size": "latent",
+    "basis": "Today B53 = 0, so the fix alone changes nothing (recalc.py --set 'Supplementary!B78==-B52*B71' --set 'Supplementary!B82==-B52*B72': CEA!B120:K120 and Summary!B45 unchanged, B120 12.05357353 -> 12.05357353). With the typed share of other philanthropic actors at 10% in every column (--set 'CEA!B4:K4=0.1'), at the model's own probabilities: as built Supplementary!B78 -1197206 -> -1368235.429 and B82 -1496507.5 -> -1710294.286, CEA!B120 -> 10.35926386 and CEA!F120 -> 13.44559596; with the fix CEA!B120 -> 10.51381725 (+1.5% on the as-built figure) and CEA!F120 -> 13.69352564. (The other repair, widening CEA rows 114 and 119, gives CEA!B120 -> 10.34042065.) Together with the filed fix to B87 (=B53): 11.64204377 against 11.48749039 with the B87 fix alone. The pure-scenario test at the same 10%: government scenario certain and fully replacing, CEA!B119 = 0.001514494867 as built and 0.0056 with the fix; other-funder scenario certain, 0.01530074168 as built and 0.01766296596 with the fix."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
