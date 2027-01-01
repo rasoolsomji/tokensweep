@@ -1,0 +1,40 @@
+{
+  "id": "children-vaccinated-e23-stale-catch-up-note",
+  "snapshot": "d099fa4c0b32",
+  "unit": "children-vaccinated-r0001-r0047",
+  "category": "label-mismatch",
+  "cells": ["Children vaccinated!E23:E24", "Children vaccinated!H23:H24"],
+  "claim": "The note on 'Children vaccinated'!E23 and E24 says the rates without the grant catch up 'after 4 years' and that '2028 coverage is same as 2027 intervention coverage', but in every country the 2028 rate without the grant (row 23) differs from the 2027 rate with the grant (row 14), and the two scenarios are equal from 2027, after 3 years; the note, and the formulas =H14 and =H16 left in H23 and H24, describe an earlier design and should be brought into line with the note on E14.",
+  "evidence": [
+    {"cell": "Children vaccinated!E23", "value": "2028 coverage rate if a grant is not made"},
+    {"cell": "Children vaccinated!H23", "formula": "=H14"},
+    {"cell": "Children vaccinated!H24", "formula": "=H16"},
+    {"cell": "Children vaccinated!I23", "value": 0.67},
+    {"cell": "Children vaccinated!I14", "value": 0.64},
+    {"cell": "Children vaccinated!J23", "value": 0.42},
+    {"cell": "Children vaccinated!J14", "formula": "=J22"},
+    {"cell": "Children vaccinated!J14", "value": 0.39},
+    {"cell": "Children vaccinated!K23", "value": 0.65},
+    {"cell": "Children vaccinated!K14", "value": 0.63},
+    {"cell": "Children vaccinated!L23", "value": 0.42},
+    {"cell": "Children vaccinated!L14", "value": 0.39},
+    {"cell": "Children vaccinated!M23", "value": 0.65},
+    {"cell": "Children vaccinated!M14", "value": 0.61},
+    {"cell": "Children vaccinated!I31", "formula": "=I14-I22"},
+    {"cell": "Children vaccinated!I31", "value": 0},
+    {"cell": "Children vaccinated!I47", "formula": "=countif(I28:I33, \">0\")"},
+    {"cell": "Children vaccinated!I47", "value": 3},
+    {"cell": "Children vaccinated!E34", "value": "Average difference over 3 years of grant period"}
+  ],
+  "expected": "The note on E23 and E24 should say what the tab now does: the rates with the grant equal the rates without it from 2027, so extra children are reached in 2024 to 2026 only (3 years). H23 and H24 should hold a typed '-' like H19:H22.",
+  "explanation": "Rows 19 to 24 are the entered coverage rates without the grant. The note attached to E23 and E24 reads: 'The model we're using here is one where coverage increases faster in the intervention compared to the counterfactual, until at some point (here after 4 years) the counterfactual \"catches up (2028 coverage is same as 2027 intervention coverage). In the next years, we think coverage in both scenarios will be the same, so no further additional children will be reached.' That describes a model with four years of higher coverage (2024 to 2027), in which row 23 (2028, no grant) equals row 14 (2027, with the grant). The tab does something else. Row 23 holds typed 0.67, 0.42, 0.65, 0.42, 0.65 against row 14's 0.64, 0.39, 0.63, 0.39, 0.61: they differ in all five columns. Row 14 is instead set equal to row 22, the 2027 rate without the grant (J14:M14 are =J22 to =M22, I14 a typed 0.64 equal to I22), under the note on E14: 'Set equal to counterfactual coverage rate for this threshold analysis (grant activities will end in 2026)'. So the year 4 difference in row 31 is 0 in every column, row 47 counts 3 years of higher coverage, row 34 is labelled 'Average difference over 3 years of grant period', and the CEA tab shows 3 in its row 11. The note on E14 names the threshold analysis and matches the numbers, so it is the current one and the note on E23 is the one left behind. The Overall column keeps a trace of the design the stale note describes: H23, in the 2028 no-grant row, is =H14 (the 2027 with-grant row) and H24 is =H16, where H19:H22 hold a typed '-'. Those are what would remain if rows 23 and 24 were once filled across as =H14 and =H16 (2028 without the grant equal to 2027 with it, and 2029 equal in both) and the country cells were later overwritten with typed rates while the direction of the link was reversed in rows 14 to 16. Both formulas return '-' and nothing reads them. I looked for a reading under which the note holds: 'after 4 years' could loosely mean 'by the fourth year', but the parenthesis is specific and is contradicted by every column. A reader who takes the note at its word would expect a fourth year of extra children vaccinated that the model does not have. The auditor of the CEA tab left both points as handoffs; I reached them independently from the notes and the cells file. No formula is wrong and no number changes.",
+  "impact": {
+    "size": "none",
+    "basis": "A stale note and two stray formulas that return the text '-' and are read by nothing; no number in the workbook can change. CEA!I43:M43 stay at 10.0437047, 9.981619047, 10.04361381, 10.02276912, 10.01910219."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

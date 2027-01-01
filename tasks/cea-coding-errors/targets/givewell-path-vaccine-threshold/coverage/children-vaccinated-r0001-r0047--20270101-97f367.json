@@ -1,0 +1,60 @@
+{
+  "unit": "children-vaccinated-r0001-r0047",
+  "snapshot": "d099fa4c0b32",
+  "completed": true,
+  "checked": "Read the README, the Key tab and unit.py's output, then the raw formulas of every cell of the tab in the cells file (118 formulas), checking each reference without $ for intended sliding and each with $ for intended fixing. Row 4: I:M read CEA!I4:M4, each its own column. Row 8: five typed birth figures and their sum. Rows 11 to 13 and 19 to 24: typed coverage rates, read against their notes and their neighbours across years and countries (each path rises year on year; with the grant is at or above without it in every cell). Rows 14 to 16: each cell reads its own country and its own year in rows 22 to 24, except the typed I14. Rows 28 to 33: each is with-grant minus without-grant for the same year and column (11-19, 12-20, 13-21, 14-22, 15-23, 16-24). Rows 25, 34, 35: the ranges are 2025 to 2029 (rows 20 to 24), years 1 to 3 (rows 28 to 30) and years 1 to 6 (rows 28 to 33), as labelled. Column H of rows 25 and 28 to 35: averages weighted by births with I$8:M$8 fixed on the row. Rows 39 to 44: the year's difference times the country's births (I$8 slides across columns and stays on row 8). Row 46: sum of the six years; H46 the sum of the five countries. Row 47: count of years with a positive difference. Followed every reader outside the tab with trace.py: CEA rows 11 to 14 (rows 47, 35, 8, 46), Costs row 8 and Income increases row 24 (row 46), all reading their own column; and one step further, CEA!I19, Costs!I15 and Income increases!I25:I27, to see that the six-year total of children is what they need. Searched the other tabs for typed copies of the births, the totals and the averages (none) and for other rows about coverage (Inputs rows 17 and 18, filed). Ran whence.py on the typed rows: nothing to compare with, since row 8 cites an unpublished PATH document and the coverage rates cite a Google document that is not in sources/. Looked for the same rows in the two later GiveWell vaccine models (givewell-malaria-vaccine-delivery, givewell-gavi-malaria-vaccines): neither has them, so there is no template to compare with. Measured with recalc.py: I14 against I22 with and without the fix, J22 as the control column, CEA row 12 pointed at row 34, and Inputs!H17:H18 changed. After my own examination, ran unit.py --leads (three handoffs from the CEA tab's audit: I14, H23:H24, E23), pick.py --existing on my cells (none filed) and read the handoffs in the coverage records that name this tab or Inputs!H17:H18; I had reached all four points independently and tested them, and they are now three findings (H23:H24 and E23 share one cause and one finding).",
+  "not_checked": "The typed values themselves: the births in row 8 (unpublished PATH estimates) and the coverage rates in rows 11 to 13 and 19 to 24 (judgement values, the first three rows tuned to the threshold) cannot be compared with any source in the repository. I did not re-tune the model to see whether the rates in rows 11 to 13 still give exactly 10 after the corrections other findings propose. Row 45 (a sparkline) has no formula in the snapshot. The tabs that read row 46 (Costs, Income increases, Effect on malaria mortality) were only followed one or two steps; they are units of their own.",
+  "findings": [
+    "children-vaccinated-i14-typed-counterfactual-rate",
+    "children-vaccinated-e23-stale-catch-up-note",
+    "inputs-h17-coverage-increases-unread"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Children vaccinated!I35:M35",
+      "suspicion": "Row 35 ('Average difference over 6 years': 2.67%, 0.63%, 4.08%, 0.50%, 1.12%) is read only by CEA!I12:M12 ('Average difference in coverage rates between intervention and counterfactual'), which sits under CEA row 11 (3 years of higher coverage). Row 34 ('Average difference over 3 years of grant period': 5.33%, 1.26%, 8.17%, 1.01%, 2.23%) carries the note saying it is the coverage gain at which the grant meets the threshold, and is read by nothing but H34. CEA row 11 x row 12 x row 13 gives half of CEA row 14 (Burkina Faso: 3 x 0.0266667 x 831036 = 66482.88 against 132965.76); with row 34 it gives row 14 exactly. So the CEA tab may have been meant to show row 34.",
+      "why_dismissed": "Not filed, confidence low, and I have no evidence beyond what the auditor of the CEA tab already recorded. Reading A (slip): CEA row 12 should be ='Children vaccinated'!I34, doubling the five displayed figures; recalc.py shows CEA!I43:M43 and I44:M44 unchanged, since nothing reads CEA row 12. Reading B (intended): the CEA label names no period, the six-year average is a true average over the modelled years, and row 35 exists only to feed that row. The product of CEA rows 11 to 13 would not have equalled row 14 under the earlier four-year design either (the note on E23), so the three rows were not built as a multiplication. The two later vaccine models have no such rows. A person may want to decide whether CEA row 12 should show the three-year figure or say 'over 6 years'."
+    },
+    {
+      "cells": "Children vaccinated!H4",
+      "suspicion": "H4 is =AVERAGE(I4:M4), a plain mean of the five countries' cost-effectiveness (10.022) under the 'Overall' header, where the other tabs leave H4 empty and where an overall figure would weight by cost.",
+      "why_dismissed": "Nothing reads it, and with all five results tuned to about 10 the weighting makes no visible difference (weighted by the grant shares in Inputs row 9 it is about 10.018). A summary choice, not a slip."
+    },
+    {
+      "cells": "Children vaccinated!I25:M25",
+      "suspicion": "Row 25, 'Average coverage over 2025-2029' (rates without the grant, 2024 left out), is read by nothing except H25, which is read by nothing. A later formula might have been meant to use it.",
+      "why_dismissed": "I searched the labels of the other model tabs for a row that takes a level of coverage and found none it could feed (the only matches are a typed adjustment from the seasonal malaria chemoprevention analysis and the two unread Inputs rows filed here), and the range matches the label. It is a displayed statistic."
+    },
+    {
+      "cells": "Children vaccinated!C7",
+      "suspicion": "The section heading 'Additional children reached in 2024 as a result of speeding up vaccine rollout' stands over the row of annual births, and A3 says 'children reached by program'; both look carried over from an earlier layout.",
+      "why_dismissed": "The note on C7 explains what the row below holds (the 2024 target population from PATH). An imprecise heading, not a number or a row label a reader would misuse."
+    },
+    {
+      "cells": "Children vaccinated!G14:G16",
+      "suspicion": "Rows 14 to 16 and 28 to 33 are tagged 'input' in column G but are formulas on this tab ('calc' in the Key's terms).",
+      "why_dismissed": "An imprecise type tag, which TASK.md says not to report."
+    },
+    {
+      "cells": "Children vaccinated!I39:M44",
+      "suspicion": "Each year's extra children are the coverage difference times the same annual births figure, with no growth in births over six years and no allowance for deaths before the age of vaccination.",
+      "why_dismissed": "A modelling simplification applied the same way in every column and year; the formulas do what the labels say."
+    },
+    {
+      "cells": "Children vaccinated!I47:M47",
+      "suspicion": "countif(...,\">0\") would not count a year in which coverage with the grant fell below coverage without it, although rows 42 to 44 would subtract that year's children.",
+      "why_dismissed": "The label asks for years of higher coverage, so the count is right as labelled; a negative difference can only arise today through the typed I14 (filed)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Costs!E30",
+      "note": "The label says 'Total annual costs per child, all actors', but I30:M30 add three costs per child vaccinated (rows 15, 25 and 27), none of them annual: row 15 divides the whole grant share by the six-year total of extra children from 'Children vaccinated' row 46. Probably a label carried over from a per-child-year model (A3 of the tab also says 'cost per child-year'); I did not audit the tab."
+    }
+  ],
+  "feedback": "One finding here (inputs-h17-coverage-increases-unread) is on cells outside my unit that an earlier auditor had left as a handoff; I filed it because the rows that would consume those inputs are the ones I audited, which let me show that the model's coverage paths do not follow them. The point about CEA row 12 is left in leads_dismissed for a second time, by a second auditor, with no new evidence; it needs a person, not a third look.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

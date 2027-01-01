@@ -1,0 +1,36 @@
+{
+  "id": "inputs-h17-coverage-increases-unread",
+  "snapshot": "d099fa4c0b32",
+  "unit": "children-vaccinated-r0001-r0047",
+  "category": "other",
+  "cells": ["Inputs!H17:H18"],
+  "claim": "Inputs!H17 ('Annual increase in coverage rates if a grant is made', 0.05) and Inputs!H18 ('... if a grant is not made', 0.02) are read by no formula, and the coverage rates the model uses, typed year by year in 'Children vaccinated' rows 11 to 13 and 19 to 24, do not rise by those amounts; the two inputs should either drive the coverage rows or be removed.",
+  "evidence": [
+    {"cell": "Inputs!E17", "value": "Annual increase in coverage rates if a grant is made"},
+    {"cell": "Inputs!H17", "value": 0.05},
+    {"cell": "Inputs!E18", "value": "Annual increase in coverage rates if a grant is not made"},
+    {"cell": "Inputs!H18", "value": 0.02},
+    {"cell": "Children vaccinated!I19", "value": 0.4},
+    {"cell": "Children vaccinated!I20", "value": 0.56},
+    {"cell": "Children vaccinated!I21", "value": 0.6},
+    {"cell": "Children vaccinated!I22", "value": 0.64},
+    {"cell": "Children vaccinated!I23", "value": 0.67},
+    {"cell": "Children vaccinated!I24", "value": 0.7},
+    {"cell": "Children vaccinated!I11", "value": 0.48},
+    {"cell": "Children vaccinated!I12", "value": 0.61},
+    {"cell": "Children vaccinated!I13", "value": 0.63},
+    {"cell": "Children vaccinated!J14", "formula": "=J22"},
+    {"cell": "Children vaccinated!I28", "formula": "=I11-I19"}
+  ],
+  "expected": "Either the coverage rows in 'Children vaccinated' are built from these two inputs, or, since the rates are now entered year by year and tuned to the threshold, rows 17 and 18 are taken out of the Inputs tab.",
+  "explanation": "The Key describes the Inputs tab as holding 'all of the manually entered input values informing the CEA'. Rows 17 and 18 of that tab, in the block 'Factors influencing cost per child', give an annual increase in coverage of 5 percentage points with the grant and 2 without, both tagged 'input' and sourced 'GW guesstimate'. trace.py shows that nothing reads H17 or H18 (nor the '-' cells beside them), and no formula in the model tabs has a 0.05 or 0.02 typed into it in their place. The only place coverage paths are modelled is 'Children vaccinated', which I audited row by row: the rates without the grant (rows 19 to 24) and the rates with it for 2024 to 2026 (rows 11 to 13) are typed for each country and year, and the rates with the grant from 2027 copy the rates without it (rows 14 to 16). None of those paths follows the two inputs. Burkina Faso without the grant goes 0.40, 0.56, 0.60, 0.64, 0.67, 0.70 (steps of 16, 4, 4, 3 and 3 points, not 2), and with the grant 0.48, 0.61, 0.63 (steps of 13 and 2 points, not 5); the other four columns are similar. More to the point, the two inputs describe a gap between the scenarios that widens by 3 points a year, while the model's gap is typed for three years and then closed (notes on 'Children vaccinated'!E11 and E14: the rates are set so that each country comes out at 10 times cash, and are equal from 2027). So the two rows belong to an earlier way of building the coverage rows and were left in the Inputs tab when the rates became entered values. A reader of the Inputs tab is told the model assumes something it does not, and a change to either cell does nothing. I checked whether anything downstream of the coverage rows might use them indirectly (CEA rows 11 to 14, Costs row 8, Income increases row 24): they read 'Children vaccinated' rows 8, 35, 46 and 47 only. This is the same kind of slip as the unread Inputs!H107 in finding leveragefunging-h19-typed-scenario-probability, but a different input with a different cause, so it is filed separately. The cells are outside my unit; the rows that would have consumed them are inside it. The auditor of the CEA tab left the cells as a handoff; I found them independently when looking for what drives the typed coverage rates.",
+  "impact": {
+    "size": "none",
+    "basis": "The two cells are read by nothing, so no number can change: recalc.py with Inputs!H17 and Inputs!H18 both set to 0.1 leaves 'Children vaccinated'!I46:M46 at 132965.76, 137979.0971, 143621.94, 208912.8186, 116811.619, CEA!I43:M43 at 10.0437047, 9.981619047, 10.04361381, 10.02276912, 10.01910219 and CEA!I44:M44 at 3675.103512, 4875.422961, 5174.88114, 4622.947437, 4678.060222."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
