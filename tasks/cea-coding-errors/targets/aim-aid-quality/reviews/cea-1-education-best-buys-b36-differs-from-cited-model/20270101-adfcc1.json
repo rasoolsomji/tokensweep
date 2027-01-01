@@ -1,0 +1,13 @@
+{
+  "finding": "cea-1-education-best-buys-b36-differs-from-cited-model",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I found this independently while auditing cea-1-education-best-buys-r0001-r0059, the unit that contains B36, before I had read any finding, review or coverage record for this target; the summary of filed findings I was given at the start did not include it. What I did: whence.py on B36 found no cell of the cited workbook (sources/1qp0I0djz4) equal to 16.65 or 20.86 and none within 0.1%. I then read the result rows of both cited tabs: row 126, 'DALYs/$1000', is 19.09588642 in 'CEA (Rwanda)' and 21.59510683 in 'CEA (SSA)', and the Summary tab's dollars per DALY (52.37 and 46.31) are their reciprocals. I looked for another reading under which the typed pair is right: the alternative-weightings column F of the Rwanda tab gives 74.07 dollars per DALY (13.50 per $1,000); setting the income-model weight to 30% with recalc.py on the source gives 16.70 and 18.93; the typed figures are 12.8% and 3.4% below the source's, so no single rescaling (a price-year or currency step) links them; and a search of every snapshot and source in the repository for 16.65 or 20.86 as a result found nothing. So the typed figures are not in the cited workbook as it stands, and the natural explanation is that it was revised after they were copied. The workbook cannot show which side the authors would keep, which is why I hold this at medium: if they mean to stay on an earlier version of the lesson plans CEA the row should say so, and if not the figures are out of date. Category and fix are right. The size is as stated: large for Sweden, moderate for the other two donors.",
+  "impact_check": "My own recalc.py with B36 set to =AVERAGE(19.09588642,21.59510683): B36 18.755 -> 20.34549662 (+8.48%); B134 100.2640532 -> 92.24382552 (-8.0%); B137 314.7000365 -> 269.171771 (-14.5%); B140 81.19758973 -> 74.79039052 (-7.89%). Sweden moves most because its displaced grant takes away half of the new programme's DALYs (B124 16,016 of B42 32,119), so a change in B36 is magnified in the difference.",
+  "evidence": [
+    {"cell": "CEA 1 - Education best buys!B36", "formula": "=AVERAGE(16.65,20.86)"},
+    {"source": "1qp0I0djz4", "cell": "CEA (Rwanda)!B126", "value": 19.09588642},
+    {"source": "1qp0I0djz4", "cell": "CEA (SSA)!B126", "value": 21.59510683}
+  ],
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

@@ -1,0 +1,14 @@
+{
+  "finding": "new-median-salaries-c2-afghanistan-reads-albania-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I found this independently while auditing cea-1-education-best-buys-r0001-r0059, before I had read any finding, review or coverage record for this target, and the summary of filed findings I was given at the start did not include it: following 'CEA 1 - Education best buys'!B15 into 'NEW median salaries'!F189, I printed the head of the tab and counted the patterns in column C. 195 rows are =B<own row>*365*1.28, one (C2, Afghanistan) is =B3*365*1.28, and C3 (Albania) is empty, so F2 shows 7827.001811 for a country whose income is 'NA' and F3 shows 0. One thing to add, which raises my confidence above the finding's: the finding says the tab exists only in this workbook, so there is no sister copy to compare. The same data is in three sister targets under other tab names, in columns M to R. In aim-differentiated-learning ('Data Median salaries') the pair is right: O3 (Afghanistan) is =N3*365*1.28 and shows #VALUE!, and O4 (Albania) is =N4*365*1.28 = 5636.63111, giving Albania a salary of 12753.17105. In aim-battery-recycling and aim-brick-kilns ('Median salaries') the pair is wrong in the same way as here (O3 =N4*365*1.28, O4 empty). A corrected version in one sister is what settles that this is a slip and not a stand-in for Afghanistan's missing figure. Category, cells and fix are right. On size: no output moves; 'small' follows the practice for a stored number that is wrong today but reaches no result.",
+  "impact_check": "My own recalc.py with C3 set to =B3*365*1.28: 'NEW median salaries'!F3 0 -> 12753.17105 (the value the corrected sister workbook shows); F2, BOTECs!I8 (7827.001811), BOTECs!CM8 (117.7758332) and CEA 1!B137 (314.7000365) unchanged. trace.py: BOTECs!I8 is read by no cell, and BOTECs!N8 is a typed 0 where N9 is =50000+(5*I9).",
+  "evidence": [
+    {"cell": "NEW median salaries!C2", "formula": "=B3*365*1.28"},
+    {"cell": "NEW median salaries!F3", "formula": "=C3/(D3*(1-E3))"},
+    {"cell": "NEW median salaries!F3", "value": 0},
+    {"cell": "BOTECs!I8", "value": 7827.001811}
+  ],
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

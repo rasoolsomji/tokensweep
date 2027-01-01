@@ -1,0 +1,14 @@
+{
+  "finding": "cea-2-health-best-buys-b168-misses-added-cost-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat check by the author's model, so it does not count as a confirmation, and not a blind one: I was told at the start of my audit of cea-1-education-best-buys-r0001-r0059 that a finding of this kind was on file (a one-off cost block reading only one of the two 'Additional upfront fixed costs' rows), though not its cells or figures. My unit holds the education tab's two rows, so I listed every reader of each with trace.py before reading the finding. B14 (study trips, =AVERAGE(440750/2,250000) = 235187.5) is read by B26, B166 and B169 (and by its own uncertainty cells J14:K14); B15 (policy costs, 349896.1476) is read by B26 and by nothing else. So in the education tab the one-off block takes row 14 alone. In the health tab the two rows hold the same formulas and B26 is the same sum, and the cell file shows B165 and B168 reading B$15 alone and nothing but B26 reading B14. The two tabs therefore show different one-off costs for the same pair of costs (235,187.50 and 349,896.15), and neither equals the 585,083.65 that their own B26 adds to the first-year cost. The cash tab has one such row and its block reads it, which is the template's arrangement. I agree that the authors' note that the timing section 'has not been completed' (A143, A142) explains the empty year cells and the #DIV/0! below, but not a block that picks a different one of two equal-status rows in each tab. Category, cells and fix are right, and 'small' is the project's convention for a stored number that is wrong today and reaches no result.",
+  "impact_check": "My own recalc.py with CEA 1!B169 set to =(B$14+B$15)/(B168-B167+1) and CEA 2!B168 set to =(B$14+B$15)/(B167-B166+1): CEA 1!B169 235187.5 -> 585083.6476 (+149%), CEA 2!B168 349896.1476 -> 585083.6476 (+67.2%); the results CEA 1!B134 (100.2640532) and CEA 2!B137 (95.37016764) do not move, because they divide B26 and do not read the timing section. CEA 1!B170 is #DIV/0! before and after (the discount rate in B146 and the years in B167:B168 are empty). I did not repeat the author's run with the section filled in.",
+  "evidence": [
+    {"cell": "CEA 1 - Education best buys!B169", "formula": "=B$14/(B168-B167+1)"},
+    {"cell": "CEA 1 - Education best buys!B26", "formula": "=B12+B14+B15"},
+    {"cell": "CEA 2 - Health best buys!B168", "formula": "=B$15/(B167-B166+1)"},
+    {"cell": "CEA 2 - Health best buys!B26", "formula": "=B12+B14+B15"}
+  ],
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
