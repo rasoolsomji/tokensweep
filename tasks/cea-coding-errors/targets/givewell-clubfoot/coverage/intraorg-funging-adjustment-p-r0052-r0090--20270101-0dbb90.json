@@ -1,0 +1,46 @@
+{
+  "unit": "intraorg-funging-adjustment-p-r0052-r0090",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "All 48 formula cells and the 14 typed cells of rows 52 to 90, both columns. These rows are the second half of a two-column run of the main model's first 74 rows for the Philippines with a $1,000,000 grant: column B at the year 1 cost per child ($597), column C at the whole-grant-period average ($424). I read every row against its label and unit, and ran trace.py --brief on B53:C90: every formula reads its own column, and no reference lands outside the tab. I compared each formula with the main model's Philippines column, matching rows by label (rows 53 to 90 here against rows 37 to 74 of 'Cost-effectiveness analysis (CE' column B): the per-case DALY rows 53 to 56, the four totals 58 to 61, the sum in 63 (SUM(B58:B61), each stream once), the value row 65, the income rows 69 to 78, the two consumption rows 82 and 83, the sums in 84 and 87, the division by total cost in 88 (B30, NGO plus government, as the main model's B72 divides by B14) and the cash multiple in 90 are the same formulas with the row numbers shifted. The typed inputs (2.3 in row 64, 25% and 15% in rows 67 and 68, 4% in row 71, 2 in row 79, 1.44 in row 80, 0.00335 in row 89) equal the main model's typed B48, B51, B52, B55, B63, B64 and B73; whence.py on B64:C89 finds 1.44 and 0.00335 as roundings of the top-charities workbook's 1.442695041 and 0.00335453394 (0.19% and 0.14%, the same roundings the main model uses). Per-case values that do not depend on the initial correction rate reproduce the main model exactly (B73 = 0.1239036931, B77 = 2.768190889, B78 = 1.733806481); the DALY rows differ from it by 0.05% because row 46 is a typed 0.78 (already noted by the auditor of rows 1 to 50). C90 = 8.687 against the main model's B74 = 8.691 for the same reason. Downstream: B90 and C90 are read only by B17 and C17, and those only by B11 = B17/C17. I searched every tab's formulas for this tab's name: only H5 (row 139 of the main model and its two 'No' copies, row 140 of both sensitivity tabs, Philippines columns) and B11 (row 159 of the main model and the two 'No' copies, row 160 of 'Sensitivity Analyses - counterf') are read; 'Intraorg funging - Whole portfo' does not read this tab. B11 is the right way up for its label (year 1 result over whole-period result, 0.71, a smaller programme being less cost-effective) and its readers multiply the model's value per dollar by it. I confirmed with recalc.py that everything in rows 52 to 90 cancels in B11: setting B64:C64 to 3, B80:C80 to 2 and B46:C46 to 0.9 moves B90 and C90 by 48% and leaves B11 at 0.7098936421, which equals B9/B8 (423.6891867/596.8347391). After my own examination I ran unit.py --leads (nothing for these rows), pick.py --existing on the tab and on the main model's row 159, and searched the coverage records for handoffs naming this tab. One handoff (from the audit of 'Sensitivity Analyses - intraorg' rows 158 to 203, on C14 and C16) asks what B11 becomes with the final year's cost per child: 0.636408701 (see the first dismissed lead).",
+  "not_checked": "Rows 1 to 50 of the tab (another unit), beyond reading them to follow the references of my rows and the headers in row 14. The main model's leverage and funging block beyond rows 139, 148 and 159, which I read only to see how H5 and B11 are used. The moral-weights document cited for 2.3 is not in sources/, so that value is checked only against the main model. No check of parameter choices.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Intraorg funging adjustment - P!C53:C90",
+      "suspicion": "Column C of these rows sits under the header 'Final year of grant' (C14), and the main model's note on A159 says the 70% compares 'the final year of the 5-year grant period' with the first year, but the column is run at C16 = B9, 'Cost per child treated - whole grant period' ('Children treated by country'!G8, 423.6891867), not at the final year's 379.8308211 (F8).",
+      "why_dismissed": "Already filed as cost-effectiveness-analysis-ce-a159-note-says-final-year, which lists C14. I came to it independently, from the header over my rows and the label on A9, before looking at what was filed, and I agree with it as written: the label on A9, the remark in C9, the note on A11 and the formula agree with one another, and the 70% quoted in the A159 note is what the cells give. The finding already carries a repeat-find review by this model, and my recalc.py figures for the other reading are the same as those on file (B11 0.7098936421 -> 0.636408701, C17 8.687098643 -> 9.69018193, main model B191 +3.39%, E191 8.104560541 -> 8.27486853, I191 8.610798504 -> 8.791132374, Simple CEA!B22 +1.79%), so I did not write another review."
+    },
+    {
+      "cells": "Intraorg funging adjustment - P!B82:C83",
+      "suspicion": "A point an earlier audit left open for a person: the consumption rows do not carry the initial correction rate (row 46) that the disability rows 53 to 56 carry.",
+      "why_dismissed": "Rows 82 and 83 are the main model's B66 and B67 with the rows shifted, so this tab restates the main model faithfully, whichever was meant there. In this tab it cannot matter: with *B46 added to B82:C83, recalc.py gives B84 4893.374234 -> 3816.831902 and B90 6.166916095 -> 5.899119495 but B11 stays 0.7098936421 and no result of the main model moves. Not refiled; still a question about the main model for a person."
+    },
+    {
+      "cells": "Intraorg funging adjustment - P!B64:C89",
+      "suspicion": "Seven inputs are typed here where the main model holds the same quantities (rows 64, 67, 68, 71, 79, 80, 89), so a change in the main model would not reach this tab.",
+      "why_dismissed": "All equal the main model's values today, and all multiply both columns alike, so none can change B11, the only thing that reads these rows. A restatement that drifted would show a stale intermediate figure here (B90, C90) and nothing else. Not a slip that a reader could be misled by beyond that."
+    },
+    {
+      "cells": "Intraorg funging adjustment - P!B72:C72",
+      "suspicion": "Mechanical lead: 16 typed inside =16-1 and =B42-16 (row 75).",
+      "why_dismissed": "The notes on A72 and A75 give the ages (treatment at 1, benefits from 16), and the main model's B56 and B59 are the same formulas."
+    },
+    {
+      "cells": "Intraorg funging adjustment - P!B87:C88",
+      "suspicion": "Row 87 is labelled value 'funded by $1,000,000 grant' but row 88 divides it by $1,200,000 (B30, grant plus government costs).",
+      "why_dismissed": "The main model does the same (B72 = B71/B14, total cost including government), and government costs are 20% in both columns, so it cancels in B11."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Cost-effectiveness analysis (CE!F159:O159",
+      "note": "Not filed, low confidence; a further angle on the filed finding cost-effectiveness-analysis-ce-a159-note-says-final-year and of the same kind as cost-effectiveness-analysis-ce-f139-at-scale-reads-whole-period-share. 'Intraorg funging adjustment - P'!B11 (0.7099) is the year 1 result over the whole-grant-period result. In columns B to D the value per dollar it multiplies (row 114) is the whole-period one, so the product is the year 1 cost-effectiveness. In the at-scale columns F to O row 114 is built on the final year's cost per child (F7 = 379.83), and there the note's wording ('a program operating at scale (in the final year of the 5-year grant period) versus ... 1st year') describes the ratio that would match: 379.8308211/596.8347391 = 0.6364. With F159:H159 and J159:O159 multiplied by 'Children treated by country'!$F$8/'Children treated by country'!$B$8 in place of B11, recalc.py gives F159 6326.207774 -> 5671.347696, F191 9.394170463 -> 9.719213712 (+3.46%), I191 8.610798504 -> 8.791132374 (+2.09%), J191 +4.04%, M191 +2.5%, and B191:E191 and Simple CEA!B22 unchanged. Against it: the note gives one figure (70%) for every column and the same Philippines benchmark is applied to Chad and Cote d'Ivoire, which reads as one rough benchmark used throughout on purpose. The workbook cannot settle it."
+    }
+  ],
+  "feedback": "Rows 16 to 90 of this tab reduce to one division (B11 = B9/B8), so a unit made of rows 52 to 90 has nothing in it that can reach a result unless the two columns differ; it might be worth marking such restated blocks in the unit table so that an auditor gives more of the time to the cells that read them. The handoff that named this tab listed two cells separated by a comma and was not shown by unit.py --leads (the known gap); I found it by searching the coverage records. No finding or review in this cycle: the one point I found myself was already on file with a repeat-find review by this model, and I was told not to add a second without new evidence.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
