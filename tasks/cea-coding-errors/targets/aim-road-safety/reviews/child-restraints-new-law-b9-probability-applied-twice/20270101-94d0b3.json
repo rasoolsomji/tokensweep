@@ -1,0 +1,33 @@
+{
+  "finding": "child-restraints-new-law-b9-probability-applied-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A second repeat find by the author's model, so it does not count as a confirmation. I noticed it independently while auditing seat-belts-improved-law-r0001-r0036: having been told that a doubled probability of success was on file somewhere in this workbook (without the cells), I read how each of the six tabs applies its probability cell, before reading any record of this target. On the Egypt tab the government cost row is =$B$7*$B$15 and B7 is a plain cost with no probability in it, so the probability is applied once. On the Sudan tab the row is =$B$11*$B$20 with B11 =B7+B10, B10 =B8*B9 and B9 =935132*B28*B18*B20: the enforcement part of B11 carries the probability once, like Egypt, and the child seat part twice (0.15 x 0.15). The description of B9 ends '* Probability of success', so the factor in B9 is deliberate where it stands; it is the combination with row 36 that doubles it. No reading makes a squared probability right for one part of a cost and a single one for the other part of the same row. Which of the two factors to drop is a matter of form; dropping it from B9 keeps row 36 on the pattern of the other five tabs. The effect is on the total cost per DALY only.",
+  "impact_check": "recalc.py with 'Child restraints - New law'!B9 set to =935132*B28*B18: B9 19337.74995 -> 128918.333, B10 2622969.641 -> 17486464.27, B11 4039264.181 -> 18902758.81, E36 605889.6271 -> 2835413.822, B43 2914949.797 -> 13641245.16, Summary!D4 318.1847824 -> 1236.733548 (+289%); Summary!C4 unchanged at 68.56238736. The same figures as the finding gives.",
+  "evidence": [
+    {
+      "cell": "Child restraints - New law!B9",
+      "formula": "=935132*B28*B18*B20"
+    },
+    {
+      "cell": "Child restraints - New law!B11",
+      "formula": "=B7+B10"
+    },
+    {
+      "cell": "Child restraints - New law!E36",
+      "formula": "=$B$11*$B$20"
+    },
+    {
+      "cell": "Seat belts - Improved law!E33",
+      "formula": "=$B$7*$B$15"
+    },
+    {
+      "cell": "Seat belts - Improved law!B7",
+      "formula": "=Calculations!B14"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

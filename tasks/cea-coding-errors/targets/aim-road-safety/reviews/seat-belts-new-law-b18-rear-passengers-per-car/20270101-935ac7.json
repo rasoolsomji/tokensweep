@@ -1,0 +1,29 @@
+{
+  "finding": "seat-belts-new-law-b18-rear-passengers-per-car",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I came to it independently while auditing seat-belts-improved-law-r0001-r0036, by comparing the Egypt tab's B13 with the row of the same label on the Mexico tab, before reading any record of this target. Egypt: the description gives 1.5 people per car including the driver, half of the other 0.5 in the rear, '0.25 of every 1.5 (so 1/6)', and B13 is =1/6: rear passengers per car divided by people per car. Mexico: the description follows the same steps with 1.3 people per car, and B18 is =0.5*(1.3-1) = 0.15. That is the first step only, rear passengers per car; it is not divided by the 1.3. The row is labelled a percentage of motor vehicle users and is used as one: B13 =1-B18 is the front-seat share, and the two weight the front and rear terms of B24, B25 and B33. By the Egypt tab's own method the share is 0.15/1.3 = 0.1154. (Put the other way round: Egypt's cell written the Mexico way would be 0.5*(1.5-1) = 0.25, not 1/6.) I looked for a reading in which 0.15 is a share: it is one only if there were exactly one person per car, which the description contradicts. The text in C18 still says '0.25 of every 1.3', the Egypt figure, which shows the row was adapted from the Egypt tab and the division lost on the way. Category and size are right; the result moves in the direction the finding says because the front seat, with the larger effect and the larger increase in wearing, gains share.",
+  "impact_check": "recalc.py with 'Seat belts - New law'!B18 set to =0.5*(1.3-1)/1.3: B18 0.15 -> 0.1153846154, B13 0.85 -> 0.8846153846, B24 23549.37334 -> 24215.28604 (+2.83%), Summary!C3 18.94097462 -> 18.42010381 and Summary!D3 47.58035496 -> 46.27191026 (-2.75% each). The same figures as the finding gives.",
+  "evidence": [
+    {
+      "cell": "Seat belts - New law!B18",
+      "formula": "=0.5*(1.3-1)"
+    },
+    {
+      "cell": "Seat belts - New law!B13",
+      "formula": "=1-B18"
+    },
+    {
+      "cell": "Seat belts - Improved law!B13",
+      "formula": "=1/6"
+    },
+    {
+      "cell": "Seat belts - Improved law!C13",
+      "value": "In Egypt there is, on average, 1.5 passengers in a car (including the driver) (source). Assuming a 50% chance of other passengers being in the rear seat, we have 0.25 of every 1.5 (so 1/6) are in a rear seat."
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

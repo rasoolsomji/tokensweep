@@ -1,0 +1,33 @@
+{
+  "finding": "drink-driving-improved-law-b21-deaths-omit-probability",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I noticed it independently while auditing seat-belts-improved-law-r0001-r0036, when I compared the Egypt tab's pair of rows 'Total annual DALYs averted' and 'Total annual deaths averted' with the same pair on each sister tab, before reading any record of this target. On the Egypt tab both rows carry the probability of success: B18 =B11*B13*B14*B15*B16*(1-B17) and B19 =B12*B13*B14*B15*B16*(1-B17), and the description of B19 lists 'probability of success' among its factors. The Mexico tab (B25 ends *B23), the Sudan tab (B22 includes B20) and both Brazil tabs (B22 =B15*B19*B20, B27 =B18*B24*B25) do the same. On the Indonesia tab B20 is =B14*B16*B17*(1-B18)*B19 and B21 is =B15*B16*B17*(1-B18): the deaths row stops before B19, so it shows deaths averted if the law passes under the label that everywhere else holds the expected figure, next to a DALY row that is expected. trace.py shows nothing reads B21. The only innocent reading is that this one tab means 'if successful' for deaths; nothing in the label or the (empty) description says so, and five tabs against one with the same label makes a dropped factor the likelier account. 'Medium' is right for a cell nothing reads.",
+  "impact_check": "recalc.py with 'Drink driving - Improved law'!B21 set to =B15*B16*B17*(1-B18)*B19: B21 33.62305121 -> 16.01129699 (-52.4%); B20 and Summary!C5:D5 unchanged. The same figures as the finding gives.",
+  "evidence": [
+    {
+      "cell": "Drink driving - Improved law!B20",
+      "formula": "=B14*B16*B17*(1-B18)*B19"
+    },
+    {
+      "cell": "Drink driving - Improved law!B21",
+      "formula": "=B15*B16*B17*(1-B18)"
+    },
+    {
+      "cell": "Seat belts - Improved law!B19",
+      "formula": "=B12*B13*B14*B15*B16*(1-B17)"
+    },
+    {
+      "cell": "Seat belts - New law!B25",
+      "formula": "=((B12*B13*B14*B16)+(B12*B18*B19*B21))*B23"
+    },
+    {
+      "cell": "Speed limits - Improved law (wi!B27",
+      "formula": "=B18*B24*B25"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

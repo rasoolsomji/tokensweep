@@ -1,0 +1,38 @@
+{
+  "finding": "speed-limits-improved-law-wi-b48-government-costs-discounted-two-ways",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I noticed the difference independently while auditing seat-belts-improved-law-r0001-r0036, when I compared the Egypt tab's outputs with the same lines of the other five tabs, before reading any record of this target; I had not decided which side was the slip. The facts are as stated. 'Government - discounted costs' is =NPV($B$9+B10,33:33) on the Egypt tab, =NPV($B$9+B10,39:39) on the Mexico tab and =NPV($B$13+B14,36:36) for child restraints, but =NPV($B$9,35:35) for drink driving, =NPV($B$9,36:36) for Brazil without speed bumps and =NPV($B$12,41:41) with them. All six discount the DALYs under that cost at the rate plus the likelihood. The label is the same in all six and no note or description gives a reason for two treatments. On which side is meant I checked three things myself. (1) The Egypt tab, which the other five take their charity costs from, writes the treatment out twice: B40 and again inside B41 =NPV($B$9,32:32)+NPV($B$9+B10,33:33), which separates the charity's cost (plain rate) from the government's (rate plus likelihood) on purpose. (2) aim-tobacco-tax, on the same template, has =NPV($B$10+$B$11,...) for the government line in all four of its tabs. (3) In the Egypt country workbook in sources/ (1U0WdV5stB) only the seat belt tab has the added likelihood; its child restraint, speed limit and drink driving tabs have the plain rate, and in this workbook child restraints has since been changed to the Egypt tab's form (unanchored +B14). So the plain-rate cells are the older form and the direction of the proposed fix is the likelier one. It also matches the model's own logic: the charity is credited with benefits only until the law would have passed anyway, and the enforcement cost it causes stops at the same point. I keep 'medium' because the workbook never says so in words, and because the size of the effect (D5:D7 fall by 69% to 86%) makes it the kind of change an author would want to decide, not have decided for them. Either way three of the six totals in Summary column D are on a different basis from the other three, which is what the finding claims.",
+  "impact_check": "recalc.py with 'Speed limits - Improved law (wi'!B48 =NPV($B$12+$B$13,41:41), 'Speed limit-Improved law (witho'!B43 =NPV($B$9+$B$10,36:36) and 'Drink driving - Improved law'!B42 =NPV($B$9+$B$10,35:35): Summary!D5 2961.691883 -> 919.4548093 (-69%), D6 41.96814187 -> 7.560737488 (-82%), D7 592.653514 -> 81.32010892 (-86.3%); column C and D2:D4 unchanged. The opposite reading ('Seat belts - Improved law'!B40 and the second term of B41, 'Seat belts - New law'!B46 and 'Child restraints - New law'!B43 at the plain rate): D2 89.69581502 -> 235.3420439 (+162%), D3 47.58035496 -> 264.1090357 (+455%), D4 318.1847824 -> 1039.189241 (+227%). The same figures as the finding gives.",
+  "evidence": [
+    {
+      "cell": "Seat belts - Improved law!B40",
+      "formula": "=NPV($B$9+B10,33:33)"
+    },
+    {
+      "cell": "Seat belts - Improved law!B41",
+      "formula": "=NPV($B$9,32:32)+NPV($B$9+B10,33:33)"
+    },
+    {
+      "cell": "Drink driving - Improved law!B42",
+      "formula": "=NPV($B$9,35:35)"
+    },
+    {
+      "cell": "Drink driving - Improved law!B45",
+      "formula": "=NPV($B$9+$B$10,36:36)"
+    },
+    {
+      "cell": "Child restraints - New law!B43",
+      "formula": "=NPV($B$13+B14,36:36)"
+    },
+    {
+      "source": "1U0WdV5stB",
+      "cell": "Child restraints - New law!B43",
+      "formula": "=NPV($B$13,36:36)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

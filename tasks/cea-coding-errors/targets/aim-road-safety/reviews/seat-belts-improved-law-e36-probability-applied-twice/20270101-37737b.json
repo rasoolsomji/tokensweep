@@ -1,0 +1,33 @@
+{
+  "finding": "seat-belts-improved-law-e36-probability-applied-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the author's model, and not an independent one: before I started auditing seat-belts-improved-law-r0001-r0036 I had been told that a slip of this kind (the probability of success applied twice) was on file somewhere in this workbook, without the cells, and I tested the Egypt tab for it. What I checked myself, from the unit's rows before reading the finding: 'Seat belts - Improved law'!B27 is =B26*B23*B14*B16*B15*B13*(1-B17), B15 is the probability of success (0.4762), and the description in C27 lists 'probability of success' among the factors; the yearly row 36 then takes $B$27, grows it and multiplies by $B$15 again, so every non-zero cell of E36:AY36 holds the full-success benefit times 0.4762 squared. The health rows on the same tab show the single application that was meant: B18 carries B15 and row 34 is a plain =$B$18; B51 divides the discounted DALYs by B15 once to get the figure 'if campaign is successful'. I then read the other five tabs: four have the same pair (input with the probability, yearly row with it again) and 'Speed limits - Improved law (wi'!E44:AY44 ends at the growth term, with the input B35 still carrying B25. A version without the second factor in one tab of the same workbook is the strongest sign that the factor is a leftover in the rest. The template explains where it came from: in aim-tobacco-tax the yearly economic benefit row has the same '*probability' tail. I looked for a reading under which both belong (for example, a second factor standing for counterfactual responsibility, which the note on A36 mentions): the counterfactual is handled by adding B10 to the discount rate in B45, and the second factor is the very same cell B15, so no. Category and size are as I would give them: no output cell named in the README moves, but the discounted income benefit, the DALY-equivalent line and both benefit-cost ratios of the Egypt tab are wrong today. I re-measured only the Egypt tab.",
+  "impact_check": "recalc.py with the trailing *$B$15 removed from 'Seat belts - Improved law'!B36:AY36: E36 35198013.19 -> 73914349.42, B45 402237129 -> 844681077.3 (+110%), B46 1714733557 -> 2157177505, B48 1710528156 -> 2152972105, D54 17699.1807 -> 37167.53612, B61 1754.86013 -> 2208.770953 (+25.9%), B62 331.0208347 -> 416.4324512 (+25.8%), B66 13.67100323 -> 12.12869954 and B67 72.65307212 -> 64.45666548 (-11.3%); Summary!C2:D7 unchanged. These agree with the finding's figures for this tab.",
+  "evidence": [
+    {
+      "cell": "Seat belts - Improved law!B36",
+      "formula": "=if(isnumber(B31), if(B31<=round($B$8,0), 0, $B$27*((1+$B$22)^B31)*$B$15), 0)"
+    },
+    {
+      "cell": "Seat belts - Improved law!E34",
+      "formula": "=$B$18"
+    },
+    {
+      "cell": "Seat belts - Improved law!B18",
+      "formula": "=B11*B13*B14*B15*B16*(1-B17)"
+    },
+    {
+      "cell": "Seat belts - Improved law!B51",
+      "formula": "=B43/B15"
+    },
+    {
+      "cell": "Seat belts - Improved law!B45",
+      "formula": "=NPV($B$9+B10,36:36)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

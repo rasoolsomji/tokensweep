@@ -1,0 +1,30 @@
+{
+  "finding": "seat-belts-improved-law-b16-wearing-rate-typed",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I came to it independently while auditing seat-belts-improved-law-r0001-r0036, before reading any record of this target: B16 is the only input of the Egypt tab whose description says 'See calculations tab' and which is typed (B7, with the same description, is =Calculations!B14), so I opened the block it points at. Calculations rows 1 to 7 are headed 'Seat belts - improved law' / 'Expected seat-belt wearing rate'; C7 =(B4*C4)+(B5*C5)+(B6*C6) = 0.5425, the three weights add to 1, and trace.py shows C7 is read by nothing. The sister tab for the same measure reads its two counterparts by reference ('Seat belts - New law'!B17 =Calculations!C23, B22 =Calculations!C30). whence.py finds B16's 0.54 only as the same typed cell in the Egypt country workbook in sources/ (1U0WdV5stB) and, as the nearest value, Calculations!C7 = 0.5425 in both workbooks: so the value is the displayed 54% of C7, typed. The question for a reviewer is whether this is only 'rounding of an entered value', which the task says not to report. I think it is more than that, for the reason the finding gives: the number is not an entry copied from an outside source but a result this workbook computes twelve rows of inputs for, the gap (0.46%) is above the 0.1% allowance, and the block's three rates and three weights cannot reach any result. I keep 'medium' because an author could reasonably answer that 54% is what they meant to use. The description, the proposed fix and the size are right.",
+  "impact_check": "recalc.py with 'Seat belts - Improved law'!B16 set to =Calculations!C7: B18 9261.999913 -> 9304.879542 (+0.463%), B43 57752.28036 -> 58019.65202, Summary!C2 16.87790676 -> 16.80012839 and Summary!D2 89.69581502 -> 89.28247025 (-0.461%), Summary!I2 76.74565136 -> 76.39198476. Unwired as it stands: Calculations!C4 = 0.2 and C6 = 0.6 move C7 0.5425 -> 0.456 and leave B16 and Summary!C2:D2 unchanged; with the fix in place the same change moves Summary!C2 to 19.98699485 and D2 to 106.2187283 (+18.4%).",
+  "evidence": [
+    {
+      "cell": "Seat belts - Improved law!B16",
+      "value": 0.54
+    },
+    {
+      "cell": "Calculations!C7",
+      "formula": "=(B4*C4)+(B5*C5)+(B6*C6)"
+    },
+    {
+      "cell": "Seat belts - New law!B22",
+      "formula": "=Calculations!C30"
+    },
+    {
+      "source": "1U0WdV5stB",
+      "cell": "Seat belts - Improved law!B16",
+      "value": 0.54
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
