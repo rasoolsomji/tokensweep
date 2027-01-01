@@ -1,0 +1,112 @@
+{
+  "id": "cea-2-health-best-buys-b168-misses-added-cost-row",
+  "snapshot": "d2c8272ddb8f",
+  "unit": "cea-2-health-best-buys-r0172-r0235",
+  "category": "range-error",
+  "cells": [
+    "CEA 2 - Health best buys!B168",
+    "CEA 2 - Health best buys!B165",
+    "CEA 1 - Education best buys!B169",
+    "CEA 1 - Education best buys!B166"
+  ],
+  "claim": "The 'Fixed costs: Other - one off costs' block takes only one of the two rows of 'Additional upfront fixed costs' that the health and education tabs now have (rows 14 and 15, both summed into B26): CEA 2!B168 and B165 read only B15 (policy costs, 349,896) and leave out B14 (study trips, 235,187.50), while CEA 1!B169 and B166 read only B14 and leave out B15, so two tabs with identical upfront costs show different one-off costs (349,896 against 235,188) and both should show 585,084.",
+  "evidence": [
+    {
+      "cell": "CEA 2 - Health best buys!A14",
+      "value": "Additional upfront fixed costs before reaching scale [Normally: $0]"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B14",
+      "formula": "=AVERAGE(440750/2,250000)"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!A15",
+      "value": "Additional upfront fixed costs before reaching scale [Normally: $0]"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B15",
+      "formula": "=50000+(5*'NEW median salaries'!F189)"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B26",
+      "formula": "=B12+B14+B15"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B165",
+      "formula": "=IF(B$15=0,\"← You have $0 one-off costs so can ignore and hide this\",\"\")"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B168",
+      "formula": "=B$15/(B167-B166+1)"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B168",
+      "value": 349896.1476
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B204",
+      "formula": "=B$156+B$169+B$162+B$187+B$196"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B14",
+      "formula": "=AVERAGE(440750/2,250000)"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B15",
+      "formula": "=50000+(5*'NEW median salaries'!F189)"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B26",
+      "formula": "=B12+B14+B15"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B166",
+      "formula": "=IF(B$14=0,\"← You have $0 one-off costs so can ignore and hide this\",\"\")"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B169",
+      "formula": "=B$14/(B168-B167+1)"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B169",
+      "value": 235187.5
+    },
+    {
+      "cell": "CEA 3 - Cash!B25",
+      "formula": "=B12+B14"
+    },
+    {
+      "cell": "CEA 3 - Cash!B144",
+      "formula": "=B$14/(B143-B142+1)"
+    }
+  ],
+  "expected": "In each tab the one-off cost block should take both upfront cost rows, as the total in B26 does: CEA 2!B168 =(B$14+B$15)/(B167-B166+1) and CEA 1!B169 =(B$14+B$15)/(B168-B167+1), each 585,083.65 with the timing cells as they stand, and the two messages in CEA 2!B165 and CEA 1!B166 should test the same sum.",
+  "proposed_fix": [
+    {
+      "cell": "CEA 2 - Health best buys!B168",
+      "formula": "=(B$14+B$15)/(B167-B166+1)"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B165",
+      "formula": "=IF(B$14+B$15=0,\"← You have $0 one-off costs so can ignore and hide this\",\"\")"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B169",
+      "formula": "=(B$14+B$15)/(B168-B167+1)"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B166",
+      "formula": "=IF(B$14+B$15=0,\"← You have $0 one-off costs so can ignore and hide this\",\"\")"
+    }
+  ],
+  "explanation": "I reached this from my unit: B204 ('NPV total costs, if charity successful') adds B169, the net present value of the one-off costs, and B169 is built on B168. Ambitious Impact's template has a single row of 'Additional upfront fixed costs before reaching scale' and a block further down ('Fixed costs: Other - one off costs') that spreads that row over chosen years. The health and education tabs of this workbook each have two such rows with the same label: row 14, the study-trip cost (=AVERAGE(440750/2,250000) = 235,187.50), and row 15, the policy costs ($50,000 plus five median salaries = 349,896.15). The authors count both: 'Total fixed costs' in B26 is =B12+B14+B15 in both tabs, and B26 is the cost every result divides. The one-off block was not widened when the second row was added. In the health tab it reads B$15 alone (B165 and B168), in the education tab B$14 alone (B166 and B169). In each tab the row it reads is the one that still carries the template's uncertainty columns I to L (health row 15, education row 14), and the row it misses is the one without them, that is, the row added later; the reference simply stayed on the template's original row. The result is that the same pair of costs gives 'Costs each year over period are' = 349,896 in the health tab and 235,188 in the education tab, and neither is the 585,084 of one-off costs that B26 charges. The cash tab, which has only the policy-cost row, is complete (B25 =B12+B14, B144 =B$14/...), which shows what the block is meant to cover: all the upfront costs in the total. Attempt to refute: the authors say in A142 (A143 in the education tab) that the timing and discounting section 'has not been completed', and the year cells the block needs are empty, so nothing downstream is a number today. That explains why the slip has no effect; it does not make either reference right, and the two tabs cannot both be intended since they pick opposite rows of an identical pair. There is no note on rows 14, 15 or 165 to 168 that sets one of the two costs apart as not being a one-off cost. This is not one of the shared template's known slips: the template has one upfront row and the block reads it; the mismatch comes from the row added in this workbook.",
+  "impact": {
+    "size": "small",
+    "basis": "A stored number is wrong today but reaches no output cell, so by the project's convention this is 'small'. Today: CEA 2!B168 shows 349,896.1476 and CEA 1!B169 shows 235,187.5 where the one-off costs are 585,083.6476; with the fix recalc.py gives CEA 2!B168 349896.1476 -> 585083.6476 (+67.2%), and B169, B204:B206 stay #DIV/0! because the section's rate and year cells are empty. The results do not read the section: CEA 2!B137, B140, B302 stay 95.37016764, 191.6036481, 60.38020096 and CEA 1!B134, B137, B140 stay 100.2640532, 314.7000365, 81.19758973. If the section were completed (recalc.py with CEA 2!B145=0.04, B147=1, B148=3, B159=4, B160=16, B166=1, B167=1, B176=0.04, B178=0, B179=0, B180=2, B191=3): without the fix B169 = 349,896.1476, B204 = 3,507,275.675, B205 = 698,896.1476, B206 = B296 = 7,467,687.178; with the fix B169 = 585,083.6476, B204 = 3,742,463.175, B205 = 934,083.6476, B206 = B296 = 9,035,603.845 (+21.0%). The same inputs in the education tab (B146, B148, B149, B160, B161, B167, B168, B177, B179:B181, B192): B170 235,187.5 -> 585,083.6476, B205 3,392,567.027 -> 3,742,463.175, B207 6,702,962.861 -> 9,035,603.845 (+34.8%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

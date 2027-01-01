@@ -1,0 +1,25 @@
+{
+  "finding": "cea-3-cash-b25-omits-study-trip-cost",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I noticed the same contradiction independently while auditing cea-2-health-best-buys-r0172-r0235, before I had read any finding, review or coverage record for this target: lining the three tabs up by row label showed 'Total fixed costs' as =B12+B14+B15 in the health and education tabs and =B12+B14 in the cash tab, with no study-trip row in the cash tab although its A3 keeps the sentence about funding trips. On my own I had not settled which side is stale and would have left it as a handoff; I agree with the finding that the workbook cannot settle it, and with filing it as a contradiction with the effect given under each reading. What is certain: A3 of the cash tab does not describe the tab (it speaks of lobbying for an SMS vaccine intervention in a tab whose rows 36 to 39 model cash transfers), so at the least the description is carried over. One piece of evidence the finding does not give, bearing on the other reading: the uncertainty columns I to L show which upfront row is original in each tab. In the health tab they are on row 15 (policy costs) and absent from row 14 (study trips); in the education tab they are on row 14 (study trips) and absent from row 15 (policy costs); in the cash tab they are on row 14 (policy costs). So the education tab began with the study trips and later gained the policy costs, the health tab began with the policy costs and later gained the study trips, and the cash tab has the health tab's original row only. The two multi-donor tabs were brought into line with each other and the cash tab was not, which is also what happened with the probability of success (cea-3-cash-b95-success-chance-not-adjusted). That makes a missed update the likelier reading to my mind, but it does not exclude that the authors left trips out of the cash version on purpose. A related slip in the two tabs that did get both rows is filed as cea-2-health-best-buys-b168-misses-added-cost-row.",
+  "impact_check": "recalc.py, my own run. As it stands CEA 3!B25 = 494896.1476 and B113 = 1610.656808. With B25 set to =B12+B14+AVERAGE(440750/2,250000): B25 494896.1476 -> 730083.6476 (+47.5%) and B113 1610.656808 -> 2376.082746 (+47.5%). If only the description is stale, no number changes.",
+  "evidence": [
+    {
+      "cell": "CEA 3 - Cash!B25",
+      "formula": "=B12+B14"
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B26",
+      "formula": "=B12+B14+B15"
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B26",
+      "formula": "=B12+B14+B15"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

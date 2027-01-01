@@ -1,0 +1,25 @@
+{
+  "finding": "cea-3-cash-b95-success-chance-not-adjusted",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I noticed the difference independently while auditing cea-2-health-best-buys-r0172-r0235, before I had read any finding, review or coverage record for this target: lining the three tabs up by row label showed the probability of success as 0.15, 0.15 and 0.2, with the same description in all three and a bracketed 'downward adjustment' remark added in the two tabs that hold 0.15. On my own I judged it a revision made in two tabs and probably missed in the third, but not something I could show to be unintended, and I would have left it as a handoff, as two earlier audits did. The facts in the finding are right (checked against the snapshot: B95 0.2 with D95 lacking the remark; CEA 2!B108 and CEA 1!B105 0.15 with it). What moves me to agree with filing it at medium confidence: the input is about the campaign, and the label, source and description are the same in all three tabs; the cash tab is the health tab's New Zealand case with a different programme (same charity costs apart from the study trips, same comparison grant, same B96, B97 and B99); and the cash tab is also the only one that did not receive the second upfront cost row that the other two were given (see my review of cea-3-cash-b25-omits-study-trip-cost: the uncertainty columns show the health and education tabs were each brought into line with the other after they were first built). Two separate updates that reached the health and education tabs and not the cash tab point to a tab that was left behind, more than to two deliberate differences. The innocent reading stays open and is why this is not high: 0.2 agrees with its own description ('the lower end' of 20 to 30%), whereas 0.15 in the other two sits below the range their text describes, and the authors could hold that the cash version of the campaign is the easier one. Nothing in the workbook says so.",
+  "impact_check": "recalc.py, my own run, with CEA 3!B95 set to 0.15: B113 1610.656808 -> 2147.542411 dollars per DALY (+33.3%) and B112 0.6208647273 -> 0.4656485455 DALYs per $1,000 (-25%). The health and education results do not read the cash tab (CEA 2!B137 stays 95.37016764).",
+  "evidence": [
+    {
+      "cell": "CEA 3 - Cash!B95",
+      "value": 0.2
+    },
+    {
+      "cell": "CEA 2 - Health best buys!B108",
+      "value": 0.15
+    },
+    {
+      "cell": "CEA 1 - Education best buys!B105",
+      "value": 0.15
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

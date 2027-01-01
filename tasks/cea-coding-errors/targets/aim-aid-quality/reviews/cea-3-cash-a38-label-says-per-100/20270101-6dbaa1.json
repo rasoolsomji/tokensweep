@@ -1,0 +1,21 @@
+{
+  "finding": "cea-3-cash-a38-label-says-per-100",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the author's model (and the second such review), so it does not count as a confirmation. I noticed it independently while auditing cea-2-health-best-buys-r0172-r0235, before I had read any finding, review or coverage record for this target: listing the cash tab's rows that have no counterpart in the health tab, I saw row 38 labelled 'Cost-effectiveness of cash - DALYs/$100' over the formula =B37/(B35/1000). Checked for this review: B37 is =B35/B36 with B36 the typed 836 dollars per DALY, so B38 is 1000/836 = 1.196 DALYs per $1,000 (per $100 it would be 0.12); the unit cell C38 says 'DALYs/$1000'; B39 multiplies B38 by B35/1000 and so returns B37 (2,673.25 in both); and the matching label in the health tab, A39, ends 'DALYs/$1000'. The formula and its readers are right and the label is one zero short. It is a unit in a label and not a spelling matter, because read literally it makes cash ten times more cost-effective than the row above it states.",
+  "impact_check": "A38 is text read by no formula. recalc.py current values: CEA 3!B38 1.196172249, B39 2673.253176, B113 1610.656808; none can change when the label is corrected.",
+  "evidence": [
+    {
+      "cell": "CEA 3 - Cash!A38",
+      "value": "Cost-effectiveness of cash - DALYs/$100"
+    },
+    {
+      "cell": "CEA 3 - Cash!B38",
+      "formula": "=B37/(B35/1000)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
