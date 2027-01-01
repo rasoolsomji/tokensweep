@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 1047 of 1392 |
+| Units audited at least once | 1051 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 988 |
+| Findings | 991 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 350 |
+| Unreviewed | 353 |
 
 ## Models
 
@@ -48,11 +48,11 @@ Cost-effectiveness models.
 | [`givewell-vas`](givewell-vas/README.md) | GiveWell, CEA of vitamin A supplementation, 2024 v2 (public) | 1 | 18 of 18 | 18 of 18 | 16 | 0 of 16 |
 | [`givewell-vas-smc-codelivery`](givewell-vas-smc-codelivery/README.md) | GiveWell's CEA for SMC+VAS co-delivery by Malaria Consortium, October 2023 [updated July 2025 after Global Fund cuts 2025] (public) | 1 | 19 of 19 | 2 of 19 | 21 | 0 of 21 |
 | [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 30 of 31 | 3 of 31 | 24 | 0 of 24 |
-| [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 6 of 29 | 0 of 29 | 9 | 0 of 9 |
-| [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 4 of 16 | 0 of 16 | 4 | 0 of 4 |
+| [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 7 of 29 | 0 of 29 | 10 | 0 of 10 |
+| [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 5 of 16 | 0 of 16 | 4 | 0 of 4 |
 | [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 7 of 10 | 0 of 10 | 11 | 0 of 11 |
 | [`aim-battery-recycling`](aim-battery-recycling/README.md) | Ambitious Impact, "2024- I&G - #16 ULAB regulation - S5 Cost Effectiveness Analysis (CEA)" | 2 | 4 of 15 | 0 of 15 | 8 | 0 of 8 |
-| [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 7 of 23 | 0 of 23 | 8 | 0 of 8 |
+| [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 8 of 23 | 0 of 23 | 10 | 0 of 10 |
 | [`aim-differentiated-learning`](aim-differentiated-learning/README.md) | Ambitious Impact, "2024 - I&G - #71 - S5 CEA Differential Learning" | 2 | 4 of 21 | 0 of 21 | 7 | 0 of 7 |
 | [`aim-digital-self-help`](aim-digital-self-help/README.md) | Ambitious Impact, "Treating depression with guided digital self-help programs", S5 CEA (2025) | 2 | 7 of 14 | 0 of 14 | 19 | 0 of 19 |
 | [`aim-education-information`](aim-education-information/README.md) | Ambitious Impact, "2024 SDG – CEA – #48 – Education information" | 2 | 2 of 2 | 0 of 2 | 5 | 0 of 5 |
@@ -62,7 +62,7 @@ Cost-effectiveness models.
 | [`aim-low-welfare-imports`](aim-low-welfare-imports/README.md) | Ambitious Impact, CEA: Imports to Meet UK Welfare Standards (2022) | 2 | 10 of 10 | 0 of 10 | 3 | 0 of 3 |
 | [`aim-maternal-care-training`](aim-maternal-care-training/README.md) | Ambitious Impact, "2026 - HSS - #254: Simulation-based training for BEmONC - CEA" | 2 | 7 of 15 | 0 of 15 | 14 | 0 of 14 |
 | [`aim-palliative-pain-relief`](aim-palliative-pain-relief/README.md) | Ambitious Impact, "2025 - W - #13: Promoting access to effective pain relief in palliative care in LMICs CEA" | 2 | 10 of 10 | 0 of 10 | 3 | 0 of 3 |
-| [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 2 of 29 | 0 of 29 | 7 | 0 of 7 |
+| [`aim-pulmonary-rehabilitation`](aim-pulmonary-rehabilitation/README.md) | Ambitious Impact, #94 Digital Pulmonary Rehabilitation 2024 GHD - CEA | 2 | 3 of 29 | 0 of 29 | 7 | 0 of 7 |
 | [`aim-road-safety`](aim-road-safety/README.md) | Ambitious Impact, Road traffic safety CEAs (2022) | 2 | 4 of 18 | 0 of 18 | 14 | 0 of 14 |
 | [`aim-salt-reduction`](aim-salt-reduction/README.md) | Ambitious Impact, 2023 - SDG+ - #3 Salt CEA | 2 | 10 of 10 | 0 of 10 | 8 | 0 of 8 |
 | [`aim-smallholder-loans`](aim-smallholder-loans/README.md) | Ambitious Impact, "#159 - CEA - Boosting access to asset-collateralized loans for small-scale farms" | 2 | 7 of 14 | 0 of 14 | 10 | 0 of 10 |
