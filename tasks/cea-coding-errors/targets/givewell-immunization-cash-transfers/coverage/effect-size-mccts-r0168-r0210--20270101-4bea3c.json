@@ -1,0 +1,58 @@
+{
+  "unit": "effect-size-mccts-r0168-r0210",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read the whole tab (rows 1 to 243) first, then every row of the unit. Rows 169 to 173 and 163 to 167 (New Incentives effects and control-group rates, typed): compared with the New Incentives model in sources/11WUg59i_k, Inputs!H195:H202 (0.63, 0.5419, 0.3961, 0.2978, 0.4954, 0.3554, 0.266, 0.5894) and H208:H215 (0.1642, 0.2093, 0.2659, 0.275, 0.2227, 0.2726, 0.2471, 0.1432): every typed figure is that model's figure to two places, the Penta-2 and Penta-3 rows averaging the Penta and PCV doses as their notes say; the older version of the tab (sources/1__kYp-jvn, 'Effect size - High incentive'!B39:D43) holds the same numbers. Row 175: 1.2 against sources/11HsJLpq0S 'New Incentives'!B17 = 1.204134193, which its note links. Rows 178 to 182: $1.40 four times and $5.50, as the note on A177 quotes. Rows 184 to 188 and 190 to 194, reference by reference with trace.py: each visit divides its own effect (rows 169 to 173) by one minus its own baseline (rows 163 to 167) and, in the first table, by its own incentive (rows 178 to 182), times $B$176; recomputed by hand. Rows 198 to 210 (Korangi trial, typed): whence.py, a test for simple ratios of counts, and a comparison with the formulas of the older model (see leads_dismissed). Readers of the unit, found by searching every tab's formulas for references to rows 161 to 210 and checked with trace.py: rows 129 to 134 read $B184:$B188 visit for visit (Measles 2 reads Measles 1, per the note on A134); rows 220 to 224 and 227 to 231 read effect, baseline and incentive of their own visit and their own arm (B for high, C for low) and leave BCG out as the note on A197 says; rows 81 to 86 read $B220:$B224 and rows 105 to 110 read $C220:$C224, with BCG taking Penta-1's rate as the notes on A81 and A105 say; B146:B151 read $B201:$B205 (see leads_dismissed); no other tab reads these rows. Units: the per-dollar rates divide by a per-visit incentive in US dollars and their readers multiply by the per-visit incentive in B$2:C$2 and by one minus the current baseline, so one minus the trial baseline is the matching denominator. recalc.py for the figures quoted below. Then git pull, unit.py --leads, pick.py --existing, and a read of the handoffs in the target's coverage records that name this tab.",
+  "not_checked": "The Korangi figures in B199:C210 against the trial paper (Chandir et al. 2022) or the internal calculation they came from: neither is in the repository. The New Incentives figures against the IDinsight report itself (a PDF); I compared them only with the GiveWell models that restate them. Rows 211 to 243 and 1 to 167 were read for context and for readers of my rows, not audited.",
+  "findings": [
+    "effect-size-mccts-a134-note-cites-penta-2-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Effect size - mCCTs!B199:C210",
+      "suspicion": "Handoff from the audit of rows 211 to 243: the trial's baselines and effects are typed to ten digits, differ from the older model and match no source.",
+      "why_dismissed": "Cannot be checked from the repository, and the workbook does not contradict itself. None of the fifteen figures reproduces from the older model's formulas (sources/1__kYp-jvn, 'Effect size - High incentive'!B5:C9 and 'Effect size - Low incentive'!B5:C9): baselines here are higher by 0.009, 0.032, 0.044, 0.033 and 0.041 (Penta-1 to Measles 2), high-arm effects are 0.0132, 0.0313, 0.0398, 0.0606, 0.0835 against 0.0236, 0.0608, 0.078, 0.086, 0.114, and low-arm effects 0.0096, 0.0174, 0.0208, 0.0173, 0.0460 against 0.0202, 0.0478, 0.064, 0.052, 0.084. That pattern is what a change of comparison arm gives: the older model measured against a control whose coverage was lower, this table (A196) against the SMS arm. Baseline plus effect, the coverage of the incentive arm itself, agrees between the two versions: low arm 0.9546, 0.8718, 0.7806, 0.6576, 0.4805 here against 0.9560, 0.8705, 0.780, 0.659, 0.478 there (differences of 0.0006 to 0.0025); high arm 0.9581, 0.8857, 0.7996, 0.7009, 0.5181 against 0.9594, 0.8835, 0.794, 0.693, 0.508 (0.0013 to 0.0101). None of the typed values equals, to the digits shown, a ratio of whole numbers with a denominator up to 20,000 (the trial enrolled 11,197 pairs across its arms), so they are not simple counts; the older model built its Penta-1 and Penta-2 figures as weighted averages over the visit of enrolment, which would give such values. The two columns of baselines are equal, as one comparison arm requires. For scale: putting the older model's baselines and effects into B199:C210 moves 'Effect size - mCCTs'!C39 from 0.09702022412 to 0.1244261435 and CEA Main!C68 from 9.264793619 to 10.73548689 (+15.9%), so these unverifiable cells matter; a person with the internal calculation should confirm them."
+    },
+    {
+      "cells": "Effect size - mCCTs!C209",
+      "suspicion": "The low-arm effect at Measles 1 (0.0173) is below Penta-3 (0.0208) and well below Measles 2 (0.0460), while the high arm rises at every visit; it could be two figures exchanged or a mistyped digit.",
+      "why_dismissed": "The older model shows the same dip from independent inputs: its low-arm coverage at Measles 1 is 65.9% (effect 0.052, below Penta-3's 0.064 and Measles 2's 0.084), and baseline plus effect here is 0.6576. So the dip is in the trial's results. (Exchanging B209 and C209 would move CEA Main!C68 by +0.81%.)"
+    },
+    {
+      "cells": "Effect size - mCCTs!B175",
+      "suspicion": "Handoff from the audit of rows 1 to 40: the 1.2 self-report factor of the 2021 New Incentives model is applied together with the 0.88 internal validity factor of the 2024 model, which handles self-report differently.",
+      "why_dismissed": "Tested; I agree it is the authors' call and have nothing to add that would settle it. The value copies its cited cell (1.204134193, typed as 1.2: rounding). Setting B175 to 1 moves CEA Main!C68 from 9.264793619 to 9.186751829 (-0.84%)."
+    },
+    {
+      "cells": "Effect size - mCCTs!B163:B173",
+      "suspicion": "Typed New Incentives figures, two of them inside AVERAGE formulas, could be stale or mistyped; B172 uses 0.27 for Penta-3 where the New Incentives model holds 0.275.",
+      "why_dismissed": "All agree with the New Incentives model's inputs to two places; the one that is not a plain rounding is Penta-3's 0.27 against 0.275, half a point in one of two averaged figures, which the cited table (not in the repository) would settle and which the older version of the tab also has. With that model's unrounded figures and 1.204134193 in B175, 'Effect size - mCCTs'!C20 moves from 0.1264545484 to 0.1274367452 and CEA Main!C68 from 9.264793619 to 9.268289384 (+0.04%): rounding, not reportable."
+    },
+    {
+      "cells": "Effect size - mCCTs!B146:B151",
+      "suspicion": "Found on my own while listing the readers of my rows: the column B cells of benchmark 4 read the Korangi baseline table ($B201 to $B205, with B149 on the empty cell of the 'Effect size' heading row and B150 and B151 both on the BCG effect) and rows 139 to 144, a 17-row shifted copy of benchmark 3.",
+      "why_dismissed": "Already filed as effect-size-mccts-e146-benchmark-4-reads-shifted-rows, which lists these cells and already carries a repeat-find review by this model. I agree with it and have no new evidence, so I wrote no further review. (The coordinating session had told me the title of that finding before I began, so only the column B part was found blind.)"
+    },
+    {
+      "cells": "Effect size - mCCTs!B190:B194",
+      "suspicion": "The reference table includes the 1.2 adjustment ($B$176) although its heading, unlike row 183's, does not say 'with adjustments'.",
+      "why_dismissed": "Nothing reads it and its heading says it is for reference only; an imprecise heading, not a wrong number."
+    },
+    {
+      "cells": "Effect size - mCCTs!B198:C198",
+      "suspicion": "Mechanical leads: BCG baseline (1) and effect (0) are read by nothing; B176 copies a differently labelled row; constants inside the formulas of rows 171 and 172.",
+      "why_dismissed": "The note on A197 explains that the trial could not measure an effect on BCG, row 219 shows '-' for it, and benchmarks 1 and 2 use Penta-1's rate for BCG by their notes. 'All adjustments' has one adjustment to copy. The constants are the Penta and PCV figures the notes on A171 and A172 say are averaged."
+    },
+    {
+      "cells": "Effect size - mCCTs!B184:B188",
+      "suspicion": "One minus the trial's self-reported control rate may be the wrong denominator, or the readers may apply the rate to a different base.",
+      "why_dismissed": "Readers (rows 129 to 134) multiply by one minus the current baseline and by the per-visit incentive, the mirror of the division here; Measles 1's rate is per $5.50 and the others per $1.40, each divided by its own row."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Choices made where the instructions left room. (1) I filed the stale row number in the note on A134 as a label-mismatch of size 'none' and not as a coverage note: TASK.md says not to file what is merely untidy, but the cell and its correction can be named, and findings of the same kind are on file in other targets (notes or labels citing the wrong row). A maintainer who thinks it too slight can drop it at no cost to the rest of the cycle. (2) I wrote no review of effect-size-mccts-e146-benchmark-4-reads-shifted-rows, which already has a repeat-find review by this model. (3) unit.py --leads cuts a long handoff note off in mid-sentence; I read the full text in the coverage files. (4) B205 is reported by the mechanical leads as read (only C205 is listed as unread) solely because the stray formulas B150 and B151 read it; a lead that flags a typed cell whose only readers are themselves read by nothing would have pointed at the shifted block.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
