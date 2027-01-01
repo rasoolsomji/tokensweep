@@ -1,0 +1,33 @@
+{
+  "finding": "cea-e31-randomized-earnings-skip-uplift-and-discount",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding while auditing unit other-economic-impacts-r0001-r0012, whose result B12 is read by CEA!E32. It is a repeat find by the model that wrote the finding, and not an independent discovery: the session that gave me the unit told me beforehand, in general terms, that a finding was on file for a draw cell of the CEA tab that skips two factors its best-guess counterpart applies. I had not read the finding or its review when I reached the cell. I came to it from the other side, by tracing the four readers of 'Other economic impacts'!B12 and checking what each multiplies the share by. Three of them multiply it by =B29*(B20/B19)*B30 (CEA!B31, 'CEA point estimate'!B31) or its counterpart ('CEA with counterfactuals'!B35 is =B33*(B24/B23)*B34). The fourth, CEA!E32, multiplies it by E31, which is =E28*(E20/E19): the regional cost before the uplift of row 29 and without the discount factor of row 30. trace.py shows E29 (=E28*(1+E23+E33)^9) and E30 (a draw around 0.5) read by 0 cells, so the tab computes both for the simulation and then uses neither. What this adds to the finding from my tab's side: the non-earnings impacts of every draw carry the same excess as the earnings, because E32 is a fixed share (0.1711306533) of E31. With all 25 draws set to their best guesses, E32 is 356634616.6 against B32 = 268087260.5, a ratio of 1.3303, the same as E31 against B31 (2083990272 against 1566564817); with the proposed formula in E31 both equal column B exactly. I looked for an innocent reading in which the share from my tab is meant to apply to the undiscounted regional-scale figure in the simulation only: nothing supports it, since the description of row 32 is the same in all three tabs and column B of the same tab applies the share after both steps. Category, fix and size stand as filed.",
+  "impact_check": "My own recalc.py runs. On the stored draw with CEA!E31 set to =E29*(E20/E19)*E30: CEA!E31 2423200251 -> 1846622828 (-23.8%), CEA!E32 414683841.9 -> 316013770.8 (-23.8%), 'Uncertainty analysis'!C2 103967889.6 -> 79229720.34 (-23.8%), D2 110543508.1 -> 85805338.89 (-22.4%), F2 42.9845544 -> 33.36518191 (-22.4%); E2 unchanged. With the 25 drawn cells of column E set to their column B values: as the tab stands E31 = 2083990272, E32 = 356634616.6, C2 = 160665774.5 and F2 = 69.21553656; with the fix E31 = 1566564817, E32 = 268087260.5, C2 = 120774723.9 and F2 = 53.89851098, equal to 'CEA point estimate'!B31, B32, B55 and B59. The headline cells CEA!B53:B61 average stored trials and do not move in either run.",
+  "evidence": [
+    {
+      "cell": "CEA!E32",
+      "formula": "=E31*'Other economic impacts'!B12"
+    },
+    {
+      "cell": "CEA!E31",
+      "formula": "=E28*(E20/E19)"
+    },
+    {
+      "cell": "CEA!B31",
+      "formula": "=B29*(B20/B19)*B30"
+    },
+    {
+      "cell": "CEA!B32",
+      "value": 268087260.5
+    },
+    {
+      "cell": "CEA point estimate!B59",
+      "value": 53.89851098
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
