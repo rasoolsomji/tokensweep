@@ -1,0 +1,36 @@
+{
+  "id": "median-salaries-d276-global-average-stops-short",
+  "snapshot": "18635f13e3e7",
+  "unit": "median-salaries-r0001-r0090",
+  "category": "range-error",
+  "cells": [
+    "Median salaries!D276:F277"
+  ],
+  "claim": "The 'GLOBAL AVERAGE' and 'Global median' rows of 'Median salaries' (D276:F277) take rows 3 to 199 of the matched table, but the country list runs to row 200 (Zimbabwe, $1,675), so the last country is left out of both; the regional averages directly below take rows 3 to 275.",
+  "evidence": [
+    {"cell": "Median salaries!B276", "value": "GLOBAL AVERAGE"},
+    {"cell": "Median salaries!D276", "formula": "=IF(D$2=\"\",\"\",AVERAGE(D$3:D$199))"},
+    {"cell": "Median salaries!D276", "value": 16095.21756},
+    {"cell": "Median salaries!B277", "value": "Global median"},
+    {"cell": "Median salaries!D277", "formula": "=IF(D$2=\"\",\"\",MEDIAN(D$3:D$199))"},
+    {"cell": "Median salaries!D277", "value": 8573.151659},
+    {"cell": "Median salaries!A200", "formula": "=Countries!B199"},
+    {"cell": "Median salaries!A200", "value": "Zimbabwe"},
+    {"cell": "Median salaries!D200", "value": 1674.565289},
+    {"cell": "Median salaries!D280", "formula": "=IF(D$2=\"\",\"\",IFERROR(AVERAGEIF($B$3:$B$275, $B280, D$3:D$275),D$276))"},
+    {"cell": "Median salaries!G6", "formula": "=IF(A6=\"\",\"\",IF(G$2=\"\",\"\", IF(D6=\"\",IF($K$16=\"Use global average\",D$276,IF($K$16=\"Use regional average\",INDEX(D$280:D$296,MATCH($B6,$B$280:$B$296,0)),IF($K$16=\"Leave blank\",\"\",IF($K$16=\"Fill with zeros\", 0,IF($K$16=\"Use global median\",D$277,\"Fill out I16\"))))), D6)))"},
+    {"cell": "Median salaries!K16", "value": "Use regional average"}
+  ],
+  "expected": "Both rows should cover every row of the country list, as the regional averages do: AVERAGE(D$3:D$275) and MEDIAN(D$3:D$275), filled across D to F.",
+  "proposed_fix": [
+    {"cell": "Median salaries!D276:F276", "formula": "=IF(D$2=\"\",\"\",AVERAGE(D$3:D$275))"},
+    {"cell": "Median salaries!D277:F277", "formula": "=IF(D$2=\"\",\"\",MEDIAN(D$3:D$275))"}
+  ],
+  "explanation": "I came to these two rows from my unit by following column G, which fills a country with no data from D276 (setting 'Use global average'), D277 ('Use global median') or the regional rows 280 to 296 ('Use regional average', the current setting in K16). The matched table lists one country per row from row 3: column A reads Countries!B2 downwards, and the last two names are Zimbabwe in row 200 and the European Union in row 201 (no data). D276 averages D3:D199 and D277 takes the median of the same range, so Zimbabwe's figure in D200, 1,674.57, is in neither. The thirteen regional averages and two state averages immediately below are built on rows 3 to 275, which shows the table was meant to be read to its end, and nothing in the tab says the last country should be dropped. The source table on the right happens to end at row 199 (197 pasted rows), which is probably where the 199 came from; the average is taken over the matched table, whose rows are a different list. The same ranges are in the copies of this template tab in aim-brick-kilns and aim-differentiated-learning, so it comes with the template. Nothing reads D276 or D277 under the current setting (the regional rows fall back to D276 only for a region with no data at all, and every region has some), so the two figures are displayed wrongly but used nowhere today. The rows are outside my unit (rows 1 to 90); I am filing under the unit I was auditing.",
+  "impact": {
+    "size": "small",
+    "basis": "Stored numbers are wrong today but reach no output cell, so this is filed as small and not as latent. recalc.py with D276:F276 set to =IF(D$2=\"\",\"\",AVERAGE(D$3:D$275)) and D277:F277 to the same with MEDIAN: D276 16095.21756 -> 16005.08848 (-0.56%), D277 8573.151659 -> 8433.045816 (-1.63%); Main model!B17, B283 (24.90734119) and B285 (9.962936478) unchanged. What it would do under another setting: with K16 set to 'Use global average' and Main model!B4 to Argentina (a country with no income figure), B17 is 16095.21756 and B283 25.29455213 without the correction, 16005.08848 and 25.27436996 with it (0.08%); with K16 set to 'Use global median', B17 is 8573.151659 and B283 23.61017245 without it, 8433.045816 and 23.57879923 with it (0.13%)."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

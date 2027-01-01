@@ -1,0 +1,39 @@
+{
+  "id": "median-salaries-o3-afghanistan-reads-albania-row",
+  "snapshot": "18635f13e3e7",
+  "unit": "median-salaries-r0001-r0090",
+  "category": "wrong-reference",
+  "cells": [
+    "Median salaries!O3",
+    "Median salaries!O4"
+  ],
+  "claim": "In the source table of 'Median salaries', Afghanistan's annual income (O3) is =N4*365*1.28, reading Albania's daily income from the row below, and Albania's own cell O4 is empty; so Afghanistan, whose income is 'NA', gets a median salary of $7,827 built on Albania's income, Albania gets a salary of 0, and both figures pass into the matched table (G3, G4) that Main model!B17 looks a country up in.",
+  "evidence": [
+    {"cell": "Median salaries!M3", "value": "Afghanistan"},
+    {"cell": "Median salaries!N3", "value": "NA"},
+    {"cell": "Median salaries!O3", "formula": "=N4*365*1.28"},
+    {"cell": "Median salaries!O3", "value": 5636.63111},
+    {"cell": "Median salaries!M4", "value": "Albania"},
+    {"cell": "Median salaries!N4", "value": 12.064707},
+    {"cell": "Median salaries!R4", "formula": "=IFERROR(O4/(P4*(1-Q4)),\"\")"},
+    {"cell": "Median salaries!R4", "value": 0},
+    {"cell": "Median salaries!R3", "value": 7827.001811},
+    {"cell": "Median salaries!O5", "formula": "=N5*365*1.28"},
+    {"cell": "Median salaries!N132", "value": "NA"},
+    {"cell": "Median salaries!O132", "formula": "=N132*365*1.28"},
+    {"cell": "Median salaries!G3", "value": 7827.001811},
+    {"cell": "Median salaries!G4", "value": 0},
+    {"cell": "Main model!B17", "formula": "=INDEX('Median salaries'!G:G,MATCH(B4,'Median salaries'!A:A,0))"}
+  ],
+  "expected": "O4 should hold =N4*365*1.28 (Albania, 5,636.63, giving a salary of 12,753), and O3 should read its own row, =N3*365*1.28, which leaves Afghanistan without a figure as it does the other 27 'NA' countries, so that the matched table fills it with the regional average as the setting in K16 asks.",
+  "proposed_fix": [
+    {"cell": "Median salaries!O3:O4", "formula": "=N3*365*1.28"}
+  ],
+  "explanation": "Column O, 'Annual income (2024 $)', turns each country's daily median income in column N into a yearly figure, and column R divides it by the working-age share and the employment rate to give 'Median salary of working people'. I compared the formula in every filled row of the column (3 to 199): rows 5 to 199 are all =N<own row>*365*1.28, including the countries whose income is 'NA' (New Zealand's O132 is =N132*365*1.28 and shows #VALUE!, and its salary is left blank). Rows 3 and 4 are the only exceptions: O3, Afghanistan, is =N4*365*1.28, and O4, Albania, has no formula and no value. That pair is what a cell moved up one row leaves behind. The results: R3 shows 7,827.00 for Afghanistan, which is Albania's income divided by Afghanistan's own figures in P and Q; R4 shows 0 for Albania, because an empty O4 counts as zero. The matched table on the left takes both as real data (D3 = 7,827, D4 = 0, neither blank), so Albania is not filled from the regional average either, and the zero is averaged into the Europe figure (D284) that is given to Andorra, Liechtenstein, Monaco, San Marino and the European Union row, while Afghanistan's figure is averaged into South Asia (D289) and both into the global average and median (D276, D277). Main model!B17 looks up the row of the country named in B4. That is Thailand, whose row (source row 178) is formed correctly from its own cells, so no result moves today. Innocent reading considered: that Albania's income was put in on purpose as a stand-in for Afghanistan's missing figure. A stand-in would not empty Albania's own cell, and no other 'NA' country is treated this way. The sister workbooks settle it: the same pasted table in aim-differentiated-learning ('Data Median salaries') has O3 as =N3*365*1.28 (showing #VALUE!) and O4 as =N4*365*1.28 (5,636.63, salary 12,753.17), while aim-brick-kilns has the same slip as here. This is the same slip as the finding new-median-salaries-c2-afghanistan-reads-albania-row in aim-aid-quality (there in cells C2 and C3 of 'NEW median salaries'); I was pointed to it by that audit and confirmed it on this workbook's cells, so it is not an independent discovery.",
+  "impact": {
+    "size": "small",
+    "basis": "Stored numbers are wrong today but reach no output cell, so this is filed as small and not as latent. recalc.py with Median salaries!O3:O4 set to =N3*365*1.28: G4 (Albania) 0 -> 12753.17105; G3 (Afghanistan) 7827.001811 -> 9135.283169 (the South Asia average); D284 (Europe average, also G6 Andorra) 33026.35635 -> 33330.00328 (+0.919%); D289 (South Asia average) 8971.747999 -> 9135.283169 (+1.82%); D276 (global average) 16095.21756 -> 16228.26431; D277 (global median) 8573.151659 -> 8883.287219 (+3.62%); Main model!B17 14366.01944 and B283 24.90734119, B285 9.962936478 unchanged. What it would do if the model were pointed at either country: with Main model!B4 set to Albania, B17 is 0 and B18 (policy costs) 50000, giving B283 21.69042825; with the correction B17 is 12753.17105, B18 113765.8552 and B283 24.54618389, so the uncorrected result is 11.6% too low. With B4 set to Afghanistan, B283 is 23.44309074 without the correction and 23.73604783 with it (1.2% too low)."
+  },
+  "confidence": "high",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

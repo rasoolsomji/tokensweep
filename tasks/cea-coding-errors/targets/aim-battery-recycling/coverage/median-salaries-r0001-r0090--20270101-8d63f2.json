@@ -1,0 +1,52 @@
+{
+  "unit": "median-salaries-r0001-r0090",
+  "snapshot": "18635f13e3e7",
+  "completed": true,
+  "checked": "The unit was assigned to me by a coordinating session, not taken from the picker. Read the README, the header rows, the side panel in column K and rows 3 to 90 in unit.py's output, then checked the formula pattern of every column with a read-only script over the cells file, for the whole tab and not only my rows: A, B, C, D:F, G, H:I and L hold one pattern each down rows 3 to 272; O is =N<row>*365*1.28 in rows 5 to 199 with O3 and O4 the only exceptions (filed); R is one pattern in rows 3 to 199. Checked that each matched row lands on its own country: for every row of the country list (3 to 201) compared the name in A with the name in M at the position column C gives, and the value in D with R of that source row. All agree; the seven names that differ are alternative spellings of the same country (Bosnia, Brunei, Cote d'Ivoire, DR Congo, Micronesia, Timor-Leste/East Timor, United States), eight list entries have no source row (Niue, North Korea, Palau, Puerto Rico, Saint Kitts and Nevis, Saint Vincent and the Grenadines, San Marino, European Union) and six source rows are not in the list (Aruba, Bermuda, Curacao, Kosovo, Montserrat, World); none of the eight appears in the source table under another spelling. D:F's INDEX/MATCH on the heading lands on column R. Read column P as data: sorted it, looked at both ends and at the salary-to-income ratio it produces (filed). Traced every reader of the tab: one cell, Main model!B17, which looks up the country in B4 (Thailand, list row 179, source row 178, its own cells) and feeds B18, B19 and the cost rows; measured both corrections with recalc.py on B283:B286, and the first-row slip with B4 set to Albania and to Afghanistan. Followed column G's fallbacks to rows 276 to 296 (outside the unit) and filed the range of the two global rows. Compared the same cells in the sister workbooks aim-brick-kilns, aim-differentiated-learning and aim-aid-quality. Ran whence.py on N178:Q178, P37 and P196: nothing in sources/, as expected, since the tab's data is from Our World in Data. After my own examination: unit.py --leads shows no handoffs and no findings for these rows, pick.py --existing shows none on the tab or on Main model!B17:B19, and no coverage record in the target has a handoff or dismissed lead naming this tab.",
+  "not_checked": "The pasted values in N (daily median income), P and Q (unemployment) against their published series, which are not in the repository; I looked only at their internal plausibility. The inflation factor 1.28 typed into column O against the page linked in the note on O2. The Countries tab itself (spellings, regions) beyond the matches it produces here. Rows 91 to 296 were covered only by the column-pattern and matching checks above, not read row by row. The handoff another record left on Main model!B19 (whether the per-country cost is yearly or one-off) is addressed to the unit holding Main model rows 1 to 62 and I did not test it.",
+  "findings": [
+    "median-salaries-o3-afghanistan-reads-albania-row",
+    "median-salaries-p3-dependency-ratio-as-share",
+    "median-salaries-d276-global-average-stops-short"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Median salaries!N2",
+      "suspicion": "Column N is headed 'Median income or consumption (2017 $)' and K12 gives the source as 'OWiD'. Our World in Data's median income series is in international dollars (adjusted for purchasing power), while Main model!B18 adds five of these salaries to $50,000 of ordinary US dollars. The workbook holds a price-level ratio for Thailand (Data Other data tables!R180 = 0.38) that nothing reads.",
+      "why_dismissed": "The workbook does not say which dollars column N is in, and the series is not in the repository, so I cannot show a mismatch from the workbook alone; whether to convert is also partly a modelling choice. Left for a person. Figures under each reading: as built, B17 14366.01944 and B283 24.90734119; with the salary multiplied by 0.38, B17 5459.087389, B18 77295.43694 and B283 22.91285517 (-8.01%)."
+    },
+    {
+      "cells": "Median salaries!L1",
+      "suspicion": "L1 shows 'CHECK SPELLINGS' only when more than one source row is flagged as not listed (COUNTIF(...)>1). Exactly one is flagged (L196, 'World'), so the warning stays blank.",
+      "why_dismissed": "The threshold comes with the template and may be meant to let a 'World' row through; the one flagged row is not a country and no country's match depends on it. No number is affected."
+    },
+    {
+      "cells": "Median salaries!S6",
+      "suspicion": "A lone formula =IFERROR(R6,\"\") sits in S6, outside the table, under an empty heading.",
+      "why_dismissed": "Its value is empty, nothing reads it, and the heading match in D:F cannot land on it because S2 is empty. A leftover, not an error."
+    },
+    {
+      "cells": "Median salaries!G3:G272",
+      "suspicion": "The last branch of the fallback formula tells the user to 'Fill out I16', but the setting it tests is in K16.",
+      "why_dismissed": "A message text left from an earlier layout of the template; it shows only if K16 holds none of the five options. No number is affected."
+    },
+    {
+      "cells": "Median salaries!Q3:Q199",
+      "suspicion": "Nineteen cells of the unemployment column hold a typed #VALUE! and so blank the salary of countries that do have an income figure (Grenada, Kiribati, Kosovo, Seychelles, Taiwan and others). Separately, column R treats unemployment as a share of all working-age people, though it is normally a share of the labour force.",
+      "why_dismissed": "The README explains the #VALUE! cells as countries whose source data is 'NA', and the blanks are then filled from the regional average as K16 asks. Ignoring labour-force participation is a modelling choice."
+    },
+    {
+      "cells": "Median salaries!O5:O199",
+      "suspicion": "The conversion from 2017 to 2024 dollars is a 1.28 typed into each formula.",
+      "why_dismissed": "The note on O2 links the inflation calculator it comes from; the same constant is in every row. Not checkable here and not a slip."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Median salaries!D280:F296",
+      "note": "For whoever takes rows 271 to 296: I read these formulas only to follow column G's fallback. The regional rows average whatever is in D3:D275 for the region, so today Europe (D284) includes a 0 for Albania and South Asia (D289) a figure for Afghanistan built on Albania's income (finding median-salaries-o3-afghanistan-reads-albania-row), and all of them carry the column P problem (finding median-salaries-p3-dependency-ratio-as-share). The formulas themselves looked uniform to me; I did not check the region names in B280:B292 against Countries!I, nor rows 295 and 296."
+    }
+  ],
+  "feedback": "Choices I made that the instructions leave open. (1) Two of the three findings repeat slips already filed in the sister target aim-aid-quality (its tab 'NEW median salaries'); a coordinating session passed me that audit's report as leads. I filed them here with this workbook's cells and figures and said in each that it is not an independent discovery. (2) Impact size for a stored number that is wrong today but reaches no output: I used 'small' and said so in the basis, as earlier records do; the two definitions of 'latent' and 'small' in TASK.md do not cover this case. (3) I filed the range of the two global rows (276 and 277) although they are outside my unit and the slip is in the template: the rule on slips that change nothing today says to file when sure. Something a maintainer may want to know: the copies of this tab in other targets have the same slips, which I saw in their snapshots but did not audit or file. aim-brick-kilns 'Median salaries' has O3 =N4*365*1.28 with O4 empty, the same column P and the same D276:D277 ranges; aim-differentiated-learning 'Data Median salaries' has O3 and O4 corrected but the same column P and the same D276:D277 ranges (its 'Data Fertility rate 2022' tab has those ranges too). A way to mark one template slip across several targets would save repeating the work in each. Tools: unit.py prints each of the 88 rows' nine formulas in full for a tab like this (about 350,000 characters); a per-column summary for a tab whose rows all share one pattern would be easier to read than the per-row one.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
