@@ -1,0 +1,67 @@
+{
+  "unit": "cea-r0001-r0050",
+  "snapshot": "72551f244028",
+  "completed": true,
+  "checked": "First audit of this workbook, so I read the README, the whole CEA, Summary and Supplementary views, the top of RFMF and the layout of Source_data before judging cells. Every formula row of CEA rows 1 to 50 was read and traced: rows 5, 10, 12 to 15, 18, 20 to 23, 26 to 29, 32, 35 to 38, 41, 45, 46, 49 and 50. Each row holds one formula pattern across B:K. Lookups into Source_data (rows 10, 12, 26): I listed the Source_data rows of all ten countries and confirmed that each country and indicator pair occurs once there (the only duplicated pair in the tab is 'North America'), that each returned value is the 'Total' row, and that the divisors match the pasted units (stillbirths per 1,000 total births /1000, institutional deliveries in % /100, neonatal deaths per 1000 live births left as per 1000 and divided in row 38). Row 36: checked all ten returned values against Supplementary row 17 under the matching name in row 14 (U, AS, BA, Y, D, I, V, Z, S, AJ). Rows 13 and 29: derived the facility rate from overall = f*p + (f/ratio)*(1-p) and confirmed the formula; RFMF column G uses an algebraically equal form. Worked Afghanistan by hand from inputs to B38 (446.13) and B50 (243.73); both equal the stored values. Row 18 reads Supplementary!F11 (the all-waves cost per delivery); I recomputed F5, F6, B10 and F11 (14.965). Typed inputs against the cited evidence review (sources/1zlHPdWDUP): B31 0.67 is 'Weighting of evidence'!C28 = 0.6655 rounded; B44 0.65 is C29 = 0.6545 rounded; B33 0.8 and B47 0.75 are 'Internal and external validity'!D3 and D4; B34 and B48 0.77 are D21 = 0.765 rounded; I also re-added the weights behind C28 and C29 (each set sums to 1) and the pooled values. Rounding measured: setting rows 31, 34, 44 and 48 to the unrounded source values moves CEA!B120:K120 by between -0.02% and -0.2%, so not reportable. Followed the unit's results downstream: CEA rows 72 to 80, 114 and 119, the whole Summary tab (it reproduces CEA!B120:K120 exactly), Supplementary!B52:B54, and RFMF columns F, G, J and M. Confirmed the note on A1: the ten countries are the ten highest values of RFMF column G. Checked the typed constants other units use against their cited cells in passing: 0.00335 is GiveDirectly!B87 = 0.00335453394 in sources/1B1fODKVbn; Supplementary!B63 equals 'Value of counterfactual spendin'!B44 in sources/1Kq6iHSQFr exactly.",
+  "not_checked": "Values I could not check against anything in the repository: the 0.71 ratio (row 11, Tura et al. 2013, quoted in the note and matching it), the 0.49 intrapartum share (row 46, UN IGME report), the moral weight 84 (row 40; the cited document is not in sources/ and the 2021 CEA's moral weights tab has no neonatal row), the cost shares in rows 3 and 4 (notes say 'Guess'), and the GBD counts pasted in Supplementary rows 15 and 16 (I only compared them for plausibility with births times NMR from Source_data and saw no sign of two countries swapped). Source_data itself was read only for the ten countries. I did not audit CEA rows 52 to 121, Supplementary, Summary or RFMF beyond the cells that read this unit.",
+  "findings": [
+    "cea-a36-note-says-three-days"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!B27:K27",
+      "suspicion": "Rows 27 and 57 (the facility-to-home ratio for neonatal and for maternal mortality) are =$B$11 in every column, while row 11 holds ten typed values (0.71 each) and row 28 next to it is =B$12. So C11:K11 feed only their own column's stillbirth rate, and B11 feeds Afghanistan's stillbirth rate plus every country's neonatal and maternal rates. Nothing differs today. Setting B11 alone to 0.8 moves CEA!B120 by +5.21%, C120 by +4.15% and D120 by +3.21%; with rows 27 and 57 as =B$11 only B120 moves. Setting C11 alone to 0.8 moves C120 by +1.6% as built and by +5.74% with =B$11.",
+      "why_dismissed": "The workbook cannot settle whether one shared assumption was intended (then the fixed reference is right and C11:K11 are merely typed copies, as in many other rows of this model) or a ratio per country (then rows 27 and 57 should be =B$11). The note on A11 calls 0.71 a single assumption taken from the neonatal estimate, which favours the first reading. Confidence that the authors would call it a slip is low, so it is left here for a person."
+    },
+    {
+      "cells": "CEA!B31:K31",
+      "suspicion": "The typed relative risks and EV adjustments are rounded copies of the evidence review (0.67 for 0.6655, 0.65 for 0.6545, 0.77 for 0.765), and 1 - 0.67 = 0.33 against 0.3345 looked as if it might matter.",
+      "why_dismissed": "Rounding of entered values is excluded by TASK.md, and the errors partly offset: with all four rows unrounded the results change by at most 0.2% (CEA!B120 12.05357353 -> 12.03027554)."
+    },
+    {
+      "cells": "CEA!B20:K20",
+      "suspicion": "The cost per delivery from Willcox et al. (the whole cost of the trial's training programme) is treated as the NGO's 70% share, and rows 21 to 23 add a further 30% for government, so the total cost per delivery is 14.97/0.7 = 21.38.",
+      "why_dismissed": "Row 18 is labelled 'Cost per delivery, NGO implementer' and the shares in rows 3 to 5 are noted as guesses; this is a modelling choice, stated consistently, not a mechanical slip."
+    },
+    {
+      "cells": "CEA!B10:K10",
+      "suspicion": "MATCH on country joined to indicator could return the wrong row if a country had several rows for one indicator (by sex or year), or if one joined key were a prefix of another (Niger and Nigeria, Guinea and Guinea-Bissau).",
+      "why_dismissed": "Each pair occurs once in Source_data for all countries except the aggregate 'North America', MATCH is exact (type 0), and all thirty returned values equal the 'Total' rows of the right country."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA!B61",
+      "note": "Seen while reading the evidence review for rows 31 and 44, and already tested: the pooled maternal effect 0.68 ('Weighting of evidence'!C30 in sources/1zlHPdWDUP) gives 30% weight to Shibanuma et al. with a point estimate of 0.11 that equals the lower bound of its own interval ('0.11 to 1.00'). It is not a typing slip in the review: the note on 'Randomized studies'!M11 quotes the paper with the same figures ('AOR for DiD = 0.11; 95% CI: 0.11 to 1.00'), and the counts quoted (1/4,626 against 9/3,937) fit an estimate near 0.1. The typed 0.68 follows its source."
+    },
+    {
+      "cells": "CEA!A75",
+      "note": "The label reads 'Initial cost per death averted (stillbirths + neonatal deaths)' but B75:K75 are =B23/(B72+B73+B74), and row 74 is maternal deaths averted. Row 86 uses the same three-term sum under a label with no parenthesis. Looks like a label left from before maternal deaths were added; no number changes."
+    },
+    {
+      "cells": "Supplementary!B30",
+      "note": "=sum(B27:B29) starts at the heading row 27 (text in column A, B27 empty), where the two sister totals B25 and B36 start at their first item. Harmless today."
+    },
+    {
+      "cells": "Supplementary!B79",
+      "note": "Scenario 1 assumes 80% of the programme still happens (B71) and scales the government's financial replacement by it (B78), but the government in-kind change is a typed 0, as if the whole programme still happened. With =B54*(1-B71) the expected in-kind amount B94 rises 1.25% and CEA!B120 goes 12.05357353 -> 12.09016014 (+0.3%). May well be a deliberate simplification; for the auditor of those rows to judge against the template."
+    },
+    {
+      "cells": "Supplementary!B62",
+      "note": "Typed 0.0056; the cited cell ('Value of counterfactual spendin'!B16 in sources/1Kq6iHSQFr) is 0.005639073842. Rounding only: the exact value moves CEA!B120 by -0.03%. B63 matches its cited cell exactly."
+    },
+    {
+      "cells": "Supplementary!F9",
+      "note": "Typed total 823134, while the four typed wave costs in B9:E9 add to 823133. Almost certainly rounding in the paper's table; noted so nobody re-derives it."
+    },
+    {
+      "cells": "RFMF!D9",
+      "note": "Mozambique's share of births in facilities is typed (0.871, note links a WHO page) where every other row looks it up; Source_data!E612 has 54.8 (2011) for it. The note suggests a deliberate override with newer data, and Mozambique is inside the top-10 totals in P4 and Q4."
+    }
+  ],
+  "feedback": "whence.py is of little use for short typed values such as 0.67 or 0.8: it lists dozens to hundreds of chance matches across the GiveWell CEAs, shows the first twelve, and the cell the note cites (0.6655 for 0.67) was not among those shown. Restricting it to the workbook and tab named in the row's own note would help. There is no way to quote a cell's note in `evidence`, so a finding about a note has to carry the note text in `explanation` unverified by the validator. Choice made: the fixed reference in rows 27 and 57 is left as a dismissed lead and not filed, because intent cannot be settled from the workbook. The cycle was interrupted by a usage limit after the examination and before this record was written; the records were re-read, re-validated and the leads re-checked after resuming.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
