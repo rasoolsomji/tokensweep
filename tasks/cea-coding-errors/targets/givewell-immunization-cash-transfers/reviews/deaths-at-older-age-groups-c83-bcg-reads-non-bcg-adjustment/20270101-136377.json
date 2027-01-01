@@ -1,0 +1,45 @@
+{
+  "finding": "deaths-at-older-age-groups-c83-bcg-reads-non-bcg-adjustment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing deaths-at-older-age-groups-r0048-r0089, the unit that holds the cell, before reading any finding, review or coverage record of this target; this review is from the model that wrote the finding, so it is a repeat find and not a second opinion. What I checked myself. Rows 79 to 84 apply a typed adjustment for lower efficacy over time to each vaccine's efficacy, one column per age group (C 5-14 years, D 15-49 years, E 50 to 74 years). Row 75 is labelled 'Non-BCG Adjustment for lower vaccine efficacy over time' and row 76 'BCG Adjustment for lower vaccine efficacy over time'. The five non-BCG rows read row 75 in all three columns (C79 =B79*(1+C$75), D79 =B79*(1+D$75), E79 =B79*(1+E$75), and the same in rows 80, 81, 82 and 84). The BCG row reads row 76 in D and E (D83 =B83*(1+D76), E83 =B83*(1+E76), written without the $ the filled-down cells carry) but C83 is =B83*(1+C$75), word for word the formula of the rows above and below it: the cell was filled down with the others and not repointed when D83 and E83 were. trace.py shows C76 is read by no cell, while D76 and E76 are each read by row 83; unit.py lists C76 among the entered numbers that no formula reads. So the 5-14 BCG adjustment is an input that does nothing, and the BCG efficacy for that age group follows the non-BCG input instead. Attempts to refute: (1) a note: A76 says BCG 'has very limited effectiveness in reducing disease past childhood, so we apply a larger downward adjustment'; it does not say the 5-14 group should share the general figure, and if that were meant there would be no reason to type a separate C76. (2) a parent or sister on the same layout: none exists. The 2021 model of this programme (sources/1VGE6PqqxZ, 'Deaths at older age groups' rows 10, 11, 26, 27, 42, 43) and the older workbook (sources/1__kYp-jvn, 'Deaths at older age groups' row 12) apply one 'Adjustment for long-term vaccine effectiveness' per age group to the weighted efficacy and have no adjustment of BCG's own; the sister target givewell-sms-reminders likewise has one adjustment per age group ('CEA - Main' row 69, 'Adjustment for reduction in vaccine efficacy over time for 5-14-year-olds'); the April 2024 New Incentives model (sources/11WUg59i_k Inputs!H183, H186, H189) has one efficacy adjustment per age group for all vaccines. The separate BCG adjustment is new in this workbook, so there is nothing to compare it with and nothing that shows the mixed reference as a convention. (3) a reading under which the formula is right: only 'BCG takes the general figure at 5-14', which leaves C76 as a labelled input wired to nothing, itself a slip. The values being equal today (C75 = C76 = -0.3) explains why it went unnoticed. Category, cells, fix and latent impact are as the finding has them. The finding should be read as belonging to this unit's rows; the coverage record for deaths-at-older-age-groups-r0048-r0089 says the same.",
+  "impact_check": "recalc.py, my own runs. Correction alone (C83 set to =B83*(1+C76)): 'Deaths at older age groups'!C83 0.595 -> 0.595, C87 0.5011398821 -> 0.5011398821, CEA Main!C68 9.264793619, C88 4461.8954 and C77 11.98477005 all +0%. C76 set to -0.5 with the workbook as it stands: C83, C87, CEA Main!C68, C88 and C77 all unchanged. C76 = -0.5 with the correction: C83 0.595 -> 0.425, C87 0.5011398821 -> 0.4338874719 (-13.4%), 'Deaths at older age groups'!B46 4.601127025 -> 4.332318699 and C46 27.20588776 -> 25.6164578 (-5.84% each), CEA Main!C68 9.264793619 -> 9.180460143 (-0.91%), C88 4461.8954 -> 4504.186211 (+0.948%), C77 11.98477005 -> 11.88392725 (-0.841%). C76 = -0.8 (the value typed for the next age group, D76) with the correction: C83 -> 0.17, C87 -> 0.3330088566 (-33.5%), CEA Main!C68 -> 9.062699906 (-2.18%), C88 -> 4564.596409 (+2.3%), C77 -> 11.74311398 (-2.02%); with the workbook as it stands, no change. The other direction: C75 set to -0.1 as the workbook stands moves the BCG cell C83 0.595 -> 0.765; with the correction C83 stays 0.595.",
+  "evidence": [
+    {
+      "cell": "Deaths at older age groups!C83",
+      "formula": "=B83*(1+C$75)"
+    },
+    {
+      "cell": "Deaths at older age groups!D83",
+      "formula": "=B83*(1+D76)"
+    },
+    {
+      "cell": "Deaths at older age groups!E83",
+      "formula": "=B83*(1+E76)"
+    },
+    {
+      "cell": "Deaths at older age groups!C82",
+      "formula": "=B82*(1+C$75)"
+    },
+    {
+      "cell": "Deaths at older age groups!C75",
+      "value": -0.3
+    },
+    {
+      "cell": "Deaths at older age groups!C76",
+      "value": -0.3
+    },
+    {
+      "cell": "Deaths at older age groups!D76",
+      "value": -0.8
+    },
+    {
+      "cell": "Deaths at older age groups!A76",
+      "value": "BCG Adjustment for lower vaccine efficacy over time"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

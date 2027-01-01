@@ -1,0 +1,34 @@
+{
+  "finding": "deaths-at-older-age-groups-b87-typed-weighted-efficacy",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing deaths-at-older-age-groups-r0048-r0089, the unit that holds the cell, before reading any finding, review or coverage record of this target; this review is from the model that wrote the finding, so it is a repeat find and not a second opinion. What I checked myself. Row 87 is one weighted efficacy per age group under the headings of row 86 ('Under 5, adjusted', '5-14 years', '15-49 years', '50 to 74 years'). C87, D87 and E87 are SUMPRODUCTs of an efficacy column of rows 79 to 84 with the matching share column of rows 67 to 72 (C with G, D with H, E with I); the two blocks list the vaccines in the same order (PCV, DTP, HiB, measles, BCG, rotavirus), so the products are aligned. B87 is the only typed cell in the row. The under-5 shares F67:F72 (=B67/B$63 and so on) are computed and read by nothing, which is what one would expect if the formula that used them had been replaced by its value. Setting B87 to =SUMPRODUCT(B79:B84,F67:F72) returns the stored number exactly, and whence.py finds the number in one place only, the 2021 model's formula cell 'Deaths at older age groups'!B77 (=sumproduct($B70:$B75,H70:H75), value 0.651362203). So the figure is a pasted result, not an estimate. Attempts to refute: trace.py shows no cell reads B87, and the note in A89 says the row is not meant to match the under-5 efficacy the model uses; that explains why it is only shown for comparison, not why it should be frozen. My confidence is medium and not high for one reason only: the cell is right today and feeds nothing, so a reader could take it for untidiness. I confirm because the cell can be named, what it should contain is not in doubt, and the parent had the formula. Category, fix and latent impact are as the finding has them.",
+  "impact_check": "recalc.py, my own runs. Correction alone: B87 0.651362203 -> 0.651362203 (+0%). With 'Vaccine efficacy and deaths amo'!B47 (PCV efficacy) changed from 0.58 to 0.7 and the workbook as it stands: B87 stays 0.651362203 while C87 moves 0.5011398821 -> 0.5178107308 (+3.33%). With the same change and B87 set to =SUMPRODUCT(B79:B84,F67:F72): B87 0.651362203 -> 0.6938312077 (+6.52%). No cell reads B87, so CEA Main!C68, C88 and C77 cannot depend on it.",
+  "evidence": [
+    {
+      "cell": "Deaths at older age groups!B87",
+      "value": 0.651362202953976
+    },
+    {
+      "cell": "Deaths at older age groups!C87",
+      "formula": "=SUMPRODUCT(C79:C84,G67:G72)"
+    },
+    {
+      "cell": "Deaths at older age groups!E87",
+      "formula": "=SUMPRODUCT(E79:E84,I67:I72)"
+    },
+    {
+      "cell": "Deaths at older age groups!F67",
+      "formula": "=B67/B$63"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Deaths at older age groups!B77",
+      "formula": "=sumproduct($B70:$B75,H70:H75)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
