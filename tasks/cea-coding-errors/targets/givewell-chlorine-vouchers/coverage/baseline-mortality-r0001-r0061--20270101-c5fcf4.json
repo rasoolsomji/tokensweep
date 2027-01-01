@@ -1,0 +1,39 @@
+{
+  "unit": "baseline-mortality-r0001-r0061",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "Every row of the tab (it ends at row 61). Under-5 blocks: read E7:E15 and E21:E31 (one pattern, =B*C*D on the row's own cells), the two weighted averages F16 and F32 (value range and weight range cover exactly the nine county rows and the eleven district rows, no blank or placeholder row inside either), and the three 'Annualized rate' formulas F17, F33, F38 against the notes on F6, F20 and F36 (per 100,000 per year divided by 100,000; per 1,000 live births over five years divided by 1,000 and by 5). Compared every typed figure in B7:D15 and B21:D31 with the cited Evidence Action sheet (sources/1s9DJcFwFH, '2019 No. of pplchildren <5 w ac' rows 6 to 28), row by row with the place names: this is the first finding (seven Kenyan counties and two Ugandan districts carry another place's figures). Compared F7:F15 with the GBD 2019 county rates pasted in sources/1pKXN3AxMQ 'Raw GBD data' (all nine match the county named in column A after rounding). Over-5 block: ran whence.py on D45:G53 (Kenya, Uganda and Malawi populations match sources/1MsFXeSfBx Data column L for the right country and age band; all values match the same cells of the Nov 2022 model in sources/1sppKf7uwB); checked that rate times population divided by 100,000 reproduces the death counts typed in 'Adult mortality scaling factor'!B8:E11 for all four columns and all four age bands (ratios 0.99994 to 1.00003, exactly 1 for low-SDI, whose rates are evidently deaths divided by population); checked D54:G54 (sum of the four bands), D56:G56 (rates weighted by the populations of the same column, rows 45:48 against 50:53) and D57:G57 (divided by 100,000 once). Readers: searched every other tab's formulas for the tab's name; the only reader is Vouchers!B18, which takes D57 (low-SDI, matching Vouchers!B1) and uses it once, in B24, with the over-5 share 1-B4. Cross-checks of the same quantities elsewhere: the populations typed inside Vouchers!B43 (302020370.9 for ages 5 to 14; 1128676637.30469 in total less 170855355.3 under five = D54); and 'Vouchers locations'!P14 (686.44 all-age deaths per 100,000) equals the over-5 deaths implied here plus the under-5 deaths implied by Vouchers!B5 (1563.59 per 100,000) over the total population. Searched all tabs for typed copies of F16, F17, F32, F33 and F38: none. Compared the tab with its counterparts in sources/1dxRfhPnTB, sources/1sppKf7uwB and the sister target givewell-water-quality-2025 (identical in rows 6 to 38, including the misplaced figures) and with givewell-chlorination-mali (a different layout). After that, ran unit.py --leads, pick.py --existing on A1:G61 and a search of the target's coverage records for handoffs naming this tab: nothing was on file.",
+  "not_checked": "F21:F31 and F37 (under-5 mortality per 1,000 live births, 2017, read off IHME's map tool) and the low-SDI populations in D50:D53 (computed from a GBD download per the note on A61) have no source in the repository; I checked them only for internal consistency (F26 = F27 as their shared note says; D50:D53 against the figures typed in Vouchers!B43). The district-to-map-area matches described in the notes on F22:F31 are judgements and were not examined. The explanatory document linked in A3 was not read (outside the repository).",
+  "findings": [
+    "baseline-mortality-b7-county-figures-on-wrong-rows",
+    "baseline-mortality-f6-note-says-live-births"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Baseline mortality!F17",
+      "suspicion": "Mechanical lead: F17, F33 and F38 ('Annualized rate') and E57:G57 are read by nothing, which can mean a reader points elsewhere by mistake.",
+      "why_dismissed": "These are the Kenya, Uganda and Malawi figures of the dispenser and in-line chlorination model this workbook was adapted from; the vouchers model is for low-SDI countries as a group and takes its under-5 rate from a typed GBD figure (Vouchers!B5) and its over-5 rate from D57. The README says the leftover rows remain. No reader is missing."
+    },
+    {
+      "cells": "Baseline mortality!F16",
+      "suspicion": "The Kenya figures (deaths per 100,000 children per year, 2019) and the Uganda and Malawi figures (deaths per 1,000 live births, 2017, divided by five) are different measures from different years under the same column heading.",
+      "why_dismissed": "The notes on F6, F20 and F36 state the measure and year of each block, and each 'Annualized rate' formula converts its own measure once. Dividing a five-year probability by five is the publisher's usual approximation. A choice of data, not a slip; only the words 'live births' in the F6 note are wrong, which is the second finding."
+    },
+    {
+      "cells": "Baseline mortality!F25",
+      "suspicion": "Mbale (F25) and Sironko (F30) have the same rate, 47.9, although their notes name different map areas (Bungokho and Budadiri).",
+      "why_dismissed": "Cannot be checked: the map tool is not in the repository. Two neighbouring areas can share a value to one decimal. Left as it is; nothing reads the Uganda average in this workbook."
+    },
+    {
+      "cells": "Baseline mortality!D56",
+      "suspicion": "The over-5 rate is weighted by the age structure of the whole low-SDI population, while Vouchers!B17 applies it to the over-5 members of households chosen for having young children (Vouchers!B43 adjusts the 5-to-14 share for that targeting in the development block only).",
+      "why_dismissed": "A modelling choice: the label of Vouchers!B18 says 'Annual all-cause mortality in over-5s, 2019' and that is what D57 holds. Not reportable."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "1. The first finding's cells are identical in the sister target givewell-water-quality-2025 ('Baseline mortality'!B7:D15 and B25:D26), where F17 and F33 feed the DSW and ILC tabs. pick.py --existing on that target's 'Baseline mortality'!A6:F33 shows nothing filed. Applying the same 27 corrections there with recalc.py moves Results summary!B3 (Kenya) from 4.269041758 to 4.172315412 (-2.27%), B4 from 4.27485017 to 4.17799222, C3 (Uganda) from 5.45289081 to 5.437293564 (-0.29%), E3 (overall) from 5.275528027 to 5.256473189 (-0.36%), and B7 (Kenya cost per death averted) from 11427.95839 to 11781.98321 (+3.1%). I was assigned this target only and wrote nothing there; it should be filed in that target with its own cells. 2. whence.py on a block of small typed numbers (0.7, 0.6) returns hundreds of chance matches; reading the cited source tab directly with rows.py was quicker. 3. Choice made: for a wrong stored number that reaches no output cell I used impact 'small' and said so in the basis, as earlier audits in this project did, although TASK.md's wording would also allow 'latent'.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
