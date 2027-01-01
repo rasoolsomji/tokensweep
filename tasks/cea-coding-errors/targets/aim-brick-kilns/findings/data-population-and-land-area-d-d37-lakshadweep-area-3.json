@@ -1,0 +1,27 @@
+{
+  "id": "data-population-and-land-area-d-d37-lakshadweep-area-3",
+  "snapshot": "5aed9aae4cba",
+  "unit": "data-population-and-land-area-d-r0001-r0044",
+  "category": "transcription-error",
+  "cells": ["Data Population and land area d!D37"],
+  "claim": "The area of Lakshadweep in D37 is typed as 3 km2; the other 35 state and territory areas in D2:D36 add up to India's area in D48 (3,287,263) only if Lakshadweep is 32, so a digit was dropped.",
+  "evidence": [
+    {"cell": "Data Population and land area d!D37", "value": 3},
+    {"cell": "Data Population and land area d!D36", "value": 114},
+    {"cell": "Data Population and land area d!D18", "value": "59,146\n(166,698)"},
+    {"cell": "Data Population and land area d!D23", "value": "42,241\n(55,538)"},
+    {"cell": "Data Population and land area d!D48", "value": 3287263}
+  ],
+  "expected": "D37 should hold 32, the area of Lakshadweep in km2.",
+  "proposed_fix": [{"cell": "Data Population and land area d!D37", "value": 32}],
+  "explanation": "Column D of rows 2 to 37 lists the area in km2 of India's 28 states and 8 union territories, largest first, and D48 gives the area of India as 3,287,263. The 34 numeric cells of D2:D37 add up to 3,064,998. The two remaining cells are text: Ladakh (D18) shows 59,146 with 166,698 in brackets and Jammu and Kashmir (D23) shows 42,241 with 55,538 in brackets, the bracketed figure being the larger claimed area. With the bracketed figures the 36 rows add up to 3,064,998 + 166,698 + 55,538 = 3,287,234, which is 29 short of D48. Replacing Lakshadweep's 3 with 32 adds exactly 29 and gives 3,287,263, the figure in D48 to the last digit. So the list and the total come from one table in which Lakshadweep is 32, and D37 lost its second digit when it was entered. The last four cells of the list (D34:D37: 603, 479, 114, 3) also lack the thousands number format that the cells above them have, which suggests they were typed by hand and not pasted with the others. I looked for an innocent reading: 3 keeps the row in last place in the ranking, so the order does not show the slip, and no note or second table gives another figure for Lakshadweep; the total is the only check the workbook offers, and it fits 32 exactly. The page the list was taken from is not in the repository, so I could not compare D37 with it directly. No formula picks up D37: the only reader of this column is the hidden tab of kiln numbers by state, whose lookups by name ask for nine Indian states, six Pakistani provinces and the four countries, and Lakshadweep is not among them.",
+  "impact": {
+    "size": "small",
+    "basis": "The stored area is wrong today (3 against 32 km2), but no lookup asks for Lakshadweep and neither result changes: recalc.py with 'Data Population and land area d!D37=32' gives CEA-Health!B313 314.558381 -> 314.558381 and CEA-GHG!B321 2.158609867 -> 2.158609867. I used 'small' as an earlier record for this target did for typed numbers that are wrong but read by nothing; the effect on both results is zero."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
