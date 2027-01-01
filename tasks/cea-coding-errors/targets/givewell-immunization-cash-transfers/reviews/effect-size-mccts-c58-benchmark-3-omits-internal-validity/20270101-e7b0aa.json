@@ -1,0 +1,42 @@
+{
+  "finding": "effect-size-mccts-c58-benchmark-3-omits-internal-validity",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding: I found this independently while auditing rows 1 to 40 of the tab (unit effect-size-mccts-r0001-r0040), before reading the finding or any record of this target, and nothing I was told beforehand mentioned it. I came to it from the other side: row 24 ('Internal validity', 'Based on our New Incentives CEA') is typed 0.88 in both columns, and trace.py shows C24 read only by C25 and B24 read by nothing. C25 is =C20*C21*C22*C23*C24, so the weighted best guess C39 carries the adjustment. The per-visit rows that restate the same combination, C58:C63, multiply the benchmark 3 weight by C$21, C$22 and C$23 only, while their benchmark 1, 2 and 4 terms each carry all four adjustment rows of their blocks (7 to 10, 14 to 17, 28 to 31), internal validity included. The test I used was the same as the finding's: SUMPRODUCT(C58:C63,C88:C93) gives 0.09818866415 against C39 = 0.09702022412, and the gap of 0.00116844 is exactly C37*C20*C21*C22*C23*(1-C24) = 0.1*0.1264545484*1.1*0.7*1*0.12. The identity fails in the same way at other inputs (incentive 0.5, 1.5, 2.45 and 3 dollars; benchmark 4 weight 0 and 0.3) and holds only when the benchmark 3 weight is zero (C38 = 1: both 0.1199687636). I looked for an innocent reading and found none: no note says the unweighted effect used for costs should skip this one adjustment, and the 0.88 itself is a faithful copy (the New Incentives model the row links has an internal validity adjustment of -12%, so 1-0.12). The readers of C58:C63 take the rows their labels name ('CEA Main'!C48, LeverageFunging!C23 and C26, and Costs!C13 through C65:C70), so the omission reaches costs and not benefits, as the finding says. One addition to the record: the column B cells that the finding describes in its explanation but does not list (B25 =B20*B21*B22*B23, and B58:B63) are latent, not harmless by construction. In column B the two combinations agree with each other (both leave the factor out), so the check above passes there while B25 itself is overstated by 1/0.88 whenever the high coverage incentive is not zero. The cells list could take B25 and B58:B63; the category, fix and impact size are right.",
+  "impact_check": "recalc.py with C$24 added to the benchmark 3 term of C58:C63: C58 0.1211866192 -> 0.1200668352, C61 0.04747350728 -> 0.04612152792, 'CEA Main'!C48 0.1313192323 -> 0.1303155216 (-0.764%), Costs!C13 0.5321367731 -> 0.5311330623, LeverageFunging!C23 625.8704213 -> 618.0510969 and C26 764.9527372 -> 755.3957851 (-1.25%), 'CEA Main'!C68 9.264793619 -> 9.273217865 (+0.0909%), C88 4461.8954 -> 4457.642795 (-0.0953%), C77 11.98477005 -> 11.99527784 (+0.0877%); C39 unchanged. These match the finding's figures. Column B, latent: with 'CEA Main'!B6 set to 0.9060955519 (the low coverage incentive), B25 is 0.0564504718 as built and 0.04967641519 with =B20*B21*B22*B23*B24; B39 0.04496660069 against 0.04361178937 (3.1% too high as built); 'CEA Main'!C68 8.498813545 against 8.45207683.",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!C25",
+      "formula": "=C20*C21*C22*C23*C24"
+    },
+    {
+      "cell": "Effect size - mCCTs!B25",
+      "formula": "=B20*B21*B22*B23"
+    },
+    {
+      "cell": "Effect size - mCCTs!B24",
+      "value": 0.88
+    },
+    {
+      "cell": "Effect size - mCCTs!C59",
+      "formula": "=(C$35*C$7*C$8*C$9*C$10*C82)+(C$36*C$14*C$15*C$16*C$17*C106)+(C$37*C$21*C$22*C$23*C130)+(C$38*C$28*C$29*C$30*C$31*C147)"
+    },
+    {
+      "cell": "Effect size - mCCTs!B58",
+      "formula": "=(B$35*B$7*B$8*B$9*B$10*B81)+(B$36*B$14*B$15*B$16*B$17*B105)+(B$37*B$21*B$22*B$23*B129)"
+    },
+    {
+      "cell": "Effect size - mCCTs!C39",
+      "value": 0.09702022412
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Inputs!H223",
+      "value": -0.12
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
