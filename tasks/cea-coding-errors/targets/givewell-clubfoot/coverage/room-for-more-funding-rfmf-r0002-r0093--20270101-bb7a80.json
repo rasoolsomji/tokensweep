@@ -1,0 +1,57 @@
+{
+  "unit": "room-for-more-funding-rfmf-r0002-r0093",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "The tab holds four blocks side by side, each with its own labels: MiracleFeet's budgets and cost per child for every country (B to H), a threshold analysis per 1,000,000 dollars (J to M), the countries that meet the 8x threshold with the funding totals (O to R), and the same cost-effectiveness calculation for those four countries (T to X). Budget block: a read-only script confirmed that every budget row from 6 to 102 has H = G*1.25 and every cost-per-child row from 7 to 103 has H = G*(1.25/0.75), that each pair of rows names the same country, and that budget divided by cost per child gives a whole number of children in every country and year (so no digit is mistyped within a pair); the typed table C6:G103 is identical, cell for cell (588 cells), to the second copy pasted at 'Intraorg funging - Whole portfo'!CS10:CX107. Summary block: traced P4:R7 (each reads the budget row, the cost-per-child row and the result column of the country named in O4:O7), U10:X10 (each reads the cost per child of the country in its own header), K4:M5 and U4:X4 (rows 12, 176 and 174, the labelled results). Ranked all 49 countries by H: exactly four are at or below the 8x threshold K4 = 462.67 (Somalia 164.02, Bangladesh 236.18, Madagascar 399.53, Philippines 430.03; next is Morocco at 477.18), so the hand-made list in O4:O7 is complete, and only Somalia and Bangladesh are below the 10x and 12x thresholds, as R10 and the note on Q10 assume. Recomputed P10, Q10, R10 and P11, Q11, R11 by hand from their notes (Q11 = 17.208*0.5039 + 8.793*0.4961 = 13.03). Calculation blocks: compared columns K to M with column B of the main model by script, row by row with the offset of five rows: the formulas are the same apart from the 1,000,000 grant and the derivation of the number of children, and the typed inputs are the same apart from the 20% counterfactual share, which the notes on J22 and T20 explain. Compared columns U to X with columns K to M by script over the whole tab (rows 6 to 181): identical from row 11 of the U block down; the only differences are rows 7, 9 and 10, which led to the finding. Read each formula of rows 4 to 93 in K and U against its label (costs, cases, disability weights, relapse, income, discounting, charity-level adjustments). Typed values: whence.py on the cash benchmark, discount rate, value of ln(consumption) and value of a YLD (all match GiveWell's 2022 analysis after rounding, as in the main model) and on the Philippines, Chad and Cote d'Ivoire budget rows. Readers: searched every other tab's formulas and notes for this tab's name; nothing reads it. Tested the handoff left by the audit of 'Children treated by country' (see leads_dismissed, rows 64 and 65).",
+  "not_checked": "The typed budgets and costs per child in C6:G93 against MiracleFeet's 'Country Budgets FY23-FY27': that document is not in sources/ (whence.py finds only some costs per child of the three grant countries in the '3 Country Scenario' sheet: Chad and Cote d'Ivoire up to FY2026 in rows 61 and 65, the Philippines for FY2023 in row 57). Rows 94 to 181 of the same blocks belong to the tab's other two units; I read them and included them in the script comparisons but did not audit them as a unit. The 'Initial Correction' and 'Treatment of neglected cases' tabs behind K35, U33, K112 and U110 were read, not audited.",
+  "findings": [
+    "room-for-more-funding-rfmf-u7-target-multiplies-by-1-75"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Room for more funding (RFMF)!K7:M7",
+      "suspicion": "The typed costs per child (347, 278, 232) are said to have been adjusted by hand until row 5 reached 8x, 10x and 12x, but row 5 shows 7.953, 9.960 and 11.962.",
+      "why_dismissed": "Row 5 is formatted to one decimal and displays 8.0, 10.0 and 12.0, which is what a hand adjustment in whole dollars aims at. recalc.py with 345, 277 and 231 gives 8.0001, 9.9969 and 12.0142. The 8x threshold in K4 would move from 462.67 to 460.00; no country's adjusted cost per child lies between them (nearest are 430.03 and 477.18), so the list in O4:O7 and P10:R10 do not change."
+    },
+    {
+      "cells": "Room for more funding (RFMF)!C64:G65",
+      "suspicion": "Handoff from the audit of 'Children treated by country': do the Philippines, Chad and Cote d'Ivoire rows here agree with that tab?",
+      "why_dismissed": "Chad and Cote d'Ivoire agree: rows 86 and 38 equal that tab's country plus programme-management budgets (T7:W7 and T9:W9, for example 255,648.91 against 255,649.4 for FY2027) to within a dollar, and Chad's FY2023 likewise; their costs per child match the cited three-country budget up to FY2026 but not for FY2027, the year this tab uses (Chad 395.74 here against 375.96 in that budget's row 61, Cote d'Ivoire 347.56 against 337.63 in row 65; neither country is near the threshold either way). The Philippines agrees only for FY2023 (252,612.68 against 252,613). For FY2024 to FY2027 this tab has 323,540.87, 387,459.90, 498,618.62 and 535,001.36 against 293,233, 352,152, 430,541 and 458,694 there (10% to 17% higher), and the children implied by budget over cost per child are 1,117, 1,436, 1,914 and 2,073.5 against 773, 1,147.5, 1,681.5 and 1,900. The two tabs cite two different MiracleFeet documents (the portfolio budgets FY23-FY27 here, the three-country budget of 9 December 2022 there), and each is internally consistent, so this is a difference between sources that the workbook cannot settle, not a slip I can show. For a person: the Philippines column of this tab (P6, Q6, W4) rests on a larger Philippines plan than the one the grant model uses; with the grant model's FY2027 figures the adjusted cost per child would be about 402 instead of 430.03, still under the threshold."
+    },
+    {
+      "cells": "Room for more funding (RFMF)!K71:M72",
+      "suspicion": "The income rows (K71:M72, and U69:X70 in the other block) multiply by the share without relapse but not by the initial-correction rate in K35 and U33, which the disability rows K42:M43 carry.",
+      "why_dismissed": "This is the construction of the main model (rows 66 and 67 there), copied here unchanged, and earlier audits of this target already left it as an open point for a person. I agree it deserves a look and have no new evidence from this tab, so I do not file it."
+    },
+    {
+      "cells": "Room for more funding (RFMF)!H6:H93",
+      "suspicion": "Budget rows are multiplied by 1.25 and cost-per-child rows by 1.25/0.75, and the 25% differs from the 18% overhead of 'Children treated by country'.",
+      "why_dismissed": "Deliberate: the notes on H4 and O10 say the 25% covers overhead (18%) and other optimism in costs, and the 0.75 is the optimism adjustment on children reached, which changes the cost per child but not the budget. The whole-portfolio tab builds the same two steps in its rows 9, 12 and 13."
+    },
+    {
+      "cells": "Room for more funding (RFMF)!Q10",
+      "suspicion": "The 10x total adds half of Madagascar and the Philippines, neither of which reaches 10x.",
+      "why_dismissed": "The note on Q10 says so and gives the reason. Q11 weights the two groups by the same amounts (checked by hand)."
+    },
+    {
+      "cells": "Room for more funding (RFMF)!K22:M22",
+      "suspicion": "The share of children who would have been treated anyway is 20% here (and in U20:X20) against 15% in the main model.",
+      "why_dismissed": "The notes on J22 and T20 say a higher value is used on purpose for the wider portfolio."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Room for more funding (RFMF)!K112:M112",
+      "note": "Both calculation blocks of this tab add the walking-age adjustment for the whole grant period ('Treatment of neglected cases'!$B$8, 9.3%), as column B of the main model does. The tab's heading (J2) and the note on P10 say the analysis is 'at scale', it uses only the FY2027 budgets, and the main model's own at-scale columns F to O read the last-year value $B$17 (3.4%). The blocks were evidently copied from the whole-portfolio tab, which uses $B$8 throughout, so I could not tell whether keeping it here is an oversight or a choice, and did not file it. Figures for a person: recalc.py with $B$17 in K112:M112 and U110:X110 lowers every result by about 5.6% (K5 7.953 -> 7.504, U4:X4 22.68, 9.23, 8.57, 15.71 -> 21.41, 8.71, 8.08, 14.83, P11:R11 11.63, 13.03, 17.21 -> 10.97, 12.30, 16.24). P10:R10 do not change: all four countries stay above 8x, and re-tuning K7 to 326 (K5 = 8.00) puts the threshold K4 at 434.67, still above the Philippines' 430.03."
+    },
+    {
+      "cells": "Room for more funding (RFMF)!U110:X110",
+      "note": "Same point as the handoff on K112:M112 for the four-country block: the walking-age adjustment reads the grant-period value 'Treatment of neglected cases'!$B$8 in a tab described as 'at scale'. Figures are in that handoff."
+    }
+  ],
+  "feedback": "This tab has four blocks with their own label columns (B, J, O, T). unit.py's mechanical leads and trace.py --brief take one label per row, so most of the 'row labels do not match' leads and the labels printed by the brief trace describe a different block from the cell; reading the tab block by block was necessary. A choice the instructions left to me: the walking-age reference (handoffs) sits at about even odds of being an oversight, and is outside my rows, so I took the cautious course and left it as a handoff with figures instead of filing it. The whole-portfolio tab's own threshold columns (CO9:CQ9 = 365, 290, 235 under 'Threshold: 8x', '10x', '12x') give 7.55, 9.54 and 11.81, which its whole-number format displays as 8, 10 and 12; I did not treat that as a slip.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

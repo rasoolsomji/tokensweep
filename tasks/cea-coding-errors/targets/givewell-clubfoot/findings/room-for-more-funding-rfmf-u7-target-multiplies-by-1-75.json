@@ -1,0 +1,37 @@
+{
+  "id": "room-for-more-funding-rfmf-u7-target-multiplies-by-1-75",
+  "snapshot": "789a52b44bda",
+  "unit": "room-for-more-funding-rfmf-r0002-r0093",
+  "category": "logic-slip",
+  "cells": [
+    "Room for more funding (RFMF)!U7:X7"
+  ],
+  "claim": "Row 7 of the four-country block, 'Targeted number of infant clubfoot cases treated', is computed as the number treated times (1 + the 75% optimism adjustment), that is 1.75 times the number treated, where undoing a 75% adjustment means dividing by it; the row shows 10,670 targeted cases for Somalia where the tab's own figures give 8,129.",
+  "evidence": [
+    {"cell": "Room for more funding (RFMF)!U7", "formula": "=U9*(1+U8)"},
+    {"cell": "Room for more funding (RFMF)!U7", "value": 10669.64739},
+    {"cell": "Room for more funding (RFMF)!U8", "value": 0.75},
+    {"cell": "Room for more funding (RFMF)!U9", "formula": "=U6/U10"},
+    {"cell": "Room for more funding (RFMF)!U9", "value": 6096.941368},
+    {"cell": "Room for more funding (RFMF)!U10", "formula": "=Q4"},
+    {"cell": "Room for more funding (RFMF)!H35", "formula": "=G35*(1.25/0.75)"},
+    {"cell": "Room for more funding (RFMF)!G35", "value": 98.41},
+    {"cell": "Room for more funding (RFMF)!K9", "formula": "=K8/K7"},
+    {"cell": "Room for more funding (RFMF)!K11", "formula": "=K9*K10"},
+    {"cell": "Cost-effectiveness analysis (CE!B6", "formula": "=product(B4:B5)"}
+  ],
+  "expected": "The targeted number should be the number treated divided by the optimism adjustment (U9/U8), so that targeted times 75% gives back the number treated, as in the threshold block beside it and in the main model.",
+  "proposed_fix": [
+    {"cell": "Room for more funding (RFMF)!U7:X7", "formula": "=U9/U8"}
+  ],
+  "explanation": "The tab has two copies of the cost-effectiveness calculation per 1,000,000 dollars. In the threshold block (columns K to M) the order is the model's usual one: targeted cases K9 = K8/K7 (grant over the cost per child with overhead), the optimism adjustment K10 = 75%, and treated cases K11 = K9*K10. The main model does the same (B6 = product(B4:B5), targeted times 0.75). In the four-country block (columns U to X) the order is reversed, because the cost per child it starts from (U10 = Q4 = H35 = G35*(1.25/0.75)) already contains both the 25% for overhead and the 75% for optimism: U9 = U6/U10 is therefore the number actually treated (6,097 for Somalia), and row 7 has to work back from it to the target. Working back from 'treated = targeted x 0.75' is a division by 0.75. U7 instead multiplies by (1 + 0.75). The result, 10,670, is not the target under any reading: 10,670 x 0.75 = 8,002, not the 6,097 of row 9; the target implied by MiracleFeet's own Somalia figures is 1,000,000 / (98.41 x 1.25) = 8,129, which is exactly U9/U8; and even without overhead it would be 1,000,000 / 98.41 = 10,162. No value of row 8 makes multiplying by (1 + adjustment) undo a multiplication by the adjustment; with 0.75 in the cell the row overstates the target by 31% in all four columns. I compared the rest of the four-country block with the threshold block two rows below it by script: from row 11 down every formula is the same, so the difference is confined to rows 7, 9 and 10, where the order of the calculation is reversed on purpose. Nothing reads U7:X7 (the number treated in row 9 feeds the rest), so the cost-effectiveness figures in row 4 and the funding totals in P10:R10 are not affected; the row is a displayed figure that is wrong.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with U7:X7 set to =U9/U8: U7 10669.64739 -> 8129.255157, V7 4380.110128 -> 3337.226765, W7 4069.45198 -> 3100.534842, X7 7409.498271 -> 5645.332016 (each -23.8%). U4:X4, P10:R10 and P11:R11 do not change, and no other tab reads this one, so no named result moves. The stored numbers in row 7 are wrong today but reach no output cell; sized small on that basis."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
