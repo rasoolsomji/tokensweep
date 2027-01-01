@@ -1,0 +1,39 @@
+{
+  "id": "baseline-mortality-f6-note-says-live-births",
+  "snapshot": "fee8660dd59e",
+  "unit": "baseline-mortality-r0001-r0061",
+  "category": "label-mismatch",
+  "cells": [
+    "Baseline mortality!F6"
+  ],
+  "claim": "The note on Baseline mortality!F6 says the Kenyan county figures in F7:F15 are an 'annual under-5 mortality rate per 100,000 live births', but they are yearly death rates per 100,000 children under five, which is how F17 uses them (divided by 100,000 and not by five years, unlike the Uganda and Malawi figures in F33 and F38, which are per 1,000 live births over five years).",
+  "evidence": [
+    {"cell": "Baseline mortality!F6", "value": "Under-5 mortality rate (GBD)"},
+    {"cell": "Baseline mortality!F7", "value": 1126},
+    {"cell": "Baseline mortality!F10", "value": 1593},
+    {"cell": "Baseline mortality!F15", "value": 471},
+    {"cell": "Baseline mortality!F17", "formula": "=F16/100000"},
+    {"cell": "Baseline mortality!F33", "formula": "=(F32/1000)/5"},
+    {"cell": "Baseline mortality!F38", "formula": "=(F37/1000)/5"},
+    {"cell": "Baseline mortality!F17", "value": 0.01188230598},
+    {"cell": "Baseline mortality!F33", "value": 0.01093611839},
+    {"cell": "Baseline mortality!F38", "value": 0.01342},
+    {"cell": "Baseline mortality!A45", "value": "Annual mortality rate, 2019, age 5-14"},
+    {"cell": "Baseline mortality!E45", "value": 63.09},
+    {"cell": "Baseline mortality!E50", "value": 12744043.1},
+    {"cell": "Over-5 mortality scaling factor!A8", "value": "Total mortality 5-14 in 2019"},
+    {"cell": "Over-5 mortality scaling factor!C8", "value": 8040.73853},
+    {"cell": "DSW!B4", "formula": "='Baseline mortality'!$F17"}
+  ],
+  "expected": "The note on F6 should describe the figures as annual deaths per 100,000 children under five (the GBD 'Rate' metric), not per 100,000 live births. No number should change.",
+  "explanation": "The note on the header F6 reads: 'This represents estimated annual under-5 mortality rate per 100,000 live births in 2019. It is from the IHME Data Explorer, which is not public. Publicly available subnational data from IHME only go to 2017.' The figures under it are not per live birth.\n\nWhat the workbook itself shows. F17, labelled 'Annualized rate', divides the weighted average of F7:F15 by 100,000 and by nothing else, giving 1.19% a year. The Uganda and Malawi figures are a different measure and their note (on F20 and F36) says so: 'under-5 mortality rate per 1,000 live births in 2017. It is not annualized, i.e. it represents deaths over a 5-year period', and F33 and F38 divide by 1,000 and then by 5, giving 1.09% and 1.34% a year. The three annual rates are of the same size, as one would expect of neighbouring programme areas, only if the Kenyan figures are already yearly deaths per 100,000 children. Read as the note words them, per 100,000 live births (a probability of dying before age five), the Kenyan counties would have an under-5 mortality of 11.9 per 1,000 live births against Uganda's 54.7 and Malawi's 67.1, and F17 would be missing the division by five that its two neighbours apply. The GBD 'rate' elsewhere in this tab is a yearly rate per 100,000 people of the age group: Kenya's rate for ages 5 to 14 in E45 (63.09) times the population in E50 (12,744,043.1), divided by 100,000, is 8,040.2, which is the number of deaths typed in 'Over-5 mortality scaling factor'!C8 (8,040.74); all sixteen rates in D45:G48 agree in this way with the deaths in that tab to within 0.01%.\n\nWhat the source shows. This target's sources/ do not hold the county rates. They are in another workbook held in this repository, the 'Raw GBD data' tab of targets/givewell-chlorine-vouchers/sources/1pKXN3AxMQ, under measure 'Deaths', age 'Under 5', cause 'All causes', metric 'Rate', year 2019: all nine agree after rounding with F7:F15 for the county named in column A (Busia 1126.28 against F7 = 1126, Migori 1592.60 against F10 = 1593, Trans Nzoia 471.04 against F15 = 471, and the other six likewise). The GBD 'Rate' metric is deaths in a year per 100,000 people of the age group. I read those rows myself; because that workbook is not among this target's sources I describe it here and do not quote it in the evidence list.\n\nSo the numbers and the formula are right and the words 'live births' in the note are not. A reader who takes the note at its word would conclude that F17 has left out a division by five, and would be wrong. The note's second sentence (that the figures come from a tool that is not public) I leave alone.\n\nThe same wording is on file in two sister targets built from the same tab: 'baseline-mortality-f6-note-says-live-births' in givewell-chlorine-vouchers and 'baseline-mortality-b10-notes-say-per-live-births' in givewell-chlorination-mali. This is the same slip in this workbook's own cell and not an independent discovery: I was pointed to it by the first of those and checked it here as set out above. An earlier audit of this unit by the same model read the F6 note as saying 'annual per 100,000' and did not remark on 'live births'.",
+  "impact": {
+    "size": "none",
+    "basis": "The note sits on a header cell that no formula reads. F7:F15 hold the right kind of figure and F17 treats them correctly, so rewording the note cannot change Results summary!B3:E4, B7:E7 or any other number (the weights beside these rates are the subject of the separate finding 'baseline-mortality-b7-county-figures-on-wrong-rows')."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
