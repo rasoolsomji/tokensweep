@@ -1,0 +1,102 @@
+{
+  "id": "guinea-cea-f48-pert-minimum-is-nigerias",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "wo-5-guinea-cea-r0150-r0201",
+  "category": "stale-value",
+  "cells": [
+    "Guinea CEA!F48",
+    "wo <5 Guinea CEA!F48"
+  ],
+  "claim": "In the two Guinea tabs the minimum of the PERT distribution for 'Participants in groups per 1000 in population' (F48, Param1) is 25, the Nigeria tabs' figure, while the lower bound entered beside it for Guinea is 22.5 (D48); in every other PERT row of the six CEA tabs Param1 equals the p05 entry and Param3 the p95 entry.",
+  "evidence": [
+    {
+      "cell": "Guinea CEA!C48",
+      "value": "PERT"
+    },
+    {
+      "cell": "Guinea CEA!D48",
+      "value": 22.5
+    },
+    {
+      "cell": "Guinea CEA!E48",
+      "value": 240
+    },
+    {
+      "cell": "Guinea CEA!F48",
+      "value": 25
+    },
+    {
+      "cell": "Guinea CEA!G48",
+      "value": 100
+    },
+    {
+      "cell": "Guinea CEA!H48",
+      "value": 240
+    },
+    {
+      "cell": "wo <5 Guinea CEA!D48",
+      "value": 22.5
+    },
+    {
+      "cell": "wo <5 Guinea CEA!F48",
+      "value": 25
+    },
+    {
+      "cell": "wo <5 Guinea CEA!H48",
+      "value": 240
+    },
+    {
+      "cell": "Nigeria CEA!D48",
+      "value": 25
+    },
+    {
+      "cell": "Nigeria CEA!F48",
+      "value": 25
+    },
+    {
+      "cell": "Sierra Leone CEA!D49",
+      "value": 20
+    },
+    {
+      "cell": "Sierra Leone CEA!F49",
+      "value": 20
+    },
+    {
+      "cell": "wo <5 Guinea CEA!D178",
+      "value": -0.8
+    },
+    {
+      "cell": "wo <5 Guinea CEA!F178",
+      "value": -0.8
+    },
+    {
+      "cell": "wo <5 Guinea CEA!D179",
+      "value": -0.9
+    },
+    {
+      "cell": "wo <5 Guinea CEA!F179",
+      "value": -0.9
+    }
+  ],
+  "expected": "F48 of 'Guinea CEA' and of 'wo <5 Guinea CEA' should hold Guinea's lower bound, 22.5, the same as D48, as F equals D in this row of the Sierra Leone and Nigeria tabs.",
+  "proposed_fix": [
+    {
+      "cell": "Guinea CEA!F48",
+      "value": 22.5
+    },
+    {
+      "cell": "wo <5 Guinea CEA!F48",
+      "value": 22.5
+    }
+  ],
+  "explanation": "Row 48 ('Participants in groups per 1000 in population') has the distribution name PERT in column C. The Key tab says columns D and E are the 5% and 95% points and F to H 'other parameters used in some distributions'; for a PERT row these are the minimum, the most likely value and the maximum. Across the six CEA tabs every PERT row with both sets filled repeats the D entry in F, the column B estimate in G and the E entry in H: rows 178, 179 and 207 of the 'wo <5' tabs (181, 182 and 223 of the main tabs) and this row in the Sierra Leone tabs (D49 = F49 = 20, E49 = H49 = 246) and the Nigeria tabs (D48 = F48 = 25, E48 = H48 = 187.44). The Guinea tabs are the one exception: D48 = 22.5 but F48 = 25, while E48 = H48 = 240. The lower bound is country specific. The note on D48 says it is the number who would attend 'if only pregnant women attended and you had ~2/3 of pregnant women in the population attending', which is two thirds of the births per 1000: 31.4 x 2/3 = 20.9 for Sierra Leone (entered as 20), 37.1 x 2/3 = 24.7 for Nigeria (25) and 34.4 x 2/3 = 23.0 for Guinea (22.5). The Guinea tabs match the Nigeria tabs row for row and were evidently made from them; D48, E48 and H48 were changed to Guinea's figures and F48 kept Nigeria's 25. As it stands the row is also inconsistent in itself: a 5% point of 22.5 lies below the distribution's stated minimum of 25. Innocent explanation considered: that a different minimum was chosen for Guinea on purpose. Nothing says so, the maximum was updated together with E48, and 25 is exactly the neighbouring tab's value. Found while comparing columns D to H of the 'wo <5' Guinea tab with the main Guinea tab and with the other countries, which an earlier audit had left as a handoff; the row is outside my unit.",
+  "impact": {
+    "size": "none",
+    "basis": "F48 is read only by the array formula in K4/L4, which returns #N/A for a PERT row whatever the parameters. recalc.py --set 'Guinea CEA!F48=22.5' --set 'wo <5 Guinea CEA!F48=22.5': Update change log!B20:G20 unchanged, Guinea CEA!K48 and L48 stay #N/A. Only column B feeds the results, so no number in the workbook changes; the parameter is used by AIM's Monte Carlo software outside the workbook, where the simulated minimum of participants per 1000 (and so of group running costs) for Guinea would be 25 and not 22.5."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "finding": "wo-5-nigeria-cea-b174-maternal-mortality-not-updated",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Not an independent find: I audited the unit that holds 'wo <5 Guinea CEA'!B174 and had been told of this finding before I started, and my model wrote it. What I add is a different check. I lined up every row of 'wo <5 Guinea CEA' with 'Guinea CEA' by its label and compared every cell of columns A to Q, translating row numbers in the formulas through the same alignment; I did the same for the Nigeria and Sierra Leone pairs. In the Guinea pair the only numbers that differ in value anywhere in the tab, other than results that follow from them, are B174 (=576/100000 against =553/100000) and B203 (0.0225 against 0.0232, filed separately); in the Nigeria pair the only one is B174 (=917/100000 against =1047/100000); in the Sierra Leone pair there is none. Every difference between the formulas of a pair is an under-five term left out (the totals in rows 217 and 219 and the cost-per-life rows), apart from two inputs that are typed in one tab and computed to the same value in the other ('wo <5 Sierra Leone CEA'!B18, 'wo <5 Nigeria CEA'!B203) and three cost-share check rows (154 to 156 of the main tabs) that the 'wo <5' tabs lack. Columns D to H agree in every row. So the 'wo <5' tabs are otherwise exact copies of their main tabs, the maternal block is not something the variant changes, and the column P remark 'Was: =576/100000' beside the main tab's corrected value has no counterpart in the 'wo <5' Guinea and Nigeria tabs, while the 'wo <5' Sierra Leone tab has both the new value and the remark. I can think of no reading under which the variant should keep the figure the change log calls OLD. The source page is not in the repository, so like the author I rely on the workbook's own statement of which value is current. Category and fix look right to me.",
+  "impact_check": "recalc.py --set 'wo <5 Guinea CEA!B174==553/100000': Update change log!G20 111.8552152 -> 112.7576523 (+0.807%); 'wo <5 Guinea CEA'!B185 0.002574437298 -> 0.002471638586, equal to 'Guinea CEA'!B188; B249 18279.9447 -> 19040.23173, equal to 'Guinea CEA'!B265. --set 'wo <5 Nigeria CEA!B174==1047/100000': Update change log!E20 45.67999248 -> 44.03808873 (-3.59%). Same figures as the finding.",
+  "evidence": [
+    {
+      "cell": "wo <5 Guinea CEA!B174",
+      "formula": "=576/100000"
+    },
+    {
+      "cell": "Guinea CEA!B177",
+      "formula": "=553/100000"
+    },
+    {
+      "cell": "Guinea CEA!P177",
+      "value": "Was: =576/100000"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B185",
+      "formula": "=B183*B164"
+    },
+    {
+      "cell": "Guinea CEA!B188",
+      "formula": "=B186*B167"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

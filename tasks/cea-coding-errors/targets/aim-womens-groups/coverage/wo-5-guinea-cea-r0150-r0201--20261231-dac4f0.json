@@ -1,0 +1,100 @@
+{
+  "unit": "wo-5-guinea-cea-r0150-r0201",
+  "snapshot": "a5f8e8b0c53e",
+  "completed": true,
+  "checked": "All of rows 150 to 201 of 'wo <5 Guinea CEA'. (1) Every formula row read and traced reference by reference: B151:B153 (totals of variable and fixed cost, with and without success, and the expected cost per successful charity), B161 (birth rate looked up for 'Guinea' in 'Other data tables', 34.425 per 1000 for 2021), B163, B164:B166 (DALYs per death from rows 28 to 32 of the standard inputs tab: ages 15, 30 and 45 weighted 55/35/10 for mothers, age 0 for neonates, mean of ages 0 and 5 for post-neonates), B175, B180, B182:B185 (maternal block), B189, B192:B194, B196:B199 (neonatal block). Each reads the row its label names: rural birth rate B163, rural adjustment B169, maternal DALYs B164, neonatal DALYs B165; units follow from deaths per birth x births per person per year to lives and DALYs per person reached per year. (2) Every typed number in columns B and D to H and the stored K:L means (K162 0.1, K169 1.07, K177 0.41, K191 0.325 equal (D+E)/2). The standard inputs DALY figures match the cited GiveWell sheet in sources/ ('YLL per death'!M7:M11). (3) The twin comparison asked for by the earlier handoff: I aligned 'wo <5 Guinea CEA' with 'Guinea CEA' by the labels in column A (the main tab has three extra 'Check:' rows at 154 to 156 and the post-neonate block at 204 to 216, so rows 155 to 200 correspond to main rows 158 to 203) and compared every cell of columns A to Q over the whole tab, translating same-tab row numbers in formulas through the alignment. In rows 150 to 201 the only difference is B174 (=576/100000 against =553/100000, filed) and the missing 'Was:' remark in P174. Over the whole tab the only other value difference is B203 (filed); all formula differences are the under-five term left out of B217, B219, B237, B238, B240, B250, B251 and B253; columns D to H are identical in every row. So no formula of the 'wo <5' tab still points at a main-tab row number. (4) The same comparison of the Nigeria and Sierra Leone pairs over the whole tab (nothing new beyond filed items; details under handoffs), and of 'wo <5 Guinea CEA' against 'wo <5 Nigeria CEA' and 'wo <5 Sierra Leone CEA': in rows 150 to 201 the formulas are the same after alignment and the only country differences are the birth rate, maternal and neonatal mortality and the country name in N164; outside the unit this comparison produced the two findings. (5) A check of every distribution row of the six tabs: for PERT rows that Param1/2/3 repeat p05, the estimate and p95; for Normal and LogNormal rows that D < E. (6) Downstream: rows 203 to 270 read, B217:B221, B224, B227, B236:B240 and B245:B253 checked to read the shifted rows 183, 185, 197, 199, 212, 214; 'Update change log'!G20 reads B247. (7) Earlier handoff on 'wo <5 Guinea CEA'!B174:B214 (columns D to H not compared): tested as in (3), nothing found in those rows.",
+  "not_checked": "Typed values against sources that are not in the repository: maternal and neonatal mortality (Our World in Data), the effect sizes and their intervals (Prost et al. 2013), the rural adjustment 1.07 (GiveWell sheet, not public), DALYs per stillbirth. Rows of the tab outside 150 to 201 were compared mechanically with the twin and the sister tabs but not audited row by row, except the downstream rows named above. The Monte Carlo software that reads columns C to H is outside the workbook.",
+  "findings": [
+    "sierra-leone-cea-b89-transport-holds-price-ratio",
+    "guinea-cea-f48-pert-minimum-is-nigerias"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "wo <5 Guinea CEA!B174",
+      "suspicion": "Maternal mortality is still the value the change log calls OLD.",
+      "why_dismissed": "Already filed as wo-5-nigeria-cea-b174-maternal-mortality-not-updated; I wrote a review of it (not an independent find: I had been told of it)."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!B166",
+      "suspicion": "Mechanical lead: 'DALYs per post-neonatal life saved' is read by nothing.",
+      "why_dismissed": "The variant's definition: the post-neonate block that reads it in 'Guinea CEA' (rows 204 to 216) is left out here. The row itself is identical to the main tab's."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!O166",
+      "suspicion": "The source text says a ratio from a GiveWell CEA was used, but B166 is the mean of the DALYs for deaths at ages 0 and 5.",
+      "why_dismissed": "Same text in all six tabs and already left as a handoff for the Sierra Leone tab by an earlier audit; the workbook cannot show which is out of date, and in this tab nothing reads the value."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!B156:B157",
+      "suspicion": "Mechanical lead: costs to government and to other charities are entered and read by nothing.",
+      "why_dismissed": "Both are 0 in all six tabs and the result blocks are all 'charity costs' blocks; a template section not used in this model. No formula mishandles them."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!B167",
+      "suspicion": "14.52173913 DALYs per stillbirth is typed, and whence.py finds nothing.",
+      "why_dismissed": "The value is 33.4/2.3 to all its digits, a moral-weights ratio, the same in all six tabs; its source (GiveWell moral weights) is not in sources/. Not checkable, and nothing in the workbook contradicts it."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!B169:E169",
+      "suspicion": "The rural mortality adjustment and its interval (1.07, 0.95 to 1.19) are the same for all three countries.",
+      "why_dismissed": "The row cites one cell (B7) of a GiveWell sheet that is not public; the README says such values cannot be called stale. Identical in the main tab."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!B177:E177",
+      "suspicion": "The estimate 0.49 is not the middle of its Normal interval (0.11 to 0.71, mean 0.41), so the simulation centres on a smaller effect than column B uses.",
+      "why_dismissed": "The interval is asymmetric around the estimate (it looks like a confidence interval of a ratio); how to represent it is the authors' choice. Same in all six tabs. The neonatal row (0.33 against 0.25 to 0.40) is nearly centred."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!J164",
+      "suspicion": "The unit of 'DALYs per maternal life saved' reads 'DALY/post-neonatal live saved'.",
+      "why_dismissed": "A unit tag copied from row 166, the same in all six tabs; the formula and description are the maternal ones. An imprecise unit tag is not reportable."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!B161",
+      "suspicion": "The filter on the country name could pick up 'Equatorial Guinea', 'Guinea-Bissau' or 'Papua New Guinea'.",
+      "why_dismissed": "The filter tests equality; 'Other data tables'!F96 is the only exact 'Guinea' and I96 is 34.425, which is the stored result x 1000."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!B188",
+      "suspicion": "Neonatal mortality 0.031 was not part of the August 2024 re-check and could be out of date like the maternal figure.",
+      "why_dismissed": "Equal to the main tab's B191; the source page is not in the repository and nothing in the workbook contradicts it."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!B153",
+      "suspicion": "The 'wo <5' tabs lack the three 'Check:' rows (cost shares) that follow this row in the main tabs, which is not an under-five difference.",
+      "why_dismissed": "Nothing reads those rows in the main tabs and no formula in the 'wo <5' tab refers to where they would be; an omission of display rows only."
+    },
+    {
+      "cells": "wo <5 Guinea CEA!B168",
+      "suspicion": "B61 ('single line formula version' of period 1 fixed costs) discounts with this row, the impact discount rate, where B56 uses the cost rate B47.",
+      "why_dismissed": "Already recorded for the Sierra Leone tab by an earlier audit as too slight: nothing reads B61 and the exponent B52-1 is 0 with B52 fixed at 1. recalc.py with B$47 in its place leaves B61 at 542800. The reference does follow the offset (B$168 here, B$171 in the main tab)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "wo <5 Guinea CEA!C206",
+      "note": "'Effect size: Reduction in stillbirth rate' has 5% and 95% points typed (-0.05, 0.18) but no distribution name in column C, so the Monte Carlo software would hold it fixed, while the maternal and neonatal effect sizes (rows 177 and 191) are 'Normal'. Same in all three 'wo <5' tabs. Possibly an omission; I could not show it was unintended, and no workbook number depends on it."
+    },
+    {
+      "cells": "Guinea CEA!C222",
+      "note": "Same point as the handoff on 'wo <5 Guinea CEA'!C206 for the three main tabs: stillbirth effect size with an interval in D:E (-0.05, 0.18) and no distribution name."
+    },
+    {
+      "cells": "wo <5 Sierra Leone CEA!C253",
+      "note": "Column C reads 'output' beside 'Cost to save a life (counting stillbirths)' in this tab only; the other five tabs mark only the DALY/$1000 row (C248 here) as the simulation's output. Harmless in the workbook; whether a second output was wanted for this tab alone I cannot tell."
+    },
+    {
+      "cells": "Sierra Leone CEA!C112",
+      "note": "The distribution column of 'Facilitator cost per session' holds a stray backtick (also in 'wo <5 Sierra Leone CEA'!C112), which makes K112:L112 show #N/A; the Nigeria and Guinea tabs have an empty cell there. The row is a formula row with no interval, so nothing seems to be lost."
+    },
+    {
+      "cells": "Guinea CEA!O88",
+      "note": "The transport note says Lafiya's $20 in Nigeria is '$14.21 in Guinea PPP' (and '$14.21 in Nigeria PPP' in the Nigeria tabs). 14.21 is the Sierra Leone conversion (20 x 0.27/0.38); for Guinea it would be 20 x 0.41/0.38 = 21.58, and then the Ghana-based 22.98 in B88 is still 'slightly higher', so only the figure in the text is carried over. Related to finding sierra-leone-cea-b89-transport-holds-price-ratio; text only."
+    }
+  ],
+  "feedback": "Choices the instructions did not settle: (1) I was told of the filed findings on B174 and B203 before starting, so my review of the B174 finding says it is not independent; I wrote it because the cell is in my unit. (2) While reading the rows below my unit I also noticed, before looking at any filed finding, the two points already filed as sierra-leone-cea-a260-npv-total-labelled-per-year and sierra-leone-cea-b281-ignoring-counterfactuals-uses-cost-reach in their 'wo <5 Guinea CEA' cells (A244, B265). I did not test them and so wrote no review; I mention it for what a repeat sighting is worth. (3) Both findings of this cycle are outside my unit and one is outside my tab; they came from comparing the sister tabs cell by cell, which the task's tools do not do across tabs whose rows are offset (compare.py wants the two ranges given). A tool that aligns two tabs by column A and reports cells that differ after shifting the row numbers in formulas would make this check routine for workbooks with twin tabs; I used a short read-only script on snapshot/cells. (4) pick.py --existing lists one's own unsubmitted finding files as filed findings, which is confusing on a second run.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
