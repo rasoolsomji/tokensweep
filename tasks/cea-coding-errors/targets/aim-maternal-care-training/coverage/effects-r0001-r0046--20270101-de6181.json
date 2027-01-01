@@ -1,0 +1,62 @@
+{
+  "unit": "effects-r0001-r0046",
+  "snapshot": "cd97bfa0f3a4",
+  "completed": true,
+  "checked": "Read every row of the unit and traced every formula row reference by reference (trace.py --brief on rows 4, 5, 9, 10, 12, 18, 21 to 25, 28, 29, 31, 37, 42, 43 and 46: each is one pattern across F:O and every cell reads its own column or a $-fixed one). Rows 4 and 5: F4 = F5 * Reach!F4 * (1 - 'Tractability & Counterfactuals'!F10); followed Reach!F4 to F15 (= facility births times share covered) and F10 to its inputs E7, F8 and F9. Rows 9, 21 and 28: checked that 'Assumptions & Guidance'!B52 is the years of life lost at age 0 (29) and B54:B55 those at ages 15 and 30 (34 and 28), and compared B52:B55 with the cited YLL workbook in sources/1oc9suw-lb ('YLL per death'!F3:F6 = 29.0, 32.6, 33.6, 27.6: they match after rounding). Rows 10, 22, 23 and 29 (lookups into four pasted tables): read the tables' header rows, printed the rows each lookup lands on for all ten countries and compared them with the stored values. Row 10 takes 2023 from 'Data - Neonatal Mortality' column D, a percentage, and divides by 100; row 29 does the same on 'Data - Stillbirths'; row 22 takes column BQ (2024, the largest year in BG5:BQ5) of 'Data - Neonatal Mortality Ratio', per 1,000; row 23 takes the first row with the country's name and its latest year (2023) in 'Data - Maternal Mortality', which for all ten countries is the ratio per 100,000 and not the count of deaths that the same table also holds. Row 24: checked the units (per 100,000 over per 1,000 times 100). Typed inputs E14, E15, E16, E32, E33, E34 and E36: ran whence.py and read the cited tab of the Facility-based MNH BOTEC in sources/1uUsn9jXnr. E14 = 0.33 is CEA!B32 (= 1 - relative risk 0.67), E32 = 0.35 is CEA!B45 (= 1 - 0.65), so reductions are used where reductions are meant; the BOTEC's multipliers 0.8, 0.77, 0.75 and 0.77 (CEA!B33, B34, B47, B48) are entered here as -0.2, -0.23, -0.25 and -0.23 and applied as (1 + adjustment), once each, and E17 = 0.20328 and E35 = 0.202125 equal CEA!B35 and CEA!B49; E36 = 0.49 is CEA!B46. E38 = 0.9 agrees with the '10% discount' in B38. Row 42: worked out that FV(-rate, 1, -x) returns x, so with E44 = 1 the row is row 43 times (1 - 3.5%)^(years to scale), and compared the construction with the publisher's older template in the hidden 'OLD 2023 CEA' tab (row 83) and with the Effects tabs of two sister workbooks. Row 46 copies 'Tractability & Counterfactuals'!F9. Wiring: every input in the unit is read by exactly the row its label implies, except row 45 (see leads). Downstream: Results!F16 and F22 read Effects!F4 in their own columns, and 'Results table' rows 2 to 11 look the Results rows up by country name. Measured with recalc.py the three points recorded under leads_dismissed.",
+  "not_checked": "The values of the pasted tables themselves (Our World in Data, WHO, World Bank) against their publishers. E13 (80% of neonatal deaths in the first week) and the construction of rows 22 to 25 cite '#14 BEMONC CEA - SDG+ 2023', which is not public, so they could not be compared with it. E11 and E30 (-30%) are described as naive estimates and E44 (1 year) cites a paper; none was checked against anything outside the workbook. 'Tractability & Counterfactuals' rows 7 to 10 and Reach rows 10 to 15 were read one step back only; they belong to other units. Costing and Results were not re-audited.",
+  "findings": [
+    "effects-a30-stillbirth-discount-labelled-nmr"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Effects!F22:O22",
+      "suspicion": "The workbook holds the national neonatal mortality rate twice, from two downloads of the same World Bank series, and they disagree. Row 10 reads the 2023 value from the Our World in Data table (source 'neonatal-mortality-wdi'), row 22 the 2024 value from a World Bank table (last updated 2026-04-08) in which earlier years were also revised: for 2023 Ghana is 21.2 per 1,000 in the first and 18.7 in the second, Angola 25.6 and 18.4, Nigeria 33.7 and 39.2. Row 24 divides the maternal mortality ratio by the row 22 figure, and row 25 multiplies the result by neonatal deaths that were computed from the row 10 figure, so the neonatal rate does not cancel as the 'maternal deaths per neonatal death' construction implies: maternal deaths averted are scaled by row 10 over row 22, which is 1.41 for Angola, 1.17 for Ghana and 0.86 for Nigeria.",
+      "why_dismissed": "Not filed: both tables are faithful copies of what they cite, and which download to use is a choice of data source; B24 also says the ratio is a ballpark. For a person to judge, with figures. If row 22 read row 10 (set F22:O22 to =F10*1000), Effects!N24 goes 0.1012154696 -> 0.07153848431, Results!F6 33.29315659 -> 33.71185348 (+1.26%), G6 28.47675261 -> 27.76118982 (-2.51%), N6 36.4096314 -> 37.17889174 (+2.11%), the other columns under 0.5%, 'Results table'!C13 41.30669301 -> 41.43297574 (+0.306%). If instead row 10 read the newer table (set F10:O10 to =F22/1000), Results!F6 goes to 37.08201468 (+11.4%), G6 to 25.41438964 (-10.8%), N6 to 46.20073705 (+26.9%), 'Results table'!C13 to 43.46932647 (+5.24%) and D13 52.41816167 -> 55.19642246 (+5.3%). The second is the larger point: the model's main driver, row 10, uses the older of the two vintages in the workbook. Row 24 also pairs a 2023 maternal ratio with a 2024 neonatal rate."
+    },
+    {
+      "cells": "Effects!F42:O42",
+      "suspicion": "Row 45, 'Delay on impact starting from intervention date [Suggest: 0]', is an input row that nothing reads: the delay exponent in row 42 is F46 (years to reach scale) alone. In the publisher's older template ('OLD 2023 CEA'!B83) the delay row is the exponent. A handoff from the Results auditor raised the same point.",
+      "why_dismissed": "Row 45 holds no value in any column and B45 says the effect is immediate, so nothing is wrong today, and B42 describes the exponent as the delay on impact 'and/or' the delay in reaching scale, which allows the formula as written. There is no typed cell to point at, so I left it here and did not file it. For the record: typing 2 into Effects!E45 changes nothing (Results!F6 stays 33.29315659); with the exponent written as (F46+$E$45) it would give Results!F6 35.75200042 (+7.39%) and 'Results table'!C13 44.35737122 (+7.39%)."
+    },
+    {
+      "cells": "Effects!F25:O25",
+      "suspicion": "Handoff from the Results auditor: maternal deaths averted are neonatal deaths averted times the maternal-to-neonatal ratio, so the first-week share (E13, 80%), the facility discount (E11) and the neonatal effect size all carry into maternal deaths.",
+      "why_dismissed": "A modelling shortcut that the workbook acknowledges: B24 says the ratio 'isn't really that accurate' because the maternal reduction is probably not the same percentage as the neonatal one. The outcome is also close to the cited BOTEC, which models maternal deaths directly: here the implied reduction in the maternal ratio is 0.7 * 0.20328 * 0.8 = 11.4% (before the mismatch between the two neonatal tables noted above), and the BOTEC's adjusted maternal reduction is 11.52% (CEA!B65 in sources/1uUsn9jXnr)."
+    },
+    {
+      "cells": "Effects!F23:O23",
+      "suspicion": "The lookup matches on country and latest year only. 'Data - Maternal Mortality' holds two indicators per country and year, the ratio per 100,000 and the number of maternal deaths, and the formula does not test column B, so it returns whichever comes first. For Côte d'Ivoire the ratio row is spelled with the accent (H110) and the deaths row without it (H313), so only the first can match the header.",
+      "why_dismissed": "Correct today: I listed every 2023 row of the table in sheet order and the ratio row precedes the deaths row for all ten countries (rows 38 to 197 against rows 226 to 389), and each stored value in row 23 is the ratio. Fragile if the table is pasted again in another order, but I cannot show that as a slip."
+    },
+    {
+      "cells": "Effects!F12:O12",
+      "suspicion": "The facility discount is a flat -30% on the national rate (rows 12 and 31), where the cited BOTEC turns the same 0.71 relative risk into a facility rate with national / (p + (1-p)/0.71), p being the share of births in facilities (CEA!B13, B29). The flat discount treats the national rate as if it were the rate for home births.",
+      "why_dismissed": "A simplification labelled 'Naive Estimate' in C11 and C30, and it lowers the benefits. A parameter choice, not a slip."
+    },
+    {
+      "cells": "Effects!F4:O4",
+      "suspicion": "The finding results-a13-unadjusted-rows-net-of-counterfactual names Effects!B4: row 4 multiplies by one minus the counterfactual probability while Results calls what it reads from row 4 'unadjusted for tractability or counterfactuals'.",
+      "why_dismissed": "Already filed. I agree with its facts (F4 = F5*Reach!F4*(1-'Tractability & Counterfactuals'!F10); Results!F16 and F22 = Effects!F4 under that heading), but I saw its id in the pick.py --status listing before my own examination, so this is not an independent find and I wrote no review. The same goes for costing-f4-costs-not-discounted-for-delay, whose other half is the (1 - 3.5%)^F46 factor in row 42: the factor is in row 42 as that finding's title implies, and I did not re-examine the costing side."
+    },
+    {
+      "cells": "Effects!D29",
+      "suspicion": "Unit tags that do not fit: D29 says 'Count' for a rate and D36 says '% reduction' for a share; C17 cites the older CEA for a row that is a calculation.",
+      "why_dismissed": "Imprecise tags, which the task excludes. The values and formulas are right."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Tractability & Counterfactuals!F8:O8",
+      "note": "'Decrease in burden per year' is typed to ten significant figures in every column (Ghana 0.01883437946, India 0.02885658914) with no formula or source, and E8 holds a reviewer's question, 'How is this calculated?'. It is added to the 3% in E7 inside F10 and so reaches Effects!F4 and every result. I could not reproduce any of the ten from 'Data - Neonatal Mortality' (tried the compound and the straight-line yearly decline between every pair of years from 1990 to 2023; the nearest pair of years and the method differ from country to country and none reproduces a typed value past its fifth significant figure), and the only decline formulas in that tab, in column E beside Ghana's rows, use a fixed 1.8%. Not audited beyond that; for whoever takes the tab."
+    },
+    {
+      "cells": "Results table!C13:D13",
+      "note": "Seen while following Effects downstream, and I understand it was left open by an earlier audit: the 'Average (dropping two)' takes rows 2 to 6 and 9 to 11, so the two left out are Chad and Guinea-Bissau, the two countries with the highest cost per DALY (98.7 and 156.4 in column C). It keeps Ghana, which the note on Reach!F2 says is a reference country and not a top country, and Ethiopia, which the note on Reach!I38 says was not prioritised. Nothing in the Effects tab says which two were meant, so I cannot add to it."
+    }
+  ],
+  "feedback": "The launch instructions had me confirm the unit with pick.py --status, which also lists the ids of every finding filed for the target; two of those ids describe points that touch this tab, so my read of rows 4 and 42 was not blind to them. A status mode without the findings list would keep a first examination independent. Choices I made where the instructions left room: I filed the A30 label although B30 gives the right description, because the label is a verbatim copy of another row's and names a different quantity; I did not file the unread, empty row 45 or the two vintages of the neonatal rate, and put the figures here for a person instead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

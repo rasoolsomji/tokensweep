@@ -1,0 +1,57 @@
+{
+  "id": "effects-a30-stillbirth-discount-labelled-nmr",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "effects-r0001-r0046",
+  "category": "label-mismatch",
+  "cells": [
+    "Effects!A30"
+  ],
+  "claim": "Effects!A30, in the stillbirth block, is labelled 'Discount for the NMR expected in the subset of general population that has facility birth', word for word the label of A11 in the neonatal block, but E30 is the discount applied to the stillbirth rate (F31 = F29*(1+$E$30)), as B30 and A31 say; the label should name the stillbirth rate.",
+  "evidence": [
+    {
+      "cell": "Effects!A30",
+      "value": "Discount for the NMR expected in the subset of general population that has facility birth  "
+    },
+    {
+      "cell": "Effects!A11",
+      "value": "Discount for the NMR expected in the subset of general population that has facility birth  "
+    },
+    {
+      "cell": "Effects!B30",
+      "value": "Expecting that stillbirth rates is 30% better in groups that attend health care facilities "
+    },
+    {
+      "cell": "Effects!E30",
+      "value": -0.3
+    },
+    {
+      "cell": "Effects!A31",
+      "value": "Discounted Stillbirth rate in the subset of general population that has facility birth  "
+    },
+    {
+      "cell": "Effects!F31",
+      "formula": "=F29*(1+$E$30)"
+    },
+    {
+      "cell": "Effects!F12",
+      "formula": "=F10*(1+$E$11)"
+    }
+  ],
+  "expected": "A30 should read 'Discount for the stillbirth rate expected in the subset of general population that has facility birth'. E30 and the formulas in row 31 stay as they are.",
+  "proposed_fix": [
+    {
+      "cell": "Effects!A30",
+      "value": "Discount for the stillbirth rate expected in the subset of general population that has facility birth"
+    }
+  ],
+  "explanation": "The Effects tab has two parallel blocks. In the neonatal block, row 10 is the national neonatal mortality rate, E11 is a -30% discount for births in facilities and row 12 applies it (F12 = F10*(1+$E$11)). The stillbirth block repeats the construction: row 29 is the national stillbirth rate, E30 is a second -30% input and row 31 applies it to the stillbirth rate (F31 = F29*(1+$E$30)). The label on A30 is identical to A11, 'Discount for the NMR ...', down to the trailing spaces, while the description beside it (B30) and the label of the row that uses it (A31) both say stillbirth rate. So the label was carried over when the neonatal rows were copied to make the stillbirth block and was not reworded. E30 is read only by row 31, and E11 only by row 12, so the two inputs are wired correctly and nothing is computed from the wrong one; only the text is wrong. A reader changing 'the NMR discount' would find two rows with that name, and the second does not touch the NMR. I looked for a reading under which the label is right (for instance that the stillbirth discount is meant to be the NMR discount reused): in that case E30 would be a reference to E11, not a second typed -0.3, and B30 would not describe it as an expectation about stillbirth rates.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of A30 changes. E30 feeds F31:O31 and nothing else, which is the stillbirth rate the label ought to name, so no number can move."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
