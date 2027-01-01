@@ -1,0 +1,109 @@
+{
+  "id": "vouchers-u5s-per-hh-o60-blank-interval-counted",
+  "snapshot": "ef3019e47235",
+  "unit": "vouchers-u5s-per-hh-r0001-r0070",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Vouchers U5s per HH!O60"
+  ],
+  "claim": "Rwanda's row has no median birth interval (N60 is empty, as for the ten other MIS surveys), but O60 still holds the formula =N60+B$5, so it shows an 'estimated age of 2nd child' of 30 months (an interval of zero); that 30 enters the average and standard deviation in B12, B17 and B23 and nearly doubles the modelled chance that a second child is under 5 (28.6% instead of 15.2%).",
+  "evidence": [
+    {
+      "cell": "Vouchers U5s per HH!A60",
+      "value": "Rwanda"
+    },
+    {
+      "cell": "Vouchers U5s per HH!B60",
+      "value": "2017 MIS"
+    },
+    {
+      "cell": "Vouchers U5s per HH!N60",
+      "value": ""
+    },
+    {
+      "cell": "Vouchers U5s per HH!O60",
+      "formula": "=N60+B$5"
+    },
+    {
+      "cell": "Vouchers U5s per HH!O60",
+      "value": 30
+    },
+    {
+      "cell": "Vouchers U5s per HH!P60",
+      "value": ""
+    },
+    {
+      "cell": "Vouchers U5s per HH!B5",
+      "formula": "=2.5*12"
+    },
+    {
+      "cell": "Vouchers U5s per HH!B68",
+      "value": "2018-19 MIS"
+    },
+    {
+      "cell": "Vouchers U5s per HH!N68",
+      "value": ""
+    },
+    {
+      "cell": "Vouchers U5s per HH!O68",
+      "value": ""
+    },
+    {
+      "cell": "Vouchers U5s per HH!O59",
+      "formula": "=N59+B$5"
+    },
+    {
+      "cell": "Vouchers U5s per HH!O59",
+      "value": 60.9
+    },
+    {
+      "cell": "Vouchers U5s per HH!B12",
+      "formula": "=NORMDIST(B$4,average(O$30:O$70),stdev(O$30:O$70),1)"
+    },
+    {
+      "cell": "Vouchers U5s per HH!B12",
+      "value": 0.2858473723
+    },
+    {
+      "cell": "Vouchers U5s per HH!B17",
+      "formula": "=NORMDIST(B$4,average(O$30:O$70),stdev(O$30:O$70),1)"
+    },
+    {
+      "cell": "Vouchers U5s per HH!B23",
+      "formula": "=NORMDIST(B$4,average(O$30:O$70),stdev(O$30:O$70),1)"
+    },
+    {
+      "cell": "Vouchers U5s per HH!B18",
+      "formula": "=NORMDIST(B$4,average(P$30:P$70),stdev(P$30:P$70),1)"
+    },
+    {
+      "cell": "Vouchers U5s per HH!B1",
+      "formula": "=(1*(1-sum(B11,B16,B22))+(B11*B13)+(B16*B19)+(B22*B26))"
+    },
+    {
+      "cell": "Vouchers U5s per HH!B1",
+      "value": 1.226654798
+    },
+    {
+      "cell": "Vouchers!B4",
+      "formula": "='Vouchers U5s per HH'!B1/B3"
+    }
+  ],
+  "expected": "O60 should be empty, like columns O and P of the ten other rows that have no birth interval (Burkina Faso, Ghana, Kenya, Liberia, Madagascar, Malawi, Mozambique, Tanzania, Togo, Uganda) and like P60 on the same row; or, if Rwanda is meant to count, N60 should hold Rwanda's median birth interval. Either way the second-child age distribution should be built from the 30 surveys that report an interval, not from those 30 plus a 30-month value that stands for no data.",
+  "proposed_fix": [
+    {
+      "cell": "Vouchers U5s per HH!O60",
+      "value": ""
+    }
+  ],
+  "explanation": "The table in rows 30 to 70 holds one survey per country. Column N is the median birth interval; O ('Estimated aged of 2nd child (months)') adds the assumed 30-month age of the targeted child (B5) to it, and P adds the interval once more for a third child. Eleven rows are Malaria Indicator Surveys with no interval in column N. In ten of them O and P are empty, so AVERAGE and STDEV skip the row. Rwanda (row 60, '2017 MIS') is the eleventh: N60 is empty and P60 is empty, but O60 still contains =N60+B$5. An empty cell counts as zero in the sum, so O60 shows 30: a second child exactly as old as the targeted child, i.e. a birth interval of zero months. The other thirty values in column O run from 59.3 to 85.3. B12, B17 and B23 take NORMDIST(60, AVERAGE(O30:O70), STDEV(O30:O70), 1), so this one value lowers the mean from 66.1 to 64.9 and raises the standard deviation from 5.94 to 8.73, and the probability that the second child is under 60 months goes from 15.2% to 28.6%. That probability is the only sizeable term above 1 in B1, so B1 (under-5s per target household) is 1.227 where the thirty real surveys give 1.121, and Vouchers!B4, the under-5 share of the people covered, is 26.1% instead of 23.8%. B4 scales the under-5 deaths averted (Vouchers!B12) and the development effects (B42, B43, B47). Checks against an innocent reading: (1) no reading of the label makes 30 months a survey figure for Rwanda, since it is B5 plus nothing; (2) the third-child column does not carry Rwanda (P60 empty), so B18 and B24 already use thirty surveys while B12, B17 and B23 use thirty-one; (3) B6, the average interval, ignores the empty N60 and stays 36.1, so the tab's own summary of the intervals is 36.1 while its second-child ages average 64.9, not 36.1 + 30 = 66.1; (4) the mechanical lead 'formula reads an empty cell' lists only this cell on the tab. If the authors would rather include Rwanda, typing any plausible interval in N60 gives almost the same answer as clearing O60 (with the average, 36.1: B12 0.148, Vouchers!B125 13.36), so the size does not depend on which repair is chosen. The spread of country medians standing in for the spread of individual birth intervals is the authors' stated method ('assumes normal distribution') and is not questioned here.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'Vouchers U5s per HH!O60==\"\"' (an empty string, which AVERAGE and STDEV skip as they skip the ten empty cells): Vouchers U5s per HH!B12 0.2858473723 -> 0.1522602158; B13 1.285847372 -> 1.152260216; B19 and B26 1.286038766 -> 1.152451609; B1 1.226654798 -> 1.120784658 (-8.63%); Vouchers!B4 0.2609903825 -> 0.2384648209; Vouchers!B12 31.09665627 -> 28.41276562; Vouchers!B60 14.86776423 -> 13.78741315 (-7.27%); Vouchers!B125 14.51572784 -> 13.39081228 (-7.75%); Vouchers!B136 2867.994075 -> 3037.617326 (+5.91%); Vouchers locations!K4:K73 fall by 2.8% to 8.2% (K4 47.82338317 -> 44.00350872). The same figures result from --set 'Vouchers U5s per HH!O60==IF(N60=\"\",\"\",N60+B$5)'. Alternative repair, --set 'Vouchers U5s per HH!N60=36.1': B1 -> 1.117538212, Vouchers!B125 -> 13.3563174 (-7.99%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

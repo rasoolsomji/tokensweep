@@ -1,0 +1,58 @@
+{
+  "unit": "vouchers-u5s-per-hh-r0001-r0070",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "The whole tab (it has 70 rows and one result, B1; there are no country columns, the countries are the 41 rows of the survey table). Rows 1 to 26: read every formula against its label and traced every reference with trace.py. B7, B8, B10, B15 and B21 average the right columns of the table (D; E to M; E; F; G to M), and I recomputed the column averages from the cells file (D 14.946, E 13.507, F 11.402, G to M together 32.179), which match; B10+B15+B21 equals B8, so one minus the three shares in B1 is the one-child share. B11, B16 and B22 divide by B7+B8 with the anchors in place. B12, B17 and B23 read column O and B18 and B24 column P, with the cutoff B4 (60 months) and the cumulative flag, so they give the chance of being under 60 months, the right tail. B13, B19 and B26 add the right probabilities. Rows 30 to 70: every O formula is =N+B$5 on its own row and every P formula =O+$N on its own row (unit.py's grouping plus the first and last cells); the eleven rows with no birth interval were compared with each other, which is where the finding is. Typed survey figures: the eleven shares in C to M of every row add to between 99.8 and 100.2; no two countries share a row or four or more equal figures; whence.py finds only coincidental matches (the DHS STATcompiler pull cited in A28 is not in sources/). Downstream: B1 is read only by Vouchers!B4 (grep of all cells files for the tab name, to catch whole-column lookups: there are none), which divides it by the typed household size Vouchers!B3; B4 is read by Vouchers!B12, B17 and B42, and B42 by B43 and B47; I read those formulas and they use the share once each. Searched the workbook for typed copies of the result (1.23, 0.26): none that are this quantity. Measured the finding with recalc.py on the README's output cells. After my own examination: unit.py --leads (nothing left for these rows), pick.py --existing on the tab, on Vouchers!B3:B4 and on Vouchers costs!B17, and a search of the target's coverage records for handoffs naming this tab.",
+  "not_checked": "The typed survey figures themselves (41 rows by 11 shares, and 30 median birth intervals) against DHS STATcompiler: the source is not in the repository, so beyond the row totals they are unverified. Whether each survey is in fact the most recent for its country, as A28 says. The rest of the Vouchers tab beyond the cells that read B4. The sister water-quality workbooks in sources/ have no tab of this kind (searched for 'birth interval' and for the result's value), so there was nothing to compare the construction with.",
+  "findings": [
+    "vouchers-u5s-per-hh-o60-blank-interval-counted"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Vouchers U5s per HH!B12",
+      "suspicion": "The chance that a second child is under 5 is taken from a normal distribution fitted to the spread of 30 country medians (mean 66.1 months, SD 5.94 once Rwanda's stray cell is removed), not to the spread of birth intervals between women, which is much wider. The same holds for B17, B18, B23 and B24.",
+      "why_dismissed": "Column C says 'Calc, assumes normal distribution' and the formula does exactly that; using the between-country spread is a method, not a slip. Left for a person only as context for the finding: the finding's correction is what this method gives on the data the tab actually has."
+    },
+    {
+      "cells": "Vouchers U5s per HH!B1",
+      "suspicion": "The figure the model needs is under-5s per household offered a voucher. The tab gives under-5s per woman with at least one child ever born, assuming each such woman has one under-5 (the targeted child, aged 30 months) plus older siblings; women whose children are all over 5 are counted as having one under-5, and children ever born stand in for children living in the household.",
+      "why_dismissed": "The label says 'per target HH' and the note on Vouchers!A4 says the estimate assumes the programme is targeted to households with children, so the tab produces a conditional figure where a conditional one is meant. The simplifications are modelling choices stated in the row labels."
+    },
+    {
+      "cells": "Vouchers U5s per HH!B7",
+      "suspicion": "The family-size shares (B7, B8, B10, B15, B21) average all 41 surveys, while the birth-interval figures use only the 30 DHS surveys; the averages are unweighted by population; some surveys are old (Botswana 1988, Sudan 1989-90).",
+      "why_dismissed": "The labels say 'average' with no weighting claimed, A28 says the most recent survey was taken for each country, and the Malaria Indicator Surveys simply have no interval. Nothing mechanical."
+    },
+    {
+      "cells": "Vouchers U5s per HH!N58",
+      "suspicion": "Two pairs of countries hold the same median birth interval: Niger and Nigeria 30.9 (N58, N59, adjacent rows), Chad and Sudan 29.3 (N37, N65).",
+      "why_dismissed": "Their family-size shares differ, so the rows are not copies of each other, and equal one-decimal medians are plausible among 30 values between 29 and 55. The source is not in the repository, so this cannot be checked further; with N59 changed by a month either way the result moves by under 1%."
+    },
+    {
+      "cells": "Vouchers U5s per HH!B6",
+      "suspicion": "The average median birth interval is read by nothing, and column C of the table (women with no children) is read by nothing.",
+      "why_dismissed": "B6 is a summary line for the reader; the formulas use each survey's own interval through column O. Column C is left out on purpose, since B11, B16 and B22 renormalise to women with at least one child."
+    },
+    {
+      "cells": "Vouchers U5s per HH!B23",
+      "suspicion": "Rows 23 to 26 are labelled 'women with 4 children' inside the block for 4 or more, and the fourth and later children are given a typed zero chance of being under 5 (B25).",
+      "why_dismissed": "An imprecise label, and C25 says 'Estimated zero value'; the third child's chance is already 0.02%."
+    },
+    {
+      "cells": "Vouchers!B4",
+      "suspicion": "Under-5s per target household (households with a young child) are divided by the GiveWell default household size of 4.7, an average over all households; households with a young child are likely larger, which would lower the under-5 share.",
+      "why_dismissed": "Vouchers!B3 is labelled and sourced as the default and the costs tab divides by the same 4.7, so the per-person basis is the same on both sides. A parameter choice. The related typed second copy of 4.7 in Vouchers costs!B17 is already filed (vouchers-costs-b17-household-size-typed-again); I reran its figures (Vouchers!B3 to 5.5: B125 -13.7% as it stands, +2.0% with B17 linked) and agree, and wrote no review because one repeat-find review by this model is already on file and I have nothing to add."
+    },
+    {
+      "cells": "Vouchers costs!B9",
+      "suspicion": "Handoff from the audit of vouchers-r0088-r0136 to the auditor of this tab: whether the guessed 60% of households with under-5s and the household size in Vouchers!B3 fit the under-5s per household computed here.",
+      "why_dismissed": "They fit. With the model's own low-SDI population figures (typed inside Vouchers!B43: 170855355.3 under-5s in 1128676637.3 people, 15.1%), an average household of 4.7 holds 0.711 under-5s; divided by B1 that is 58% of households with an under-5 at the present 1.227, and 63% at the corrected 1.121. Both are close to the 60% guess, so there is no contradiction between the tabs (the costs audit reached 49% using Kenya's figures, and dismissed it for the same reason: a guess, and a different population)."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Choices made: (1) for the proposed fix I used \"value\": \"\" to mean 'clear the cell', since the record format has no other way to say it; recalc.py accepts --set 'Tab!A1==\"\"' for the same purpose and AVERAGE and STDEV then skip the cell, which is what I measured with. (2) I filed the Rwanda cell as inconsistent-formula (a formula where the ten other no-data rows are blank); range-error would describe the same thing from the side of B12. Tools: trace.py does show the three range readers of O60, so the 'reads an empty cell' mechanical lead plus trace.py was enough to find this; it may be worth ranking that lead higher when the cell is inside a range that an AVERAGE or STDEV reads. The handoff that named this tab was attached to Vouchers costs!B9, so unit.py --leads showed nothing for these rows; I found it only through the search of coverage records that the cycle's brief asked for.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
