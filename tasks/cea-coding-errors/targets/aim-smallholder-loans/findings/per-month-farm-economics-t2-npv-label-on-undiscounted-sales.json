@@ -1,0 +1,81 @@
+{
+  "id": "per-month-farm-economics-t2-npv-label-on-undiscounted-sales",
+  "snapshot": "dcd9e9381c93",
+  "unit": "per-month-farm-economics-r0001-r0092",
+  "category": "label-mismatch",
+  "cells": [
+    "Per-month farm economics!T2"
+  ],
+  "claim": "Column T of the monthly tab is headed 'NPV milk sales (USD)' but every cell is =K*KSHtoUSD, the undiscounted increase in milk sales converted to dollars; the discounted figure is the next column, U, so the heading of T should read 'Increased milk sales (USD)'.",
+  "evidence": [
+    {
+      "cell": "Per-month farm economics!T2",
+      "value": "NPV milk sales (USD)"
+    },
+    {
+      "cell": "Per-month farm economics!T3",
+      "formula": "=K3*KSHtoUSD"
+    },
+    {
+      "cell": "Per-month farm economics!K2",
+      "value": "Increased milk sales"
+    },
+    {
+      "cell": "Per-month farm economics!U2",
+      "value": "NPV increased milk sales (USD)"
+    },
+    {
+      "cell": "Per-month farm economics!U3",
+      "formula": "=O3*KSHtoUSD"
+    },
+    {
+      "cell": "Per-month farm economics!O2",
+      "value": "NPV of increased milk sales (KSH)"
+    },
+    {
+      "cell": "Per-month farm economics!O3",
+      "formula": "=K3/(1+M3)^(D3-1)"
+    },
+    {
+      "cell": "Per-month farm economics!T92",
+      "formula": "=K92*KSHtoUSD"
+    },
+    {
+      "cell": "Per-month farm economics!T92",
+      "value": 3.079934328
+    },
+    {
+      "cell": "Per-month farm economics!U92",
+      "value": 2.290419427
+    },
+    {
+      "cell": "Per-month farm economics!T364",
+      "formula": "=SUM(T3:T362)"
+    },
+    {
+      "cell": "Per-month farm economics!T364",
+      "value": 1108.776358
+    },
+    {
+      "cell": "Per-month farm economics!U364",
+      "value": 647.2772878
+    }
+  ],
+  "expected": "T2 should say that the column is the increase in milk sales in US dollars before discounting, as K2 does for the shilling column it converts.",
+  "proposed_fix": [
+    {
+      "cell": "Per-month farm economics!T2",
+      "value": "Increased milk sales (USD)"
+    }
+  ],
+  "explanation": "The block headed 'CONVERSION TO US DOLLAR' (columns Q to V) restates shilling columns in dollars, each cell being one shilling cell of the same month times the exchange rate: Q reads H (principal payment), R reads J (total payment), S reads N (NPV of total payment), T reads K, U reads O and V reads P (NPV of the change in income). The headings of Q, R, S, U and V each repeat the heading of the column they convert. T does not: it converts K, 'Increased milk sales', which is 'Main CEA'!$B$86 in every month with no discounting, and is headed 'NPV milk sales (USD)'. The discounted milk sales are column O (K divided by (1+M)^(D-1)), and their dollar version is column U, headed 'NPV increased milk sales (USD)'. So two neighbouring columns carry nearly the same 'NPV' heading and different numbers: T is 3.079934328 in every month (month 1 and month 90 alike), while U falls from 3.079934328 in month 1 to 2.290419427 in month 90, and the 30-year totals in row 364 are 1,108.78 and 647.28 dollars. The layout shows which side is out of date. The dollar block goes payment (R), its NPV (S), milk sales (T), its NPV (U), so T is the plain figure of the pair and its formula is the right one; changing the formula to read O would only duplicate U. I checked the innocent readings: there is no note on T2 (the only note on the tab is on Z2), and no sense of 'NPV' fits a column that does not change when the discount rate changes (below). I found this in my own reading of the column headings against the formulas; the audit of Main CEA rows 60 to 106 had left the same observation as a handoff without filing it, which I saw only afterwards.",
+  "impact": {
+    "size": "none",
+    "basis": "No formula reads column T except its own total and average (T364, T365), and no other tab reads those: Main CEA takes only F364, J364, N364, X364, Y364 and AC364 from this tab. Only the heading is wrong, so no number can change. recalc.py shows the column is not discounted: with Main CEA!B68 set to 0.08, T364 stays at 1108.776358 while U364 goes 647.2772878 -> 422.5425067."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
