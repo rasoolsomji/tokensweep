@@ -1,0 +1,93 @@
+{
+  "id": "simple-iron-fortification-cea-b5-omits-grantee-cost-share",
+  "snapshot": "c2702c7b210b",
+  "unit": "iron-fortification-cea-r0091-r0129",
+  "category": "other",
+  "cells": [
+    "Simple iron fortification CEA!B5"
+  ],
+  "claim": "Simple iron fortification CEA!B5 ('Number of people reached') is =B2/B4, grant size over cost per person, and leaves out the share of costs covered by the grantee that the full model's count divides by ('Iron fortification CEA'!D11 =D4/(D6*D8)); three of the short version's four benefit streams use B5 while the fourth reads a full-model cell built on D11, so if D6 is changed from 100% the short result B56 matches neither the full result D124 nor any single count of people.",
+  "evidence": [
+    {
+      "cell": "Simple iron fortification CEA!A5",
+      "value": "Number of people reached"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B5",
+      "formula": "=B2/B4"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B2",
+      "formula": "='Iron fortification CEA'!D4"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B4",
+      "formula": "='Iron fortification CEA'!D8"
+    },
+    {
+      "cell": "Iron fortification CEA!B6",
+      "value": "Percentage of total costs covered by the grantee"
+    },
+    {
+      "cell": "Iron fortification CEA!D6",
+      "value": 1
+    },
+    {
+      "cell": "Iron fortification CEA!D11",
+      "formula": "=D4/(D6*D8)"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B6",
+      "formula": "='Iron fortification CEA'!D14*(B5/100000)"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B33",
+      "formula": "=B25*B26*B27*(1+B28)*(1+B29)*(1-B30)*B31/1000*B5"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B47",
+      "formula": "=(ln(1+(B43*B45))-ln(1))*B46*B5/B2/'Iron fortification CEA'!D123"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B21",
+      "formula": "='Iron fortification CEA'!D67"
+    },
+    {
+      "cell": "Iron fortification CEA!D67",
+      "formula": "=D63*D66"
+    },
+    {
+      "cell": "Iron fortification CEA!D66",
+      "formula": "=D11*D64*D65"
+    },
+    {
+      "cell": "Simple iron supplementation CEA!B6",
+      "formula": "='Iron supplementation CEA'!D15*('Iron supplementation CEA'!D12/100000)"
+    },
+    {
+      "cell": "Simple iron fortification CEA!B56",
+      "value": 12.52349938
+    },
+    {
+      "cell": "Iron fortification CEA!D124",
+      "value": 12.52349938
+    }
+  ],
+  "expected": "B5 should hold the same count of people as the full model, either by reading 'Iron fortification CEA'!D11 or by dividing by the grantee's cost share as D11 does.",
+  "proposed_fix": [
+    {
+      "cell": "Simple iron fortification CEA!B5",
+      "formula": "=B2/('Iron fortification CEA'!D6*B4)"
+    }
+  ],
+  "explanation": "The short version rebuilds the full fortification result (D124) in B56. I checked it because it reads rows 94 to 129 of the unit, and tested it by changing, one at a time, each typed input and each cell fed from another tab in the full model's column D (56 cells between rows 4 and 123, one recalc.py run each) and comparing D124 with B56. They moved together for every cell except two: D37, which is the subject of the finding on B12, and D6.\n\nThe full model counts people as grant size divided by (share of costs covered by the grantee times cost per person), D11 =D4/(D6*D8), and every benefit stream is multiplied by D11 (D36, D66, D90, D113). The short version has its own count, B5 =B2/B4, which is D4/D8 without D6. It uses B5 for anaemia (B6), neonatal deaths (B33) and work capacity (B47). For development effects it does not use B5: B21 reads 'Iron fortification CEA'!D67, which is D63*D66 with D66 =D11*D64*D65, so that stream carries D6. The short version therefore mixes two counts of people. They are equal only while D6 is 100%.\n\nD6 is an entered input (type 'input', source 'GW assumption'), and its note presents 100% as an assumption for one kind of programme ('This assumption applies to program models like Fortify Health's, in which the grantee directly pays for equipment and materials for iron fortification'), so it is a parameter the authors expect to differ for other programmes. With D6 at 50% the full result doubles, and the short version doubles one stream and leaves three unchanged, giving a figure that corresponds to nothing.\n\nWhat I checked against an innocent reading. A short version may leave out steps on purpose, and omitting a factor that is 100% could be a simplification; but then the development stream would not carry the factor either, and the tab's purpose is to restate the full result. The short version of the supplementation model in this workbook has the same B5 formula, but there nothing reads B5: its row 6 takes the count from the main model ('Iron supplementation CEA'!D12, which divides by the cost share), so that tab follows the cost share and this one does not. An earlier audit of that tab dismissed its B5:D5 on exactly that ground (nothing reads it); here three streams read it. The rice fortification model's short version (target givewell-rice-fortification) also has =B2/B3, but its full model's people count does not use the cost share at all, so the two agree there; nothing on this point is filed in that target.\n\nScope. The tab is hidden and read by nothing, and the fortification result it restates does not feed the headline cells.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today (D6 = 100%): recalc.py with B5 set to =B2/('Iron fortification CEA'!D6*B4) leaves B5 at 2325581.395 and B56 at 12.52349938. With 'Iron fortification CEA'!D6 set to 0.5 and the tab as it stands: D11 2325581.395 -> 4651162.791 and D124 12.52349938 -> 25.04699876 (+100%), while B5 stays 2325581.395, B13 (anaemia) stays 4.979366281, B35 (neonatal) stays 1.706997175, B47 (work capacity) stays 1.183742156, B23 (development) goes 3.514893824 -> 7.029787647, and B56 goes 12.52349938 -> 16.38988258 (+30.9%). With D6 = 0.5 and the proposed formula: B5 -> 4651162.791, B13 -> 9.958732561, B35 -> 3.41399435, B47 -> 2.367484311 and B56 -> 25.04699876, equal to D124. The headline cells 'Iron supplementation CEA'!E70:F70 read neither result."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
