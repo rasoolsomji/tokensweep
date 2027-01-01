@@ -1,0 +1,62 @@
+{
+  "unit": "burundi-r0001-r0058",
+  "snapshot": "a534d086679b",
+  "completed": true,
+  "checked": "The whole Burundi tab, all 558 formula cells and every typed input, before reading any record of this target. What I had been told beforehand: the layout of the workbook, the differences earlier audits found between the country tabs (among them 'a sliding reference in the Burundi tab', cell not named), and four points left for a person. Inputs (rows 5 to 17): each price divided by the exchange rate once (H7:N7); the uncut share N8 =1-M8-L8 takes off both whole-tree uses, as Kenya!P8 does; H17, J17 and L17 read their own block; L17 applies the displacement share L16 (the term Ethiopia and Rwanda lack); 4047 is square metres per acre. Timeline (rows 23 to 56): I read the raw formula of every cell in rows 23 to 28 from the cells file and relied on unit.py's grouping for the rest. Each quantity row reads its own product's share, start year and units (H to K for rows 25 to 28, L for 23, M for 24); each revenue row reads its own product's price (30 L7, 31 M7, 32 H7, 33 I7, 34 J7, 35 K7); first non-zero year 2 for the ongoing products, 7 for woodboards, 8 for the trader sale, and the uncut share from year 9 for revenue and year 8 for costs; C38 is =H17 with no minus sign (the Rwanda and Malawi slip is not here) and only in year 0; totals 36 and 41 take in exactly their rows; substitution (row 46), discounting (row 52, from year 0, on $C$51 and not the unused 7.5% in C5) and household size (row 55) are each applied once; C49 reads Burundi's row of Household Income (G3) times twelve once and D:W carry it. Worked by hand against the stored values: year 2 (E36 1.307405457, E41 0.3995584816, E48 10.83122416, E50 0.01345719546, E56 0.05695037423) and year 8 (K36 3.750317733, K41 0.03995584816, K48 44.26710931, K50 0.05389251882, K56 0.09117791383). Compared formula by formula with the Rwanda tab (rows.py, matched by label) and the Kenya tab. Differences from Rwanda, all of them: two more ongoing products and a second whole-tree product (woodboards) with its own row; the uncut share subtracts two whole-tree shares; row 23 multiplies by units per tree with a sliding reference (on file, reviewed); J17 adds a harvesting cost J16 that no other tab has; L17 multiplies by L16 where Rwanda's does not; C38 is =H17 where Rwanda has =-H17; row 49 carries column C forward where Rwanda repeats the reference; the rest is the same construction. Downstream: Cost-effectiveness analysis!E12:F12 read C57 and G12 reads C58, matching the 15 and 10 year scenario headers, and 'Cost-effectiveness analysis at '!C12 reads C57 under the Burundi header; Summary Tables!B4:B15 and B22:B24 read the Burundi rows their labels name. whence.py on the typed inputs finds them in the 2023 version of this same workbook and nowhere else that is related (the only matches in the other cited workbooks are chance ones on 287 and 0.065, in regression output and in rows of another programme), as the README says to expect. After my own pass: unit.py --leads, pick.py --existing on the whole tab, and a search of the coverage records for handoffs naming Burundi. One finding was on file for this tab, burundi-c23-woodboard-units-reference-slides, by my own model and not yet reviewed; I had reached the same row and wrote a review in place of a duplicate, with a case the finding does not give (L9 set to 6) and the anchored Kenya rows as extra evidence. Nothing new to file.",
+  "not_checked": "The typed inputs from One Acre Fund's unpublished model (prices, shares, start years, units per tree, labour days, wage, harvesting cost, land profit, 13.1 incremental trees) cannot be checked against a source. I did not re-audit Household Income, Substitution Evidence, Summary Tables or the analysis tabs beyond confirming that the cells reading or read by this tab are the right ones. I did not open the PDFs cited in the notes.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Burundi!J16",
+      "suspicion": "Handoff from the Kenya audit, and seen on my own first: 'Tree harvesting costs' (=0.167748*50%, 0.083874) is added to the yearly labour cost J17 =(J15*J14)+J16, and row 39 charges J17 in full from year 0, so a harvesting cost is paid in years 0 and 1 when every quantity row is 0 (the first product starts in year 2, row 9). No other tab has this term.",
+      "why_dismissed": "True as described, but the workbook cannot settle what was meant, so not filed. The figure has no unit, no note and an unpublished source; it may be a yearly average over the life of the tree, and the model is coarse in the same way elsewhere (maintenance labour is the same in every year). The 50% matches the halving of the wage in Kenya!J16 and Malawi!J15, which says the figure is a labour cost and nothing about its timing. For a person (recalc.py): harvesting cost left out of years 0 and 1 only (C39:D39 set to =$J$15*$J$14): Burundi!C57 0.3104956794 -> 0.3222212882, Cost-effectiveness analysis!E132 7.6298049 -> 7.889699507 (+3.41%), F132 8.717005816 -> 9.017957653, G132 7.443788233 -> 7.703682839, 'Cost-effectiveness analysis at '!C132 10.26022997 -> 10.61946037. The Kenya record gives the upper bound with the term removed from every year (E132 -> 8.438646815). My confidence that the authors would call it unintended is below the level for a finding."
+    },
+    {
+      "cells": "Burundi!J10",
+      "suspicion": "Handoff from the Kenya audit: bean poles for self use have the same share as bean poles sold (J8 = H8 = 0.80769) but 0 units per tree, so rows 27 and 34 are 0 in every year. Was J10 left unfilled?",
+      "why_dismissed": "J10 is a typed 0, not an empty cell (row 10 is empty only in D:F and from M on). The shares in row 8 are equal within each product (H8 = J8, I8 = K8 = 1), so they read as the share of trees giving the product, with row 10 splitting the quantity between sale and own use: bean poles all sold, firewood nearly all used at home (0.007599 sold against 0.896587). A zero for one use fits that. The source is unpublished. If J10 held the same 0.668024 as H10, Cost-effectiveness analysis!E132 would go 7.6298049 -> 10.98966826, so a person with the One Acre Fund model may want to confirm the zero."
+    },
+    {
+      "cells": "Burundi!K39:K40",
+      "suspicion": "One of the points I was told had been left for a person: in the sale year (year 8) labour and land are charged on the uncut share N8 (10%) while the ongoing revenue rows 25 to 28 still count every tree.",
+      "why_dismissed": "Seen again, same construction as the four sister tabs, no new evidence on intent. My own recalc.py agrees with the figure on record: K39 set to =$J$17 and K40 to =$L$17 takes Cost-effectiveness analysis!E132 7.6298049 -> 7.438637172 (-2.51%)."
+    },
+    {
+      "cells": "Burundi!K25:K28",
+      "suspicion": "The 5.769% of trees cut for woodboards in year 7 still yield ongoing products in year 8, and still carry full labour and land cost in year 7, because every switch to the uncut share tests the trader-sale year M9 alone.",
+      "why_dismissed": "Kenya does the same with three whole-tree uses cut in years 4 and 5 while its switch tests the trader-sale year 7 (Kenya!L9), so this is how the adapted model treats a whole-tree use before the main sale, not a Burundi slip. Small: year-8 ongoing revenue scaled by (1-L8) gives Burundi!C57 0.3104956794 -> 0.3086903109 and Cost-effectiveness analysis!E132 7.6298049 -> 7.589789449 (-0.52%)."
+    },
+    {
+      "cells": "Burundi!C49:W49",
+      "suspicion": "Mechanical lead: the formula changes after column C, and 12 is typed in the formula.",
+      "why_dismissed": "C49 reads Household Income!G3, the Burundi row, and multiplies the monthly figure by twelve once, as the note on B49 says; D:W copy the cell to their left. Rwanda repeats the reference in every column; the values are the same."
+    },
+    {
+      "cells": "Burundi!C55:W55",
+      "suspicion": "Mechanical lead: the formula changes partway across (typed 4.8 in C:F, =F55-1 in G and =J55-1 in K, copies elsewhere).",
+      "why_dismissed": "One person fewer from year 4 and another from year 8, the same steps as Rwanda's formulas and Kenya's typed 5, 4, 3; the note on B55 gives the 4.8 and the downward adjustment."
+    },
+    {
+      "cells": "Burundi!C57:C58",
+      "suspicion": "The '15 year' total sums 16 columns (C:R, years 0 to 15) and the '10 years' total 11 (C:M).",
+      "why_dismissed": "The same ranges in all five tabs; year 0 is the planting year and holds only costs, so the spans are year 0 plus 15 or 10 years of returns. A labelling choice, not a range that skips or overruns a filled column."
+    },
+    {
+      "cells": "Burundi!C10",
+      "suspicion": "Mechanical leads: the net present value per tree (5.815746872, at the 7.5% in C5) is read by nothing, and N7 divides the empty N6 by the exchange rate.",
+      "why_dismissed": "Both are leftovers of One Acre Fund's own model and present in every country tab: the NPV is its headline figure, which GiveWell's rows 45 to 58 replace with the change in ln(income) at 6.5%; N7 is the price column of the uncut trees, which have no price. The NPV formula itself is right (year 0 undiscounted, years 1 to 20 discounted)."
+    },
+    {
+      "cells": "Burundi!J14:J15",
+      "suspicion": "Maintenance days per tree per year (0.51785) and labour cost per day (0.52696) are nearly the same number, and the days are 17 times Rwanda's 0.03.",
+      "why_dismissed": "Typed inputs from the unpublished model; Malawi has 0.5 days and Kenya 0.29, so the figure is not out of range among the tabs, and nothing in the workbook contradicts either cell. Not checkable."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "I was told before starting that a sliding reference in this tab was on file (not the cell), so my review of that finding says so and is not an independent find; it is also by the finding's own model, which the instructions ask for all the same. unit.py --leads showed the two single-cell handoffs for this tab (J17, J10) and, as the known gap predicts, not the Ethiopia record's handoff whose cells field lists four addresses on three tabs; I found that one by searching the coverage records. The handoff shown under Burundi!J17 concerns the typed term in J16; I recorded it under J16. A small thing for the tools: trace.py --brief on Burundi!C23:W23 prints 'every cell reads its own column' for D:I, K:T and U:W, which is true and is exactly the problem in a row whose reference should be fixed; a flag for a relative reference landing on empty cells beside $-fixed ones in the same formula would have pointed at it directly."
+  ,
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

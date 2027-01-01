@@ -1,0 +1,61 @@
+{
+  "finding": "burundi-c23-woodboard-units-reference-slides",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, by the same model as the finding, and not an independent find: I audited the whole Burundi tab (unit burundi-r0001-r0058) and had been told before I started that a sliding reference in the Burundi tab was on file, though not which cell; unit.py's mechanical leads also list row 23 as a row whose formula changes partway across. I had not read the finding. Reading the raw formulas of rows 23 to 28 cell by cell I reached the same row. 'Full Tree Use - Woodboards' is, in the year the product is used (L9, typed 7), the share of trees used for it (L8, 0.05769) times the units per tree (L10, typed 1), and 0 otherwise. The year and the share are anchored as $L$9 and $L$8 in all 21 cells; the units reference is relative and slides one column per year: C23 reads L10, D23 M10, H23 Q10, I23 R10, K23 T10, T23 AC10, and U23 jumps to AG10. Everything in row 10 from M on is empty. J23, the year-7 column and the only one where the IF is true today, reads L10 again: if it followed the slide it would read S10. So one cell was repaired by hand and the anchoring was not. Two things I add to the finding's evidence. First, the Kenya tab has the same kind of row three times (full tree firewood, poles and timber, rows 26 to 28) and anchors the units there: Kenya!C26 is =if(C$21=$M$9,($M$8*$M$10), 0), the same in every column. Burundi's own ongoing rows 25 to 28 anchor $H$10 to $K$10. Second, the jump from AC10 in T23 to AG10 in U23 shows the row was not filled across in one go in this layout, so the slide is a leftover of editing and not a design. Innocent readings tried: a per-year units row in row 10 would make a relative reference sensible, but row 10 holds one typed figure per product under the product headers of rows 3 and 4, not under the year headers of row 20, and C23 and J23 both read L10, which no per-year reading allows. There is no note on B23 or on row 10. The trader-sale row 24 has no units term at all (=IF(C$20=$M$9,($M$8), 0)), so dropping the factor would also have been a consistent choice, but the formula as written plainly means to multiply by L10. Nothing is wrong today: J23 is 0.05769 either way, and a change to L10 alone does flow through (L10 set to 2: Burundi!C57 0.3104956794 -> 0.3281528719). Category wrong-reference and size latent are right. The proposed fix is the right one.",
+  "impact_check": "My own recalc.py runs. Fix alone (Burundi!C23:W23 set to =if(C$20=$L$9,($L$8*$L$10), 0), filled across): Burundi!J30, C57, C58, Cost-effectiveness analysis!E132:G132, 'Cost-effectiveness analysis at '!C132, Updated VOI!B44 and B51 all unchanged. Burundi!L9 set to 6 (a case the finding does not give) as the workbook stands: J23 0.05769 -> 0 and I23 stays 0, woodboard revenue J30 0.4957811379 -> 0 and I30 stays 0, Burundi!C57 0.3104956794 -> 0.2927100598 (-5.73%), C58 0.3021032055 -> 0.284317586, Cost-effectiveness analysis!E132 7.6298049 -> 7.235591973 (-5.17%), F132 8.717005816 -> 8.260516525, G132 7.443788233 -> 7.049575305, 'Cost-effectiveness analysis at '!C132 10.26022997 -> 9.715342674 (-5.31%), Updated VOI!B44 17.83825255 -> 17.54238941, B51 9.919126274 -> 9.771194707, Summary Tables!B24 0.1959128943 -> 0.1628608184. Same input with the fix: I30 -> 0.4957811379, C57 -> 0.3116517446 (+0.372%), C58 -> 0.3032592708, E132 -> 7.655428741 (+0.336%), F132 -> 8.74667762, G132 -> 7.469412073, 'Cost-effectiveness analysis at '!C132 -> 10.29564764, Updated VOI!B44 -> 17.85748365, B51 -> 9.928741826. So with the harvest one year earlier the workbook as written understates Burundi's result by 5.5% (7.235591973 against 7.655428741). The finding's own case, L9 set to 8, reproduces exactly: E132 -> 7.235591973 as written and -> 7.497565433 with the fix; C57 -> 0.2927100598 and -> 0.3045294599.",
+  "evidence": [
+    {
+      "cell": "Burundi!C23",
+      "formula": "=if(C$20=$L$9,($L$8*L10), 0)"
+    },
+    {
+      "cell": "Burundi!H23",
+      "formula": "=if(H$20=$L$9,($L$8*Q10), 0)"
+    },
+    {
+      "cell": "Burundi!I23",
+      "formula": "=if(I$20=$L$9,($L$8*R10), 0)"
+    },
+    {
+      "cell": "Burundi!J23",
+      "formula": "=if(J$20=$L$9,($L$8*L10), 0)"
+    },
+    {
+      "cell": "Burundi!T23",
+      "formula": "=if(T$20=$L$9,($L$8*AC10), 0)"
+    },
+    {
+      "cell": "Burundi!U23",
+      "formula": "=if(U$20=$L$9,($L$8*AG10), 0)"
+    },
+    {
+      "cell": "Burundi!J23",
+      "value": 0.05769
+    },
+    {
+      "cell": "Burundi!L10",
+      "value": 1
+    },
+    {
+      "cell": "Burundi!L9",
+      "value": 7
+    },
+    {
+      "cell": "Kenya!C26",
+      "formula": "=if(C$21=$M$9,($M$8*$M$10), 0)"
+    },
+    {
+      "cell": "Kenya!D26",
+      "formula": "=if(D$21=$M$9,($M$8*$M$10), 0)"
+    },
+    {
+      "cell": "Burundi!C24",
+      "formula": "=IF(C$20=$M$9,($M$8), 0)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
