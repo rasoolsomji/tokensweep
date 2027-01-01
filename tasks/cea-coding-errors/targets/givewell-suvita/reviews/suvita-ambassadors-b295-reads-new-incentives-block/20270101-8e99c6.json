@@ -1,0 +1,74 @@
+{
+  "finding": "suvita-ambassadors-b295-reads-new-incentives-block",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Not a blind review, and a repeat find by the model that wrote the finding: I audited the unit these cells are in (Suvita - Ambassadors rows 261 to 301), and the session that assigned it told me beforehand that this finding was on file and that it concerned row 295 summing rows 90 to 109 of the supplemental tab (the New Incentives block) where Suvita's rows are 112 to 129. I did not open the record until my own pass over the unit was done. My own tracing reached the same point and the same figures: I listed columns A, C, D, E, M and N of 'Supplemental intervention-level' rows 86 to 129. Rows 90 to 109 carry the code NI under the heading 'New Incentives' (C89); rows 112 to 129 carry SU under 'Suvita' (C111). The NI rows flagged Yes in column N (94, 95, 97, 99 to 104, 107) sum in column M to 0.06 + 0.125 + 0.036 + 0.04 + 0.04 - 0.04 - 0.175 - 0.02 - 0.04 + 0.035 = 0.061, the stored value in all five cells. The SU rows flagged Yes (115 to 118, 120, 122 to 127, 129) sum to 0.446, and leaving out the two SMS-reminder rows (116 and 117, 0.225 and 0.18) to 0.041. I searched every tab's formulas for references to column N of that tab: twelve cells read it, these five (N90:N109) and the hidden AMF tab's row 327 (N19:N34, AMF's own block), so the flags in N112:N129, including the Yes typed on the two rows that exist only for Suvita, are read by nothing. The formula is character for character 'New Incentives'!B360 of sources/1OnKTKE8x2. Attempt to refute: (1) that Suvita is meant to borrow New Incentives' figure. Against it: the block above in the same tab (rows 184 to 197) was re-keyed to SU, the Suvita block has its own column N filled in, and the borrowed figure carries New Incentives' 12.5% herd-immunity adjustment, which Suvita's row 118 sets to 0 with the note that it is not relevant for Suvita's small effect, and New Incentives' -17.5% crowding out against Suvita's -7%. (2) that the difference is immaterial: for ambassadors it is 0.061 against 0.041, small; for the SMS tab it is not. A test that shows the wiring is wrong independently of today's values: raising Suvita's herd-immunity guess ('Supplemental intervention-level'!E118 from 0 to 0.25) moves the adjustment the tab applies ('Suvita - Ambassadors '!B187 0 -> 0.125) and leaves B295 at 0.061 and B297 unchanged. On the fix: I agree with the finding that a plain repoint of the SUMIF to rows 112 to 129 would be wrong for four of the five columns (0.446 everywhere), because the model tabs overwrite two looked-up adjustments with typed zeros (ambassadors B185:C186; SMS B186:C186), and that the sum should follow the values each column applies. The proposed SUMPRODUCT does that and I reproduced its results, but it depends on rows 184 to 198 staying in step, position by position, with rows 115 to 129 of the supplemental tab; I checked the fifteen labels and they do line up today (lower likelihood of infecting others through increased timeliness). If a row were added to the Suvita block the FILTER in A184 would lengthen and the two ranges would have to be extended together. Two remarks on the write-up, neither changing the verdict: the claim's three percentages are right only with the tabs' typed zeros taken as given (which is how the finding states them); and 'large' is earned by the SMS tab (-16% and -27% on cost per life saved), while in the ambassadors tab alone the effect is +1.9%. The cost-effectiveness multiples do not read these cells.",
+  "impact_check": "My own recalc.py runs. (a) The finding's formula, =sumproduct(('Supplemental intervention-level'!$N$115:$N$129=\"Yes\")*B184:B198), in Suvita - Ambassadors !B295:C295 and Suvita - SMS!B296:D296: Suvita - Ambassadors !B295 and C295 0.061 -> 0.041, B297 3301.79314 -> 3365.228167 (+1.92%), C297 6098.057418 -> 6215.215102 (+1.92%); Suvita - SMS!B296 and C296 0.061 -> 0.266, D296 0.061 -> 0.446, B298 8673.522777 -> 7269.042391 (-16.2%), C298 7351.250867 -> 6160.88244 (-16.2%), D298 9303.306118 -> 6826.284779 (-26.6%); Overall summary!B3:B6 unchanged. (b) For comparison, the plain repoint =sumif('Supplemental intervention-level'!$N$112:$N$129,\"Yes\",'Supplemental intervention-level'!$M$112:$M$129) gives 0.446 in every column (ambassadors B297 -> 2422.685008, -26.6%), which overstates the adjustment wherever the tab has typed a zero. (c) With the numerator correction of suvita-ambassadors-b297-cost-sum-includes-infant-counts as well: B297 -> 2499.358489, C297 -> 4616.046774, SMS B298 -> 4908.011959, C298 -> 3799.852008, D298 -> 3008.524581. (d) Wiring test with nothing else changed: --set 'Supplemental intervention-level!E118=0.25' gives Suvita - Ambassadors !B187 0 -> 0.125, B295 0.061 -> 0.061, B297 3301.79314 -> 3301.79314.",
+  "evidence": [
+    {
+      "cell": "Suvita - Ambassadors !B295",
+      "formula": "=sumif('Supplemental intervention-level'!$N$90:$N$109,\"Yes\",'Supplemental intervention-level'!$M$90:$M$109)"
+    },
+    {
+      "cell": "Suvita - SMS!B296",
+      "formula": "=sumif('Supplemental intervention-level'!$N$90:$N$109,\"Yes\",'Supplemental intervention-level'!$M$90:$M$109)"
+    },
+    {
+      "cell": "Supplemental intervention-level!C89",
+      "value": "New Incentives"
+    },
+    {
+      "cell": "Supplemental intervention-level!C111",
+      "value": "Suvita"
+    },
+    {
+      "cell": "Supplemental intervention-level!N18",
+      "value": "Impacts cost per life saved estimates? (if excluded)"
+    },
+    {
+      "cell": "Supplemental intervention-level!N95",
+      "value": "Yes"
+    },
+    {
+      "cell": "Supplemental intervention-level!M95",
+      "value": 0.125
+    },
+    {
+      "cell": "Supplemental intervention-level!N118",
+      "value": "Yes"
+    },
+    {
+      "cell": "Supplemental intervention-level!M118",
+      "value": 0
+    },
+    {
+      "cell": "Supplemental intervention-level!N116",
+      "value": "Yes"
+    },
+    {
+      "cell": "Supplemental intervention-level!N117",
+      "value": "Yes"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B185",
+      "value": 0
+    },
+    {
+      "cell": "Suvita - Ambassadors !B186",
+      "value": 0
+    },
+    {
+      "cell": "Suvita - SMS!B186",
+      "value": 0
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "New Incentives!B360",
+      "formula": "=sumif('Supplemental intervention-level'!$N$90:$N$109,\"Yes\",'Supplemental intervention-level'!$M$90:$M$109)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "finding": "suvita-ambassadors-b297-cost-sum-includes-infant-counts",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Not a blind review, and a repeat find by the model that wrote the finding: I audited the unit these cells are in (Suvita - Ambassadors rows 261 to 301), and the session that assigned it told me beforehand that this finding was on file and what it said (the range sum(B27:B32), rows 28 and 29, row 33, the 35% and 48% to 127% figures, the New Incentives origin). I did not open the record until my own pass over every row of the unit was done. My own tracing reached the same point: reading row 297 against rows 27 to 33, the range B27:B32 holds the donation (B27, dollars), the cohort of infants (B28 =B27/B22, a count), the infants counterfactually vaccinated (B29 =B28*B18, a count), an empty row 30, and government and Gavi spending (B31, B32, dollars); the total of the three dollar rows is B33 =sum(B27,B31:B32), which the range stops one row short of. So the numerator is 423,535 + 255,142 + 20,254 + 206,630 + 164,774 = 1,070,335 where the cost is 794,939. Checks I made myself: (1) the tab contradicts itself: row 170, =B33/B169, gives 2,601.83 per death averted; row 297 uses the same deaths (B294 =B169) raised by 6.1% with no funging adjustment (B296 = 0), so it should be lower, 794,939/(305.53*1.061) = 2,452, and it shows 3,302. (2) The sense-check row 300 just below, =B33/B29, uses row 33 for 'cost'. (3) Source: 'New Incentives'!B362 in sources/1OnKTKE8x2 is =sum(B44:B52)/(B359*(1+B360)*(1+B361)) with its total in B53 =sum(B44,B51:B52); the stray rows 45 to 49 there (two percentages, the cohort, vaccinations paid for, infants counterfactually vaccinated) add 12,514 to 197,395, i.e. 6.3%, so the slip is inherited and only becomes large here because Suvita's cost per infant is $0.39 to $1.71 against about $25. (4) Innocent readings: none of rows 28 to 30 is a cost under any reading of its label or number format (#,##0, not dollars), no note sits on rows 293 to 297, and the SMS tab has the identical formula one row down, which is copying, not a second opinion. The same construction in the New Incentives model does not make it intended: there too the model's own total row leaves those rows out. (5) Readers: nothing reads row 297 of the ambassadors tab; 'Simple version - SMS'!B21:D21 copy row 298 of the SMS tab; the multiples do not depend on either. Category range-error and the proposed numerator B33 are right. On size: 'large' is right for the cost per life saved rows, which the README lists among the outputs; the cost-effectiveness multiples in Overall summary are untouched, as the finding says.",
+  "impact_check": "My own recalc.py run, --set 'Suvita - Ambassadors !B297:C297==B33/(B294*(1+B295)*(1+B296))' and --set 'Suvita - SMS!B298:D298==B33/(B295*(1+B296)*(1+B297))': Suvita - Ambassadors !B297 3301.79314 -> 2452.245228 (-25.7%), C297 6098.057418 -> 4529.03364 (-25.7%); Suvita - SMS!B298 8673.522777 -> 5856.308331 (-32.5%), C298 7351.250867 -> 4534.036421 (-38.3%), D298 9303.306118 -> 4100.213519 (-55.9%); Overall summary!B3:B6 and B8 unchanged. The stored figures are therefore 34.6% (ambassadors), 48.1%, 62.1% and 126.9% (SMS) above the corrected ones, matching the finding. Together with the correction proposed in suvita-ambassadors-b295-reads-new-incentives-block: B297 -> 2499.358489, C297 -> 4616.046774, SMS B298 -> 4908.011959, C298 -> 3799.852008, D298 -> 3008.524581, also as the finding states.",
+  "evidence": [
+    {
+      "cell": "Suvita - Ambassadors !B297",
+      "formula": "=sum(B27:B32)/(B294*(1+B295)*(1+B296))"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B33",
+      "formula": "=sum(B27,B31:B32)"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B28",
+      "formula": "=B27/B22"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B29",
+      "formula": "=B28*B18"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B170",
+      "formula": "=B33/B169"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B170",
+      "value": 2601.832187
+    },
+    {
+      "cell": "Suvita - Ambassadors !B300",
+      "formula": "=B33/B29"
+    },
+    {
+      "cell": "Suvita - SMS!B298",
+      "formula": "=sum(B27:B32)/(B295*(1+B296)*(1+B297))"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "New Incentives!B362",
+      "formula": "=sum(B44:B52)/(B359*(1+B360)*(1+B361))"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "New Incentives!B53",
+      "formula": "=sum(B44,B51:B52)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
