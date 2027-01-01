@@ -1,0 +1,67 @@
+{
+  "unit": "suvita-ambassadors-r0096-r0134",
+  "snapshot": "5fea61ebb33d",
+  "completed": true,
+  "checked": "Read every row of the unit with its notes and traced every formula reference (trace.py --brief on rows 99 to 110, 115 to 126 and 132 to 134: every cell reads its own column or a $-fixed row, and each referenced row is the one the label calls for). The two older-age blocks (15-49 and 50-74) are the same construction: relative risk from the weighted efficacy times B64/B48, coverage of the older cohort as 0.2 and 0.1 of row 52 (the multiples the notes on A100 and A116 give), probability for the unvaccinated backed out of row 97 or 113, the two typed adjustments applied to the rows their labels name, deaths as cohort (row 28) times adjusted probability times efficacy times the adjusted increase (row 18), discounting at row 78 over average(15,49) = 32 and average(50,74) = 62 years, and a moral weight found by the row's own label (103.5857143 and 42.44, rows 13 and 14 of 'Moral weights and discount rate', active column). Development benefits: row 132 = 131 x 129, row 133 = 130 x 132, row 134 = row 29 (infants counterfactually vaccinated) x row 133, matching the per-infant label of row 133. Compared the unit formula by formula with rows 96 to 134 of 'Suvita - SMS' (identical in every row; the typed values in columns B and C here equal SMS columns B and D) and with rows 142 to 180 of the New Incentives tab of the cited 2023 analysis (sources/1OnKTKE8x2): the only differences are that the factor for lower vaccine efficacy in Nigeria (its row 94) is dropped from rows 99, 105, 115 and 121, as it is dropped from rows 54 and 65 above, and that row 131 is typed where New Incentives reads 'Malaria Consortium'!C117; the consumption-benefit block (cash transfers, naira) was removed whole and nothing in this unit or in rows 137 to 145 still refers to it. whence.py on every typed value: B97:C97 and B113:C113 equal 'Probability of death'!C94:D94 and C95:D95 of the Suvita supplementary workbook (sources/1-8qH7TbCC), the Bihar and Maharashtra columns of the rows the notes cite, and I read that sheet's sums in rows 92 to 95 (each takes the matching age row of all ten disease blocks); B98:C98 and B114:C114 are within 0.03% of 'Vaccine efficacy in older age g'!C61:D61 and C62:D62 (a later revision, not reportable); 0.523255814 equals 'Development effects estimation '!D8 of sources/1qyWjcLKDr and 0.1031353429 equals 'Malaria Consortium'!C117 (Nigeria) of the 2023 analysis, which the note on A131 names; 7 agrees with the arithmetic in the note on A130 (5 + 0.2 x 10). Downstream: rows 137, 138, 143 to 145 and 169 read rows 108, 110, 124, 126 and 134 as their labels say (discounted deaths in the cost per life saved, units of value in the total), and 'Simple version - Ambassadors'!B12 takes rows 144 and 145. After my own examination: unit.py --leads shows no handoff or finding for these rows, and I read every handoff in the target's coverage records; none names rows 96 to 134 of this tab. Following B64 and B52 upstream led to the two findings, both outside the unit.",
+  "not_checked": "I did not audit rows 48 to 94 or 136 to 198 of this tab beyond reading their formulas and notes for context and following the two references described in the findings; both are unaudited units. The supplementary workbook's raw data tabs (India probability of death data, GBD data) and the lookups into them were not checked. The two links in the note on A130 (YLD and YLL calculations, workbook 17BpT7qk...) are to a workbook that is not public.",
+  "findings": [
+    "suvita-ambassadors-b63-check-rounds-one-decimal",
+    "suvita-ambassadors-a52-note-cites-new-incentives-workbook"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Suvita - Ambassadors !B131:C131",
+      "suspicion": "A typed copy of a figure that New Incentives' model reads by formula ('Malaria Consortium'!C117), labelled 'SMC, Nigeria' in a model of two Indian states; it will not follow a change of the active moral weights or discount rate in this workbook.",
+      "why_dismissed": "The Malaria Consortium tab is not part of this workbook, so the value has to be typed; it equals the cited cell to every digit, and the note on A131 says the comparison with SMC in Nigeria is deliberate. The moral weights and discount rate tab is the same as in the cited analysis, so nothing disagrees today. Using Nigeria's SMC as the yardstick for India is a modelling choice."
+    },
+    {
+      "cells": "Suvita - Ambassadors !A130",
+      "suspicion": "The note on the 7 years of protection says 20% of the full effect for ages 5 to 14, then derives it as the average of about 35% (YLDs) and under 5% (YLLs) and calls the result '~5% of the value for under 5s'; the average of those two is about 20%.",
+      "why_dismissed": "A wording slip inside a note, identical in the New Incentives model (note on A176) and in the SMS tab. The value 7 = 5 + 0.2 x 10 agrees with the 20% stated at the start of the note, so no number is in doubt."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B99:C99",
+      "suspicion": "The relative risk for 15-49-year-olds is 0.027 and 0.018, that is an efficacy of 97 to 98%, because the weighted efficacy (0.81) is multiplied by B64/B48 = 1.196; a slightly higher efficacy would make the relative risk negative. Rows 99 and 115 also use efficacy without the long-term adjustment of rows 103 and 119, while rows 105 and 121 apply it.",
+      "why_dismissed": "Both are the New Incentives construction unchanged (its rows 145, 151, 161 and 167), and the SMS tab is the same; a modelling choice, not a slip of this workbook."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B109:C109",
+      "suspicion": "The moral-weight lookup indexes A1:V39 but matches the column name in A1:X1, two columns wider.",
+      "why_dismissed": "Carried from GiveWell's main analysis (same formula in the New Incentives tab and in rows 73 and 93). The names in row 1 end at column S with notes in T, so the match can never return a column outside the index range."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B98:C98",
+      "suspicion": "The weighted efficacies for the older age groups (rows 98 and 114) differ from the cited cells by 0.01 to 0.03%, while the probabilities in rows 97 and 113 match theirs exactly.",
+      "why_dismissed": "Under the 0.1% line: the source sheet was revised slightly after the values were copied (the death shares in rows 8 to 13 show the same drift, already recorded by the audit of rows 1 to 46)."
+    },
+    {
+      "cells": "Suvita - Ambassadors !B100:C100",
+      "suspicion": "Mechanical leads: constants typed inside formulas (0.2 and 0.1 in rows 100 and 116; 15, 49, 50 and 74 in rows 108 and 124).",
+      "why_dismissed": "The multiples are the ones the notes on A100 and A116 state, and the ages are the bounds of the age band named in each block's heading; the same constants are in the New Incentives model."
+    },
+    {
+      "cells": "Suvita - Ambassadors !A113",
+      "suspicion": "The label of row 113 omits 'Unadjusted', which rows 81 and 97 have for the same quantity.",
+      "why_dismissed": "Same wording in the New Incentives model and the SMS tab; the number is the same kind of figure as rows 81 and 97 and is used the same way."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Suvita - SMS!A84",
+      "note": "For whoever audits suvita-sms-r0048-r0094: the note on this label still says vaccination rates 'have increased over time in Nigeria' (New Incentives' wording); the ambassadors tab's note on A84 and both tabs' notes on A100 and A116 have dropped 'in Nigeria'. A leftover in a note only; I did not file it."
+    },
+    {
+      "cells": "Suvita - SMS!B63:D63",
+      "note": "My finding suvita-ambassadors-b63-check-rounds-one-decimal names these cells as well (the goal-seek check rounds to one decimal where its note and the New Incentives model say three). Filed from the ambassadors tab while following B64; the rest of rows 48 to 94 of either tab was not audited by me."
+    },
+    {
+      "cells": "Suvita - Ambassadors !A166",
+      "note": "For whoever audits suvita-ambassadors-r0136-r0198: the note on the total downside adjustment still reads 'We have not yet explicitly modeled downside adjustments for New Incentives.' It is mentioned in the explanation of suvita-sms-a147-headings-name-new-incentives but is not among that finding's cells. Also in that unit: the list under A178 is filtered on 'NI' and so shows 'Consumption benefits' (A181) as an outcome of the core model, which this model does not have; that point is part of suvita-sms-b198-lookups-keyed-to-new-incentives."
+    }
+  ],
+  "feedback": "I was given this unit by a coordinating session and told beforehand, in general terms, what earlier audits of the target had found (among them that row 198 of the SMS tab is keyed to New Incentives), so my review of suvita-sms-a147-headings-name-new-incentives says how far it is independent, and I wrote no repeat-find review of the row 198 finding. Both findings of this cycle are outside the unit, in rows of an unaudited unit (48 to 94) that another agent may be auditing at the same time; a duplicate in an open pull request is possible. Evidence entries cannot quote a cell note, so for a finding about a note's text (the A52 one) the note can only be quoted in the explanation, where the validator does not check it; a 'note' key in evidence would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

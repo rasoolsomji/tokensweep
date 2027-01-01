@@ -1,0 +1,72 @@
+{
+  "id": "suvita-ambassadors-b63-check-rounds-one-decimal",
+  "snapshot": "5fea61ebb33d",
+  "unit": "suvita-ambassadors-r0096-r0134",
+  "category": "logic-slip",
+  "cells": [
+    "Suvita - Ambassadors !B63:C63",
+    "Suvita - SMS!B63:D63"
+  ],
+  "claim": "The check on the typed goal-seek result (row 63 of both model tabs) rounds the recalculated ratio to one decimal place before comparing it with the 0.5 target, while its own note says it checks 'to a precison of three decimal places' and the New Incentives model it was copied from rounds to three; as written it shows TRUE for any ratio from 0.45 up to 0.55, so it cannot tell a reader that the typed adjustment in row 55 has gone stale.",
+  "evidence": [
+    {
+      "cell": "Suvita - Ambassadors !B63",
+      "formula": "=if(round(B62,1)=B53,\"TRUE\",\"FALSE\")"
+    },
+    {
+      "cell": "Suvita - Ambassadors !C63",
+      "formula": "=if(round(C62,1)=C53,\"TRUE\",\"FALSE\")"
+    },
+    {
+      "cell": "Suvita - SMS!B63",
+      "formula": "=if(round(B62,1)=B53,\"TRUE\",\"FALSE\")"
+    },
+    {
+      "cell": "Suvita - SMS!D63",
+      "formula": "=if(round(D62,1)=D53,\"TRUE\",\"FALSE\")"
+    },
+    {
+      "cell": "Suvita - Ambassadors !B62",
+      "value": 0.4999990393
+    },
+    {
+      "cell": "Suvita - Ambassadors !B53",
+      "value": 0.5
+    },
+    {
+      "cell": "Suvita - Ambassadors !B55",
+      "value": 1.13597677662494
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "New Incentives!B109",
+      "formula": "=if(round(B108,3)=B99,\"TRUE\",\"FALSE\")"
+    },
+    {
+      "source": "1eNQFOpaij",
+      "cell": "New Incentives!B114",
+      "formula": "=if(round(B113,3)=B104,\"TRUE\",\"FALSE\")"
+    }
+  ],
+  "expected": "Row 63 should round to three decimal places, as its note says and as the New Incentives model does: =if(round(B62,3)=B53,\"TRUE\",\"FALSE\") in each column of both tabs. All five cells still show TRUE with that formula today.",
+  "proposed_fix": [
+    {
+      "cell": "Suvita - Ambassadors !B63:C63",
+      "formula": "=if(round(B62,3)=B53,\"TRUE\",\"FALSE\")"
+    },
+    {
+      "cell": "Suvita - SMS!B63:D63",
+      "formula": "=if(round(B62,3)=B53,\"TRUE\",\"FALSE\")"
+    }
+  ],
+  "explanation": "Row 55 ('Adjustment for all-cause mortality effect (goal-seek ...)') is a typed number found with a goal-seek add-on, so it does not update when its inputs (rows 51, 52, 45, 48) change. Row 63 exists to catch that: its note on A63 says 'we check that our calculated indirect deaths averted estimate (which relies on the adjustment calculated with goal-seek ...) matches our original assumption in the \"Indirect deaths averted per direct death averted from vaccination\" row above, to a precison of three decimal places.' The formula in both Suvita tabs is =if(round(B62,1)=B53,\"TRUE\",\"FALSE\"): one decimal place, not three. With the target B53 = 0.5 this is TRUE for every calculated ratio in [0.45, 0.55), a tolerance of plus or minus 10% of the target where the note promises plus or minus 0.1%. Both versions of the New Incentives model in sources/ (the 2023 analysis, 'New Incentives'!B109:U109, and the 2021 one, B114) carry the same note word for word and round to 3, so the '1' was introduced when the tab was adapted and the note was left as it was. I looked for a reason the looser test might be needed: there is none in the current numbers, since the calculated ratios are 0.4999990393 (Bihar) and 0.4999992991 (Maharashtra) and pass at three decimals in all five cells; no note mentions a change of precision. I came to this row from my own unit because every older-age block there (rows 99, 105, 115, 121) multiplies by B64, which is =B55, the number this row is meant to vouch for. Row 63 is text that no formula reads.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: with round(...,3) in 'Suvita - Ambassadors '!B63:C63 and 'Suvita - SMS'!B63:D63, recalc.py shows all five cells TRUE -> TRUE and Overall summary!B3:B8 unchanged. The check fails to fire when a plausible input is revised without re-running the goal seek. recalc.py --set 'Suvita - Ambassadors !B52=0.80' (percent vaccinated, now 0.8128336714): B62 0.4999990393 -> 0.4797221109, B63 TRUE -> TRUE as written, TRUE -> FALSE with round(B62,3); meanwhile 'Suvita - Ambassadors '!B290 goes 27.38749093 -> 26.65717248 with the stale adjustment, against 26.89410381 when B55 is re-sought to about 1.1400 (B62 = 0.498378), so the Bihar result would be about 0.9% low with the check still reading TRUE. With B52=0.83: B62 -> 0.5299619228, B63 stays TRUE as written and turns FALSE with the fix. Same in the SMS tab: --set 'Suvita - SMS!B52=0.80' --set 'Suvita - SMS!D52=0.78' gives B62 0.4797221109 and D62 0.473542737, B63 and D63 TRUE as written and FALSE with round(...,3), while Overall summary!B3 moves 26.40517863 -> 25.81286907 and B4 9.23517186 -> 8.993589911 on the stale adjustment."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
