@@ -1,0 +1,33 @@
+{
+  "finding": "main-cea-b12-last-year-input-unwired",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding: I came to the same point independently while auditing rows 64 to 95 of 'Main CEA - Alt Data', before looking at anything filed for this target. In that tab the unsuccessful scenario (rows 74 to 80) holds formulas in the columns for years 1 to 3 (C:E) and nothing in F:R, and the expected results in B91 and B92 take the NPV of rows 74 and 78 with weight 1-B11. Looking for what sets the three-year stop, I found the input 'Last year charity runs if unsuccessful' (B12 = 3, unit 'years', source 'Subjective assumption') and trace.py reports it is read by 0 cells, in this tab and in 'Main CEA'. Its neighbours B11 and B13 are both live (B13 is read by C75:E75), so B12 is presented as a working input and is not one. I checked the twin row by row with compare.py: the only difference between rows 74 to 80 here and rows 52 to 58 of 'Main CEA' in the shared columns is that 'Main CEA' has typed zeros in years 4 and 5 where this tab has empty cells, which NPV treats alike. So the finding describes both tabs correctly. One remark on the fix: the proposed formulas are written for 'Main CEA' only; in the Alt Data tab the same formulas have to be filled across all sixteen year columns (C74:R80, with the lookup ranges $A$19:$B$34 and $A$47:$B$62, $B$45 for the new-money share and $B$40, $B$38 for the doublings), otherwise a value of B12 above 3 still has no column to appear in. Innocent reading tried: that B12 only documents the layout. Nothing marks it as a note and it sits in the Value column between two inputs that formulas read. Category and size (other, latent) are right.",
+  "impact_check": "My own recalc.py runs on the Alt Data tab. As written, B12 = 5: B91:B95 unchanged (B95 stays 11.84493695), F74 and G74 stay empty. With C74:R74 set to =IF(C65<=$B$12,VLOOKUP(C65,$A$19:$B$34,2,FALSE),0), C75:R75 to =IF(C65<=$B$12,VLOOKUP(C65,$A$47:$B$62,2,FALSE)*$B$13,0) and rows 76 to 80 filled across C:R with their existing formulas, and B12 left at 3: B91 34318636.63, B92 7243313.485 and B95 11.84493695 all unchanged. Corrected, B12 = 5: F74 -> 739634.3816, G74 -> 949946.123, B91 -> 34944083.13 (+1.82%), B92 -> 7254207.561 (+0.15%), B95 -> 12.04269482 (+1.67%). Corrected, B12 = 2: E74 580595.4008 -> 0, B91 -> 34090175.32 (-0.666%), B95 -> 11.77003036 (-0.632%), which is the figure the finding gives. On 'Main CEA' as written, B12 = 4 leaves B69:B73 unchanged (B73 stays 44.85134471).",
+  "evidence": [
+    {
+      "cell": "Main CEA - Alt Data!A12",
+      "value": "Last year charity runs if unsuccessful"
+    },
+    {
+      "cell": "Main CEA - Alt Data!B12",
+      "value": 3
+    },
+    {
+      "cell": "Main CEA - Alt Data!E74",
+      "formula": "=VLOOKUP(E65,$A$19:$B$34,2)"
+    },
+    {
+      "cell": "Main CEA - Alt Data!E75",
+      "formula": "=VLOOKUP(E65,$A$47:$B$62,2)*$B$13"
+    },
+    {
+      "cell": "Main CEA - Alt Data!E78",
+      "formula": "=SUM(E79:E80)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

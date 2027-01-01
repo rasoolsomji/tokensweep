@@ -1,0 +1,51 @@
+{
+  "unit": "main-cea-alt-data-r0064-r0095",
+  "snapshot": "4a178bb48b39",
+  "completed": true,
+  "checked": "All 144 formula cells of rows 64 to 95, row by row: the sixteen-year timeline (rows 65 to 72), the unsuccessful scenario (rows 74 to 80) and the two result blocks (rows 84 to 88 and 90 to 95). For each row I read the label and unit, the formula, and followed every reference with trace.py --brief: every cell reads its own column or a $-fixed input, and every input it reads is this tab's own (B7, B8, B11, B13, B38, B40, B45 and the lists A19:B34 and A47:B62), none of 'Main CEA'. Twin check: compare.py of A64:G80 against 'Main CEA'!A42:G58 and of A82:C95 against 'Main CEA'!A60:C73; in the five shared year columns every value is identical, the formulas are the same after the row shift, and the only differences are the ones listed under leads_dismissed (empty cells where the twin has typed zeros, one heading) and the results themselves, which differ because of the eleven extra years. compare.py of the assumptions A5:E17 of the two tabs shows no difference. I recomputed B84, B85, B91 and B92 outside the tool from the stored timeline values (discounting column C by one year, D by two, and so on) and got the stored numbers, so the whole-row NPVs take column C as year 1 and ignore the text in columns A and B; nothing lies to the right of column R. B86:B88 and B93:B95 are the right ratios of those for their labels (dollars per doubling, doublings per 1,000 dollars, dollars per DALY-equivalent with one doubling = B8 = 0.4 DALYs). recalc.py reproduces all of B84:B95. Behind the unit I read the lists in rows 19 to 34 and 47 to 62 (HLOOKUP row index 10 lands on the mean rows 55 and 30 of 'Reference Evaluator Financials', ranges end at column T = year 16) and rows 21 to 31 and 46 to 56 of that tab (each evaluator's row starts at its own first year: GiveWell E, Giving Green R, Animal Charity Evaluators K). Downstream: nothing in the workbook reads this tab's results; the Intro and Probability of Success tabs hold no copy of them. Two things I found myself were already on file, so I wrote reviews of them and filed nothing: the unwired input B12 (main-cea-b12-last-year-input-unwired) and the 'first five years' text (main-cea-alt-data-a3-text-says-first-five-years). I tested the three handoffs that name this tab (see leads_dismissed).",
+  "not_checked": "The typed figures in 'Reference Evaluator Financials' rows 10, 14, 18, 35, 39 and 43 against their sources, and the deflator tab: they belong to other units and the target has no source snapshots. The published report's figures against this tab: the report is not in the repository. The values of the judgement inputs (B13, B17, B39, B44, B45) were not questioned.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA - Alt Data!N66:R67",
+      "suspicion": "Handoff from the audit of 'Reference Evaluator Financials': years 12 to 16 of costs and money moved come from GiveWell alone, though the tab's text speaks of an average of three evaluators.",
+      "why_dismissed": "True, and large, but not a formula slip: the lists read the mean rows 55 and 30, and =average() over a column where two of the three evaluators have no value returns the one that remains. Giving Green has four years and Animal Charity Evaluators eleven, so years 5 to 11 average two evaluators and years 12 to 16 are GiveWell's own figures times the multipliers. For a person to weigh: discounted, years 12 to 16 are 69.8% of the success-case costs in B84 and 81.3% of the benefits in B85, years 6 to 11 are 26.4% and 17.4%, years 1 to 5 are 3.8% and 1.3%. So B95 (11.84 dollars per DALY-equivalent against 44.85 in 'Main CEA') is in effect GiveWell's second decade. Whether that is what 'Alt Data' was meant to show is a modelling question the workbook does not settle; the text that would tell a reader about it is the stale 'first five years' wording already on file."
+    },
+    {
+      "cells": "Main CEA - Alt Data!F74:R80",
+      "suspicion": "The unsuccessful rows are empty after year 3 where the twin ('Main CEA'!F52:G58) has typed zeros; an empty cell inside an NPV range could shift later periods.",
+      "why_dismissed": "The empty cells are all after the last value, so no period shifts; my recomputation of B91 and B92 from C74:E74 and C78:E78 gives the stored 34318636.63 and 7243313.485. That the stop at year 3 is laid out by hand and not driven by B12 is the filed finding main-cea-b12-last-year-input-unwired, which I reviewed."
+    },
+    {
+      "cells": "Main CEA - Alt Data!A83",
+      "suspicion": "Handoff from the audit of rows 1 to 62: check the labels of rows 64 to 95 against the sixteen-year horizon; A83 says 'Assuming Success' where the twin says 'Assuming Success - 100%'.",
+      "why_dismissed": "No label in rows 64 to 95 names a horizon, so none is stale; the year header runs 1 to 16 and the labels and units of every row match what the formulas compute. The A83 wording is a cosmetic difference; the block under it does assume success (B84 and B85 read rows 66 and 70 only)."
+    },
+    {
+      "cells": "Main CEA - Alt Data!B84:B85",
+      "suspicion": "NPV over whole rows (66:66, 70:70) could take in the text in columns A and B or stray cells to the right, and discounts year 1 by a full year.",
+      "why_dismissed": "Text is ignored and the tab has no cells beyond column R; recomputed by hand the values match with column C as period 1. Discounting the first year is NPV's convention, applied alike to costs and benefits and in the twin; a modelling choice."
+    },
+    {
+      "cells": "Main CEA - Alt Data!C66:R67",
+      "suspicion": "VLOOKUP with approximate matching on the year could return a neighbouring year's figure.",
+      "why_dismissed": "The keys in A19:A34 and A47:A62 are 1 to 16 in order and every year of row 65 is present, so approximate and exact matching agree; C66:G67 equal the twin's values, which read the same reference cells directly."
+    },
+    {
+      "cells": "Main CEA - Alt Data!B92",
+      "suspicion": "B11 is unanchored here and anchored in B91.",
+      "why_dismissed": "Single cell, not filled anywhere; same in the twin (B70). Reads the right cell."
+    },
+    {
+      "cells": "Main CEA - Alt Data!B86:B95",
+      "suspicion": "Results that nothing reads (mechanical lead 8) might mean a summary points elsewhere.",
+      "why_dismissed": "They are the tab's final outputs; the workbook has no summary or comparison of the two data sets, and the twin's results are read by nothing either."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "No finding filed: both things I found were already on file from my own model, so under TASK.md step 8 I wrote a review of each marked as a repeat find (the cycle's brief said to skip the separate review step, which I did; these two are the reviews written in place of duplicate findings). recalc.py: when I replaced C74:R75 with exact-match IF/VLOOKUP formulas in the same command, the closing note still listed C74, D74, E74, C75 and D75 as formulas that 'could not be recomputed and kept their stored values', although E74 visibly went to 0 when B12 was set to 2; the note seems to be built from the original formulas and not from the replaced ones, which makes it look as if the correction was not applied. unit.py --leads showed only one of the three handoffs naming this tab; the other two list several cells separated by commas (the known gap) and I found them by reading the coverage records' handoffs directly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

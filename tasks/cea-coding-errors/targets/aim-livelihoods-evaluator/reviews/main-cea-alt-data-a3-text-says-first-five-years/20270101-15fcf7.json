@@ -1,0 +1,25 @@
+{
+  "finding": "main-cea-alt-data-a3-text-says-first-five-years",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding: I noticed the same thing independently while auditing rows 64 to 95 of 'Main CEA - Alt Data', before looking at anything filed for this target. A3 is printed as a header row of that unit and says 'We model the non-profit's first five years in operation given the high levels of uncertainty involved', while the timeline I was checking has sixteen year columns (C65:R65 are typed 1 to 16) and the results in B84, B85, B91 and B92 are NPVs over whole rows, so over all sixteen. Reading the tab from the top I found A16 and A43 saying the same of the costs and money moved ('for each of the first five years') above lists that run to year 16, and in the tab they read from the two block headings A21 and A46 saying '(first five years)' over year numbers 1 to 17. compare.py on A5:E17 of the two CEA tabs shows no difference, and the texts of A3, A16 and A43 are word for word those of 'Main CEA' A3, A16 and A32, where five years is true; so the wording was carried over when the horizon was lengthened. Innocent readings tried: (1) that the Alt Data tab is meant to be a five-year model and the extra columns are the slip. The lists, the lookups (to column T, year 16) and the timeline were all extended consistently, which is deliberate work. (2) That the text only describes the reference tab. 'We model' and 'we use' speak of this tab. How much the text understates matters to a reader here: discounted, years 6 to 16 carry 96.2% of the success-case costs in B84 and 98.7% of the benefits in B85 (years 12 to 16 alone 69.8% and 81.3%), so the result this tab reports rests almost wholly on years the text says are not modelled. Category (label-mismatch) and size (none) are right: the cells are text that no formula reads.",
+  "impact_check": "No formula reads the five cells, so no recalculation applies. For the size of the mismatch I discounted C66:R66 and C70:R70 at 4% from the stored values: totals 60856243.14 and 12989192.63, equal to B84 and B85; years 1 to 5 are 3.80% of the first and 1.25% of the second. recalc.py --watch confirms B84 60856243.14, B85 12989192.63 and B95 11.84493695 as stored.",
+  "evidence": [
+    {
+      "cell": "Main CEA - Alt Data!R65",
+      "value": 16
+    },
+    {
+      "cell": "Main CEA - Alt Data!B85",
+      "formula": "=NPV($B$7,70:70)"
+    },
+    {
+      "cell": "Main CEA!G43",
+      "value": 5
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
