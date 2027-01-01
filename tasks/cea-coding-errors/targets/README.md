@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 1143 of 1392 |
+| Units audited at least once | 1144 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 1058 |
+| Findings | 1059 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 420 |
+| Unreviewed | 421 |
 
 ## Models
 
@@ -52,7 +52,7 @@ Cost-effectiveness models.
 | [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 6 of 16 | 0 of 16 | 4 | 0 of 4 |
 | [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 7 of 10 | 0 of 10 | 11 | 0 of 11 |
 | [`aim-battery-recycling`](aim-battery-recycling/README.md) | Ambitious Impact, "2024- I&G - #16 ULAB regulation - S5 Cost Effectiveness Analysis (CEA)" | 2 | 6 of 15 | 0 of 15 | 12 | 0 of 12 |
-| [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 10 of 23 | 0 of 23 | 13 | 0 of 13 |
+| [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 11 of 23 | 0 of 23 | 14 | 0 of 14 |
 | [`aim-differentiated-learning`](aim-differentiated-learning/README.md) | Ambitious Impact, "2024 - I&G - #71 - S5 CEA Differential Learning" | 2 | 8 of 21 | 0 of 21 | 12 | 0 of 12 |
 | [`aim-digital-self-help`](aim-digital-self-help/README.md) | Ambitious Impact, "Treating depression with guided digital self-help programs", S5 CEA (2025) | 2 | 10 of 14 | 0 of 14 | 20 | 0 of 20 |
 | [`aim-education-information`](aim-education-information/README.md) | Ambitious Impact, "2024 SDG – CEA – #48 – Education information" | 2 | 2 of 2 | 0 of 2 | 5 | 0 of 5 |
