@@ -1,0 +1,60 @@
+{
+  "unit": "cea-with-counterfactuals-r0040-r0066",
+  "snapshot": "d8aba7130eaf",
+  "completed": true,
+  "checked": "All of rows 41 to 66. Read the tab's inputs (rows 1 to 38) and the overview first: the 'counterfactuals' of this tab are the good the co-founders and the donors' money would otherwise have done (rows 5 to 8, 44, 45, B61), not a separate model of regulation arriving anyway; that part (policy delayed by B17 = 8 years) is in all three CEA tabs. Patterns: relied on unit.py's exact grouping; only rows 42 and 45 have two patterns (column B is year 1, the fixed cost, by design) and B41 is a typed 1. Row by row: what the label and note claim, the formula, each $B$ reference against the input it names, first and last non-zero year against the period inputs (row 42: year 1 fixed, 2 to 5 full, 6 to 10 reduced times probability; row 43: years 3 to 11; rows 44 and 45: 1 to 5 full, 6 to 10 times probability; rows 47 and 48 grow to year 5 and year 13 and then hold; rows 52 and 53 the same and then grow with income only; rows 55 and 56 non-zero from year 20 to year 39). Checked that the benefit is without-campaign minus with-campaign (row 48 minus 47, row 53 minus 52), that share, compliance, probability and counterfactual impact each enter the health and the economic benefit once, that nothing is discounted inside the timeline and B59:B61 and B63 each apply npv once from year 1 at B16, that the whole-row npv ranges meet no stray numbers (no cell right of BN in the tab; column A is text; the cells after the last year are FALSE), and that B62 subtracts the disbenefits, B65 and B66 use B62 and B63, and B66 divides by B38*B26. Compared every row with the same row of 'CEA point estimate' (rows 37 to 60, rows.py --no-values) and of 'CEA': references are the point estimate's moved four rows down; differences are rows 44, 45 and B61 (the tab's purpose), the compliance and probability factors placed inside rows 51 to 53 as in 'CEA' and not in the difference row as in the point estimate (same product), the timeline ending at column BN not BU, and the year row's strict test. Switch-off test: with B6 = 0 (no counterfactual disbenefits) the tab gives B65 = 51.66475268 and B66 = 212.3923842, not the point estimate's 53.89851098 and 203.5900399; with the year row also given the <= test it gives exactly the point estimate's two figures, so the year row is the only numerical difference. Other recalc.py tests: B17 = 0 gives zero benefits (and still one year of government cost, the filed extra-year point); B10 = 3, B14 = 6 and B14 = 7 for the boundary of rows 42, 44 and 45. Row 45 checked as row 42 times (B5*B6 + (1-B5)*B7) times income growth, year by year. Sister-model suspicions tested: the delay B28 is typed in all three tabs here and total DALYs B29 reads DALYs!I29 in all three; the 'Discounted' outputs are npv formulas, not plain sums. After the examination: unit.py --leads, pick.py --existing on C41:BN41, B42:BN45, B59:B66 and the year rows of the other two tabs, and a search of the coverage records for handoffs naming this tab. Three filed findings matched points of mine and I wrote reviews of them in place of findings: cea-with-counterfactuals-c41-timeline-one-year-shorter (found independently), cea-with-counterfactuals-a8-dollar-value-labelled-dalys (found independently, from row 44), and cea-point-estimate-c38-full-cost-ends-at-regulation-year (given to me as a lead; reviewed to supply the recalc test in this tab that two handoffs on B44:BN45 asked for). The fourth filed finding on my rows, cea-point-estimate-b39-government-cost-extra-year, already lists B43:BN43 with this tab's figures; I tested it as a lead and agree (years 3 to 11 are nine cells for eight years brought forward; my recalc of its fix gives B63 2400731.581, B65 14.61464812, B66 750.8357306, as it states) but did not reach it myself and add nothing, so no review. No new finding.",
+  "not_checked": "The inputs in rows 2 to 38 beyond checking that each reference from my rows lands on the input its formula needs (they belong to unit cea-with-counterfactuals-r0001-r0038), including the construction of B6 to B8. The Paint market, DALYs and Other economic impacts tabs behind B29, B36 and B37. No typed numbers in the unit other than B41 = 1, so whence.py was not needed. I did not re-measure the Paint market growth finding on this tab.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA with counterfactuals!B51:BN53",
+      "suspicion": "The three 'Economic cost ... due to lead paint' rows are multiplied by compliance (B21 = 50%) and probability of success (B22 = 20%), so B51, 'Economic cost total due to lead paint with no policy', shows 47,992,081 where the same row of the point estimate (B45 there, same inputs) shows 479,920,806; the health rows 46 to 48 of this tab are not scaled and apply the two factors in the difference row 49.",
+      "why_dismissed": "The factors are applied once either way and the benefit row 54 is identical to the point estimate's row 48 (results match to every digit in the switch-off test), so no number downstream is affected; nothing reads row 51. The 'CEA' tab has the same construction and its notes on the two with-policy rows add '(in expectation)', so the move was deliberate there and only the wording of the no-policy row and of this tab's notes was left behind. Imprecise labelling of intermediate rows, not filed."
+    },
+    {
+      "cells": "CEA with counterfactuals!B44:BN45",
+      "suspicion": "In years 6 to 10 the co-founder and funding disbenefits are multiplied by B19 ('Counterfactual impact', the share of the regulation credited to the charity) as well as by the probability of success; what the founders and donors give up does not depend on how much credit the charity gets.",
+      "why_dismissed": "It mirrors the charity cost row 42 and the government cost row 43, which carry the same factor in all three tabs, B19 is 100% and its description says it is kept at 100% on purpose. A template-wide construction with no effect; not shown to be unintended."
+    },
+    {
+      "cells": "CEA with counterfactuals!B44:BN45",
+      "suspicion": "Handoffs from two earlier audits: the deductions switch regime at the stopping point B10 while the cost row 42 switches at B14; and the rows dominate the result (99.5 million taken from 134.6 million).",
+      "why_dismissed": "Tested. The formulas do what their notes say (row 44: B8 grown with income, full to year 5, times B19*B22 in years 6 to 10; row 45: the charity's cost stream times the blended return B5*B6+(1-B5)*B7, grown with income). The mismatch with row 42 is real and is the cause already filed as cea-point-estimate-c38-full-cost-ends-at-regulation-year; I put the recalc figures for this tab in a review of that finding. Subtracting the forgone giving from benefits while the charity's cost stays in the denominator is the tab's design."
+    },
+    {
+      "cells": "CEA with counterfactuals!B43:BN43",
+      "suspicion": "Lead given to me: government costs run a year too long.",
+      "why_dismissed": "Already filed for this tab's cells as cea-point-estimate-b39-government-cost-extra-year; tested and agreed with, see 'checked'."
+    },
+    {
+      "cells": "CEA with counterfactuals!C41:BN41",
+      "suspicion": "The timeline formulas stop at column BN (year 65 at most) where the other two tabs run to BU (year 72).",
+      "why_dismissed": "Time horizon plus delay is 40; the shorter fill would only matter above 65. Noted in my review of the year-row finding as a sign that this tab was not revised with the others."
+    },
+    {
+      "cells": "CEA with counterfactuals!B50:BN50",
+      "suspicion": "The value of a DALY grows with income in row 50 (and in rows 44 and 45), while B66 converts the discounted total back to DALYs at the base-year value B38*B26.",
+      "why_dismissed": "The same in all three tabs and described in the note on A66; a modelling choice."
+    },
+    {
+      "cells": "CEA with counterfactuals!B42:BN45",
+      "suspicion": "Mechanical leads: formula changes partway across rows 42 and 45; row numbers typed in the npv formulas; rows 42 to 46, 51, 55, 56 and B64:B66 read by nothing.",
+      "why_dismissed": "Column B is year 1 (fixed cost) by design; the typed numbers are whole-row references; rows 42 to 45, 55 and 56 are read by the whole-row npv formulas, rows 46 and 51 are the informational no-policy rows in all three tabs, and B64:B66 are the final results."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA with counterfactuals!A37",
+      "note": "Handoff from the Paint market audit tested on the rows that use it: rows 46 to 48 and 51 to 53 use B37 as the yearly growth of the lead-paint burden, which is what 'Paint market'!B20 and the description in C37 say it is, and what the same row is called in the other two tabs ('Additional lead paint impact per year'). So the reference is right and only the label 'Paint market growth rate' names a different number ('Paint market'!B18, 5%). I add no new evidence and leave it unfiled as the three earlier audits did; a person may still want the label changed."
+    },
+    {
+      "cells": "CEA!B45:BU47",
+      "note": "Same construction as 'CEA with counterfactuals'!B51:BN53: the 'Economic cost ... due to lead paint' rows carry compliance and probability of success inside them, so the no-policy row shows a tenth of the cost its label names at central values. No effect on results; see the first dismissed lead of this record."
+    }
+  ],
+  "feedback": "The launch description of this tab's counterfactual (a year in which regulation would have come anyway, with a probability per year) did not match the tab: its counterfactuals are the co-founders' and donors' forgone giving, as the overview says; I audited what the tab holds. pick.py --existing truncates the claim, which is enough to recognise a duplicate. Choice made: for the year-row finding the filed record proposes aligning the other two tabs to this one; I think the opposite alignment more likely and said so in the review, not in a second finding, since the cause is one.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
