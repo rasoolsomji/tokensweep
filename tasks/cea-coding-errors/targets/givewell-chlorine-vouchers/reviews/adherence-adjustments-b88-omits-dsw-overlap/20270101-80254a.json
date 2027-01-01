@@ -1,0 +1,20 @@
+{
+  "finding": "adherence-adjustments-b88-omits-dsw-overlap",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding; the finding is by my own model. I came to rows 87 and 88 independently, following B97 (in my unit, rows 89 to 120) back to B88, before reading anything filed, and I saw the same two facts: trace.py shows B87 is read by 0 cells, and B88 is =B82*B86*B85 where the twin cell of the ILC block, B62, is =B56*B60*B59-B61 over identical inputs (B82 = B56 = 0.628, B85 = B59, B86 = B60, B87 = B61 = 0.0105). My first conclusion was different from the finding's, and the maintainers should know it: I set the point aside as explained, because the subtraction cannot be written in the DSW block. B87 is =1/(0.75*48)*B$27, B27 reads B24, B24 is =B97, and B97 reads B88, so =B82*B86*B85-B87 is a circular reference (recalc.py returns #CYCLE! for it), whereas the ILC block's B71 does not feed B27. Having read the finding, I think its reading is the better one and I confirm it, with these reservations. For it: the note on A87 says in so many words 'We roughly account for this by estimating the % of Kenya's rural population that were covered by DSW at the time of DHS survey, multiplied by the estimated increase in water treatment as a result of dispensers (pp)', the row is computed for Kenya, and nothing in the block says the deduction is left out; a row that is described as applied and is read by nothing is the sheet not doing what its text says, whatever the reason. The reason for deducting it applies to the DSW counterfactual at least as much as to the ILC one. Against it: the same construction is in the November 2022 workbook (sources/1sppKf7uwB, B88 there) and still in givewell-water-quality-2025 (B91 there, =B85*B89*B88 with its row 90 unread), so the authors have carried it through at least two revisions, and the circularity means they may have decided to leave the term out of this block rather than overlooked it. The workbook cannot tell those apart, which is why medium is the most that can be claimed; the finding says the same and proposes no formula, which is right. Its size is right too.",
+  "impact_check": "My own recalc.py. With --set 'Adherence adjustments!B88==B82*B86*B85-B87' every watched cell becomes #CYCLE!. With the stored value of B87 typed in, --set 'Adherence adjustments!B88==B82*B86*B85-0.01047461008': B88 0.4158441948 -> 0.4053695847 (now equal to B62); B97 0.09841419916 -> 0.09760845992 (-0.82%); D6 0.09264367184 -> 0.09223994139; B13 0.5834809172 -> 0.5839176975 (+0.075%); Vouchers!B60 14.86776423 -> 14.87889389 (+0.075%); Vouchers!B125 14.51572784 -> 14.5273166 (+0.080%); Vouchers!B136 2867.994075 -> 2865.848767 (-0.075%). B28, which this workbook's model does not read, 0.805570031 -> 0.8072378783.",
+  "evidence": [
+    {"cell": "Adherence adjustments!B87", "formula": "=1/(0.75*48)*B$27"},
+    {"cell": "Adherence adjustments!B88", "formula": "=B82*B86*B85"},
+    {"cell": "Adherence adjustments!B62", "formula": "=B56*B60*B59-B61"},
+    {"cell": "Adherence adjustments!B27", "formula": "=B23-B24+B26"},
+    {"cell": "Adherence adjustments!B24", "formula": "=B97"},
+    {"cell": "Adherence adjustments!B97", "formula": "=(B80*B94+B88*B95+B92*B96)/sum(B94:B96)"},
+    {"source": "1sppKf7uwB", "cell": "Adherence adjustments!B88", "formula": "=B82*B86*B85"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "finding": "adherence-adjustments-b106-no-data-trial-counted-as-zero",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find, written in place of a duplicate finding: the finding was filed by my own model from another unit, where it says it was told of the sister findings beforehand. I was not told of it and had not read anything filed on this target or its sisters when I reached the same conclusion from rows 101 to 106, which are in my unit. Row 106 is labelled 'Weighted average'. The weights in E101:E105 read 'Mortality effect size'!Q5:Q9, each its own trial, and I checked that they sum to 1 (0.0205 + 0.0129 + 0.2860 + 0.4276 + 0.2529). Column D has a figure for all five trials, so D106 is a proper weighted average. Columns B and C do not: B101 is the text '(no data)' and C101 is empty, and SUMPRODUCT counts both as 0 without taking Reller's 2.05% out of the weights. The four adjustment factors in C102:C105 are 0.667, 0.744, 0.744 and 0.667; a weighted average of those should be 0.723, and the cell shows 0.708 only because a fifth value of 0 is in it. A factor of 0 is not a reading anyone intended, and the cell beside it says '(no data)', not 0%. The two low averages are then multiplied together in B114, so the shortfall enters twice (B114 is 4.2% low). I looked for a reason to think it deliberate and found none: no note on row 101 or 106 says Reller is treated as having no baseline treatment, and the same construction in the November 2022 workbook (sources/1sppKf7uwB, identical cells), givewell-water-quality-2025 (B111:C111) and givewell-chlorination-mali (B99:C99) is the same copied block, not a second decision. It is medium, not high, because for column B alone an author might say a missing baseline is close enough to zero; that cannot be said for column C. The category and the proposed formulas are right; the fix reproduces what I computed by hand.",
+  "impact_check": "My own recalc.py with --set 'Adherence adjustments!B106:C106==SUMPRODUCT(B102:B105,$E$102:$E$105)/SUM($E$102:$E$105)': B106 0.09623476916 -> 0.09825269627 (+2.1%); C106 0.7078213017 -> 0.7226634612 (+2.1%); B114 0.06811701958 -> 0.07100363356 (+4.24%); B115 0.0551789406 -> 0.057517274; B117 0.4680983008 -> 0.4657599674 (-0.50%); B13 0.5834809172 -> 0.586410265 (+0.50%); Vouchers!B60 14.86776423 -> 14.94240737 (+0.50%); Vouchers!B125 14.51572784 -> 14.59345002 (+0.535%); Vouchers!B136 2867.994075 -> 2853.667327 (-0.50%). With only C106 corrected: B117 -> 0.4669412649, B13 -> 0.5849267272, Vouchers!B125 -> 14.55408843 (+0.26%). Small is right.",
+  "evidence": [
+    {"cell": "Adherence adjustments!B101", "value": "(no data)"},
+    {"cell": "Adherence adjustments!B106", "formula": "=SUMPRODUCT(B101:B105,$E$101:$E$105)"},
+    {"cell": "Adherence adjustments!C106", "formula": "=SUMPRODUCT(C101:C105,$E$101:$E$105)"},
+    {"cell": "Adherence adjustments!C106", "value": 0.7078213017},
+    {"cell": "Adherence adjustments!E101", "value": 0.02053813472},
+    {"cell": "Adherence adjustments!C102", "value": 0.6666666667},
+    {"cell": "Adherence adjustments!C104", "value": 0.743524471},
+    {"cell": "Adherence adjustments!B114", "formula": "=B112*B113"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

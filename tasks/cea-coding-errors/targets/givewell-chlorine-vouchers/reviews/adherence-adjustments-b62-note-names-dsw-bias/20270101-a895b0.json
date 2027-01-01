@@ -1,0 +1,21 @@
+{
+  "finding": "adherence-adjustments-b62-note-names-dsw-bias",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding; the finding is by my own model. I met the same mismatch independently for B88, before reading anything filed, when I traced B97 (in my unit, rows 89 to 120) back to the cells it reads: trace.py prints the note on B88, 'We use the self-report bias adjustment derived from DSW data, since it cannot be derived from DHS data', beside the formula =B82*B86*B85, and B86 is =$B$120, which is the Humphrey 2019 ratio =0.58/(0.87) on a row of my unit. I then checked B62 and it is the same: the same note on =B56*B60*B59-B61, with B60 =$B$120. The adjustments that do come from DSW data are on other rows with other values (row 79, 'Adjustment for self-report bias, DSW data', 0.905 for Kenya; row 21, 0.793), and neither formula reads them. Which side is stale is settled inside the workbook: the row labels of 60 and 86 say 'Adjustment for self-report bias, DHS', the note on A60 says the Humphrey figure is used because nothing better was found for the DHS question, and the formulas follow the labels. I confirmed the history the finding gives from sources/1dxRfhPnTB: there the DHS estimate was =B34*B32*B37 with B32 =B12, the ratio from DSW monitoring data, and the same sentence was the note on B38:D38; the cells nine rows lower in this tab (B47:D47, now empty) still carry it as well. So this is a note left behind when the method changed, on two cells whose formulas are right. Category and impact none are right. It is a small point, but a reader of the note would believe a factor of 0.79 or 0.90 is in the product where 0.667 is.",
+  "impact_check": "No number changes. recalc.py --watch: B60 and B86 are 0.6666666667 (= B120); B62 is 0.4053695847 and B88 is 0.4158441948, which is what the labelled rows give; Vouchers!B125 stays 14.51572784.",
+  "evidence": [
+    {"cell": "Adherence adjustments!B88", "formula": "=B82*B86*B85"},
+    {"cell": "Adherence adjustments!B86", "formula": "=$B$120"},
+    {"cell": "Adherence adjustments!B62", "formula": "=B56*B60*B59-B61"},
+    {"cell": "Adherence adjustments!B60", "formula": "=$B$120"},
+    {"cell": "Adherence adjustments!B120", "formula": "=0.58/(0.87)"},
+    {"cell": "Adherence adjustments!A79", "value": "Adjustment for self-report bias, DSW data"},
+    {"source": "1dxRfhPnTB", "cell": "Adherence adjustments!B38", "formula": "=B34*B32*B37"},
+    {"source": "1dxRfhPnTB", "cell": "Adherence adjustments!B32", "formula": "=B12"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

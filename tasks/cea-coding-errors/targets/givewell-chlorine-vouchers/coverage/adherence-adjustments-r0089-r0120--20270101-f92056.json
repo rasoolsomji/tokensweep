@@ -1,0 +1,74 @@
+{
+  "unit": "adherence-adjustments-r0089-r0120",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "All 34 formula cells and every typed entry of rows 89 to 120, row by row, before reading anything filed on this target. For each row I said what the label claims and in what unit, read the formula and followed every reference with trace.py. Rows 89 to 92 (Kenya control-group estimate): a self-reported share times a ratio of measured to self-reported chlorination; compared cell by cell with the twin rows 63 to 66 of the ILC block, which found B91 = 0.21/0.85 against B65 = 0.219/0.85 and against its own note. Rows 94 to 97 (weighted counterfactual): each column reads its own column of rows 80, 88 and 92 and its own three weights, and divides by the sum of exactly those three; columns C and D read the empty C92 and D92 with a weight of 0. Rows 100 to 106 (trial table): the weights in column E read 'Mortality effect size'!Q5:Q9, each its own trial in the same order (the rows moved down by one from the 2022 workbook and the references moved with them), and sum to 1; column C reads the DHS ratio (row 60) for the two trials whose question has no time frame and the Evidence Action ratios (B53, B79:D79) for the two whose question is about a sample, as the notes say; row 106 is the weighted average, correct for column D and short of one trial's weight for columns B and C. Rows 109 to 117: the displaced share is 1 minus the mean of row 26 over the mean of row 24, rows 112, 113 and 116 take columns B, C and D of row 106 as their labels say, and B117 = coverage less displaced baseline treatment. Row 120: 0.58/0.87 as its note gives it, read only by rows 60 and 86. Downstream: B117 -> B3 -> the vouchers adjustment B13 = B12/$B$3 (the programme's rise in treatment over the trials', the right way up), 'External validity adjustment'!B5 and B32, and from there Vouchers!B8, B22, B33 and B49; adherence enters each of the four benefit streams once, and the voucher redemption rate on the costs tab is a cost input, not a second adherence term. B97 -> B24 and D6. Compared rows 14 to 121 cell by cell (values and formulas) with the November 2022 workbook this tab was built from (sources/1sppKf7uwB): identical apart from the shifted weight references, so every slip in these rows was inherited. Compared the same rows by formula with givewell-water-quality-2025, which has corrected the 0.21 and nothing else. Ran whence.py on the typed values of rows 90 to 105 and, for the rows B97 reads, on B75:D84 (B75, C75, B77, B78, C78 and B82 match the cited baseline and DHS workbooks after rounding). Measured every point with recalc.py. After my own examination I ran unit.py --leads and pick.py --existing: all three slips I had found in my rows (B91, B106:C106, A116) were already filed by my own model from the first unit of this tab, as were four points I had noticed in the rows my unit reads (B88, A86, the notes on B62/B88, B6). I filed nothing and wrote a review of each of the seven in place of a duplicate, with my own recalc figures. I searched the coverage records for handoffs naming this tab: the one for B101:D105 (trial figures cannot be checked; D105's average does nothing) I tested and agree with; the one for B48:D97 I tested only for rows 75 to 84 as above.",
+  "not_checked": "The figures typed inside formulas in rows 101 to 105 (for example =average(0.36,0.44), =(4/1382), 0.13, =90/667, =average(0.78,0.84)) come from the five trial papers, and 0.173, 0.219 and 0.85 in rows 90 and 91 from a confidential document and the ILC Kenya pilot report; none is in the repository, so I checked them only against their notes and against the same figures in the 2022 and 2025 workbooks. The DHS figures of rows 56 to 58 and 82 to 84 come from DHS reports and StatCompiler, also not in the repository. I did not audit rows 41 to 88 as a unit; I read them only where my rows read them.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Adherence adjustments!B94:B96",
+      "suspicion": "The Kenya weights of the DSW block (2 for the programme's own baseline, 1 for DHS, 10 for the Kremer control group) are the ILC block's (B68:B70 = 10, 1, 2) with the first and last exchanged, which could be a block copied with two values swapped.",
+      "why_dismissed": "Each block gives 10 to the estimate closest to its own programme: the 2022 ILC pilot for ILC, and for DSW the Kremer control group, which the note on A68 describes as 'limited to populations eligible for DSW'. givewell-water-quality-2025 keeps the same weights. A judgement, not a slip."
+    },
+    {
+      "cells": "Adherence adjustments!A95",
+      "suspicion": "The note on A95 ends 'We weight them equally', but for Kenya the DSW baseline has weight 2 and DHS weight 1 (B94, B95).",
+      "why_dismissed": "True of columns C and D (1 and 1). The note on A94, the same text, no longer has that sentence, so the Kenya weights were revised and one of the two notes was not. The weights are stated judgements and the numbers follow them; a slightly out-of-date sentence in a note, not worth a finding."
+    },
+    {
+      "cells": "Adherence adjustments!C97:D97",
+      "suspicion": "Mechanical lead: the formulas read the empty cells C92 and D92.",
+      "why_dismissed": "The Kenya-only estimate has weight 0 in those columns (C96, D96), so the empty cells contribute nothing and the divisor is the two remaining weights."
+    },
+    {
+      "cells": "Adherence adjustments!D105",
+      "suspicion": "=average(0.58, 0.87*C105) averages 0.58 with itself: C105 is the mean of row 60, which is B120 = 0.58/0.87, so 0.87*C105 is 0.58 exactly and the second estimate the note on D105 describes adds nothing.",
+      "why_dismissed": "The note says the self-reported 87% is adjusted 'using the same adjustment for self-report bias used for Humphrey 2019 baseline water treatment', and that is what the formula does; the adjustment happens to be derived from the same two numbers. The result (0.58) is the measured figure either way. It would start to matter only if row 60 stopped being B120 alone. An earlier record left the same remark as a handoff."
+    },
+    {
+      "cells": "Adherence adjustments!B114",
+      "suspicion": "Baseline treatment adjusted for self-report bias is the product of two weighted averages (B112*B113), not the weighted average of each trial's own product; the two differ (0.0681 against 0.0685 on the stored figures, 0.0710 against 0.0699 once Reller is left out of both).",
+      "why_dismissed": "The rows are labelled as the two averages and 'Calc'; multiplying averages is a simplification the authors chose and carried through three versions of the model. Not mechanical."
+    },
+    {
+      "cells": "Adherence adjustments!C104",
+      "suspicion": "=average($B$53, B$79:$D$79) mixes anchoring and takes one cell of row 53 but three of row 79.",
+      "why_dismissed": "C53 and D53 repeat C79 and D79 (the same Uganda survey and the same Malawi ratio), so taking B53 and B79:D79 gives the four distinct Evidence Action ratios once each. The cell is not filled across, so the anchoring has no effect."
+    },
+    {
+      "cells": "Adherence adjustments!B109:B111",
+      "suspicion": "The share of baseline treatment displaced in the trials is computed from dispenser monitoring data in Kenya, Uganda and Malawi (rows 24 and 26), not from the trials, and so moves with the DSW counterfactual (B97).",
+      "why_dismissed": "Column C of rows 109 and 110 says so: 'Using DSW data as proxy, simple mean of country-specific estimates'."
+    },
+    {
+      "cells": "Adherence adjustments!E101:E105",
+      "suspicion": "Mechanical lead: the row labels of 'Mortality effect size'!Q5:Q9 do not match the trial names here.",
+      "why_dismissed": "They do: the lead compares the whole row text. Each cell reads the '% weight' of the trial named in its own row, and the five sum to 1."
+    },
+    {
+      "cells": "Adherence adjustments!B112:B116",
+      "suspicion": "Mechanical lead: rows 112, 113 and 116 read a row labelled 'Weighted average', and row 113 skips rows 21 and 53, which carry its own label.",
+      "why_dismissed": "Row 106 is the weighted average of the trial table and the three cells take its columns B, C and D, which are the quantities their labels name. Rows 21 and 53 are country-specific ratios for DSW and ILC."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Adherence adjustments!B84:C84",
+      "note": "'% of people treating water, country, rural' is 0.442 for both Kenya and Uganda, while the national totals in row 83 differ (0.445 and 0.518), so the rural adjustment in row 85 is 0.99 for Kenya and 0.85 for Uganda. The first public version (sources/1dxRfhPnTB, B34:C34) already had 0.442 in both columns. One of the two may be a copy of the other; the DHS reports (Kenya 2014 table 2.1, Uganda 2016 table 2.1) are not in the repository, so I could not tell. B85 reaches the vouchers result through B88, B97 and D6."
+    },
+    {
+      "cells": "Adherence adjustments!B58:C58",
+      "note": "The same pair of identical rural figures (0.442 for Kenya and for Uganda) in the ILC block; see the handoff for B84:C84. B59 reaches the vouchers result through B62, B71 and D6."
+    },
+    {
+      "cells": "Adherence adjustments!D78",
+      "note": "'(no data)' for Malawi's positive chlorine test at baseline, and the note on D53 says the results are missing, but the cited workbook has a Malawi figure (sources/13c2BTHCaW 'Baseline Data Analysis'!G60:H60, 1 of 117, 0.85%). What is missing there is the self-reported type of treatment. No effect today: D80 is 0 because D75 is 0."
+    }
+  ],
+  "feedback": "Everything I found in this unit had already been filed from the first unit of the same tab, by an agent that had followed row 3 down into these rows. That is the system working, but the coordinator could not tell beforehand, and unit.py (rightly) hides it until the end; a unit whose every formula row is already covered by findings on file might be given a lower priority by the picker. Where the brief and TASK.md left it open how many reviews to write in place of duplicates, I wrote one for each filed finding I had reached on my own (three in my rows, four in rows my unit reads) and none for the two I had not examined (a44, b31). In the review of b88 I say that my own first conclusion was to set the point aside because of the circular reference; I confirmed it at medium after reading the finding.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
