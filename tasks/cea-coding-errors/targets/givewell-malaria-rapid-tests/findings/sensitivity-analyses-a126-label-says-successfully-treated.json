@@ -1,0 +1,37 @@
+{
+  "id": "sensitivity-analyses-a126-label-says-successfully-treated",
+  "snapshot": "12a05689a1e8",
+  "unit": "sensitivity-analyses-r0121-r0150",
+  "category": "label-mismatch",
+  "cells": ["Sensitivity analyses!A126:A127"],
+  "claim": "Sensitivity analyses!A126 and A127 call their rows 'Number of cases successfully treated', but the formulas count the additional malaria cases given ACTs with no treatment-effectiveness factor, which is what Main labels the same formulas ('Number of cases counterfactually treated', Main!A130:A131); the labels should match Main's.",
+  "evidence": [
+    {"cell": "Sensitivity analyses!A126", "value": "Number of cases successfully treated among children under 5"},
+    {"cell": "Sensitivity analyses!A127", "value": "Number of cases successfully treated among children aged 5-14"},
+    {"cell": "Sensitivity analyses!F126", "formula": "=(F45-F34)*F26"},
+    {"cell": "Sensitivity analyses!F127", "formula": "=F22*F13*(1+F14)*(F45-F34)"},
+    {"cell": "Main!A130", "value": "Number of cases counterfactually treated among children under 5"},
+    {"cell": "Main!A131", "value": "Number of cases counterfactually treated among children aged 5-14"},
+    {"cell": "Main!C130", "formula": "=(C48-C37)*C29"},
+    {"cell": "Main!C131", "formula": "=C25*C15*(1+C16)*(C48-C37)"},
+    {"cell": "Sensitivity analyses!U37", "value": 0.75},
+    {"cell": "Sensitivity analyses!U51", "value": 0.75},
+    {"cell": "Sensitivity analyses!F126", "value": 14553.44591},
+    {"cell": "Sensitivity analyses!U126", "value": 14553.44591}
+  ],
+  "expected": "A126 and A127 should carry Main's wording for the same formulas: 'Number of cases counterfactually treated among children under 5' and '... among children aged 5-14'.",
+  "proposed_fix": [
+    {"cell": "Sensitivity analyses!A126", "value": "Number of cases counterfactually treated among children under 5"},
+    {"cell": "Sensitivity analyses!A127", "value": "Number of cases counterfactually treated among children aged 5-14"}
+  ],
+  "explanation": "Rows 126 and 127 are the tab's copy of Main rows 130 and 131: true malaria cases times the rise in the share given ACTs (rate with a positive test, row 45, less the presumptive rate, row 34). Neither tab multiplies by the effectiveness of ACTs (rows 37 and 51 here, Main!C40 and C54), which the deaths block does use. Main's label, 'cases counterfactually treated', describes that count. The label here, 'cases successfully treated', describes cases cured, which would be smaller by the effectiveness factor, and the numbers show the mismatch: column U ('Assume lower ACT efficacy') lowers effectiveness from 84% to 75% in U37 and U51, yet its 'cases successfully treated' are identical to the base column's (U126 = F126 = 14553.44591). Which side is out of date: column A of this tab keeps an earlier wording in several places where Main has been reworded (A86 'NET deaths averted' against Main!A89 'Malaria deaths counterfactually averted'; A102 'Deaths counterfactually averted' against Main!A106 'Non-malaria deaths counterfactually averted'), the formula is the same in the superseded columns C to E (C126 is =(C45-C34)*C26), and Main, the live model, changed the label and kept the formula. So I read the label as the stale side and the calculation as intended. The other reading, that 'successfully treated' was meant and the effectiveness factor is missing from the formula in both tabs, was left for a person by the auditor of main-r0054-r0108 and is not what this finding claims; for reference, with (F45*F51-F34*F37) in place of (F45-F34) in F126:U127, recalc.py gives F3 13.24492409 -> 13.01407407 (-1.74%) and U3 12.26353079 -> 11.90282764 (-2.94%). The labels were pointed out to me as a handoff from that audit after my own examination, in which I had noted the difference between the two tabs' labels independently.",
+  "impact": {
+    "size": "none",
+    "basis": "A label over formulas that match Main's: no number changes. recalc.py with A126 set to other text leaves Sensitivity analyses!F3 (13.24492409) and Main!C2 (13.54545547) unchanged."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
