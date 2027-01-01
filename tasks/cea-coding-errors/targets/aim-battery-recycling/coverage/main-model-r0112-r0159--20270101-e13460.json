@@ -1,0 +1,62 @@
+{
+  "unit": "main-model-r0112-r0159",
+  "snapshot": "18635f13e3e7",
+  "completed": true,
+  "checked": "All of rows 112 to 159 of 'Main model': the share of costs that are fixed (B112), the tractability and counterfactual inputs (B116:B118, B121) with their display rows (B122:B124), result R2 (B128:B129) and the three fixed-cost periods of 'Scale timing and discounting' (rows 135 to 159). For each formula I read the label and unit, traced every reference with trace.py, and worked the value by hand: B123 and B124 from B116, B117 and B121; B128 as B109/(B116*(1-B123)); B141:B147 as the discounted sum of 130,000, 205,000 and 280,000 at 4% (584,848); B152 and B153 (no one-off costs, both 0); B158 as years 4 to 6 of 280,000 (713,847) and B159 as year 4 alone (247,726). For each typed input I listed every cell that reads it, in all tabs, from the cells files: B116 (B124, B128, B197, B229, B281), B117 (rows 123, 124, 147, 153, 159, 179, 188, 254, 255), B118 (B179, B188, B227, row 255), B121 (B122:B124, B165:B167), B135 (rows 143 to 159, B164, B218, B221, rows 251 and 257), B137 and B138 (rows 141 to 147, B155, row 243), B149:B151 (B152, B153, row 244) and B156 (B158, B159, row 245, and also B187 and E248:AF248). The probability of success enters the result once (B281, as cost per successful charity), the yearly chance that change happens anyway once (in B165 and B166; B123 feeds only the display result R2), and the share of variable costs spent on failure once (row 255). I followed the rows downstream into B164:B166, B178:B179, B187:B188, B195:B197 and timeline rows 243 to 258, and stress-tested the closed forms against the timeline with recalc.py: B117 set to 1, 2, 3, 5 and 6, B138 = 5, and B137 = 2 with B138 = 4 all leave C252 and C258 at '$' (closed form equal to timeline). I compared the unit's formulas with the same labelled rows of the sister models on the template (aim-air-quality-monitoring, aim-brick-kilns, aim-differentiated-learning, aim-kangaroo-care, aim-smallholder-loans, aim-aid-quality): B112, B128 (algebraically the same as the sisters' B109*1/(B116*(1-B123))), B139, B140, B157 and the typed 4% in B135 match; the known template slip of discounting the one-off period twice is not present in B152. Only after this did I read the other records. Two things I had found downstream were already on file, both by this model; I wrote a repeat-find review of each in place of a duplicate: main-model-b165-consumption-rate-weighted-by-total-benefit (my recalc gives the same -5.53% on B283 and B285) and main-model-b188-failure-case-ignores-cost-end-year. I tested the one handoff left for my rows (B153, below).",
+  "not_checked": "The typed values themselves (20% chance of success, last year 4, 40%, 4% a year, cost period ending in year 6) are judgements with no source in the repository; whence.py on B135 finds only coincidental matches of 0.04. I did not audit the cost inputs B12:B22 that rows 139, 140 and 157 copy, nor the benefit side (rows 24 to 110); I read them only to follow references. The optional government-cost section (B218, B221, B229), which also reads B116 and B135, is unfilled and I did not check it. The description in the launch message expected these rows to be the benefit side of the model (burden, shares, conversion to DALYs); they are not, so the checks listed there for burden figures and lookups into data tabs did not apply to this unit.",
+  "findings": [
+    "main-model-d135-description-of-another-rate"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main model!B153",
+      "suspicion": "Handoff from the record for rows 203 to 252, tested: the 'if not successful' formula for one-off costs holds #REF! twice where the parallel B159 reads the yearly cost.",
+      "why_dismissed": "Confirmed as described, and it is the known slip of the shared template. It changes nothing today: B117 = 4 is at or after B150 = 1, so the formula returns B152 = 0. With one-off costs entered (B150 = 5, B151 = 10000) B153, B196, B197 and C258 turn to #REF! while the result, which reads the timeline, is computed (B258 987007.2023, B283 25.73434445); with B151 put back in the two places B153 is 37663.36 and B196 equals B258. Under the session's rule for template slips (file again only if a number changes today) it is recorded here and not filed. The record for rows 161 to 201 reached the same decision."
+    },
+    {
+      "cells": "Main model!B187",
+      "suspicion": "B156, the end year of the ongoing fixed costs, is read outside its block by B187 and E248:AF248 (at-scale variable costs), where every sister model reads the end of the impact period (here B183, 'ongoing'). If that were a wrong reference the result would be about three times higher.",
+      "why_dismissed": "Deliberate: the change is made in the closed form and in the timeline alike, the two agree (C252 is '$'), and it makes the charity's spending stop in year 6 while the regulation's effect continues, which fits the model's description. Two earlier records reached the same view. What the change left behind is on file as main-model-b188-failure-case-ignores-cost-end-year, which I reviewed. C248:D248 still read $B$183; that can never matter, because B155 is B138+1 and years 1 and 2 always fall inside any B156. For a person: B156 = 6 has no description and its label suggests 16; with B156 = 16, recalc.py gives B195 = B252 = 6363762.581 and B283 42.69743823 against 24.90734119 (costs for ten more years), so the choice of year matters."
+    },
+    {
+      "cells": "Main model!B112",
+      "suspicion": "'% of costs that are fixed' divides B13, the 'base' fixed cost, by the total yearly cost, although the model's total fixed cost is B14; and nothing reads the cell.",
+      "why_dismissed": "B14 is =B13 here (this model has no further fixed-cost component), so the two are the same cell in effect, and the row is a display figure in the template (in aim-brick-kilns 'CEA-Health'!B135 nothing reads it either). With B13 = 300000, B14 and B112 move together."
+    },
+    {
+      "cells": "Main model!B123",
+      "suspicion": "Result R2 discounts for the chance that change happens anyway within B117 years, where B117 is 'Last year charity runs if unsuccessful', a different idea from the horizon of the counterfactual.",
+      "why_dismissed": "Template construction, the same in the sister models I compared (aim-brick-kilns and aim-differentiated-learning have R1 x 1/(chance of success x (1 - chance within those years)), which is this formula rearranged), and the row's own label is built from B117. R2 is an intermediate display result: B128 is read only by B129 and B129 by nothing. The final result applies B121 year by year through B165 and B166 instead."
+    },
+    {
+      "cells": "Main model!B139:B140",
+      "suspicion": "Mechanical leads: B139, B140 and B157 read rows 12 and 14 under different labels, and B157 passes over B151, which has the same label as itself.",
+      "why_dismissed": "Intended: the scaling period runs from the first-year fixed cost (B12) to the at-scale fixed cost (B14), the ongoing period costs B14 a year, and B151 is the yearly amount of the one-off period, a different block. The sisters read the same rows."
+    },
+    {
+      "cells": "Main model!B122",
+      "suspicion": "Mechanical leads: 0.5 typed in the formula; B122, B124, B129 and B145 are read by nothing.",
+      "why_dismissed": "0.5 is the 50% of the label ('Number yrs until 50%+ change happens anyway'). B122 and B124 are marked 'In case useful', B129 is the per-$1000 form of R2, and B145 is a worked step that A146's note says only explains the formula in B146 (the two are equal, 584848)."
+    },
+    {
+      "cells": "Main model!B147",
+      "suspicion": "The three 'if not successful' formulas treat the boundary differently: B147 tests B$117>B138, B153 and B159 test B$117>=end.",
+      "why_dismissed": "Equivalent: when B117 equals B138 the partial formula in B147 has the full length and equals B146. Checked with B117 = 3 (B147 stays 584848, B196 = B258 = 629759.447)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main model!B252",
+      "note": "For whoever audits or reviews the timeline cost rows: the label of B156 offers \"ongoing\" as an end for the fixed costs, and the closed forms handle it (B158 and B187 become perpetuities), but the timeline's cost rows 243 to 251 and 254 to 257 end at column AF (year 30) with no '31 +' column, and B252 sums only to AC. The result reads the timeline. With B156 = ongoing, recalc.py gives B195 14761638.47 and B197 18559013.84 from the closed forms (which would make B283 77.98559087) against B252 9401783.785, B281 13199159.15 and B283 55.46330395 from the timeline; C252 shows ERROR. The later copy of the template in aim-kangaroo-care has a terminal column for costs ('Main CEA'!AG253, AG259) that this workbook lacks. The basis of main-model-b252-cost-sums-stop-at-year-27 mentions the case in passing, but its correction (the range to AF) does not cure it. Not filed: nothing changes today, it is a limit of this version of the shared template, and the rows are outside my unit."
+    },
+    {
+      "cells": "Main model!B188",
+      "note": "Reviewed as a repeat find from rows 112 to 159 (finding main-model-b188-failure-case-ignores-cost-end-year). It shows only when the failure year B117 is later than the cost end year B156; with B156 = 16 and B117 = 8 the closed form and the timeline agree (B196 = B258 = 2285119.459). The result reads the timeline in every case."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) I filed D135 (a description that belongs to another rate) although the coverage record for rows 161 to 201, by this same model, saw it and judged it not worth a finding. My reasons: the cell is in the unit I audited, TASK.md says a stale note over a correct value is to be filed as a label-mismatch with impact 'none', and the sister models show which side is stale (the 4% is the template's default in every copy and their description cell is empty). It changes no number; a maintainer who shares the earlier view should drop it. (2) Both things I found downstream of my rows were already filed by my own model and had no review; I wrote a repeat-find review of each, as AGENTS.md asks, knowing they do not count as confirmations. (3) recalc.py: --set 'Tab!B156=\"ongoing\"' stores the quotation marks as part of the text, so the formula's test against \"ongoing\" fails and the watch cells show #VALUE!; --set 'Tab!B156=ongoing' works. A line in TASK.md on how to set a text value would save the next auditor a false alarm. (4) The unit was described to me in advance as probably the benefit side of the model; it is the tractability inputs and the fixed-cost timing. No harm done, but a unit's own first label in pick.py's table would avoid such guesses.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
