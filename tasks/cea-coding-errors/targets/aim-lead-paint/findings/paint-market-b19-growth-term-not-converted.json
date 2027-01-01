@@ -1,0 +1,102 @@
+{
+  "id": "paint-market-b19-growth-term-not-converted",
+  "snapshot": "d8aba7130eaf",
+  "unit": "paint-market-r0001-r0039",
+  "category": "unit-mismatch",
+  "cells": [
+    "Paint market!B19",
+    "Paint market!B87"
+  ],
+  "claim": "B19 (and its copy B87) is the market growth rate times the share of paint volume that is household lead paint, which is a share of the paint market, yet B20 (and B88) adds it to B17 (B85), which is children newly exposed as a share of the population; the growth term skips the conversion from paint to houses to children to population that rows 9 to 17 apply, so a 5% growth in the market adds 13.5% to the base exposure where the tab's own arithmetic makes it 5%.",
+  "evidence": [
+    {
+      "cell": "Paint market!A17",
+      "value": "Additional exposure to lead per year (base)"
+    },
+    {
+      "cell": "Paint market!C17",
+      "value": "Calculation - the proportion of children under 5 of the total population that is additionally exposed each year"
+    },
+    {
+      "cell": "Paint market!B9",
+      "formula": "=B8*B4*B5*B6*B7"
+    },
+    {
+      "cell": "Paint market!B13",
+      "formula": "=B9/B12"
+    },
+    {
+      "cell": "Paint market!B15",
+      "formula": "=B13*B14"
+    },
+    {
+      "cell": "Paint market!B17",
+      "formula": "=B15/B16"
+    },
+    {
+      "cell": "Paint market!B17",
+      "value": 0.01791953795
+    },
+    {
+      "cell": "Paint market!A19",
+      "value": "Additional exposure to lead due to growth in lead paint market"
+    },
+    {
+      "cell": "Paint market!C19",
+      "value": "Calculation - the proportion of the growth in the paint market that is lead paint used in households/other affecting children"
+    },
+    {
+      "cell": "Paint market!B18",
+      "value": 0.05
+    },
+    {
+      "cell": "Paint market!B19",
+      "formula": "=B18*B5*B6*B7*B8"
+    },
+    {
+      "cell": "Paint market!B19",
+      "value": 0.00242775
+    },
+    {
+      "cell": "Paint market!B20",
+      "formula": "=B17+B19"
+    },
+    {
+      "cell": "Paint market!B20",
+      "value": 0.02034728795
+    },
+    {
+      "cell": "Paint market!B87",
+      "formula": "=B86*B5*B6*B7*B8"
+    },
+    {
+      "cell": "Paint market!B88",
+      "formula": "=B85+B87"
+    },
+    {
+      "cell": "CEA point estimate!B33",
+      "formula": "='Paint market'!B20"
+    }
+  ],
+  "expected": "The growth term in the same unit as the base it is added to: the extra share of the population exposed because the market is 5% larger, which by rows 4 to 17 is the growth rate times the base exposure, B18*B17 = 0.0896% (B86*B85 = 0.0737% in the Kenya/Tanzania block).",
+  "proposed_fix": [
+    {
+      "cell": "Paint market!B19",
+      "formula": "=B18*B17"
+    },
+    {
+      "cell": "Paint market!B87",
+      "formula": "=B86*B85"
+    }
+  ],
+  "explanation": "Rows 3 to 17 turn paint into people. B9 is the kilograms of lead paint going onto houses not yet painted with it (market B4 times four shares: decorative B5 0.83, houses not already lead-painted B6 0.9, residential B7 0.26, leaded B8 0.25; the product of the four is 4.8555% of the market). B13 divides by 7.28 kg per house, B15 multiplies by 2 children per house, B17 divides by the population: 1.79% of the population newly exposed each year. Put another way, B17 = 0.369 x 4.8555%, where 0.369 = B4/B12*B14/B16 is the share of the population that would be exposed if the whole market were such paint. B19 is meant to add the effect of the market growing by 5% a year. It multiplies the growth rate by the same four shares, 0.05 x 4.8555% = 0.2428%, and stops there. That figure is what its note says, a proportion of the paint market (the part of one year's growth that is household lead paint, as a share of the market's volume). It is not a proportion of the population: the factor 0.369 that turns a share of the market into a share of the population is left out. B20 then adds the two and the three CEA tabs use the sum as one rate (B33, B33 and B37; rows 40 to 47 compound it). The size of the gap can be read off directly: B19/B17 = 13.5%, so a market that grows by 5% is taken to raise exposure by 13.5% of the base, although in rows 9 to 17 exposure is strictly proportional to the kilograms sold, which makes it 5% of the base, 0.05 x 1.79% = 0.0896%. B87 is the same formula in the Kenya/Tanzania cross-check, added in B88 to that block's population share B85; nothing reads B88. What I tried in order to refute this: the note on C19 describes the formula exactly, so the formula was written on purpose; what no label or note covers is adding a share of paint volume to a share of people. I looked for a reading of B20 under which the two terms are commensurable (both as growth rates of the burden, both as flows) and found none in which the four shares multiply the growth rate without the conversion, because the shares are already inside B17. The repeat in B87 is a copy of the same line, not a second construction. The published report is not in the repository, so I could not check its wording; confidence is medium for that reason, and because the whole estimate is described as rough.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py --set 'Paint market!B19==B18*B17' --set 'Paint market!B87==B86*B85': Paint market!B19 0.00242775 -> 0.0008959768973; Paint market!B20 0.02034728795 -> 0.01881551484 (-7.53%); Paint market!B88 0.01715904733 -> 0.0154678622; CEA point estimate!B59 53.89851098 -> 48.66010394 (-9.72%); CEA point estimate!B60 203.5900399 -> 225.5071221 (+10.8%); CEA with counterfactuals!B65 13.47196455 -> 8.450656926 (-37.3%); CEA with counterfactuals!B66 814.5211455 -> 1298.502601 (+59.4%). The size is 'large' on the counterfactual tab's ratio; on the point estimate alone it is just under 10%. CEA!B33 moves with B20 (0.02034728795 -> 0.01881551484) but CEA!B58:B61 are averages of stored simulation results and would change only if the 1,000 draws were run again. For scale, dropping the growth term altogether (B19 = 0) gives CEA point estimate!B59 45.69744592."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
