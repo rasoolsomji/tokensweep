@@ -1,0 +1,70 @@
+{
+  "unit": "sensitivity-analyses-r0057-r0119",
+  "snapshot": "12a05689a1e8",
+  "completed": true,
+  "checked": "All rows 57 to 119, every formula pattern, columns C to U, before reading any record of the target. (1) Pattern breaks in the live columns F to U, each checked against the column header in row 2 (the tab has no other description of the scenarios): M69:M70 and N69:N70 carry typed factors 0.4 and 2.1 ('Lower' and 'Higher malaria CFR', both age rows); T69:T70 are =N69 and =N70 ('Skew less conservative on key parameters' takes the higher malaria rate from column N); K92 = 0.001 and L92 = 0.02 ('Lower' and 'Higher non-malaria CFR'); T91 = T92 = 0.005. Every other row holds one pattern across F to U. The one break that is not its column's stated scenario is a missing one: K91 and L91 are left at the base link while K92 and L92 are typed (see the first entry under leads_dismissed; it is already filed). (2) trace.py --brief over F60:U119: every cell reads its own column or a $-fixed cell of Main or CFRs, except T69:T70. (3) Rows tagged 'calc' (69, 70, 75, 76, 79, 80, 83, 84, 87, 88, 95, 96, 99, 100, 107, 108, 114 to 117, 119, and the untagged 103 and 104): all compute from their own column; none is a link to a result of Main. Rows 91 and 92 are tagged 'calc' but are links to two typed cells of Main (C95, C96, tagged 'calc' there as well), so they are inputs in fact. (4) Rows tagged 'input' (60, 61, 63 to 67, 72, 73, 112, 113, 118): all link to a typed cell of Main or to the CFRs tab, except row 66, which links to a formula of Main (=1-C68) whose input is row 65 of the same column (see the review named under leads_dismissed). (5) Base column F against Main, row by row matched on labels with rows.py: 60 to 67 = Main 63 to 70, 69/70 = Main 72/73, 72/73 = Main 75/76, 75/76 = Main 78/79, 79/80 = Main 82/83, 83/84 = Main 86/87, 87/88 = Main 90/91, 91/92 = Main 95/96, 95/96 = Main 99/100, 99/100 = Main 103/104, 103/104 = Main 107/108, 107/108 = Main 111/112, 112 to 119 = Main 116 to 123. Each reference inside the formulas lands on the row matching Main's (for example rows 26, 27, 34, 37, 45, 51, 30, 31, 40, 41, 54, 55 against Main 29, 30, 37, 40, 48, 54, 33, 34, 43, 44, 57, 58). The only differences are the known ones: F60:F61 read the eleven-state average (CFRs!B94, B114) where Main reads the national rates, and rows 116 and 117 rebuild the grant size as F5*1.08 where Main reads C4. (6) recalc.py: with F60 and F61 pointed at CFRs!$B79 and $B99, F119 becomes 16.46297893 = Main!C123, F116 becomes 1520.316849 = Main!C120 and F3 becomes 13.54545547 = Main!C2. With the typed cells of this unit and T17 set back to the base formulas, K119, L119, M119, N119 and T119 all equal F119 (16.0541722) and T3 equals F3 (13.24492409). (7) CFRs rows 79 to 114 read to confirm that B80/B100 are the WHO West Africa rates, B79/B99 the national IHME rates and B94/B114 averages of exactly the eleven state rows. (8) One or two steps downstream: rows 122, 123, 144 and 150 read rows 87, 88, 103, 104, 112 to 115 and 119 of their own column, and row 3 reads row 150. (9) whence.py on K92, L92, T91, T92: no cell of the three source workbooks is the origin (matches are unrelated rows of the nets model); these are scenario guesses.",
+  "not_checked": "The factors 0.4 and 2.1 in M69:N70 could not be checked: the note on N2 says the upper bound is meant to match a workbook on malaria case-fatality rates that is not public (the README says so). The values K92 = 0.001, L92 = 0.02 and T91:T92 = 0.005 are the authors' subjective bounds with no source to compare. The values behind the links (Main!C68 to C76, C95, C96, C116, C117, C122, and the CFRs tab's own inputs in rows 4 to 65) belong to other units; I checked only that each link points at the row its label names. Columns C to E are the superseded setup: I read their formulas as a guide to what the rows were meant to compute (C66, the typed moral weights 116 and 73, =#REF!*#REF! in rows 91 and 92) and did not audit their typed values, which end in #REF! and are read by nothing. Rows 1 to 56 and 120 to 150 were read to follow references, not audited.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Sensitivity analyses!K91:L91",
+      "suspicion": "Found in my own examination before reading any record: the two non-malaria CFR scenarios type their value into the over-5 row only (K92 = 0.001, L92 = 0.02) and leave the under-5 row at the base link (=Main!$C95, 0.0025), although the headers name no age group, Main holds one guess typed twice, column T types its 0.005 into both rows, and the malaria CFR scenarios scale both age rows.",
+      "why_dismissed": "Not dismissed as wrong: it is already filed as sensitivity-analyses-k91-scenario-leaves-under-5-cfr, and that finding already carries a repeat-find review by this model, so under the instruction given to me I have not written another. This is a second independent find by the same model (the message that started my audit did not mention it). My recalc.py figures agree with the finding's: K91 = 0.001 and L91 = 0.02 give K3 11.95822207 -> 11.65945965 (-2.5%), L3 28.25644755 -> 31.74200917 (+12.3%), K103 16.45659881 -> 6.582639526, L103 16.45659881 -> 131.6527905, K116 1778.66608 -> 1816.55589, L116 633.5856475 -> 583.0457887; Main!C2 unchanged. I agree with its confidence of medium: the one innocent reading (only the over-5 rate was meant to vary) cannot be ruled out from the workbook."
+    },
+    {
+      "cells": "Sensitivity analyses!F66:U66",
+      "suspicion": "The weight on WHO estimates, tagged 'input', is a link to Main's computed complement (=Main!$C69, where Main!C69 is =1-C68 and C66:E66 are =1-C65), so a weight on IHME typed into a column's row 65 leaves the two weights not totalling 1. Handed to this unit by the auditor of rows 121 to 150 and named in the message that started my audit.",
+      "why_dismissed": "Tested and agreed, but not filed as a new finding. I judge it the same cause as the filed sensitivity-analyses-f132-links-to-main-calc (a derived row of the live columns linked to Main's result, bypassing the input held in the same column), the 'input' tag being a tag copied from Main over what is a formula there too. Under the rule of one finding per cause within a target I wrote a review of that finding with these cells, formulas and figures. The filed finding should have 'Sensitivity analyses'!F66:U66 added to its cells, with the fix =1-F65 filled across. Figures: F65 = 0.5 typed gives F3 13.24492409 -> 11.27184897 (-14.9%) as the sheet is and 12.77445423 (-3.55%) with the fix; F65 = 0.9 gives 15.2179992 (+14.9%) against 13.71539394 (+3.55%); the fix alone changes nothing."
+    },
+    {
+      "cells": "Sensitivity analyses!F60:U61",
+      "suspicion": "The base and scenario columns take the IHME rates from the eleven-state 'PMI average' (CFRs!$B94, $B114) where the matching rows of Main read the national rates (CFRs!B79, B99), so F3 (13.24) is not Main!C2 (13.55).",
+      "why_dismissed": "Known and described in the README; column F is headed 'PMI average' and the cells read the rows of that name. Whether the scenarios were meant to start from Main's result is for a person; earlier audits left it so and I have no new evidence. With the national rates F3 equals Main!C2 exactly (13.54545547)."
+    },
+    {
+      "cells": "Sensitivity analyses!T69:T70",
+      "suspicion": "Column T reads column N's computed rates (=N69, =N70) instead of computing from its own rows 60 to 67, which nothing then reads (the mechanical leads list T60:T67).",
+      "why_dismissed": "The only cross-column references in the unit, and they are the column's scenario: 'Skew less conservative on key parameters' takes the higher malaria rate of column N together with its own typed T17, T91 and T92. With T69:T70 computed from column T's own rows times 2.1, T69, T70 and T3 are unchanged (28.35665037). A link keeps T in step with N if the 2.1 is revised, which reads as intended. The cost is only that a value typed into T60:T67 would do nothing."
+    },
+    {
+      "cells": "Sensitivity analyses!F116:U117",
+      "suspicion": "Handoff from main-r0110-r0155: rows 116 and 117 rebuild the grant size as F5*1.08 with a typed 1.08, where Main!C120 and C121 read the grant size in C4.",
+      "why_dismissed": "Tested. Equal today because F5 is =Main!$C$5 and Main!C5 is =C4/1.08. If the overhead in Main's formula is changed (Main!C5 = C4/1.1), Main!C120 goes 1520.316849 -> 1548.470865 and Main!C2 13.54545547 -> 13.29917446 (-1.82%), while F116, F117 and F3 do not move at all (fewer tests and fewer deaths cancel inside F5/deaths, and the typed 1.08 stays). Reading Main!$C$4 in place of F5*1.08 would remove the copy. Not filed: the rate has no cell of its own anywhere in the workbook (it is a literal inside Main!C5 and again in Simple BOTEC!C2), so this is a fourth literal of a constant, not a copy of an input cell, and three earlier audits recorded it the same way. For a person."
+    },
+    {
+      "cells": "Sensitivity analyses!M69:N70",
+      "suspicion": "The malaria CFR scenarios are typed factors inside the formula (0.4 and 2.1) applied after the indirect-deaths adjustment.",
+      "why_dismissed": "They are the columns' stated scenarios, applied alike to both age rows, and multiplying the final rate is the same as multiplying the two source rates. The 2.1 is said by the note on N2 to match a workbook that is not public, so its value cannot be checked."
+    },
+    {
+      "cells": "Sensitivity analyses!U72",
+      "suspicion": "Column U ('Assume lower ACT efficacy') lowers the effectiveness of the programme's ACTs (U37, U51 = 0.75) but leaves the 'Average efficacy of real-world ACTs' in row 72 at Main's 0.75, which is used to back out the untreated fatality rate.",
+      "why_dismissed": "Two different parameters with different sources in Main (C40/C54 against C75); which of them a scenario moves is the authors' choice."
+    },
+    {
+      "cells": "Sensitivity analyses!B91:B92",
+      "suspicion": "Rows tagged 'calc' that hold links to typed guesses.",
+      "why_dismissed": "An imprecise tag carried from Main (C95 and C96 are typed and tagged 'calc') and from the older columns, where the rows were products of two cells of a removed tab. Not reportable."
+    },
+    {
+      "cells": "Sensitivity analyses!F116:U116",
+      "suspicion": "Mechanical lead: a calculated row that nothing reads.",
+      "why_dismissed": "A display row, as Main!C120 is; with national rates F116 equals Main!C120."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sensitivity analyses!F40:U40",
+      "note": "Same construction as the filed sensitivity-analyses-f132-links-to-main-calc and as row 66 (see my review of that finding): the rate of non-malaria treatment without tests is =Main!$C43 in the live columns, where Main!C43 is =C38 and C40:E40 are =C35. The column's own row 35 (presumptive antibiotic rate, =Main!$C38) is read by nothing in F to U. recalc.py with F35 = 0.5 typed: F40 stays 0.4 and F3 13.24492409 does not move; with F40 = F35 it is 12.33373763 (-6.88%). I did not add it to my review because here the scenarios (I40, J40, P40) type straight into row 40, so row 40 may be meant as the input proper and row 35 as display. For the auditor of sensitivity-analyses-r0001-r0055 to decide."
+    },
+    {
+      "cells": "Sensitivity analyses!F54:U54",
+      "note": "The twin of the row 40 point in the RDT block: =Main!$C57 in the live columns, where Main!C57 is =C52 and C54:E54 are =C49; the column's own row 49 (antibiotic rate after a negative test, =Main!$C52) is read by nothing in F to U. recalc.py with F49 = 0.8 typed: F54 stays 0.69 and F3 does not move; with F54 = F49 it is 14.24722919 (+7.57%). Scenarios type into I54, J54, P54 and R54 directly. For the auditor of sensitivity-analyses-r0001-r0055."
+    }
+  ],
+  "feedback": "Choices made where the instructions left one. (1) Row 66 is tagged 'input', and the auditor who handed it over left open whether it belongs with the row 132 finding. I decided it is the same cause and wrote a review of that finding in place of a new finding; a maintainer who sees two causes can split it out from the review's figures. (2) I found the K91:L91 slip myself but wrote no review of its finding, because a repeat-find review by this model is already on it and I had no new figures; the agreement is recorded above. (3) No new finding came out of this unit: its two real points were both on file or handed over before I started. Tool note: unit.py --leads did show the comma-separated handoff for K91:L91 this time, but cut the long F66:U66 note off mid-sentence, so the full text had to be read from the coverage record.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
