@@ -1,0 +1,69 @@
+{
+  "id": "main-model-c286-unit-says-per-dollar",
+  "snapshot": "18635f13e3e7",
+  "unit": "main-model-r0254-r0298",
+  "category": "label-mismatch",
+  "cells": [
+    "Main model!C286"
+  ],
+  "claim": "The unit cell C286 says 'consumption doublings/$', but B286 is 1000 divided by the cost per consumption doubling, that is consumption doublings per 1,000 US dollars (100.4), a thousand times the per-dollar figure (0.100).",
+  "evidence": [
+    {
+      "cell": "Main model!C286",
+      "value": "consumption doublings/$"
+    },
+    {
+      "cell": "Main model!B286",
+      "formula": "=1000/B285"
+    },
+    {
+      "cell": "Main model!B286",
+      "value": 100.372014
+    },
+    {
+      "cell": "Main model!A286",
+      "value": "R4: Cost effectiveness per year (Impact/$1000)"
+    },
+    {
+      "cell": "Main model!B285",
+      "formula": "=B283/2.5"
+    },
+    {
+      "cell": "Main model!B285",
+      "value": 9.962936478
+    },
+    {
+      "cell": "Main model!C285",
+      "value": "$/consumption doubling"
+    },
+    {
+      "cell": "Main model!B284",
+      "formula": "=1000*(1/B283)"
+    },
+    {
+      "cell": "Main model!C284",
+      "formula": "=$B$6&\"/$1000\""
+    },
+    {
+      "cell": "Main model!C284",
+      "value": "DALY equivelents/$1000"
+    }
+  ],
+  "expected": "C286 should read 'consumption doublings/$1000', as the row's own label ('Impact/$1000') and the unit cell of the parallel row 284 ('DALY equivelents/$1000') do.",
+  "proposed_fix": [
+    {
+      "cell": "Main model!C286",
+      "value": "consumption doublings/$1000"
+    }
+  ],
+  "explanation": "The final result is given twice, in DALY-equivalents (rows 283 and 284) and in consumption doublings (rows 285 and 286). In each pair the first row is dollars per unit of impact and the second is its inverse times 1000. B285 is =B283/2.5, 9.96 dollars per consumption doubling, and its unit cell says '$/consumption doubling', which is right. B286 is =1000/B285 = 100.37, and its row label says '(Impact/$1000)', so the figure is consumption doublings per 1,000 dollars. The unit cell beside it, C286, says 'consumption doublings/$'. Per dollar the figure would be 1/9.96 = 0.100; nobody gets 100 doublings of consumption for a dollar. The parallel row shows what was meant: C284 is =$B$6&\"/$1000\" and shows 'DALY equivelents/$1000' beside =1000*(1/B283). Rows 285 and 286 are this workbook's own addition to the template's result block (the sister model aim-kangaroo-care 'Main CEA' has only the two DALY rows, 280 and 281, under Result 4), and their unit cells are typed text, not the template's formulas; the '1000' was left off when C286 was typed. I checked for an innocent reading: there is no note on these rows, the formula has the 1000 in it, and the label in column A of the same row says per $1000, so the unit cell contradicts its own row. I file it although TASK.md excludes unit tags that are merely imprecise, because this one is wrong by a factor of 1,000 on one of the two rows the workbook presents as its final result, and a reader who takes the unit cell at its word is misled by that factor. The calculation is right and nothing else reads C286.",
+  "impact": {
+    "size": "none",
+    "basis": "C286 is typed text that no formula reads; no number can change. recalc.py --watch 'Main model!B283:B286' gives B283 24.90734119, B284 40.14880562, B285 9.962936478, B286 100.372014 with or without the new text."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

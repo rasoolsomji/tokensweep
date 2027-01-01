@@ -1,0 +1,77 @@
+{
+  "unit": "main-model-r0254-r0298",
+  "snapshot": "18635f13e3e7",
+  "completed": true,
+  "checked": "All of rows 254 to 298 of 'Main model', after reading rows 5 to 252 for the inputs they use. Timeline, unsuccessful case (rows 254 to 258): read each pattern, traced the references with trace.py --brief (every cell reads its own column or a fixed cell), and reworked years 1 to 4 by hand (130000; 205000*0.96; 280000*0.9216 + 0.4*121830.10*0.9216; 280000*0.884736 + 0.4*203050.16*0.884736), which sum to the stored B258 949343.84 and to the closed form B196. Countries and impact (rows 260 to 267): reworked E263:H263 from B170, B175 and B96, E266 (5563.18*(1-B165)^2 = 5101.49), L266 and M266 across the change of rate at year 11 (continuous: year 11 carries (1-B165)^10), and AG266 by hand; checked that E266:H266 sum to the closed form B180 (37598.46). Results (rows 274 to 298): followed each to the total it names (B274 to B252, B275 and B282 to B267, B281 to B252 and B258 with (1-B116)/B116, B289, B295 and B296 to B281 and B282), checked B281 against B197, and the direction of B285 (dollars per DALY-equivalent divided by 2.5 doublings per DALY-equivalent). The chance of success enters once, in B281; the timeline rows do not apply it. Costs and impact switch on in the same years as the closed formulas (fixed costs years 1 to 6, country costs years 3 to 6, impact from year 3), and each is discounted from year 1. Compared the block with the sister template in aim-kangaroo-care 'Main CEA' rows 252 to 289. After my own examination I read the leads: tested the handoff on C267 and the one on B252, B258 and AG266 from the coverage record for rows 161 to 201 (with B189 rewritten for two rates, B201 equals B267 to every digit only when AG266 reads AG$241, and C267 then clears), and wrote reviews of the two findings already filed on my rows (main-model-ag266-terminal-value-uses-year-30, main-model-b252-cost-sums-stop-at-year-27) in place of filing them again. The only typed numbers in the unit are the zeros in column B and the year numbers they sit under; there was nothing to run whence.py on.",
+  "not_checked": "The inputs above row 254 beyond reading them (their units have their own audits or are still open). The optional government-cost results in B290:B292 and B295:B298 only as far as confirming that their errors come from the unfilled section in rows 203 to 237 (B237 'please fill', B229 #REF!) and that no headline result reads them. Whether a country's policy cost is meant as yearly or one-off (handoff on B19).",
+  "findings": [
+    "main-model-c286-unit-says-per-dollar"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main model!AG264:AG266",
+      "suspicion": "The '31 +' column treats any end year of 31 or later as 'ongoing': AG264 is switched on whenever B183 is at least 31, and AG266 then values it as a perpetuity. With B183 = 40 the timeline total B267 and the result B283 do not move (237980.0375 and 24.90734119), while the closed form B201 falls from 341170.674 to 271569.5171.",
+      "why_dismissed": "A limit of the shared template's 30-year timeline (the sister model aim-kangaroo-care has the same column AG), not a slip particular to this workbook, and B183 is 'ongoing' here. Recorded for a person because the result reads the timeline, so an end year after 30 typed into B183 would be ignored without any message beyond the check cell C267, which already shows ERROR for another reason."
+    },
+    {
+      "cells": "Main model!B285",
+      "suspicion": "Mechanical lead: 2.5 typed into =B283/2.5 where B26 (=1/2.5, doublings to DALYs) holds the same conversion.",
+      "why_dismissed": "B26 is labelled '[fixed]' and is itself a typed 1/2.5; the direction is right (24.91 dollars per DALY-equivalent over 2.5 doublings per DALY-equivalent = 9.96 dollars per doubling). A structural constant, not an input the authors would revise."
+    },
+    {
+      "cells": "Main model!C261:AG261",
+      "suspicion": "The test C$241=\"ongoing\" compares a year number with text and can never be true; $B$183=\"ongoing\" was presumably meant.",
+      "why_dismissed": "Dead branch: the next test, C$241<=$B$183, is true for a number against text, so the row shows 3 countries from year 7 as intended; rows 260 to 262 are display rows that nothing reads. Already dismissed in the coverage record for rows 203 to 252; I agree."
+    },
+    {
+      "cells": "Main model!M266:AF266",
+      "suspicion": "Mechanical lead: the row changes formula at year 11 and has 10 and 11 typed in.",
+      "why_dismissed": "Deliberate: B165 and B166 are labelled as the rates for under and over 10 years, and D163 says growth may halt after 10 years. The two patterns join without a jump (year 10 carries (1-B165)^9, year 11 (1-B165)^10). The closed form not following the change is filed as main-model-b189-closed-form-uses-one-discount-rate."
+    },
+    {
+      "cells": "Main model!C267",
+      "suspicion": "The check cell shows 'ERROR please check formulas are corect'.",
+      "why_dismissed": "Explained by two filed findings together (B189 and AG266): with both corrections recalc.py gives B201 = B267 = 235384.5358 and C267 shows 'DALY equivelents'. Nothing further in my rows contributes to the gap."
+    },
+    {
+      "cells": "Main model!B258",
+      "suspicion": "Template slip: the sum stops at column AC (year 27).",
+      "why_dismissed": "Already filed for this target with B252 (main-model-b252-cost-sums-stop-at-year-27); reviewed, not filed again. Changes nothing today."
+    },
+    {
+      "cells": "Main model!B254:AF254",
+      "suspicion": "The year reference is B241 without a $ on the row, where row 255 has B$241.",
+      "why_dismissed": "Same cell either way; the row is not copied down."
+    },
+    {
+      "cells": "Main model!B290:B298",
+      "suspicion": "R5 and R6 show #VALUE! and #REF!, and B292 and B298 carry a dollar format on an impact-per-$1000 figure.",
+      "why_dismissed": "They read the optional, unfilled government-cost section (README; dismissed for rows 223 to 237 in the coverage record for rows 203 to 252). The number format is formatting."
+    },
+    {
+      "cells": "Main model!B256:AF256",
+      "suspicion": "Mechanical leads: rows 256 and 262, B265, B277, B284 and B286 are read by nothing.",
+      "why_dismissed": "Display rows and end results; row 257 rebuilds the total from rows 254 and 255 because the two parts are discounted at separately named rates."
+    },
+    {
+      "cells": "Main model!C275",
+      "suspicion": "Mechanical lead: the unit cells in rows 275 to 298 read B6 under a different label.",
+      "why_dismissed": "They display the unit text 'DALY equivelents' from B6, as intended."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main model!B19",
+      "note": "Not audited, for whoever takes rows 1 to 62: B19 is labelled 'Cost per additional country' with unit '$/country' (= B18, 'Policy costs: We use $50,000 + 5 * median local salary'), but the timeline charges it for every country in every year of years 3 to 6 (rows 247 and 172 to 176: 1, 1.67, 2.33 and 3 countries, 8 country-years, $974,641 undiscounted), and B22 adds B19*B103 to the yearly cost at scale. If the figure were a one-off cost of entering a country the total would be 3 x $121,830 = $365,490. The workbook treats it as yearly throughout, so this may simply be the intent; the label is the only thing that suggests otherwise."
+    },
+    {
+      "cells": "Main model!C96",
+      "note": "Repeated from the coverage record for rows 161 to 201 as a single cell, because unit.py --leads drops handoffs that list two cells: the unit cell beside the total impact per country per year (B96 = B62+B89) says 'DEs/person'; C89 beside it says 'DEs/country'. Not audited here."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: TASK.md excludes 'a row-type or unit tag that is merely imprecise'. I filed C286 ('consumption doublings/$' on a per-$1000 figure) because it is wrong by a factor of 1,000 on a result row and contradicts the label in column A of its own row, and because a like case is on file elsewhere (a 'DALYs/$100' label on a per-$1,000 figure); a maintainer who reads the exclusion more widely should drop it. pick.py --status prints the ids of filed findings, so an auditor told to confirm a unit with --status sees them before examining; my two reviews say so. The impact of main-model-ag266-terminal-value-uses-year-30 is recorded as 'small' although the output moves 1.1% ('moderate' on TASK.md's scale); I noted it in my review since I may not edit the record.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

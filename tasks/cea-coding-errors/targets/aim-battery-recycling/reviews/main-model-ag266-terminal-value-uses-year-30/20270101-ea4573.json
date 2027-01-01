@@ -1,0 +1,29 @@
+{
+  "finding": "main-model-ag266-terminal-value-uses-year-30",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the author's model, written in place of a duplicate finding while auditing main-model-r0254-r0298, which contains the cell. How independent it is: I worked the cell out from unit.py before reading this finding or any lead, but the session's brief had told me that a year-31 perpetuity cell with the wrong year's exponent is a known slip of this publisher's template, and the finding's id was visible in pick.py --status, so I knew where to look. What I did myself: row 266 discounts year t by (1-B165)^(t-1) to year 10 and by (1-B165)^10*(1-B166)^(t-11) from year 11, so year 30 (AF266) carries (1-B166)^19 and year 31 should carry (1-B166)^20. AG265 is constant at 16689.53 for 31 and every later year (AG264 is true for any year because B183 is 'ongoing'), so the sum from year 31 is the year-31 term divided by B166: 16689.53/0.07239 * 0.64843 * 0.92761^20 = 33257. The cell takes its exponent from AF$241 (30) and stores 35852.48, which by hand is 16689.53/0.07239 * 0.64843 * 0.92761^19. The excess, 2595.50, is exactly AF266: the cell in effect counts year 30 a second time. With (1-d)^k factors the sum from the first payment is the first term over d, so this is not the finance convention of valuing a perpetuity one period early. I also tested the handoff left in the coverage record for rows 161 to 201: with B189 rewritten for the two rates (the fix proposed in main-model-b189-closed-form-uses-one-discount-rate) the closed-form total B201 becomes 235384.5358, and the timeline total B267 equals it to every digit only when AG266 reads AG$241; C267 then shows 'DALY equivelents' in place of ERROR. That is independent support from the model's own second calculation. The sister template reads the column's own year (aim-kangaroo-care 'Main CEA'!AG265 =AG264/$B$158*(1-$B$158)^(AG$243-1)). One correction to the record: the impact is filed as 'small', but the output B283 moves by 1.1%, which TASK.md's scale puts in 'moderate' (1 to 10%), though only just.",
+  "impact_check": "recalc.py --set 'Main model!AG266==(AG265/B$166)*(1-$B$165)^10*(1-$B$166)^(AG$241-11)': AG266 35852.48204 -> 33256.98038 (-7.24%), B267 237980.0375 -> 235384.5358 (-1.09%), B283 24.90734119 -> 25.1819856 (+1.1%), B284 40.14880562 -> 39.71092733, B285 9.962936478 -> 10.07279424 (+1.1%), B286 100.372014 -> 99.27731832. With B189 also set to =B186*((1-B$165)^(B182-1)-(1-B$165)^10)/B$165 + B186*(1-B$165)^10/B$166: B201 341170.674 -> 235384.5358, B267 -> 235384.5358, C267 -> 'DALY equivelents'; with the B189 change alone B267 stays 237980.0375 and C267 stays ERROR.",
+  "evidence": [
+    {
+      "cell": "Main model!AG266",
+      "formula": "=(AG265/B$166)*(1-$B$165)^10*(1-$B$166)^(AF$241-11)"
+    },
+    {
+      "cell": "Main model!AG266",
+      "value": 35852.48204
+    },
+    {
+      "cell": "Main model!AF266",
+      "value": 2595.501659
+    },
+    {
+      "cell": "Main model!AG264",
+      "formula": "=IF(AG$241>=$B$182,IF(AG$241<=$B$183,$B$186,0),0)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
