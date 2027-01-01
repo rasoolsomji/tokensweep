@@ -1,0 +1,55 @@
+{
+  "id": "cost-conversions-a10-note-names-india",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "cost-conversions-r0001-r0011",
+  "category": "label-mismatch",
+  "cells": [
+    "Cost Conversions!A10"
+  ],
+  "claim": "The note on 'Cost Conversions'!A10 says the conversion factor compares 'the PPP of India to other countries' because India 'is where Kaya Guides currently operates', but row 11 divides every country's figure by $B$10, which is Ghana, and Kaya Guides is the charity of a different model; the note was carried over from the workbook this tab was adapted from.",
+  "evidence": [
+    {
+      "cell": "Cost Conversions!A10",
+      "value": "PPP"
+    },
+    {
+      "cell": "Cost Conversions!A11",
+      "value": "Conversion Factor"
+    },
+    {
+      "cell": "Cost Conversions!C11",
+      "formula": "=IF(C10/$B$10=0,C4,C10/$B$10)"
+    },
+    {
+      "cell": "Cost Conversions!B1",
+      "value": "Ghana"
+    },
+    {
+      "cell": "Cost Conversions!F1",
+      "value": "India"
+    },
+    {
+      "cell": "Cost Conversions!B11",
+      "value": 1
+    },
+    {
+      "cell": "Cost Conversions!F11",
+      "value": 0.8063247602
+    },
+    {
+      "cell": "Costing!G20",
+      "formula": "=IFNA('Cost Conversions'!C6*12, 'Cost Conversions'!C11*$F20)"
+    }
+  ],
+  "expected": "The note on A10 should say that the factor compares each country's price level with Ghana's, the reference country of this model, and should not mention Kaya Guides.",
+  "explanation": "The note on A10 reads in full: 'Here, we created a conversion factor by comparing the PPP of India to other countries. We use India as a comparison as this is where Kaya Guides currently operates and we had real data on costs.' Row 11, the factor it describes, is =IF(C10/$B$10=0,C4,C10/$B$10): each country's price level divided by column B's. Column B is Ghana (B1 = 'Ghana', B11 = 1); India is column F and its factor is 0.8063247602, not 1. The only reader of row 11, Costing!G20:O20, multiplies it by $F20, Ghana's pay, so Ghana is the base the model needs and the formulas are right. The model's own notes say Ghana is the reference country because a key study took place there (note on Costing!F2), and the note on A4 of this tab was reworded to say salaries are converted from Ghana. Kaya Guides is the charity of another Ambitious Impact model in this repository (aim-digital-self-help), whose 'Cost Conversions' tab has India in column B and carries the same note, word for word, on its PPP row. The note was copied with the tab and not updated. A reader who trusts it would take the factors in row 11 to be relative to India. Nothing is wrong with the numbers. A handoff in the coverage record of unit costing-r0001-r0048 pointed at this note; I had read it as stale from the tab itself before seeing the handoff, and confirm it here.",
+  "impact": {
+    "size": "none",
+    "basis": "A note over correct formulas: row 11 divides by Ghana's price level ($B$10) and its reader multiplies by Ghana's pay (Costing!$F20). No number changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
