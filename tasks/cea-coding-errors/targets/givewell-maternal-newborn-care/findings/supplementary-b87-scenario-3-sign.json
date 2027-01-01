@@ -1,0 +1,83 @@
+{
+  "id": "supplementary-b87-scenario-3-sign",
+  "snapshot": "72551f244028",
+  "unit": "supplementary-r0002-r0055",
+  "category": "sign-error",
+  "cells": [
+    "Supplementary!B87"
+  ],
+  "claim": "Supplementary!B87, the spending of other philanthropic actors in Scenario 3 ('Program would go unfunded'), is =-B53, a negative (crowded-out) amount, while the government's spending in the same scenario (B89) is =B54, positive (crowded in); in a scenario where the programme would not happen without the donation the other philanthropic spending is crowded in as well, so B87 should be =B53. Nothing changes today because B53 is 0.",
+  "evidence": [
+    {
+      "cell": "Supplementary!A86",
+      "value": "Scenario 3: Program would go unfunded"
+    },
+    {
+      "cell": "Supplementary!B87",
+      "formula": "=-B53"
+    },
+    {
+      "cell": "Supplementary!B89",
+      "formula": "=B54"
+    },
+    {
+      "cell": "Supplementary!B53",
+      "formula": "=CEA!B21"
+    },
+    {
+      "cell": "Supplementary!B53",
+      "value": 0
+    },
+    {
+      "cell": "Supplementary!B78",
+      "formula": "=-sum(B52:B53)*B71"
+    },
+    {
+      "cell": "Supplementary!B82",
+      "formula": "=-sum(B52:B53)*B72"
+    },
+    {
+      "cell": "Supplementary!A91",
+      "value": "Expected $ crowded in (out)"
+    },
+    {
+      "cell": "Supplementary!B92",
+      "formula": "=(B$66*B77)+(B$67*B82)+(B$68*B87)"
+    },
+    {
+      "cell": "CEA!B112",
+      "formula": "=(PRODUCT(B105,B97)-(SUMPRODUCT(B108:B110,B102:B104)))"
+    },
+    {
+      "cell": "CEA!B4",
+      "value": 0
+    },
+    {
+      "source": "1B1fODKVbn",
+      "cell": "Sightsavers!B129",
+      "formula": "=B102"
+    },
+    {
+      "source": "1B1fODKVbn",
+      "cell": "Sightsavers!B140",
+      "formula": "=-B104"
+    }
+  ],
+  "expected": "B87 should carry the other philanthropic actors' spending with the same sign as the government's spending in the same scenario: =B53, so that spending which happens only because of the donation counts as crowded in.",
+  "proposed_fix": [
+    {
+      "cell": "Supplementary!B87",
+      "formula": "=B53"
+    }
+  ],
+  "explanation": "I came to this cell by following Supplementary row 53 (in my unit) to its readers; B87 itself is in unit supplementary-r0057-r0094. Rows 76 to 89 give, for three scenarios, the dollars that other actors spend more or less because of the donation, and rows 92 to 94 weight them by the scenario probabilities into 'Expected $ crowded in (out)'. CEA!B112 then takes each amount times the difference between the programme's value per dollar and that actor's counterfactual value per dollar, so a positive amount is spending the donation brings into the programme (leverage) and a negative amount is spending the donation displaces (funging). The other non-zero rows follow that convention: in Scenario 1 the government would have paid for 80% of the programme, so B78 is negative; in Scenario 2 other philanthropic actors would have paid, so B82 is negative; in Scenario 3 the programme would not happen at all without the donation, so the government's share is there only because of the donation and B89 is =B54, positive. B87 is the same scenario's row for other philanthropic actors and is =-B53: it treats their spending as displaced by the donation in the one scenario where, by its own label, nobody would have funded the programme. The sign is the one the block's heading in A75 would call for if read literally ('Expected change in amount of funding ... in absence of philanthropic spending'), and that is the convention GiveWell's 2021 cost-effectiveness analysis uses under the same heading (sources/1B1fODKVbn, tab Sightsavers, row 127: there the government replacing the funding is positive, B129 =B102, and the unfunded scenario is negative, B140 =-B104). In this workbook every other row has the opposite, crowded-in-positive, signs, which is what rows 92 to 94 and CEA!B112 need; B87 alone has the sign of the older layout. A sister workbook by the same publisher on the same template settles which was meant: in the target givewell-ors-zinc-bauchi, tab CEA, the block has the same headings (including the words 'community health program' in the heading, as here in A75), and its Scenario 3 rows are B135 =B101 for other philanthropic actors and B137 =B102 for government in-kind costs, both positive; its result rows (B150, B152, B157) use the amounts exactly as CEA!B112, B114 and B119 do here. I looked for a reading under which the minus is right and found none: it would mean the donation displaces other donors' money in a scenario defined by there being no other funding. A reading under which the row should be 0 (the note on A49 says other philanthropic costs are 'counted the same way as costs to our charities') is possible, but not one under which it should be negative. The slip is latent because Supplementary!B53 reads CEA!B21, which is 0 while CEA!B4 ('Percentage of total costs covered by other philanthropic actors', a typed guess) is 0 in every column.",
+  "impact": {
+    "size": "latent",
+    "basis": "Today B53 = 0, so the fix alone changes nothing (recalc.py --set 'Supplementary!B87==B53': CEA!B120 12.05357353 -> 12.05357353, all of B120:K120 and Summary!B45:K45 unchanged). With the typed share of other philanthropic actors set to 10% in every column (--set 'CEA!B4:K4=0.1'), as built: Supplementary!B87 becomes -213786.7857, Supplementary!B92 -224476.125 -> -427573.5714, CEA!B120 12.05357353 -> 10.35926386 and CEA!F120 16.01960857 -> 13.44559596. The same change with B87 corrected to =B53: Supplementary!B92 -> -85514.71429, CEA!B120 -> 11.48749039 and CEA!F120 -> 15.36014913. So once the other philanthropic share is not zero the result is understated by about 10% (10.36 against 11.49 in column B). With B87 set to 0 instead, CEA!B120 -> 10.92337712."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
