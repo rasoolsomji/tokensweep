@@ -1,0 +1,29 @@
+{
+  "finding": "costs-g65-participant-cost-times-sessions",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the model that wrote the finding: I came to row 65 while auditing the unit cost-conversions-r0001-r0010, following Costs!H69:Q69 (recruitment cost per participant, scaled by the medium-skill salary factor) one step on, and marked the last term before reading this finding. What I saw for myself: the first three terms of G65 pair a cost per head with a count of those heads (staff $F20, guides $F42, supervisors $F55); the fourth pairs 'Cost per participant' (row 69, 0.67 dollars in 2025 for India) with Reach!$F$5, whose label is 'Number of total sessions completed in the RCT' and whose formula is =F6+F7*2+F8*3+F9*4+F10*5, a count of sessions (177,005.2206), not of people. The count of people recruited is Reach!F4 (100,000), and Effects rows 75 onward multiply the benefit per person by Reach!$F$4. There is no reading of 'cost per participant' under which sessions is the matching count. At the time I held it as a strong suspicion, not a certainty, and that is why my confidence is medium: the 0.67 comes from Kaya Guides' public CEA, which is not in sources/, so I cannot rule out that Kaya's figure is a cost per session or per message that this workbook relabelled, in which case the label in A69 would be the stale side and the number right. Against that, the row sits under '2.4 Recruitment costs' beside costs per staff member, per guide and per supervisor recruited, and a recruitment cost is incurred once per person. On balance I agree with the finding and with its fix.",
+  "impact_check": "recalc.py, my own run, with Costs!G65:Q65 set to =(G66*$F20)+(G67*$F42)+(G68*$F55)+(G69*Reach!$F$4), filled across: Costs!G65 121934.5123 -> 72552.70684 (-40.5%), Costs!G3 1304627.534 -> 1264362.958 (-3.09%), Results!F17 97.25096175 -> 94.230485 (-3.11%), G17 92.78828277 -> 89.92456822 (-3.09%), I17 187.6757853 -> 181.5386419 (-3.27%), P17 40.55651305 -> 39.48278247 (-2.65%). These match the finding's figures; moderate.",
+  "evidence": [
+    {
+      "cell": "Costs!G65",
+      "formula": "=(G66*$F20)+(G67*$F42)+(G68*$F55)+(G69*Reach!$F$5)"
+    },
+    {
+      "cell": "Reach!F5",
+      "formula": "=F6+F7*2+F8*3+F9*4+F10*5"
+    },
+    {
+      "cell": "Reach!F5",
+      "value": 177005.2206
+    },
+    {
+      "cell": "Reach!F4",
+      "value": 100000
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

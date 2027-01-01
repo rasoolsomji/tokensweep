@@ -1,0 +1,45 @@
+{
+  "finding": "cost-conversions-k9-ethiopia-price-level-missing",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding: I audited the unit cost-conversions-r0001-r0010 and reached this before reading the finding or any other record of this target. My own route: row 10 is =B9/$B$9 across B:L with no guard, K9 (Ethiopia) is stored empty, so K10 = 0; Costs reads row 10 in three rows only (49, 50 and 62, through INDEX('Cost Conversions'!1:10, 10, MATCH(...))), and all three are 0 in column P, which makes P60 zero and removes the phone terms from P41. Nothing else in the workbook names the tab. The other ten countries have a price level; no note mentions Ethiopia. I agree with the claim and the cells. Two things the finding does not have. (1) Evidence of what the authors would do. The sister workbook aim-maternal-care-training has a Cost Conversions tab adapted from this one, with the same two imports, and Ethiopia's price level is empty there too (its E10). Its conversion row is not =B10/$B$10 but =IF(B10/$B$10=0,B4,B10/$B$10) across B11:K11: when the price-level ratio is 0 it falls back on the medium-skill salary factor in row 4, and its Ethiopia cell E11 shows 0.3923831586, equal to its E4. So the authors met this hole in the later workbook and guarded against it, and the earlier workbook was left without the guard. That settles intent (the zero is not meant) and gives a fix in the authors' own form: B10:L10 =IF(B9/$B$9=0,B4,B9/$B$9), which changes only K10, from 0 to 0.3906351841. It is the first of the finding's two placeholders, so the +1.2% figure is the effect under the authors' own remedy. One caution for whoever applies it: D4, J4 and L4 read row 10, so the guard would be circular for China, Tajikistan or Malaysia if one of them also lost its price level; today none does. (2) A small correction to the explanation, which says the lookup found no row for the name. A FILTER that matches nothing returns #N/A, as the salary imports do for the three countries missing from the costing sheet (D2, J2, L2 are stored as #N/A). K9 is stored as an empty string, so the name most likely matched a row whose column L is blank: the source table has Ethiopia but no figure for that year. This does not change the claim. Category 'other' is reasonable; 'logic-slip' (a division that treats missing data as zero) would also fit.",
+  "impact_check": "recalc.py, my own runs. 'Cost Conversions'!B10:L10 set to =IF(B9/$B$9=0,B4,B9/$B$9), filled across: K10 0 -> 0.3906351841, every other cell of row 10 unchanged; Costs!P49 0 -> 5.099853731, P50 0 -> 15.29956119, P62 0 -> 0.02132625667, P60 0 -> 3774.858765, P41 262879.035 -> 267869.5292 (+1.9%), P3 594100.3008 -> 601247.3302 (+1.2%); Results!P17 40.55651305 -> 41.0444081 (+1.2%), P20 10.61688823 -> 10.74460945 (+1.2%), F17 97.25096175 -> 97.29531584 (+0.0456%), F20 25.45836695 -> 25.46997797; no other country column of Results rows 17 and 20 changes. 'Cost Conversions'!K9 set to India's value 0.2416607829 (factor 1): Results!P17 -> 41.8054918 (+3.08%), P20 -> 10.94384602, F17 -> 97.36450527 (+0.117%), Costs!P60 -> 9663.386502. The averages in Costs column F also take in the zeros: F49 14.00618689 -> 14.46980996, F50 42.01856067 -> 43.40942987, F62 0.05857021638 -> 0.06050896698 under the guard. Moderate, sized on Ethiopia, as the finding says.",
+  "evidence": [
+    {
+      "cell": "Cost Conversions!K10",
+      "formula": "=K9/$B$9"
+    },
+    {
+      "cell": "Cost Conversions!K10",
+      "value": 0
+    },
+    {
+      "cell": "Cost Conversions!K9",
+      "value": ""
+    },
+    {
+      "cell": "Cost Conversions!D2",
+      "value": "#N/A"
+    },
+    {
+      "cell": "Cost Conversions!K4",
+      "formula": "=K2/$B$2"
+    },
+    {
+      "cell": "Cost Conversions!K4",
+      "value": 0.390635184
+    },
+    {
+      "cell": "Costs!P62",
+      "formula": "=INDEX('Cost Conversions'!1:10, 10, MATCH(P$2, 'Cost Conversions'!1:1, 0))*$G$62"
+    },
+    {
+      "cell": "Costs!P62",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
