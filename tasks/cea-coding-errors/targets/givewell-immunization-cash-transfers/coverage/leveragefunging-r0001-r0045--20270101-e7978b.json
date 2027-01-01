@@ -1,0 +1,58 @@
+{
+  "unit": "leveragefunging-r0001-r0045",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Every formula row of rows 1 to 45, reference by reference with trace.py --brief, and every typed cell. Rows 4 to 7: each copies the Costs row its label names (B21, B28, B29, B30+B15), own column; C6+C7 = 3.078558767+8.086265417 = Costs!C31 = 'CEA Main'!C50. Row 10: the ZM share of the weighted increase ('CEA Main'!B24/B26) times the three benefits that scale with vaccinations (B31, B34, B36; I confirmed 'Deaths at older age groups'!B18, B30 and B42 and 'CEA Main'!B30 and B36 each multiply by 'CEA Main'!B26) times both adjustments, leaving out consumption benefits (B38), which only the cash transfers produce; B10 = B11 in the column without transfers. Rows 12 to 14, 23, 26: government and Gavi cost per immunization ('CEA Main'!B51, B52, which copy Costs!B53, B54) times the unweighted average increase over the six visits ('Effect size - ZM'!B20:B25, 'Effect size - mCCTs'!B58:B63, both ranges BCG to Measles 2) times the cohort, the same construction as 'CEA Main'!B48, B49, B54, B55. Costs by actor: rows 19+20 = row 21 = 'CEA Main'!B53, rows 22+23 = row 24 = 'CEA Main'!B54, rows 25+26 = row 27 = 'CEA Main'!B55, exactly, in both columns; each actor counted once; row 12 = rows 19+13+14. Rows 15 and 16: value per dollar of IRD spending (B10/B19, B11/B21), row 16 equal to 'CEA Main'!B62. Rows 30 to 35 copy rows 19, 20, 21, 24, 27; row 35 sums 24 and 27. Rows 38 and 39: whence.py matches 0.00507 to 'New Incentives'!B287 (0.005071038557, 'Value of counterfactual spendin'!B42) and 0.007 to B288 of the 2023 CEA the notes cite (sources/1OnKTKE8x2); the New Incentives model of April 2024 holds the same 0.007 for Gavi; the workbook holds no other copy of either figure. Rows 42 to 45: three typed probabilities, the fourth 1 minus their sum, column C reading $B; same values as the 2021 model. Readers followed through the rest of the tab and into CEA Main and Simple CEA: each scenario's net row (105 to 108) takes its own four rows, rows 112 to 115 multiply scenario n by probability row n, row 116 adds them to row 111 (no compounding), rows 89 to 102 multiply each actor's dollar change by its own counterfactual value (government by row 38, Gavi by row 39), signs run the right way (spending released counts as value elsewhere and is taken off IRD's total; spending drawn in takes value from elsewhere), row 119 divides by IRD's cost (row 21), 'CEA Main'!B66:C68 and 'Simple CEA'!G35:H36 read the rows their labels name. Label-matched comparison with the 2021 model (sources/1VGE6PqqxZ, Leveragefunging) for every row of the unit, and a reading of the New Incentives April 2024 LeverageFunging tab (sources/11WUg59i_k) for the construction. Differences from 2021 in my rows, all accounted for: a new row 11 (value of ZM with mCCTs); rows 12 to 14, 23 and 26 are formulas where 2021 had typed numbers; row 15 divides by IRD's ZM cost where 2021 divided by the total cost of ZM alone, and row 16 is B11/B21 where 2021 read a per-total-dollar figure, in step with 'CEA Main'!B62 now dividing by IRD's cost only (B53) where 2021 divided by all costs (B56); rows 38 and 39 were updated to the 2023 values with their notes; the heading of row 41 now names IRD. Sister-model suspicions tested: leverage and funging are added, not compounded (row 116); no one-sided funging row exists here; the typed counterfactual values are current and have no second copy; the cost totals take in only cost rows.",
+  "not_checked": "The inputs behind the copied cells (Costs, the two effect size tabs, CEA Main rows 24 to 55) beyond a glance at each: they belong to their own units. The judgement values in rows 42 to 44. Rows 46 to 123 were read and their wiring followed as readers of my rows, but not audited cell by cell; pick.py --status shows unit leveragefunging-r0110-r0123 with no audit yet.",
+  "findings": [
+    "leveragefunging-a5-enrolled-label-over-eligible"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!B12:C12",
+      "suspicion": "Handoff from leveragefunging-r0047-r0108 and mechanical lead: 'Total cost of ZM alone' is read by nothing, and row 15 ('Units of value generated per dollar spent ... ZM alone') divides by IRD's ZM cost (B19) where the 2021 model divided by this total.",
+      "why_dismissed": "Tested. The change is consistent across the workbook: row 16 is B11/B21 and 'CEA Main'!B62 is B45/B53, both per dollar of IRD spending, where the 2021 model used all costs in both places ('CEA Main'!B59 =B45/B56). Row 15 per IRD dollar is also what row 72 needs: C55*C15 = C19*C10/C19 = C10, the value of ZM alone. Row 12 is left as a display row; its value equals rows 19+13+14 and matches its note."
+    },
+    {
+      "cells": "LeverageFunging!B23:C23",
+      "suspicion": "Mechanical lead: 'Domestic government, mCCTs' is read by nothing, while its Gavi twin C26 is read by C56.",
+      "why_dismissed": "Not filed because it is already on file: this lead is the finding leveragefunging-c55-scenario-1-omits-government-mcct-costs (scenario 1 releases Gavi's vaccination costs caused by the cash transfers but not the government's). I reached it independently from this side, before reading any record, and wrote a review of that finding in place of a second one. The cells that are wrong are C55 and C89, outside this unit; C23 itself is right, and the filed finding needs no cells added."
+    },
+    {
+      "cells": "LeverageFunging!B22:C22",
+      "suspicion": "Mechanical leads: rows 4, 5, 22, 30, 31 and 35 are read by nothing, and C25 and B26 are read by nothing.",
+      "why_dismissed": "Display rows and sub-totals. Rows 22 and 25 restate rows 13 and 14; B56 reads B25 and B27 where C56 reads C26, two forms of the same quantity (row 25 minus row 27 is minus row 26), which the auditor of rows 47 to 108 already recorded; I agree with that reading."
+    },
+    {
+      "cells": "LeverageFunging!A30:A32",
+      "suspicion": "The notes on these cells say government financial costs are treated as upstream, and scenario 3 is named 'Government financial costs would stay the same', but this model has no government financial costs: the upstream rows hold IRD's costs only.",
+      "why_dismissed": "Wording carried from GiveWell's template through the 2021 model. It does not misdescribe any number in these rows (they are labelled as IRD's in rows 19 to 21), and scenario 3 has probability 0. Untidy, not a slip I can name a correction for."
+    },
+    {
+      "cells": "LeverageFunging!B38:C38",
+      "suspicion": "Typed 0.00507 where the cited cell holds 0.005071038557; and a typed copy of another model's value that will not follow a revision.",
+      "why_dismissed": "Rounding of 0.02%, and the note cites the cell it was copied from. The source is another workbook, so a typed copy is the only way to hold it."
+    },
+    {
+      "cells": "LeverageFunging!B42:C45",
+      "suspicion": "Probabilities not summing to one, or a column reading the other's scenario.",
+      "why_dismissed": "B45 is 1 minus the sum of the three typed cells, and C42:C45 read $B42:$B45 row for row. 0.1+0.05+0+0.85 = 1."
+    },
+    {
+      "cells": "LeverageFunging!B10:C10",
+      "suspicion": "The ZM share uses the increase weighted by contribution to deaths ('CEA Main'!B24/B26) for all three benefits, and leaves consumption benefits out.",
+      "why_dismissed": "All three benefits are computed from the weighted increase in CEA Main (B30, B36, and 'Deaths at older age groups'!B18, B30 and B42 each multiply by 'CEA Main'!B26), so the share is exact for them; consumption benefits come only from the transfers. Same formula as the 2021 model."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA Main!A50",
+      "note": "Second half of the Costs auditor's handoff, not tested by me beyond reading: the label says 'Cost of the program per eligible infant (current USD), mCCTs' over Costs!B31, the cost of ZM and the transfers together. The note in D50 says the figure includes 'cost of ZM platform itself', which explains it, so I did not file it."
+    }
+  ],
+  "feedback": "The finding I found again was written by my own model and had no review, so I wrote one and marked it as a repeat find, as TASK.md step 8 says. unit.py --leads did show the handoff whose cells field reads 'LeverageFunging!A5:A7, CEA Main!A50', although it names two tabs; its second half (CEA Main!A50) I have passed on as a handoff with a single address. The label finding I filed (rows 5 to 7) sits close to the 'merely imprecise' exclusion in TASK.md; I filed it because this workbook defines 'enrolled' and 'eligible' as different counts two rows above the figures copied, so the label names a denominator that would give a figure 1.5 to 3.6 times smaller. If maintainers read the exclusion more widely, it can be dropped without loss.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

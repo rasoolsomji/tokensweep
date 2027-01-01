@@ -1,0 +1,51 @@
+{
+  "finding": "leveragefunging-c55-scenario-1-omits-government-mcct-costs",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the same model that wrote the finding: I reached it independently while auditing rows 1 to 45 of this tab (unit leveragefunging-r0001-r0045), before reading any record of this target, by following what reads rows 22 to 27. Row 23 ('Domestic government, mCCTs', C23 = 625.87) is read by nothing, while its Gavi twin C26 is read by C56 (=-C26). In scenario 1 the government pays for ZM and nobody pays for the cash transfers, so the vaccinations the transfers cause do not happen and both the government's and Gavi's costs for them are released. C56 and C90 release Gavi's (764.95 dollars, +5.35 units at Gavi's counterfactual value); C55 (=C19*C48) and C89 (=-C55*C38) do not release the government's. I checked that the split the tab makes is exact, so nothing else could be carrying the term: C22+C23 = 397.1610322+625.8704213 = C24 (1023.031453) and C25+C26 = C27. I then compared the 2021 model (sources/1VGE6PqqxZ) and found the same as the finding: its government row is =C47*(C29-(C23-C21)), with the term. What I can add: (1) the New Incentives model of April 2024 (sources/11WUg59i_k, LeverageFunging), whose layout the reworked block follows (typed zeros for the value lost in the unfunded scenario, explained in its note on E73), has only a full-replacement scenario, I61 =I21, in which downstream spending is the same in both worlds; it has no partial scenario, so the template neither supplies nor excuses the asymmetry, which belongs to this workbook's own scenario 1. (2) The notes on A33:A35 of this tab call government and Gavi costs alike 'downstream' and say both fall if the programme shrinks. (3) A fix on row 89 alone, =-(B55-B48*(B24-B22))*B38, gives the same results as the finding's two-cell fix, which confirms that row 72 is not involved. Innocent explanations tried: that the government term was dropped on purpose as negligible (in dollars it is 82% of the Gavi term that was kept, 625.87 against 764.95); that row 55 is meant to hold only 'upstream' replacement spending (then C56 would be zero as in scenario 2, row 60). Neither holds, but the workbook has no note on these rows, so I leave confidence at medium, as the finding does. The category, cells and size look right to me.",
+  "impact_check": "recalc.py with LeverageFunging!B89:C89 set to =-(B55-B48*(B24-B22))*B38: C89 -7.465885461 -> -4.292722425, C105 -57.42837452 -> -60.60153755, C116 184.9492121 -> 184.6318958 (-0.172%), B89, B105, B116 unchanged; CEA Main!C67 10.33784163 -> 10.32010506, CEA Main!C68 9.264793619 -> 9.250892287 (-0.15%), CEA Main!C88 4461.8954 -> 4468.600298 (+0.15%), CEA Main!C77 11.98477005 -> 11.96814736 (-0.139%). With the finding's own fix (B55:C55 =B19*B48-B23 and B72:C72 =B10*B48) I get the same: C55 1472.561235 -> 846.6908136, C72 unchanged at 59.53959082, CEA Main!C68 -> 9.250892287.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!C23",
+      "formula": "='CEA Main'!C51*average('Effect size - mCCTs'!C58:C63)*'CEA Main'!C7"
+    },
+    {
+      "cell": "LeverageFunging!C23",
+      "value": 625.8704213
+    },
+    {
+      "cell": "LeverageFunging!C22",
+      "value": 397.1610322
+    },
+    {
+      "cell": "LeverageFunging!C24",
+      "value": 1023.031453
+    },
+    {
+      "cell": "LeverageFunging!C55",
+      "formula": "=C19*C48"
+    },
+    {
+      "cell": "LeverageFunging!C56",
+      "formula": "=-C26"
+    },
+    {
+      "cell": "LeverageFunging!C89",
+      "formula": "=-C55*C38"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Leveragefunging!C54",
+      "formula": "=C47*(C29-(C23-C21))"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "LeverageFunging!I61",
+      "formula": "=I21"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "leveragefunging-a5-enrolled-label-over-eligible",
+  "snapshot": "2b1cfde27e35",
+  "unit": "leveragefunging-r0001-r0045",
+  "category": "label-mismatch",
+  "cells": [
+    "LeverageFunging!A5:A7"
+  ],
+  "claim": "The labels of LeverageFunging rows 5 to 7 say the costs are per infant enrolled, but the cells copy the Costs tab's costs per eligible infant; in this workbook the infants enrolled in ZM are a separate and larger count (Costs!B24:C24), of which 27.5% and 65% are eligible, so the cost per enrolled infant would be 27.5% and 65% of the figures shown.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!A5",
+      "value": "Total additional (non-incentive) costs per each infant enrolled"
+    },
+    {
+      "cell": "LeverageFunging!A6",
+      "value": "Cost of the program per enrolled infant (current USD), ZM"
+    },
+    {
+      "cell": "LeverageFunging!A7",
+      "value": "Cost of the program per enrolled infant (current USD), marginal cost of adding mCCTs"
+    },
+    {
+      "cell": "LeverageFunging!B5",
+      "formula": "=Costs!B28"
+    },
+    {
+      "cell": "LeverageFunging!B5",
+      "value": 2.824339887
+    },
+    {
+      "cell": "LeverageFunging!B6",
+      "formula": "=Costs!B29"
+    },
+    {
+      "cell": "LeverageFunging!B7",
+      "formula": "=Costs!B30+Costs!B15"
+    },
+    {
+      "cell": "Costs!A28",
+      "value": "Total additional (non-incentive) costs per each eligible infant"
+    },
+    {
+      "cell": "Costs!A29",
+      "value": "Total (non-incentive) costs per each eligible infant, ZM"
+    },
+    {
+      "cell": "Costs!A30",
+      "value": "Total (non-incentive) costs per each eligible infant, mCCTs"
+    },
+    {
+      "cell": "Costs!A15",
+      "value": "Total incentive costs for each eligible infant"
+    },
+    {
+      "cell": "Costs!B28",
+      "formula": "=B26/B27"
+    },
+    {
+      "cell": "Costs!A27",
+      "value": "Number eligible over the grant period in each group"
+    },
+    {
+      "cell": "Costs!B27",
+      "formula": "=B24*B25"
+    },
+    {
+      "cell": "Costs!B27",
+      "value": 934271.3446
+    },
+    {
+      "cell": "Costs!A24",
+      "value": "Infants enrolled in ZM, Oct 25 - Sep 27"
+    },
+    {
+      "cell": "Costs!B24",
+      "value": 3397350.344
+    },
+    {
+      "cell": "Costs!C24",
+      "value": 1209087.338
+    },
+    {
+      "cell": "Costs!A25",
+      "value": "Percent of infants enrolled in ZM that are eligible for SMS reminders (non-mCCT districts) or mCCTs (mCCT districts)"
+    },
+    {
+      "cell": "Costs!B25",
+      "value": 0.275
+    },
+    {
+      "cell": "Costs!C25",
+      "value": 0.65
+    },
+    {
+      "cell": "Costs!B26",
+      "value": 2638699.824
+    },
+    {
+      "cell": "LeverageFunging!B19",
+      "formula": "=B6*'CEA Main'!B7"
+    },
+    {
+      "cell": "CEA Main!A4",
+      "value": "Full cohort of those eligible for the program"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Leveragefunging!A6",
+      "value": "Cost of the program per enrolled infant (current USD), ZM"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Costs!A24",
+      "value": "Surviving infants in Sindh"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Costs!A25",
+      "value": "Percent of birth cohort that is eligible for mCCTs"
+    }
+  ],
+  "expected": "The three labels should say 'eligible infant', as the Costs rows they copy (A28, A29, A30, A15) and 'CEA Main'!A50 do. The formulas are right and should stay.",
+  "proposed_fix": [
+    {
+      "cell": "LeverageFunging!A5",
+      "value": "Total additional (non-incentive) costs per each eligible infant"
+    },
+    {
+      "cell": "LeverageFunging!A6",
+      "value": "Cost of the program per eligible infant (current USD), ZM"
+    },
+    {
+      "cell": "LeverageFunging!A7",
+      "value": "Cost of the program per eligible infant (current USD), marginal cost of adding mCCTs"
+    }
+  ],
+  "explanation": "Rows 5 to 7 copy three cost figures from the Costs tab: B5 is =Costs!B28, B6 is =Costs!B29, B7 is =Costs!B30+Costs!B15. All four Costs rows are labelled 'per each eligible infant', and they are computed that way: Costs!B28 is =B26/B27, and B27 ('Number eligible over the grant period in each group') is =B24*B25, the infants enrolled in ZM times the share of them that is eligible (27.5% in the high coverage districts, 65% in the low coverage ones). The LeverageFunging labels say 'per each infant enrolled' and 'per enrolled infant'. In this workbook that is a different denominator: Costs!B24 holds 3,397,350 infants enrolled in ZM against 934,271 eligible. Per enrolled infant, the non-incentive cost in the high coverage column would be Costs!B26/B24 = 2,638,699.824/3,397,350.344 = 0.78 dollars, where B5 and B6 show 2.82; in the low coverage column it would be 65% of the 7.37 in C5. So a reader of this tab is told a cost per enrolled infant that is 3.6 times (column B) and 1.5 times (column C) the real one. The formulas themselves use the figures correctly: rows 19 and 20 multiply them by 'CEA Main'!B7, the cohort 'of those eligible for the program', and rows 19 and 20 add up to 'CEA Main'!B53 in both columns. The labels are carried over from the 2021 version of the model (sources/1VGE6PqqxZ, same tab, same three cells, same wording). There the Costs tab had no count of enrolled infants: its row 24 was 'Surviving infants in Sindh' and row 25 'Percent of birth cohort that is eligible for mCCTs', so 'enrolled' and 'eligible' could be read as the same group. The present Costs tab introduced 'Infants enrolled in ZM' as its own row with an eligibility share well below one, and the labels here were not brought into line. Innocent reading considered: that 'enrolled' is meant loosely for 'in the programme'. The workbook now gives the word a precise meaning two rows above the figures copied (Costs!A24 and A25), and the Costs labels and 'CEA Main'!A50 all say 'eligible'. A handoff from the auditor of the Costs tab pointed at these labels without testing them; the test is the above. No number changes.",
+  "impact": {
+    "size": "none",
+    "basis": "Labels only. The formulas under them read the right Costs cells and are multiplied by the cohort of eligible infants, so no number in the workbook changes; recalc.py shows LeverageFunging!B5 = Costs!B28 = 2.824339887 and Costs!B26/B24 = 0.7767 for the cost per enrolled infant the label names."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
