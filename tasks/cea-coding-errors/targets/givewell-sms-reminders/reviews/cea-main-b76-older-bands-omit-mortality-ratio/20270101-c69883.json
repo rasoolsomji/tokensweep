@@ -1,0 +1,49 @@
+{
+  "finding": "cea-main-b76-older-bands-omit-mortality-ratio",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding, and by the same model that wrote the finding, so this is a repeat find and not a confirmation by another model. I was auditing rows 1 to 41 of 'Vaccine efficacy data' (unit vaccine-efficacy-data-r0001-r0041) and followed the efficacy inputs B15:B20 into their readers before running unit.py --leads or pick.py: 'CEA - Main'!B33:B37 feed B39, which multiplies them by the ratio in B38, while 'Vaccine efficacy in older age g'!B60:B62 take the same B15:B20 and go to 'CEA - Main'!B68, B82 and B96 with the two adjustments (/B$42*(1-B$45)) and no ratio. I had noted that asymmetry and not yet measured it when I found it on file. What I then checked against the claim: (1) the cells are as quoted; B58 is =B38 and trace.py shows nothing reads it; none of rows 63 to 107 and no cell of the older-age tab reads B38 or B58. (2) Both 2024 versions of the New Incentives model multiply every age band by the ratio: the finding quotes the April one, and in the July one (sources/1OJo6ncFor) 'Main CEA'!I48 is =I36*I43*I46*$H47 for under 5 and I58 is =I$36*I53*I56*$H57 for ages 5 to 14, with rows 71 and 84 the same for the two oldest bands, each band carrying its own copy of the ratio row. (3) New evidence, which changes where the slip comes from but not whether it is one: this section's layout and labels are those of the New Incentives tab of the 2023 cost-effectiveness analysis (sources/18ROI6dRdK), not of the 2024 model, and the omission is already there. In that tab B45 (the ratio) is read by B46 (=SUMPRODUCT(B39:B44*B45,B31:B36), the under-5 efficacy) and by B98 (=B45), and B98 is read by nothing; the older bands use =B109*(B$75*B$91/B$49)*B114 (B116) and the like, built from typed weighted efficacies with no ratio. So the SMS model did not drop the ratio when adapting the block: it inherited a block in which the ratio never reached the older bands, and the authors' own later rebuild of the New Incentives model is the version that applies it to all four. That the 2023 parent has the same construction is the usual sign of intent, and is why I stay at medium; against intent are the restated ratio row that nothing reads in both workbooks, the note on A38 and A58, which describes the ratio as a property of the efficacy estimates and says nothing about age, and the rebuilt model. The finding's sentence that the section is borrowed from the April 2024 model should be read with that correction. The value is 100% today, so latent is the right size; the category and the two proposed fixes are reasonable (the 2024 models multiply the deaths, which is the finding's alternative).",
+  "impact_check": "My own recalc.py runs. As the workbook stands, --set 'CEA - Main!B38=0.8': B59 26.0740999 -> 19.85474386 (-23.9%); B76 1.758722232, B90 1.64806651 and B104 2.971555844 do not move; B264 11.73348996 -> 8.908420154; B271 4689.330582 -> 6085.499946. Same input with B76, B90 and B104 each multiplied by B$58 (=B$21*B75*B70*B$58 and the like), the form the 2024 New Incentives models use: B76 -> 1.406977786, B90 -> 1.318453208, B104 -> 2.377244675 (each -20%); B264 -> 8.591064655 (3.6% below the uncorrected 8.908420154); B271 -> 6388.692351 (5.0% above the uncorrected 6085.499946). These agree with the finding's figures for the same alternative. With B38 left at 1 the corrected formulas change nothing.",
+  "evidence": [
+    {
+      "cell": "CEA - Main!B39",
+      "formula": "=SUMPRODUCT(B33:B37*B38,B26:B30)"
+    },
+    {
+      "cell": "CEA - Main!B58",
+      "formula": "=B38"
+    },
+    {
+      "cell": "CEA - Main!B68",
+      "formula": "='Vaccine efficacy in older age g'!$B$60/B$42*(1-B$45)"
+    },
+    {
+      "cell": "CEA - Main!B76",
+      "formula": "=B$21*B75*B70"
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!B46",
+      "formula": "=SUMPRODUCT(B39:B44*B45,B31:B36)"
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!B98",
+      "formula": "=B45"
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!B116",
+      "formula": "=B109*(B$75*B$91/B$49)*B114"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Main CEA!I58",
+      "formula": "=I$36*I53*I56*$H57"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
