@@ -1,0 +1,46 @@
+{
+  "unit": "leveragefunging-r0001-r0042",
+  "snapshot": "d099fa4c0b32",
+  "completed": true,
+  "checked": "Every cell of the tab, from the raw formulas in snapshot/cells (not only the grouped patterns), column by column from F to M, with trace.py --brief over F8:M42. Row 4 reads CEA row 4. Row 8 reads Inputs row 8 (grant, 18,200,000). Rows 11 to 14 read Costs rows 14 and 31 to 33 in their own columns; I read the Costs formulas behind them (row 30 = Gavi + government + PATH per child, each actor once, the government's co-financing taken out of Gavi's vaccine cost; rows 31 to 33 sum to 1 in row 34) and compare.py shows the 15 share cells equal. Row 19: F, G and I:M read Inputs row 107, H19 is a typed 0.2 (already filed by the CEA auditor; reviewed). Row 20 = 1-SUM(H19) (see finding). Row 25 reads CEA row 25, value of under-five deaths averted per grant dollar (CEA!I14*I15 is the country's share of the grant). Row 26 = SUM(CEA!I29:I30), the two added benefit adjustments, each column its own. Rows 27 and 28 read CEA!H39 (charity-level, -0.09) and CEA!H38 (intervention-level, 0.416). Row 29 multiplies these up and equals the pre-leverage part of CEA!I43 (I26/I33*(1+H38)*(1+H39)) in units of value. Rows 32 to 34 read Inputs!H111 (governments), H113 (Gavi) and H112 (Global Fund); the order differs from the Inputs tab but each label gets its own cell, and rows 39 and 40 use each with the right actor (Global Fund value in the funging row, government share with government value and Gavi share with Gavi value in the leverage row). Row 39 = -(grant x country share) x (value per grant dollar - Global Fund value) x P(scenario 2). Row 40 = -P(scenario 4) x (grant x country share / PATH's share of all costs) x (government share x government value + Gavi share x Gavi value); I checked Burkina Faso by hand (-30,626.7). Row 41 adds the two; row 42 divides by grant x share x row 29. All `$` anchors are as needed (column H fixed, country cells sliding); columns I to M are uniform in every row and no first-country cell differs from the other four. CEA!E40,F40,I40:M40 read row 42 and CEA!I43 applies (1+I40) once. Compared formula by formula with the LeverageFunging tab of targets/givewell-smc (rows 63 to 113 there are the long form of rows 39 to 42 here: scenario 2 = -(grantee spending x (value per dollar - Global Fund value)) x probability, scenario 4 = -(government spending x government value) x probability, adjustment = total change / (grantee spending x value per dollar)) and with targets/givewell-malaria-vaccine-delivery (same two value rows as here). whence.py on Inputs!H111:H113: 0.015433 and 0.007 match sources/1zl2r2tHhz 'Value of counterfactual spendin'!F47 and F53, and 0.0051 is F49 = 0.00505715056 rounded. recalc.py for the H19 review and the H20 finding.",
+  "not_checked": "The values behind the cells this tab copies from Costs, CEA and Inputs beyond reading their formulas: those tabs have their own units, all audited today. Whether 0.2 or 0.3 is the probability GiveWell intended for scenario 2 (the grant page is outside the repository). The unpublished PATH document behind the country shares in Inputs row 9.",
+  "findings": ["leveragefunging-h20-scenario-inputs-unread"],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!H27:H28",
+      "suspicion": "Mechanical lead: the labels ('Total supplemental charity-level adjustment', 'Total supplemental intervention-level adjustment') do not match the CEA rows they read ('Adjustment for charity-level factors', 'Adjustment for additional program benefits and downsides').",
+      "why_dismissed": "Same quantities under the template's names: CEA!H39 sums Inputs rows 81 to 91 (block 'Supplemental charity-level adjustments') and CEA!H38 sums rows 94 to 101 ('Supplemental intervention-level adjustments'). Both enter row 29 as a product, so the order could not matter anyway."
+    },
+    {
+      "cells": "LeverageFunging!I4:M4",
+      "suspicion": "Mechanical lead: nothing reads the row.",
+      "why_dismissed": "A display row, labelled 'pulled from \"CEA\" sheet for visibility'; every tab has one."
+    },
+    {
+      "cells": "LeverageFunging!I39:M40",
+      "suspicion": "The two value rows are written very differently from the SMC template's long scenario blocks, so a term might have been lost in the shortening (the leverage row dividing by the grantee's share, the funging row using the value after supplemental adjustments).",
+      "why_dismissed": "Worked through algebraically: grant share / PATH's cost share is the template's 'total spending by all contributors', times each actor's share is that actor's spending, times its counterfactual value is the template's scenario 4 deduction, here for two actors (governments and Gavi). The funging row is the template's scenario 2. Same base in row 42 as the template's row 104. Leverage and funging are added, not compounded."
+    },
+    {
+      "cells": "LeverageFunging!E20",
+      "suspicion": "Labels carried over from the template: 'Scenario 4: Distributions would go unfunded' (this grant funds technical assistance, not distributions), and row 39 is labelled 'The Global Fund and/or PMI would fund the program (funging)' while its probability row says 'Other actor(s)'.",
+      "why_dismissed": "Imprecise wording only; the note on E34 says the Global Fund figure stands in for the likely replacement funder. No reader would take a different number from it."
+    },
+    {
+      "cells": "LeverageFunging!H32",
+      "suspicion": "Inputs!H111 = 0.0051 differs from the cited figure, 0.00505715056 (sources/1zl2r2tHhz 'Value of counterfactual spendin'!F49), by 0.85%.",
+      "why_dismissed": "Rounding of an entered value to the two significant digits shown. recalc.py with the unrounded figure moves CEA!I43:M43 by +0.03% to +0.05%."
+    },
+    {
+      "cells": "LeverageFunging!H19",
+      "suspicion": "Typed 0.2 where the row reads Inputs row 107 and Inputs!H107 holds 0.3.",
+      "why_dismissed": "Not dismissed: already filed as leveragefunging-h19-typed-scenario-probability. I wrote a review of it with my own tracing and recalc, and figures on how finely the coverage rates were tuned with 0.2 in force."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "1. The handoff on Inputs!H106:H108 left by the audit of cea-r0001-r0044 was not shown by unit.py --leads for this unit, because its cells are on the Inputs tab; I found it only by searching the coverage records as the coordinator's brief suggested. A handoff about inputs that a tab fails to read will never be shown to that tab's auditor unless it is written on a cell of that tab (here LeverageFunging!H20). 2. A choice the instructions left to me: the H19 finding mentions the unread scenario 1 and 3 inputs in passing as 'not filed separately'. I filed them as their own finding because the fault and the fix are different (rows dropped from the tab and a one-cell SUM, against a value typed over a link) and I could add the two sister models and recalc figures. If a maintainer prefers one record, the cells LeverageFunging!H20, Inputs!H106 and Inputs!H108 belong on the H19 finding. 3. evidence cannot quote a cell of a sister target (only of sources/), so the comparison with givewell-smc and givewell-malaria-vaccine-delivery is in prose. 4. For whoever audits targets/givewell-malaria-vaccine-delivery, seen while comparing and not examined: its LeverageFunging!H36 is =1-SUM(H33:H35), but the tab has value rows only for scenario 2 (funging) and scenario 4 (leverage), so a probability entered for scenario 1 or 3 there would reduce the leverage deduction and deduct nothing in its place. All three are 0 there today. 5. My review of the H19 finding is by the same model that wrote it and was not an independent find (the coordinator told me of it beforehand); it says so.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
