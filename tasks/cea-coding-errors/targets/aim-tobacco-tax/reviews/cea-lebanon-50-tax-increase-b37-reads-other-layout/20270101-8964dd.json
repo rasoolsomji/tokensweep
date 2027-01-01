@@ -1,0 +1,25 @@
+{
+  "finding": "cea-lebanon-50-tax-increase-b37-reads-other-layout",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing the Mongolia 75% tab (unit cea-mongolia-75-tax-r0001-r0036), before reading this finding; this is the same model as the finding's author, so it is a repeat find. On that tab B36:D36 test the year against round($B$8,0), where B8 is the ongoing cost of regulation (163,914.6 dollars), and would return $B$25 (country GDP) grown at $B$21 (the empty cell beside the heading 'Growth considerations') times $B$16 (the excise tax rate). E36:AY36, the rest of the row, read B9, B27, B24 and B19, which are the delay, the economic benefits, the growth rate and the probability of success that the note on A36 describes. The three cells return 0 only because a year is always below 163,915. I compared the Mongolia 50% tab cell by cell after allowing for its extra row: it carries the same formula with the references moved one row (B8, B26, B22, B16), so the stale references travelled with the layout and were not written for either tab. I also agree with the finding's second point, which I had noted separately: the two parts of the row would not meet even with correct references, because E36:AY36 test the year against B9 minus 1, which would start the economic benefit in year 3, a year before the typed zeros of rows 33 to 35 end. That is invisible only because D36 holds the other formula. No note explains either part. The impact is latent as stated: nothing changes today.",
+  "impact_check": "recalc.py on the Mongolia 75% tab. The finding's proposed formula filled across B36:AY36, nothing else changed: D36 stays 0, E36 stays 6905241.544, B45 74406358.02, B56 34.10011496, B61 783.4183958 and B62 593.4851782 all unchanged. B9 set to 2, workbook as it stands: no watched cell changes. B9 = 2 with the fix: D36 0 -> 6560799.566, B45 74406358.02 -> 79139310.76 (+6.36%), B61 783.4183958 -> 788.8871494, B62 593.4851782 -> 597.6263838. B9 = 5, as it stands: B45 -> 69938705.32 (-6%), B61 -> 778.2561867; with the fix E36 and F36 both -> 0, B45 -> 65721481.58 (-11.7%), B61 -> 773.3833391. B56:B57 (cost per DALY) never move, since they do not include the economic benefit.",
+  "evidence": [
+    {
+      "cell": "CEA - Mongolia (75% tax)!B36",
+      "formula": "=if(isnumber(B31), if(B31<=round($B$8,0), 0, $B$25*((1+$B$21)^B31)*$B$16), 0)"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!E36",
+      "formula": "=if(isnumber(E31), if(E31<=round($B$9-1,0), 0, $B$27*((1+$B$24)^E31)*$B$19), 0)"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B8",
+      "value": 163914.6
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "finding": "cea-lebanon-50-tax-increase-b21-trend-counted-as-effect",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing the Mongolia 75% tab (unit cea-mongolia-75-tax-r0001-r0036), before reading this finding; this is the same model as the finding's author, so it is a repeat find and not a second opinion. On that tab B18 is today's prevalence less the price effect plus the yearly trend (B14, minus 0.42 points), and B20 and B27 take (B13-B18)/B13 as the share of the burden the tax removes. Of the 2.48 points between B13 (22%) and B18 (19.52%), 0.42 are the trend, which happens with or without the tax. My own test was the same as the finding's: with the price increase B17 set to 0, B20 is still 689.4 DALYs a year and the cost per DALY is finite. I tried three ways to refute it. (1) The description in C18 shows that adding the trend to the new level was meant; true, and the finding does not dispute it: the slip is that the baseline in B20 and B27 leaves the trend out. (2) The Lebanon tabs build the new level differently, (B13+B14) reduced by the price effect; I checked whether that form removes the problem in Mongolia and it does not (it moves B20 by 1.6% and still compares with B13). (3) I looked at the model this one was adapted from, aim-alcohol-tax, tab 'CEA point estimate': there the trend is a yearly growth factor on the benefit rows (row 41 multiplies the DALYs by (1+$B$16)^year, row 43 the economic benefit likewise), so a falling trend makes the benefit smaller. Here a falling trend makes it larger. That is the opposite direction from the template, and from the note on A34 of this tab, which still says the DALYs are 'adjusted in line with the trend'. I did not find a reading under which a benefit that survives a zero tax increase is intended. Medium and not high because the authors did place the trend in row 18 on purpose and may regard the comparison with today's level as their method; the category and the proposed formulas are right, and with them a zero price increase gives exactly 0.",
+  "impact_check": "recalc.py on the Mongolia 75% tab. B17 set to 0, workbook as it stands: B20 4070.273619 -> 689.403513, B43 25379.78681 -> 4298.707119, B56 34.10011496 -> 201.3288237. Proposed formulas in B20 and B27, nothing else changed: B20 4070.273619 -> 3380.870106 (-16.9%), B27 20730282.07 -> 17219085.87, B43 25379.78681 -> 21081.07969, B56 34.10011496 -> 41.05357319 (+20.4%), B57 45.03160286 -> 54.21413405 (+20.4%), B61 783.4183958 -> 650.6724315, B62 593.4851782 -> 492.9634922. Proposed formulas and B17 = 0: B20 -> 0, B43 -> 0. Setting B14 to 0 with the workbook as it stands gives the same figures as the proposed formulas (B56 -> 41.05357319). These agree with the finding's figures for this tab.",
+  "evidence": [
+    {
+      "cell": "CEA - Mongolia (75% tax)!B18",
+      "formula": "=(B13-(B13*B17*-B15))+B14"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B20",
+      "formula": "=(B12*((B13-B18)/B13))*B19"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B27",
+      "formula": "=B26*B25*((B13-B18)/B13)"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B14",
+      "formula": "=(0.245-0.266)/5"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

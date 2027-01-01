@@ -1,0 +1,37 @@
+{
+  "finding": "cea-lebanon-50-tax-increase-b5-timing-inputs-unwired",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing the Mongolia 75% tab (unit cea-mongolia-75-tax-r0001-r0036), before reading this finding; this is the same model as the finding's author, so it is a repeat find. On that tab the timeline is one row higher than in the 50% tabs: row 32 (charity costs) is =$B$3 in year 1, =$B$4 in C:E, =$B$4*$B$19 in F:H and a typed 0 from I on; rows 33 to 35 are a typed 0 in B:D and an unconditional formula from E. Nothing on the tab reads B5 or B6, and B9 is read only by E36:AY36. The hand-laid columns agree with B5 = 7, B6 = 4 and B9 = 3 today, so no number is wrong now. I checked the model this layout descends from, aim-alcohol-tax ('CEA point estimate' rows 39 to 43): there every one of these rows is a formula of the year and of the stopping point, the years operating and the delay, which is what the note on A32 here still describes. So the inputs were meant to drive the rows and the wiring was lost when the rows were laid out by hand. Changing B9 today gives an inconsistent model (the economic benefit moves, the DALYs and the government costs do not). The category 'other' and the size 'latent' are right. One remark on the fix: for the 75% tabs the proposed formulas must be shifted as the finding says (rows 32 to 35, $B$19 and $B$20), and with that shift they reproduce every current value on this tab.",
+  "impact_check": "recalc.py on the Mongolia 75% tab. As the workbook stands: B5 = 10 together with B6 = 2 changes none of B39, B43:B45, B56:B57, B61:B62; B9 = 5 changes only B45 74406358.02 -> 69938705.32 (-6%), B61 783.4183958 -> 778.2561867 and B62 593.4851782 -> 589.576103, with B40, B43 and B56:B57 unchanged. With the proposed formulas shifted to this tab (C32:AY32 =IF(C$31<=$B$6,$B$4,IF(C$31<=$B$5,$B$4*$B$19,0)), B33:AY33 =IF(B$31<=$B$9,0,$B$8*$B$19), B34:AY34 =IF(B$31<=$B$9,0,$B$20), B35:D35 as E35) and no input changed: B39 865453.6478, B40 277438.8323, B43 25379.78681, B56 34.10011496, B57 45.03160286 all unchanged. Then B6 = 2: B39 -> 579602.1941, B56 -> 22.83715772 (-33%), B57 -> 33.76864561. B5 = 10: B39 -> 994252.3901, B56 -> 39.17497013 (+14.9%), B57 -> 50.10645803. B9 = 5: B40 -> 222833.0142, B43 -> 20384.50907 (-19.7%), B56 -> 42.45643811 (+24.5%), B57 -> 53.38792601 (+18.6%).",
+  "evidence": [
+    {
+      "cell": "CEA - Mongolia (75% tax)!B5",
+      "value": 7
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B6",
+      "value": 4
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B9",
+      "value": 3
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!F32",
+      "formula": "=$B$4*$B$19"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!E33",
+      "formula": "=$B$8*$B$19"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!E34",
+      "formula": "=$B$20"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
