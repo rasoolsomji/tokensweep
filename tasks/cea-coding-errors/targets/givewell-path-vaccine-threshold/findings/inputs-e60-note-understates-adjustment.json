@@ -1,0 +1,30 @@
+{
+  "id": "inputs-e60-note-understates-adjustment",
+  "snapshot": "d099fa4c0b32",
+  "unit": "income-increases-r0001-r0044",
+  "category": "label-mismatch",
+  "cells": ["Inputs!E60"],
+  "claim": "The note on Inputs!E60 says the income effect in H60 (0.645% per malaria case averted) 'already includes a -55% replicability adjustment' made of -25% and -30%, but the value is the cited workbook's figure after a -70% adjustment (-25% and -60%); the note is out of date and should say -70%.",
+  "evidence": [
+    {"cell": "Inputs!E60", "value": "Increase in annual income per malaria case averted among people under age 15"},
+    {"cell": "Inputs!H60", "value": 0.00645},
+    {"source": "1zeVV1nDmM", "cell": "Main calcs!D43", "formula": "=D37*(1+D38)"},
+    {"source": "1zeVV1nDmM", "cell": "Main calcs!D43", "value": 0.006454265501},
+    {"source": "1zeVV1nDmM", "cell": "Main calcs!D38", "formula": "=0.4*0.75-1"},
+    {"source": "1zeVV1nDmM", "cell": "Main calcs!D38", "value": -0.7},
+    {"source": "1zeVV1nDmM", "cell": "Main calcs!D37", "formula": "=D35*F18+D36*F29"},
+    {"source": "1zeVV1nDmM", "cell": "Main calcs!D37", "value": 0.02151421834},
+    {"source": "1zeVV1nDmM", "cell": "Main calcs!D35", "value": 0.6}
+  ],
+  "expected": "The note should describe the value it is attached to: a -70% replicability adjustment, made of -60% for concerns about evidence quality and -25% for the lack of evidence of income increases for women (40% x 75% = 30%). The value in H60 is right and should not change.",
+  "explanation": "The note on Inputs!E60 links the workbook in sources/1zeVV1nDmM and says of the 0.645%: 'It already includes a -55% replicability adjustment on the headline results to account for (1) lack of evidence of income increases for women (-25% adjustment) and (2) concerns about evidence quality (-30% adjustment). See the linked source for more details.' whence.py matches the typed 0.00645 to one cell of that workbook, 'Main calcs'!D43, 'Adjusted percentage increase in annual income per malaria case averted between ages 0 and 14 (for SMC)', 0.006454265501. D43 is =D37*(1+D38), and D38, 'Additional replicability adjustment for the relationship between malaria and income', is =0.4*0.75-1, which is -70%. The source's note on that row gives the parts as -60% for the weaknesses of the two studies and -25% for outcomes being reported mainly for males, and says '40% x 75% gives a combined replicability adjustment factor of 30%, which is equivalent to a 70% reduction in income benefits'. So the value carries a -70% adjustment and the note reports -55%. I checked whether the value could instead be an older figure that did carry -55%: it cannot be reproduced from the source that way (0.02151421834 x 0.45 = 0.00968, and the unweighted midpoint of the two studies, 0.02134, x 0.45 = 0.0096), while 0.02151421834 x 0.30 = 0.006454 matches to the rounding of the typed value. The two other GiveWell models in this repository that use the same figure have the corrected wording on the matching note: the SMC model (targets/givewell-smc, Inputs!E65) and the later malaria vaccine model (targets/givewell-malaria-vaccine-delivery, Inputs!E129) both say 'a -70% replicability adjustment ... (-25% adjustment) ... (-60% adjustment)'. Following the task's rule for a value and its note that disagree, the value matches its cited source, so the note is the stale side. A reader who took the note at its word would think the income effect had been discounted by roughly half, when it has been discounted by more than two thirds. The same note also calls the figure 'a midpoint' of the two studies where the source weights them 60% and 40% (D35); that wording is loose in the SMC model too and I do not count it. The cell is outside my unit; I reached it by following 'Income increases'!H31.",
+  "impact": {
+    "size": "none",
+    "basis": "No formula is wrong and no number changes: Inputs!H60 equals the cited cell to rounding (0.00645 against 0.006454265501, a difference of 0.07%). Only the note's description of the adjustment is out of date."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

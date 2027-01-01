@@ -1,0 +1,63 @@
+{
+  "unit": "income-increases-r0001-r0044",
+  "snapshot": "d099fa4c0b32",
+  "completed": true,
+  "checked": "Every formula cell of the tab, read one by one from the cells file (not only the grouped view) and compared across the five country columns: rows 4, 8 to 11, 16 to 28 and 40 to 44 hold the same formula in I to M after adjusting for the column, every reference to a shared value is anchored ($H16, $H18, $H19, $H26, $H$39, Inputs!$H71), and no country column reads a neighbour's. Each reference followed with trace.py or by reading the row it lands on: rows 8 and 9 into Inputs rows 37 and 38 and from there into the pasted GBD incidence table (I checked by reading the table that each country's value is the 'Rate' for 'Malaria', 'Both', '1-4 years' and '5-14 years'); rows 21 and 22 into Inputs rows 56 and 57 and the GBD population table ('1 to 4' and '5-14 years', checked for all five countries); row 16 into 'Effect on malaria mortality'!H45; row 18 into H31 of that tab; row 19 into Inputs!H53 (whence.py: matches 'Relative effect size'!B13 of the linked workbook); row 24 into 'Children vaccinated' row 46, whose rows 28 to 47 I read (compare.py: the same five numbers CEA row 14 uses for deaths averted); row 26 into Inputs!H19; rows 31, 33, 34, 36, 38 into Inputs rows 60 to 64 with their notes; row 43 into Inputs!H71. Units: incidence per 100,000 turned into cases per person per year (rows 10, 11); times the vaccine effect gives cases averted per child per year (row 17); times children and the 4 years of protection gives cases (row 27), the 4 years applied once for each age group (rows 27 and 28 only); the income effect is per case averted in its cited workbook (whence.py: Inputs!H60 = 'Main calcs'!D43 of sources/1zeVV1nDmM, which I read from row 1 to row 43), so cases times row 39 is the right product; the lag is discounted once in H35 and the 40-year stream once in H37 (I recomputed H35 and H37 by hand: 0.0040157 and 0.08266); the replicability adjustment is inside H60 and is not applied again; the external validity adjustment of the vaccine effect is inside H16 and is not applied again. Downstream: CEA!I30:M30 read 'Income increases'!I44:M44 in their own columns and divide by the under-5 mortality value, and CEA rows 33 to 35 and 43 use that ratio; nothing else reads the tab. Row-by-row comparison with the later model's 'Income increases' tab (targets/givewell-malaria-vaccine-delivery) and with the SMC model's rows 73 to 97 (targets/givewell-smc), matching by label. What the later model does differently: its row 16 is an incidence effect of its own ('Vaccine efficacy'!I93, per country, 10% to 13%) where this tab reads the mortality effect (31%); it uses incidence and population for all under-fives and 5 years of protection where this tab uses ages 1 to 4 and 4 years; it still computes the 5 to 14 spillover population but no longer counts any cases or income for that age group; its lag before income starts is 15 years against 12 here; its last row multiplies by the on-tab copy of the value of income where this tab's row 44 reads Inputs!$H71 directly. The present-value block (rows 31 to 39 here) has the same formulas in all three models (the later model writes the omitted future-value argument of pv as 0). recalc.py used for every figure quoted.",
+  "not_checked": "The values of the pasted GBD tables against IHME (no source in the repository). The 'Effect on malaria mortality', 'Children vaccinated' and Inputs tabs beyond the rows this tab reads. Whether the Cisse et al. ratio and its adjustment, both taken from the SMC analysis, suit a vaccine: a modelling question. Inputs!H61, H63 and H64 are small whole numbers that whence.py does not search for; I read their notes instead.",
+  "findings": [
+    "inputs-h61-lag-carried-from-smc",
+    "inputs-e60-note-understates-adjustment"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Income increases!H16",
+      "suspicion": "The 'Malaria incidence reduction' block reads the effect on mortality after the mortality-to-incidence ratio.",
+      "why_dismissed": "Not dismissed: already on file as income-increases-h16-reads-mortality-effect. I wrote a review of it with my own tracing and recalc figures instead of filing again."
+    },
+    {
+      "cells": "Income increases!I21:M21",
+      "suspicion": "The spillover ratio in row 23 divides the 5 to 14 population by the population aged 1 to 4, where the SMC model and the later vaccine model divide by all under-fives. Is the denominator a leftover or a wrong row?",
+      "why_dismissed": "The label here and in Inputs row 56 both say 'age 1 to 4', the lookup takes the '1 to 4' rows of the GBD table, and the incidence rows were changed to ages 1 to 4 in the same way. Four one-year age groups is also what 4 years of protection per vaccinated child implies (rows 27 and 28 multiply by H26 = 4), so the choice is coherent with the rest of the tab. With the under-5 populations instead, row 23 would be 1.57 to 1.80 and not 2.01 to 2.28, and CEA!I43:M43 would be 0.6% to 0.9% lower (9.978486719, 9.920180927, 9.948772756, 9.953664988, 9.953038757). A modelling choice; left for a person."
+    },
+    {
+      "cells": "Income increases!I28:M28",
+      "suspicion": "Income gains for 5 to 14 year olds rest on a spillover measured for SMC (Cisse et al. 2016) and an adjustment (Inputs!H53) worked out for Malaria Consortium's SMC programmes; the later vaccine model counts no income for this age group.",
+      "why_dismissed": "The model uses the same spillover for deaths among over-fives and says so in the note on Inputs!C50, so it is a deliberate borrowing, and the later model's different choice is a change of judgement, not a correction of a formula. The term is about 10% of cases averted; with row 41 set to 0, CEA!I43:M43 would be 3.0% to 4.5% lower (9.745667458, 9.683444428, 9.590188475, 9.697446156, 9.708580817)."
+    },
+    {
+      "cells": "Income increases!H37",
+      "suspicion": "pv(H34,H36,-H35,,1) treats each year's income as arriving at the start of the year, on top of a lag already discounted in H35: is a year of discounting lost?",
+      "why_dismissed": "The SMC model ('Main CEA'!H92) and the later vaccine model ('Income increases'!H33) use the same formula, and the first payment falling exactly at the end of the lag is consistent with H35. The lag is discounted once and the stream once."
+    },
+    {
+      "cells": "Income increases!H43",
+      "suspicion": "H43 (value of a unit of ln(consumption)) is read by nothing; row 44 reads Inputs!$H71 directly.",
+      "why_dismissed": "H43 is =Inputs!H71, the same cell row 44 reads, so the displayed value and the one used cannot differ. Untidy only."
+    },
+    {
+      "cells": "Income increases!I17:M17",
+      "suspicion": "Incidence for ages 1 to 4 is applied to children who are vaccinated from 5 months of age, and the trial's average efficacy over about 48 months is applied for a flat 4 years.",
+      "why_dismissed": "Both follow from the stated inputs (Inputs!H19 and its note, Inputs rows 43 and 44). The later model replaces this with a year-by-year efficacy schedule, which is a refinement and not a correction. No mechanical slip."
+    },
+    {
+      "cells": "Income increases!H31",
+      "suspicion": "The typed 0.00645 in Inputs!H60 might be the 'for nets' figure, or a stale one.",
+      "why_dismissed": "whence.py matches it to 'Main calcs'!D43 of the cited workbook (0.006454265501, the 'for SMC' figure, without the nets-only external validity adjustment); the difference is rounding, 0.07%. The later vaccine model uses the same 0.00645. Which variant suits a vaccine is a judgement."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Inputs!E47",
+      "note": "The note on the mortality-to-incidence ratio still speaks of SMC ('An input below 100% indicates that malaria mortality does not drop as much as malaria incidence when children are given SMC treatments') and links the SMC report. Carried over from the SMC model; the value (100%) does not depend on it. For whoever audits Inputs rows 1 to 57 to weigh with the other carried-over notes."
+    },
+    {
+      "cells": "Inputs!C55",
+      "note": "The heading over the two population rows (56, 57) reads 'Malaria prevalence reduction among people under age 15', a heading from the SMC model; the rows hold populations and the model uses incidence, not prevalence. Untidy only, noted for the Inputs auditor."
+    }
+  ],
+  "feedback": "I was told of the filed H16 finding, in a sentence, when the unit was handed to me, so my review of it says it is not an independent find. The two findings I filed are on Inputs cells (rows 60 and 61) that only this tab reads; I reached them by following rows 31 and 33 and filed them under this unit as TASK.md step 6 allows, although the Inputs units have not been audited yet. A finding's evidence cannot quote the text of a cell note or a cell of a sister target (only the snapshot and sources/), so the note wording and the later model's cells are quoted in the explanation only. pick.py --existing does not say which model wrote a finding; I read the finding file to learn it was my own model's.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
