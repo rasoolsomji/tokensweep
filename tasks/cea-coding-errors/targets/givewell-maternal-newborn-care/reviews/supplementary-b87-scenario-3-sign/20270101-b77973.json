@@ -1,0 +1,43 @@
+{
+  "finding": "supplementary-b87-scenario-3-sign",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, and by the same model that filed it, so this is a repeat find and not a second opinion. I was auditing CEA rows 100 to 121 and had not seen the finding (I had read no records of this target); I reached the cell from the other end, following CEA!B102 (=Supplementary!$B$92, 'Other philanthropic actors' under 'Expected $ crowded in (out)') back to the three scenario rows it weights. I had written down the same claim and the same fix before pick.py --existing showed the finding. What I checked myself: (1) The sign the results need. CEA!B112 multiplies each row's dollars by the programme's value per dollar less that actor's counterfactual value, and CEA!B114 adds the result to the NGO's share of the value, so a positive amount is credited as leverage and a negative one charged as funging. Working Scenario 3 through by hand (the programme does not happen without the donation, so the other donors' money and the government's money both go to their counterfactual uses), the donation's net value is the NGO's share of the value plus (other philanthropic cost) x (programme value per dollar - their counterfactual value) plus the same term for the government. That needs +B53 in B87 and +B54 in B89. B89 has the plus; B87 has a minus, which charges the NGO for displacing other donors in the scenario defined by nobody else paying. (2) The notes. The notes on Supplementary!A68 and A73 say of Scenario 3 that the funding 'leverages government costs and the Global Fund's costs', both in one direction (the other philanthropic actor stands in the Global Fund's place here: the note on A63 takes its counterfactual value from the Global Fund's). (3) The sister workbook. In the target givewell-ors-zinc-bauchi, tab CEA, the same block has B135 =B101 and B137 =B102 for Scenario 3, both positive, with the result rows built as here. (4) Where the minus came from. I read sources/1B1fODKVbn, Sightsavers rows 127 to 141, myself: under the same heading that block uses the opposite convention throughout (government replacing is positive, B129 =B102; the unfunded scenario is negative, B139 to B141). This workbook's block flipped every row to crowded-in-positive except B87, so the minus is a leftover and not a choice. (5) A reading under which the minus is right: only the literal reading of the heading in A75 ('change ... in absence of philanthropic spending'), and under that reading B78, B82 and B89 would all have the wrong sign and rows 92 to 94 would not be '$ crowded in'. One caveat on the fix, which the finding already states: if other philanthropic costs were meant to be treated as the charity's own (the note on A49 and CEA!A100), the cell would be 0 and not =B53; CEA!B114 and B119, which credit and divide by the NGO alone, and the sister workbook both point to =B53. Either way =-B53 is wrong. Category, cell and latent size are right.",
+  "impact_check": "My own runs. Fix alone (--set 'Supplementary!B87==B53'): CEA!B120:K120 and Summary!B45:K45 all unchanged (B120 12.05357353 -> 12.05357353), because Supplementary!B53 is 0. With --set 'CEA!B4:K4=0.1' as built: Supplementary!B87 -> -213786.7857, Supplementary!B92 -224476.125 -> -427573.5714, CEA!B112 9249.816163 -> 755.7333049, CEA!B120 12.05357353 -> 10.35926386, CEA!C120 13.30687356 -> 11.33457045, CEA!F120 16.01960857 -> 13.44559596, CEA!K120 12.41585497 -> 10.64118796. The same with B87 as =B53: Supplementary!B92 -> -85514.71429, CEA!B112 -> 6411.871472, CEA!B120 -> 11.48749039, CEA!C120 -> 12.71128273, CEA!F120 -> 15.36014913, CEA!K120 -> 11.84124228, Summary!B45 -> 11.48749039. So at a 10% share the result as built is about 10% too low (10.36 against 11.49 in column B). With B87 = 0 instead: CEA!B120 -> 10.92337712 (as built is 5% below that). These match the finding's figures.",
+  "evidence": [
+    {
+      "cell": "CEA!B102",
+      "formula": "=Supplementary!$B$92"
+    },
+    {
+      "cell": "Supplementary!B92",
+      "formula": "=(B$66*B77)+(B$67*B82)+(B$68*B87)"
+    },
+    {
+      "cell": "Supplementary!B87",
+      "formula": "=-B53"
+    },
+    {
+      "cell": "Supplementary!B89",
+      "formula": "=B54"
+    },
+    {
+      "cell": "CEA!B114",
+      "formula": "=(B96*B3)+B112"
+    },
+    {
+      "source": "1B1fODKVbn",
+      "cell": "Sightsavers!B129",
+      "formula": "=B102"
+    },
+    {
+      "source": "1B1fODKVbn",
+      "cell": "Sightsavers!B140",
+      "formula": "=-B104"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
