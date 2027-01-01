@@ -1,0 +1,53 @@
+{
+  "unit": "baseline-mortality-r0001-r0061",
+  "snapshot": "fee8660dd59e",
+  "completed": true,
+  "checked": "Read every cell of the tab (rows 1 to 61, 212 cells) with its notes. Under-5 tables: ran whence.py on every typed figure in B7:F15, B21:F31 and F37. Columns B, C and D all match the Evidence Action table in three public workbooks in sources/ (1s9DJcFwFH '2019 No. of pplchildren <5 w ac' rows 6 to 14 and 18 to 28; 1a0yk4NTwq Sheet1 rows 6 to 14; 1dxRfhPnTB 'Costs averted supp calculations' rows 4 to 12 and 20 to 30), and I compared the order of the rows with the order of the names in column A: B7:D15 follow the source's alphabetical order and not column A (seven of nine rows carry another county's figures), and B25:D26 have Mbale and Manafwa exchanged; the other nine Ugandan rows match their own district. Column F: for Uganda the notes on F25, F26 and F27 tie the rates to the names in column A (F26 = F27 as the note says); for Kenya nothing in this target's snapshot or sources holds the rates, so I compared them with the GBD 2019 county rates in another workbook in this repository (targets/givewell-chlorine-vouchers/sources/1pKXN3AxMQ, 'Raw GBD data'), where all nine match the county named in column A after rounding. Filed as one finding. Formulas: E7:E15 and E21:E31 are one pattern each (B*C*D of their own row); F16 and F32 take the full ranges; F17, F33 and F38 divide by the units their figures are in (see the second finding for the wording of the F6 note). Over-5 table: the twelve populations in E50:G53 match 1MsFXeSfBx Data for their own country and age group, year 2019 (the source lists Kenya, Malawi, Uganda and the tab Kenya, Uganda, Malawi; no column is exchanged); all sixteen rates in D45:G48 equal deaths over population from 'Over-5 mortality scaling factor'!B8:E11 to within 0.01%; D56:G56 take rates and weights from matching ranges; row 57 divides by 100,000. Readers: traced every cell that reads F17, F33, F38 and E57:G57 (row 4 and row 20 of DSW, DSW_long term and DSW 2022 to 2023 estimates, and the corresponding rows of the hidden ILC and older DSW tabs): Kenya, Uganda and Malawi each read their own cell; DSW!B4 is read on by DSW!B11, DSW Simple CEA!I13 and Results summary!B22. Measured the correction with recalc.py on Results summary!B1:E41. After my own examination: pulled, ran unit.py --leads (no handoffs, no findings on these rows), pick.py --existing on B7:F17, B21:F33, F6 and A1:G61 (nothing filed), searched the coverage records for handoffs naming this tab (none), and read the first pass's coverage record for this unit.",
+  "not_checked": "The Ugandan and Malawian rates (F21:F31, F37) come from an IHME map tool that is not in the repository and were not checked against it; only their notes were. The Kenyan rates were checked against a workbook in a sister target's sources, not one this workbook cites. The low-SDI column D45:D53 is typed from a GBD query that is not in sources; it is consistent with the deaths in 'Over-5 mortality scaling factor' and D57 is read by nothing. The document linked from A3 was not read.",
+  "findings": [
+    "baseline-mortality-b7-county-figures-on-wrong-rows",
+    "baseline-mortality-f6-note-says-live-births"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Baseline mortality!F25",
+      "suspicion": "Mbale (F25) and Sironko (F30) carry the same rate, 47.9, although their notes name different areas on the source map (Bungokho and Budadiri).",
+      "why_dismissed": "The map tool is not in the repository, so it cannot be checked; adjoining areas can share a value at one decimal place. The first pass left the same observation. Not a demonstrated slip."
+    },
+    {
+      "cells": "Baseline mortality!B60",
+      "suspicion": "The text shown in B60 ('Source for annual mortality') is the permalink ending ce14a0c9de47d52be492fc859fc1d2f4, which is the one the note on A61 gives for the low-SDI population figures, while the hyperlink behind B60 goes to a different permalink (ending b4cc7fd1591a9154d182e4726ba43436).",
+      "why_dismissed": "Neither query can be opened from the repository, so I cannot say which one holds the mortality rates. A source link only; no number depends on it."
+    },
+    {
+      "cells": "Baseline mortality!F17",
+      "suspicion": "Kenya's average is divided by 100,000 and Uganda's and Malawi's by 1,000 and by 5; Kenya's rates are for 2019 and the others for 2017.",
+      "why_dismissed": "The figures are different measures (a yearly death rate per 100,000 children for Kenya, deaths per 1,000 live births over five years for the others) and each formula suits its own; the F6 note explains why Kenya uses another source. Dividing a five-year probability by five is the authors' approximation. Only the wording of the F6 note is wrong, and that is filed."
+    },
+    {
+      "cells": "Baseline mortality!D54:G54",
+      "suspicion": "Row 54 and D57 are calculated and read by nothing.",
+      "why_dismissed": "Row 54 is a display total and the low-SDI column is a comparison the models do not use."
+    },
+    {
+      "cells": "Baseline mortality!F38",
+      "suspicion": "Malawi uses a single district, Zomba, with no weighting, and the hidden ILC tabs read these 'DSW counties' rates for in-line chlorination.",
+      "why_dismissed": "Choices of data, not mechanical slips; the row labels in the ILC tabs say 'DSW counties' openly."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "DSW estimates as of 2022!B4:C4",
+      "note": "These typed values (0.01188 and 0.01094) are the Kenyan and Ugandan weighted averages from Baseline mortality!F17 and F33 as they stood at the 2022 grant, so they carry the misaligned weights described in the finding baseline-mortality-b7-county-figures-on-wrong-rows (with the counties realigned they would be 0.01118 and 0.01085). The tab is a record of the 2022 model and I did not propose changing it; whoever audits it may want to say so beside Results summary rows 27 to 31."
+    },
+    {
+      "cells": "DSW 2022 to 2023 estimates as o!B4:C4",
+      "note": "Same as the handoff for 'DSW estimates as of 2022'!B4:C4: typed copies of the Kenyan and Ugandan under-5 rates that carry the misaligned county weights. Nothing reads them by formula (the tab is typed values), but the typed deaths averted in its row 11, which row 158 reads for Results summary row 41, were presumably worked out from them when the model was live."
+    }
+  ],
+  "feedback": "This is a second pass on this unit by the same model family (claude). The unit had already had one pass by a claude model, which filed nothing on it; this pass was made because an audit of the same tab in a sister target (givewell-chlorine-vouchers) has since found something that pass missed. What the first pass recorded about these rows: it recomputed 'Children <5 served' and the two weighted averages from the stored columns and found them equal to the stored results, and under not_checked it wrote that 'The household and dispenser counts come from survey data that is not public'; it did not compare B:D with the public copies of that table, so the order of the rows was never tested. Both findings here repeat sister findings with this workbook's own cells and figures and are not independent discoveries. Two points on the instructions and tools. (1) This target's README says the 2019 Evidence Action survey data behind the household and dispenser counts in Baseline mortality rows 7 to 31 is not public and cannot be checked; the cited workbook is indeed missing, but the same table is in sources/1s9DJcFwFH, 1a0yk4NTwq and 1dxRfhPnTB and whence.py finds every figure there. The README line probably steered the first pass away from the check that shows the slip; it would help to reword it. (2) whence.py reports which source row a value matches, but when a block of typed values matches a source block whose row labels differ from the target's row labels it says nothing; a line such as 'matches the source row labelled X, this row is labelled Y' would have made this slip visible in one run. A choice I had to make: the Kenyan death rates are in no workbook among this target's sources, so I checked them against a source snapshot held under the sister target and described it in the explanation without quoting it as evidence, since the validator only accepts this target's own sources.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
