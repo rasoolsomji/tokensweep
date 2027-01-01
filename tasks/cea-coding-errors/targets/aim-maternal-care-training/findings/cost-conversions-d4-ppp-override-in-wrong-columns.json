@@ -1,0 +1,158 @@
+{
+  "id": "cost-conversions-d4-ppp-override-in-wrong-columns",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "cost-conversions-r0001-r0011",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Cost Conversions!D4",
+    "Cost Conversions!J4",
+    "Cost Conversions!D7",
+    "Cost Conversions!J7",
+    "Cost Conversions!I4",
+    "Cost Conversions!I7"
+  ],
+  "claim": "In the two salary conversion rows of 'Cost Conversions' (rows 4 and 7), Pakistan (D) and Angola (J) take the price-level ratio of row 11 (=D11, =J11) although both have imported salaries in rows 2 and 6, while Sierra Leone (I), the one country with no imported salary, keeps the salary formula and shows #N/A; the note on A4 says the price-level ratio is for countries missing from the salary table, so the override sits in the wrong columns.",
+  "evidence": [
+    {
+      "cell": "Cost Conversions!A4",
+      "value": "Conversion Factor for Medium Skilled Workers"
+    },
+    {
+      "cell": "Cost Conversions!C4",
+      "formula": "=C2/$B$2"
+    },
+    {
+      "cell": "Cost Conversions!D4",
+      "formula": "=D11"
+    },
+    {
+      "cell": "Cost Conversions!D4",
+      "value": 0.7879797138
+    },
+    {
+      "cell": "Cost Conversions!J4",
+      "formula": "=J11"
+    },
+    {
+      "cell": "Cost Conversions!J4",
+      "value": 0.8481767062
+    },
+    {
+      "cell": "Cost Conversions!I4",
+      "formula": "=I2/$B$2"
+    },
+    {
+      "cell": "Cost Conversions!I4",
+      "value": "#N/A"
+    },
+    {
+      "cell": "Cost Conversions!B2",
+      "value": 197.4680439
+    },
+    {
+      "cell": "Cost Conversions!D2",
+      "value": 149.631256
+    },
+    {
+      "cell": "Cost Conversions!J2",
+      "value": 111.7655366
+    },
+    {
+      "cell": "Cost Conversions!I2",
+      "value": "#N/A"
+    },
+    {
+      "cell": "Cost Conversions!A7",
+      "value": "Conversion Factor for High Skilled Workers"
+    },
+    {
+      "cell": "Cost Conversions!C7",
+      "formula": "=C6/$B$6"
+    },
+    {
+      "cell": "Cost Conversions!D7",
+      "formula": "=D11"
+    },
+    {
+      "cell": "Cost Conversions!J7",
+      "formula": "=J11"
+    },
+    {
+      "cell": "Cost Conversions!I7",
+      "formula": "=I6/$B$6"
+    },
+    {
+      "cell": "Cost Conversions!B6",
+      "value": 292.7386775
+    },
+    {
+      "cell": "Cost Conversions!D6",
+      "value": 286.4700242
+    },
+    {
+      "cell": "Cost Conversions!J6",
+      "value": 253.3976025
+    },
+    {
+      "cell": "Cost Conversions!I6",
+      "value": "#N/A"
+    },
+    {
+      "cell": "Cost Conversions!D11",
+      "formula": "=IF(D10/$B$10=0,D4,D10/$B$10)"
+    },
+    {
+      "cell": "Cost Conversions!I11",
+      "value": 0.8289273613
+    },
+    {
+      "cell": "Cost Conversions!D1",
+      "value": "Pakistan"
+    },
+    {
+      "cell": "Cost Conversions!I1",
+      "value": "Sierra Leone"
+    },
+    {
+      "cell": "Cost Conversions!J1",
+      "value": "Angola"
+    }
+  ],
+  "expected": "D4 and J4 should divide the country's own medium-skill salary by Ghana's, and D7 and J7 its high-skill salary by Ghana's, as the other columns do. I4 and I7 (Sierra Leone, no salary in the table) are the cells that should fall back on the price-level ratio in row 11.",
+  "proposed_fix": [
+    {
+      "cell": "Cost Conversions!D4",
+      "formula": "=D2/$B$2"
+    },
+    {
+      "cell": "Cost Conversions!J4",
+      "formula": "=J2/$B$2"
+    },
+    {
+      "cell": "Cost Conversions!D7",
+      "formula": "=D6/$B$6"
+    },
+    {
+      "cell": "Cost Conversions!J7",
+      "formula": "=J6/$B$6"
+    },
+    {
+      "cell": "Cost Conversions!I4",
+      "formula": "=I11"
+    },
+    {
+      "cell": "Cost Conversions!I7",
+      "formula": "=I11"
+    }
+  ],
+  "explanation": "Rows 4 and 7 are labelled 'Conversion Factor for Medium Skilled Workers' and 'Conversion Factor for High Skilled Workers': each country's salary from the imported table (rows 2 and 6) divided by Ghana's in column B. Eight columns do that (=C2/$B$2, =C6/$B$6 and so on). Columns D and J instead hold =D11 and =J11, the price-level ratio to Ghana. The note on A4 gives the rule: 'For countries not in the AIM doc, we used PPP instead as these countries weren't included in the big costing spreadsheet.' But Pakistan (D) and Angola (J) are in the salary table: D2 = 149.631256, J2 = 111.7655366, D6 = 286.4700242, J6 = 253.3976025. The country that is not in it is Sierra Leone (I2 and I6 are #N/A), and its cells I4 and I7 still hold the salary formula and show #N/A. So the exception is applied to two countries that do not need it and not to the one that does. Where it comes from: this tab was adapted from the 'Cost Conversions' tab of another Ambitious Impact model in this repository (aim-digital-self-help; the note on A10 here still names that model's charity). There the countries in columns D, J and L are China, Tajikistan and Malaysia, their salary imports are #N/A, the note on A4 reads 'For Malaysia, China, and Tajikistan, the we used PPP instead', and D4, J4, L4, D6, J6, L6 hold =D10 and so on. In this workbook the country list in row 1 was replaced and the note reworded, but the overrides stayed in columns D and J, which are now Pakistan and Angola. Pakistan's D2 here is the same 149.631256 that the other model shows for Pakistan in its own column, with the ordinary salary formula. The stored values differ from what the labels say: D4 is 0.7879797138 where D2/B2 is 0.7577; J4 is 0.8481767062 where J2/B2 is 0.5660; D7 is 0.7879797138 where D6/B6 is 0.9786; J7 is 0.8481767062 where J6/B6 is 0.8656. Innocent readings considered: (1) that the authors preferred the price level for these two countries. The note limits that to countries missing from the table, and Costing rows 20 and 24 use Pakistan's and Angola's imported salaries directly, so the model itself treats them as present. (2) That the salary table lacked them when the tab was built and gained them later. Then the cells are out of date against the tab's own rule, which is the same slip from the reader's side. Reach of the slip: nothing reads row 7, and row 4 is read only by the fallback branch of row 11, which is taken today only for Ethiopia (E10 is empty), so no cost changes. Costing handles Sierra Leone on its own: M20 falls back on row 11 through IFNA and M24 copies Guinea-Bissau, as its note says. A handoff in the coverage record of unit costing-r0001-r0048 had pointed at D4, J4, D7 and J7; I had marked the two-pattern rows from my own reading of the tab before seeing it, and the comparison with the other model and the Sierra Leone cells are added here.",
+  "impact": {
+    "size": "small",
+    "basis": "The stored numbers in D4, J4, D7 and J7 are wrong today as labelled, and I4 and I7 show #N/A, but none reaches an output cell, so 'small' is used for a wrong stored number with no effect on results. recalc.py with D4 ==D2/$B$2, J4 ==J2/$B$2, D7 ==D6/$B$6, J7 ==J6/$B$6, I4 ==I11, I7 ==I11: Cost Conversions!D4 0.7879797139 -> 0.7577492188 (-3.84%), J4 0.8481767062 -> 0.5659930305 (-33.3%), D7 0.7879797139 -> 0.9785861802 (+24.2%), J7 0.8481767062 -> 0.8656102592 (+2.06%), I4 #N/A -> 0.8289273615, I7 #N/A -> 0.8289273615. Cost Conversions!B11:K11, Costing!F20:O20, Results!F6:O6, Results!F10:O10 and Results table!C13:D13 are all unchanged (for example Results!H6 15.62602382 -> 15.62602382, Results table!C13 41.30669301 -> 41.30669301)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "unit": "cost-conversions-r0001-r0011",
+  "snapshot": "cd97bfa0f3a4",
+  "completed": true,
+  "checked": "Every cell of the tab (rows 1 to 11, columns A to K), from unit.py, the cells file and the notes. Row 1: the ten country names are read from Costing!F2:O2 in the same order as Costing, Results and Reach. Rows 2, 6 and 10 (imports): read the recovered Google formulas; the filters match on the country name in row 1 and on $A$2 / $A$6 for the skill level, all ten columns share one pattern per row, and the $ anchors are right. The results cannot be recomputed or checked against the imported workbooks, which are not public. Rows 4 and 7: worked each column by hand against rows 2 and 6 (Ghana = 1 in B4; Nigeria 127.5747041/197.4680439 = 0.6461; and so on), found the two columns built differently (D, J) and the #N/A column (I), and compared the tab cell by cell with the 'Cost Conversions' tab of aim-digital-self-help, from which it was adapted. Row 11: checked the direction (country price level over Ghana's, multiplied by Ghana's pay in its reader), the base (B11 = 1), the fallback branch (taken only for Ethiopia, whose import in E10 is empty, giving E11 = E4 = 0.3924) and that each column reads its own column. Compared row 10 with the pasted World Bank table in data_pricelevel year by year. Downstream: traced every reader of the tab with trace.py --brief (Costing!F20:O20 and F24:O24, the only ones), checked that each Costing column reads its own country's column here (Costing F to O against B to K), followed rows 20 and 24 through Costing rows 19 and 23 into the totals and Results rows 15 and 21, and checked each price-year factor that Costing applies against the year in its unit column. Measured with recalc.py: the corrected rows 4 and 7; row 24 without the 2017 factor and row 20 with it; two alternative treatments of Sierra Leone; two alternative readings of Nigeria's salary. Tested both handoffs left for this tab by the audit of costing-r0001-r0048 (the note on A10; D4, J4, D7, J7): both hold and are filed. The slip in Costing row 24 was already on file, so I wrote a review of it in place of a finding.",
+  "not_checked": "What the imports in rows 2, 6 and 10 return: the salary workbook (1GbrTSvM...) and the price-level workbook (14Bj3SJV...) are not in sources/, so I could not check the salaries, their price year, why Sierra Leone is missing, why Ethiopia's price level is empty, or which column 'Data: PPP!L' is. Costing, Results and Reach beyond the cells that read this tab: they belong to other units.",
+  "findings": [
+    "cost-conversions-d4-ppp-override-in-wrong-columns",
+    "cost-conversions-a10-note-names-india"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Cost Conversions!C2:C3",
+      "suspicion": "C3 holds 300 with no formula. It is the second row returned by the import in C2: the salary table has two 'Medium Skill' rows for Nigeria, and C2 shows the first (127.5747041). The other model built on this tab (aim-digital-self-help) shows the same 300 under its Nigeria column. If the second row, or the mean of the two, were the intended figure, Nigeria's result would move a great deal.",
+      "why_dismissed": "The workbook cannot show which row is meant, and the salary table is not public. 127.57 is below Nigeria's high-skill figure (C6 = 201.9318396) and 300 is above it, which favours the value in use. Left for a person. Figures: recalc.py with Cost Conversions!C2 = 300 gives Costing!G24 2433.417279 -> 5722.334917, Results!G6 28.47675261 -> 42.72386758 (+50%), Results!G10 +38.3%, Results table!C13 41.30669301 -> 43.08758238 (+4.31%); with the mean of the two (213.787352), Results!G6 -> 35.6003101 (+25%), Results table!C13 -> 42.1971377 (+2.16%)."
+    },
+    {
+      "cells": "Cost Conversions!B10:K10",
+      "suspicion": "The price levels imported here are not the ones Costing uses elsewhere. Row 10 is close to, but not equal to, the 2024 column of the pasted World Bank table in data_pricelevel (Ghana 0.2997065138 here, 0.298101404 there; Nigeria 0.1253057666 against 0.119310583; Sierra Leone 0.2484349297 against 0.229013231), so it looks like an earlier download of 2024. Costing row 86 takes the 2023 column of the pasted table. The one live use of row 11, Costing!M20 (Sierra Leone's trainer pay, through the IFNA fallback), therefore scales Ghana's pay by 0.8289273613, where the ratio used for every other price-scaled cost in Sierra Leone is M86/F86 = 0.7136.",
+      "why_dismissed": "Two sources for one quantity is a choice of data, not a slip I can demonstrate, and the effect is small: recalc.py with Costing!M20 ==$F20*M86/$F$86 gives M20 2911.909194 -> 2506.877914, Results!M6 50.34784211 -> 50.2268721 (-0.24%), Results table!C13 -0.0366%. The row label 'PPP' is loose (the values are price level ratios) but row-type wording is not reportable."
+    },
+    {
+      "cells": "Cost Conversions!I2",
+      "suspicion": "Sierra Leone has no salary, and Costing fills the gap in two different ways: M20 (high skill) uses Ghana's pay times the price-level ratio, M24 (medium skill) copies Guinea-Bissau's pay.",
+      "why_dismissed": "The note on Costing!M24 ('Using Guinea B') acknowledges the second, and the IFNA in M20 is written out in every column, so both are deliberate. For a person: had M24 used the same fallback as M20 (='Cost Conversions'!I11*$F24), Costing!M24 would be 3122.233054 and not 2488.073801, Results!M6 50.34784211 -> 52.5067589 (+4.29%), Results table!C13 +0.653%."
+    },
+    {
+      "cells": "Cost Conversions!E10:E11",
+      "suspicion": "Ethiopia's price level import is empty, which in the sister model (aim-digital-self-help) makes the factor 0 and zeroes several Ethiopian costs (a finding is on file there).",
+      "why_dismissed": "Here row 11 guards against it: =IF(E10/$B$10=0,E4,E10/$B$10) falls back on the medium-skill salary ratio (0.3923831586), and E11 is read only by the unused fallback branch of Costing!I20, since Ethiopia has an imported high-skill salary. No effect. The factor for Ethiopia is then a salary ratio under a row headed 'PPP', which is worth knowing but follows from the formula as written."
+    },
+    {
+      "cells": "Cost Conversions!B7",
+      "suspicion": "Ghana's own cell in the high-skill factor row is empty, where B4 holds =B2/$B$2 (= 1).",
+      "why_dismissed": "Layout only: nothing reads row 7 and the missing value would be 1. The sister model has the same gap."
+    },
+    {
+      "cells": "Cost Conversions!A1",
+      "suspicion": "Mechanical lead: row 1 reads Costing row 2, whose labels do not match this row's label.",
+      "why_dismissed": "Row 1 is the header row of country names; A1 is the title of the table. The references are the ten country names in order."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Costing!F24:O24",
+      "note": "Already filed as costing-f24-mentor-pay-inflated-from-2017 and reviewed in this cycle. For whoever reviews it next: the opposite reading in its impact basis was measured with only F20 changed; with the 2017 factor applied to all of row 20 the results rise by 0.2% to 1.2% (figures in my review)."
+    },
+    {
+      "cells": "Costing!M20",
+      "note": "Sierra Leone's trainer pay scales Ghana's by 'Cost Conversions'!I11 (0.829, from an imported price level that looks like an early 2024 figure), while rows 28, 37 and 52 of Costing scale Ghana's costs by M86/F86 (0.714, the 2023 column of data_pricelevel). Same quantity from two downloads; effect on Results!M6 is -0.24% if row 86 is used. Not filed: a data choice."
+    }
+  ],
+  "feedback": "The evidence list of a finding cannot quote a cell note, so a finding about a stale note has to quote the note in its explanation, where the validator does not compare it with the snapshot. An evidence key for notes would close that. A finding that leans on a sister target's cells has the same limit: 'source' only accepts folders under sources/. On impact size: for stored numbers that are wrong as labelled but reach no output cell I used 'small' and said so in the basis, as the helper brief directs; TASK.md's own definitions fit this case less well ('latent' needs an input change, 'none' says no number changes). Where the instructions left a choice I took the cautious one: the Nigeria double row and the two price-level downloads are recorded as leads, not filed.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
