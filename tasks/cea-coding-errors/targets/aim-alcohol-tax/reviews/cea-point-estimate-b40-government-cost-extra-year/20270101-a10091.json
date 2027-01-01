@@ -1,0 +1,45 @@
+{
+  "finding": "cea-point-estimate-b40-government-cost-extra-year",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written while auditing rows 37 to 52 of 'CEA point estimate', which contain row 40. My model also wrote the finding, and I was told before I started that a finding about government costs running one year too long was on file for all three tabs, so this is neither an independent discovery nor a confirmation by another model. What I did myself, before opening the record: rebuilt the whole timeline of this tab from the inputs in a short script and matched every stored total (B46 162705562.6, B47 49473175.37, B49 1896955.691, B51 111.8522373, B52 98.10443017). In that rebuild the government cost row is non-zero from year 4 to year 24, 21 years, while the DALY, health and economic rows are non-zero from year 19 to year 38, 20 years, and the time horizon B13 is 20. The cause is as the finding says: round(B11) = round(3.5) = 4 is an inclusive start and round(B13+B11) = round(23.5) = 24 an inclusive end, whereas the benefit rows return 0 while the year is at most round(B28) = 18 and so start the year after. The row reads the right inputs (B8 ongoing cost of regulation, B9 discount, B22 probability of success, B14 counterfactual share, B25 population growth, each once), is one formula from B to BN, and is the same construction in CEA!B40:BN40 (on column E) and 'CEA with counterfactuals'!B44:BN44; compare.py on B40:AO40 against the counterfactuals tab's B44:AO44 shows no difference. One thing I would add. The note on A40 says the cost is charged 'if the year is after the year the regulation costs are expected to begin', and the formula tests >= at the start; read with the note, the surplus year is the first one (year 4), not the last, and the correction would be a strict start (years 5 to 24), which is also the form the benefit rows use. The finding proposes a strict end (years 4 to 23). Both give 20 years; they differ in which year is dropped and so in the size (2.0% or 2.6% of discounted costs). The workbook does not settle which, and I leave the finding's size (moderate) as it is under either. Why medium and not high: B11 = 3.5 can be read as a start half way through year 4, under which years 4 and 24 are each half years and the total is 20 year-equivalents; the formula charges both in full, so the count is still one too many under that reading, but it makes the two inclusive ends look less like an oversight. A longer window (costs for as long as the regulation is in force) would be a modelling question and is not what the formula's own B13+B11 expresses.",
+  "impact_check": "recalc.py, my own runs. Strict end in 'CEA point estimate'!B40:BN40 (the finding's fix): Y40 97262.2361 -> 0, E40 unchanged at 57309.55681, B49 1896955.691 -> 1859011.604 (-2%), B51 111.8522373 -> 114.1352413 (+2.04%), B52 98.10443017 -> 96.14208437 (-2%); these agree with the finding. Strict start instead (B38>round($B$11,0)): E40 57309.55681 -> 0, Y40 unchanged, B49 -> 1847967.241 (-2.58%), B51 -> 114.8173697 (+2.65%), B52 -> 95.57090557 (-2.58%). Zero-horizon check as the workbook stands: B13 = 0 gives B46, B47 and B48 = 0 while E40 stays 57309.55681 and F40 goes 58845.45294 -> 0, as the finding reports.",
+  "evidence": [
+    {
+      "cell": "CEA point estimate!E40",
+      "formula": "=if(isnumber(E38), if(and(E38>=round($B$11,0), E38<=round(($B$13+$B$11),0)), $B8*$B$9*$B$22*$B$14*(1+$B$25)^E38, 0))"
+    },
+    {
+      "cell": "CEA point estimate!E40",
+      "value": 57309.55681
+    },
+    {
+      "cell": "CEA point estimate!Y40",
+      "value": 97262.2361
+    },
+    {
+      "cell": "CEA point estimate!Z40",
+      "value": 0
+    },
+    {
+      "cell": "CEA point estimate!B11",
+      "value": 3.5
+    },
+    {
+      "cell": "CEA point estimate!B13",
+      "value": 20
+    },
+    {
+      "cell": "CEA point estimate!T41",
+      "value": 1087.587216
+    },
+    {
+      "cell": "CEA point estimate!AM41",
+      "value": 1087.587216
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "unit": "cea-point-estimate-r0037-r0052",
+  "snapshot": "5e8d24a32543",
+  "completed": true,
+  "checked": "All sixteen rows, every pattern. For each timeline row (38 to 43) I said what the label and note claim, read the formula, followed every reference with trace.py --brief (each lands on the input row its note names, all in column B of this tab, none in another tab), and looked at the first and last cells of each pattern. Then I rebuilt the whole timeline and the totals from the inputs in a short read-only script and matched the stored values: year row 1 to 38 (round(20+17.74)), then '-'; charity costs 100000 in year 1, 250000 in years 2 to 5, 5500 (125000*0.8*0.055) in years 6 to 10, then 0; government costs 57309.56 in year 4 rising to 97262.24 in year 24, 21 years; DALYs 1087.587 in years 19 to 38, 20 years; health benefit 19435568 in year 19 to 31651704 in year 38; economic benefit 5909689 to 9624197 over the same years; B46 162705562.6, B47 49473175.37, B48 212178738, B49 1896955.691 (988849.72 charity + 908105.97 government), B50, B51 111.8522373, B52 98.10443017, all to the digits stored. Years 1 to 3 and year 38 were also worked by hand. Periods against the inputs: charity costs follow B6 = 5 and B5 = 10; benefits start the year after round(B28) = 18 and last B13 = 20 years; government costs start in round(B11) = 4 and last 21 years (see the review). Discounting: the yearly rows are undiscounted and each total applies NPV once at B12, year 1 discounted one period; B49 takes both cost rows; B46 and B47 read the rows their labels name. Probability of success (B22) and the counterfactual share (B14) enter each of rows 39 (after year 5), 40, 41 and 43 once, and row 42 inherits them from row 41 without repeating them. compare.py against the two sister tabs, with every difference accounted for: against 'CEA with counterfactuals' rows 42 to 48, the year row differs only from year 39 (that tab's typed delay of 20 gives a 40-year timeline), charity and government costs are identical in every year (B39:AO39 and B40:AO40, 0 differences), and the benefit rows are identical where both are non-zero and differ in years 19, 20, 39 and 40 for the same reason (filed as cea-with-counterfactuals-b32-delay-typed-20); that tab's B55 equals this tab's B49. Against the CEA tab only formulas can be compared (its column E is a random draw): its row 38 lacks the ROUND (filed, cea-c38-year-row-not-rounded), D39:BN39 use the full cost (filed, cea-d39-full-cost-after-stopping-point), rows 40, 41 and 43 are the same formulas on column E, row 42 lacks only a final ', 0', and its totals B46:B49 are plain sums without government costs (filed, cea-b46-outputs-not-discounted); this tab has none of those four slips, and B52 here reads the same inputs its timeline uses (the point of cea-b54-cost-per-daly-reads-expected-inputs does not arise). Inputs B2:B35 against CEA!B2:B35: only B29:B31 differ (typed total DALYs, filed). recalc.py tests: strict start and strict end in row 40; B13 = 0; B5 = 10.6, B6 = 5.4 and 5.6 in row 39; row 39 without B14; B9 = 0.3; the proposed ROUND placement in all three tabs. After my own examination I ran unit.py --leads and searched the coverage records for handoffs naming this tab: one filed finding lists these rows (reviewed), and three handoffs concern them (one filed as a finding, two dismissed below). No filed finding that names only a sister tab is present in this tab, so nothing was refiled for it.",
+  "not_checked": "The inputs in rows 2 to 35 beyond confirming that each is the row the timeline's formula should read: their values and sources belong to the unit above. The report that the workbook accompanies is not in the repository, so I could not compare B51 and B52 with published figures. Nothing in the workbook reads B50:B52.",
+  "findings": [
+    "cea-point-estimate-c39-round-wraps-comparisons"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA point estimate!C39:BN39",
+      "suspicion": "Handoff: after the stopping point the reduced charity cost is multiplied by the counterfactual share B14 (0.8) as well as the probability of success, although the charity's own spending is not something that would have happened anyway; the note on A39 says only 'in expectation'.",
+      "why_dismissed": "Tested: without B14, G39:K39 go 5500 -> 6875, B49 1896955.691 -> 1901986.917 (+0.265%), B51 111.8522373 -> 111.5563604. The same product of counterfactual share and probability is used as the 'expected' multiplier in every row of this kind: government costs here, the charity cost rows of the other two tabs, the cofounder and fundraising rows of the counterfactuals tab (whose notes also say only 'in expectation'), and the sister model aim-lead-paint. A construction repeated that consistently reads as the template's choice; the workbook gives no statement that contradicts it. Left for a person, with the figures."
+    },
+    {
+      "cells": "CEA point estimate!A42",
+      "suspicion": "Handoffs from four earlier audits: the note on the health benefit row says a DALY is 'equivalent to three times per capita income' while B35 is 2.8 and the note on A52 says 2.8.",
+      "why_dismissed": "Row 42 is in this unit, so the decision falls here. The formula multiplies by B35 = 2.8, which agrees with its own description, the note on A52 and the cited moral weights workbook; no number depends on the wording. 'Three times' reads as a rounding of 2.8 in a sentence, and a reader is told the exact figure one row of notes further down. Imprecise wording in a note, not a label that misleads; not filed."
+    },
+    {
+      "cells": "CEA point estimate!B40:BN40",
+      "suspicion": "Row 9 is called 'Discount to government costs' and row 40 multiplies the cost by it, so a discount of 30% would count 30% of the cost where one would expect 70% (recalc with B9 = 0.3: E40 57309.55681 -> 34385.73409, B49 -19.1%).",
+      "why_dismissed": "The description cites GiveWell's pesticide model, and that workbook (sources/1bVbJGuzpS, 'Pesticide suicide (Nepal+India)'!A17) defines the figure as '0% = no government costs are counted; 100% = government costs are full costs'. B9 is the share counted under the cited convention, so the multiplication is right. An earlier audit of the CEA tab reached the same answer."
+    },
+    {
+      "cells": "CEA point estimate!B40:BN40",
+      "suspicion": "Government costs stop in year 24 while the benefits they pay for run to year 38, and they grow with population (B25) while DALYs and GDP in rows 41 and 43 do not.",
+      "why_dismissed": "The window is written as the cost start plus the time horizon, which is a choice about how long enforcement is charged, and the note on A40 gives the reason for the population growth. Modelling choices, the same in all three tabs. The one-year surplus in the window is the filed finding I reviewed."
+    },
+    {
+      "cells": "CEA point estimate!B52",
+      "suspicion": "The cost per DALY equivalent turns the discounted dollar benefit back into DALYs with year-0 income (B26*B35), although row 42 valued each DALY at income grown by 2.6% a year, so the DALY-equivalents are more than the DALYs averted.",
+      "why_dismissed": "The note on A52 describes exactly this conversion, and the other two tabs do the same. A definition of 'DALY equivalent', not a slip."
+    },
+    {
+      "cells": "CEA point estimate!B39",
+      "suspicion": "Year 1 carries only the fixed cost (100000) and no ongoing cost, so the charity has four years of full ongoing cost before a stopping point of 'after 5 years'.",
+      "why_dismissed": "The note on A39 says 'the fixed charity cost in year 1', and the other two tabs and aim-lead-paint do the same."
+    },
+    {
+      "cells": "CEA point estimate!B39:BN40",
+      "suspicion": "Rows 39 to 41 have no final branch, so the cells after the end of the timeline (AN:BN) hold FALSE, where rows 42 and 43 hold 0; and the totals take NPV over whole rows (39:39 and so on), which include the label in column A.",
+      "why_dismissed": "NPV skips text and logical values in a range, and the FALSE cells all lie after the last year, so no period shifts: my rebuild with year 1 in the first period matches B46, B47 and B49 to the stored digits."
+    },
+    {
+      "cells": "CEA point estimate!C38:BN38",
+      "suspicion": "The timeline ends at round(B13+B28) while the benefit rows start after round(B28); the two roundings could give 19 or 21 benefit years.",
+      "why_dismissed": "They can differ only if the time horizon is not a whole number; B13 is a typed 20. With B10 = 6 (delay 16.74) and with B13 = 10 the benefit rows still count exactly B13 years."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA!D39:BN39",
+      "note": "For whoever reviews cea-d39-full-cost-after-stopping-point: its proposed fix fills CEA!C39 across, and C39 has its ROUND calls wrapped round the comparisons (filed as cea-point-estimate-c39-round-wraps-comparisons, which gives the formula with ROUND on the inputs). For the stored draw (E5 = 10.74) the fill as written gives L39 = 0 and B49 = 1014491.11; with ROUND on the inputs L39 = 3417.74 and B49 = 1017908.849."
+    },
+    {
+      "cells": "CEA with counterfactuals!B45:BN46",
+      "note": "The cofounder and fundraising rows test and(B42>$B$10, B42<=$B$9) with no rounding in the second branch, while their first branch rounds the stopping point. With the whole numbers typed in that tab nothing changes; noted only because the charity cost row beside them was meant to round (see cea-point-estimate-c39-round-wraps-comparisons). Not examined further: outside my unit."
+    }
+  ],
+  "feedback": "I was given the unit and told in advance, in outline, what earlier audits of this target had reported (including that a finding on government costs and a handoff on the ROUND in row 39 existed), so neither the review nor the finding in this cycle is an independent discovery; both say so. Choice not covered by the instructions: the ROUND placement had been passed on as a handoff by three audits, each leaving it to the auditor of these rows. I filed it as latent because the slip itself is certain, although in this tab it needs a non-whole number of years to change a number; a maintainer who thinks that too remote may prefer to fold it into cea-d39-full-cost-after-stopping-point, where it affects the proposed fix. compare.py needs ranges of equal shape and cannot compare formulas, so the comparison with the CEA tab (whose values are a random draw) had to be done by reading rows.py output side by side.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
