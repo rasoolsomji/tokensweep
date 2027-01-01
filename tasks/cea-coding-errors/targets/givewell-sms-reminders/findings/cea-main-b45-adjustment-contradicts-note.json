@@ -1,0 +1,109 @@
+{
+  "id": "cea-main-b45-adjustment-contradicts-note",
+  "snapshot": "914cb2f66376",
+  "unit": "cea-main-r0001-r0056",
+  "category": "transcription-error",
+  "cells": [
+    "CEA - Main!B45"
+  ],
+  "claim": "B45, the adjustment for lower vaccine efficacy in Nigeria, is typed as =1-0.814308654691176 (18.57%), which is the measles-weighted overall adjustment for Abia state in the first column of the 2023 New Incentives tab; its note says the model uses only the New Incentives adjustment for non-measles vaccines and links the cell that holds it, which is -19.23%.",
+  "evidence": [
+    {
+      "cell": "CEA - Main!A45",
+      "value": "Overall adjustment for lower vaccine efficacy in Nigeria"
+    },
+    {
+      "cell": "CEA - Main!B45",
+      "formula": "=1-0.814308654691176"
+    },
+    {
+      "cell": "CEA - Main!B45",
+      "value": 0.1856913453
+    },
+    {
+      "cell": "CEA - Main!B49",
+      "formula": "=((B39*(1-B45)/B42))"
+    },
+    {
+      "cell": "CEA - Main!B29",
+      "value": 0.06031382843
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Vaccine efficacy!E33",
+      "value": "Adjustment for geography-specific vaccine efficacy for non-measles vaccines"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Vaccine efficacy!H33",
+      "formula": "=H31*H32"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Vaccine efficacy!H33",
+      "value": -0.1923057529
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Vaccine efficacy!H31",
+      "value": -0.2564076706
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Vaccine efficacy!H33",
+      "value": -0.1923057529
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!B1",
+      "value": "Abia"
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!B75",
+      "formula": "=B70*B73+B71*B74"
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!B75",
+      "value": 0.8143086547
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!B70",
+      "value": 0.021539
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!B73",
+      "value": 0.7541764706
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!B74",
+      "value": 0.8156323529
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!C75",
+      "value": 0.8139369388
+    }
+  ],
+  "expected": "B45 should hold the New Incentives adjustment for non-measles vaccines that its note describes and links: 19.23% (one minus 0.8076942471), the figure in 'Vaccine efficacy'!H33 of both the April 2024 and July 2024 New Incentives models.",
+  "proposed_fix": [
+    {
+      "cell": "CEA - Main!B45",
+      "value": 0.1923057529
+    }
+  ],
+  "explanation": "Row 45 scales vaccine efficacy down for Nigeria; B49 multiplies the pooled efficacy by (1-B45), and the three older-age efficacy rows (B68, B82, B96) do the same. The note on A45 says the adjustment is borrowed from the New Incentives model, links 'this row' of that model (sources/1OJo6ncFor, 'Vaccine efficacy'!H33, labelled 'Adjustment for geography-specific vaccine efficacy for non-measles vaccines'), and then explains: New Incentives makes a larger adjustment (-26%) for measles and weight-averages the two by disease burden, but because measles is only 6% of the under-5 burden in this model, 'for simplicity we do not account for measles burden and only use the adjustment for non-measles vaccines'. The figures in the note fit this model and the cited workbook: -26% is 'Vaccine efficacy'!H31 there (-0.2564076706) and 6% is B29 here. So the cell the note describes is H33, -0.1923057529. B45 does not hold that. whence.py finds the typed constant 0.814308654691176 in exactly one place in the sources: 'New Incentives'!B75 of the 2023 GiveWell cost-effectiveness analysis (sources/18ROI6dRdK), the row with the same label as A45 here ('Overall adjustment for lower vaccine efficacy in Nigeria'). That tab has one column per Nigerian state and column B is Abia. Its B75 is =B70*B73+B71*B74: Abia's measles share of vaccine-preventable deaths (2.15%) times the measles adjustment (0.7542) plus the rest times the non-measles adjustment (0.8156). The next column (Adamawa) gives 0.8139, so the number is specific to Abia. The typed value is therefore (a) a measles-weighted average, which the note says this model does not use, (b) weighted by one state's measles share (2.15%, not this model's 6%), and (c) from the 2023 version of the inputs, not the version the note links (in the 2023 tab the non-measles adjustment alone is 0.8156, i.e. 18.44%; in the April and July 2024 models it is -19.23%). It matches neither the cited cell nor the description under either version. The likely history is that the number was copied from the first state column of the old single-tab model when this workbook was built from it, and the note was written later against the rebuilt New Incentives model without the value being updated. Innocent readings considered: that the note is the stale side (no: the value matches no cell the note could be describing, and a value weighted by Abia's measles share is not an adjustment for Nigeria or for this model); that the difference is a later revision of the source (no: the cited cell differs from B45 by 3.6% of its size, and the April 2024 model, published before this workbook, already has -19.23%); that it is rounding (no). The size of the adjustment is the authors' judgement and is not questioned here; the point is that the cell does not hold the figure its own note says it holds.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with B45 set to 0.1923057529 (the cited cell): CEA - Main!B45 0.1856913453 -> 0.1923057529; B49 0.5203494347 -> 0.5161227779 (-0.812%); B59 26.0740999 -> 25.80927375 (-1.02%); B264 11.73348996 -> 11.59946989 (-1.14%); B271 4689.330582 -> 4743.001833 (+1.14%). This is just over the 1% line. If the authors instead meant the non-measles adjustment of the 2023 tab the value was taken from (B45 set to =1-0.8156323529): B49 0.5203494347 -> 0.5211952879 (+0.163%), B264 11.73348996 -> 11.76037172 (+0.229%), B271 4689.330582 -> 4678.712287 (-0.226%), which would be small."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

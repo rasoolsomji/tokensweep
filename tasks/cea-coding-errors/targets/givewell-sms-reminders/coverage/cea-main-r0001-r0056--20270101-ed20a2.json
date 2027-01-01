@@ -1,0 +1,67 @@
+{
+  "unit": "cea-main-r0001-r0056",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Every formula and typed cell in rows 1 to 56 of CEA - Main (all in column B), each traced with trace.py to the cell it reads and to its readers. Costs and cohort: B6 (=2.82+0.01*2*5) against its note and against the cited cell, sources/1wgOBAp8bN Costs!B28 (2.824339887, non-incentive cost per eligible infant in the high-coverage districts); B10 = B5/B6 divides the donation by a cost per caregiver-infant pair targeted, so the cohort is all targeted infants, as the note on A10 says. Coverage effect: B14 reads 'Aggregate coverage estimates'!D33, B15 = 1-B14, B16 reads Uptake!B30, which is a relative reduction in the unvaccinated share (percentage-point gain over the baseline unvaccinated share of the trials, after the two adjustments), and it is multiplied by a count of unvaccinated infants (B20 = B10*B15, B21 = B20*B16), so effect and count are of the same population and each enters once; B17 and B18 are the illustrative restatements and agree. Shares and efficacy: B26:B30 read 'Vaccine efficacy data'!B50:B53 and B55 and B33:B37 read B15:B18 and B20, both skipping the BCG row on purpose (notes there); the five shares sum to 1.0000000001; B39 weights efficacy by them. B42 (0.95) and B55 (0.75) match the New Incentives models. B49 = B39*(1-B45)/B42, B52 reads 'Probability of death'!B91 (the under-5 total), B53 reads 'Vaccination coverage at time of'!C146, B54 backs out the probability for the unvaccinated and B56 adds indirect deaths. Label-matched comparison with the parent, the New Incentives tab of the 2023 GiveWell analysis (sources/18ROI6dRdK rows 3 to 99, read with rows.py --no-values): the differences are the cost line (a cost per pair targeted, so no division by the share vaccinated and enrolled), the BCG rows dropped, inputs pulled from tabs where the parent types them, the Nigeria adjustment typed as one number in place of the parent's rows 52 to 75, and the all-cause effect applied as direct times (1+0.75) in place of the parent's goal-seek factor; the back-out in B54 and the deaths in B59 are algebraically the parent's rows 84 and 99. The sister model (sources/1wgOBAp8bN 'CEA Main' rows 1 to 75) is laid out differently but combines the same pieces (B13, B18, B21, B30 there). Typed values run through whence.py for B5:B56. Downstream, I read rows 57 to 271 and CEA_simple and RFMF for the cells that read this unit: B59, B68, B72, B75, B76, B82, B86, B96, B100, B131, B201, B202, B203, B271, CEA_simple!D9, D11, D12, D14, D15 and RFMF!K2 each take the row their label names; B112 does not (it reads the empty B13; on file, reviewed). Filed one finding, on B45. After my own examination I tested the two handoffs shown for these rows and read the coverage records for handoffs naming this tab.",
+  "not_checked": "The supporting tabs behind the cells this unit reads (Uptake, Aggregate coverage estimates, Vaccine efficacy data, Probability of death, Vaccination coverage at time of) were read only far enough to confirm that each reference lands on the quantity its label names; their own formulas belong to their units. Rows 57 to 271 were read for what they take from this unit, not audited. The study figures and R-computed weights in Uptake were not checked. I did not check the judgement behind the $0.01 per SMS, 2 messages and 5 visits in B6, which rests only on the note.",
+  "findings": [
+    "cea-main-b45-adjustment-contradicts-note"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA - Main!B6",
+      "suspicion": "The typed 2.82 is a copy of a cell in another workbook (sources/1wgOBAp8bN Costs!B28 = 2.824339887) and is rounded; the cited figure is the whole non-incentive cost of the registry platform per eligible infant in Sindh's high-coverage districts, not a cost of SMS alone, and the note's 5 visits differs from the 6 in that workbook (Costs!B12).",
+      "why_dismissed": "The value matches its cited cell after rounding to cents (0.15% apart, a rounding of an entered value). The note calls the figure a guess based on that programme's costs; what the cost should cover and the number of visits (the five after birth in Nigeria's schedule) are the authors' choices. The period matches: costs for the 1 to 15 month schedule per pair, divided into a donation to give pairs."
+    },
+    {
+      "cells": "CEA - Main!B54",
+      "suspicion": "Handoff from cea-main-r0058-r0107: the mortality-to-incidence ratio B38 sits inside B39, so it also enters the back-out of the unvaccinated probability in B54, and a ratio of 0.8 lowers under-5 deaths by 23.9%, not 20%.",
+      "why_dismissed": "Figures confirmed (recalc with B38 = 0.8: B49 -20%, B54 0.01559262041 -> 0.01484171485, B59 26.0740999 -> 19.85474386, B264 11.73348996 -> 8.908420154). The 2023 New Incentives tab this sheet is built from does the same (its row 46 carries the ratio and rows 81 and 84 back out with it), and backing out with an efficacy against mortality is the consistent choice when the ratio is below 1. Nothing changes while the ratio is 1. Not a slip I can show; I agree with the earlier auditor."
+    },
+    {
+      "cells": "CEA - Main!A49",
+      "suspicion": "Handoff from cea-main-r0058-r0107: the label calls B49 a proportion of disease incidence averted, but B49 carries the mortality ratio through B39, so below a ratio of 1 it is a proportion of mortality averted.",
+      "why_dismissed": "True, but at the entered ratio of 1 the two are the same number, and the label is at most imprecise (CEA_simple!C15 calls the same cell mortality averted). No number can change. Not filed."
+    },
+    {
+      "cells": "CEA - Main!B38",
+      "suspicion": "The ratio in B38 reaches only the under-5 deaths; the older-age efficacy rows B68, B82 and B96 do not read it, and its restatement B58 is read by nothing.",
+      "why_dismissed": "Already on file as cea-main-b76-older-bands-omit-mortality-ratio. I saw the same facts and that the 2023 parent tab has the same construction; I have nothing to add to that finding and did not write a review of it."
+    },
+    {
+      "cells": "CEA - Main!B26:B30",
+      "suspicion": "The shares come from per-vaccine probabilities for the unvaccinated worked out with unadjusted efficacy and per-vaccine coverage ('Vaccine efficacy data'!B43:B48, which sum to 0.01627883124), while B54 works out the aggregate with adjusted efficacy and the weighted coverage (0.01559262041), so the two back-outs do not agree.",
+      "why_dismissed": "The shares are only used as weights and sum to one; earlier audits of the efficacy tab found the pairing of unadjusted shares with efficacy-adjusted coverage weights consistent. Two levels of approximation, not a wrong reference."
+    },
+    {
+      "cells": "CEA - Main!B14",
+      "suspicion": "Two different coverage figures are used, 64.7% in B14 and 38.8% in B53.",
+      "why_dismissed": "They are different quantities by label and by source: B14 is coverage today (MICS 2021, weighted by dose) for the counterfactual, B53 is coverage at the time of the mortality data (2017 to 2021, with rotavirus at zero) for the back-out. Each is read by the rows that need it."
+    },
+    {
+      "cells": "CEA - Main!B45",
+      "suspicion": "The row is a positive 18.6% used as (1-B45), while the other adjustments in the tab are negative and used as (1+x).",
+      "why_dismissed": "All four readers (B49, B68, B82, B96) use (1-B45), so the sign convention is applied consistently. The value itself is the subject of the finding."
+    },
+    {
+      "cells": "CEA - Main!B18",
+      "suspicion": "Mechanical lead: B3 and B18 are read by nothing.",
+      "why_dismissed": "B3 repeats the result for visibility and B18 is labelled as illustrative; both compute what their labels say."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA - Main!B68",
+      "note": "For whoever audits or reviews the older-age rows: B68, B82 and B96 multiply by (1-B$45) as row 49 does, so the finding cea-main-b45-adjustment-contradicts-note moves them too (the recalc figures in that finding include this). No separate slip here."
+    },
+    {
+      "cells": "CEA - Main!A111",
+      "note": "I agree with the earlier handoff on this cell: the note on the typed 0 speaks of 'the parameter of 7', wording from the New Incentives row for years of protection (sources/18ROI6dRdK 'New Incentives'!A157, value 7). I did not audit row 111; the cell is also the one B112 should read (finding cea-main-b112-adjustment-reads-empty-cell)."
+    }
+  ],
+  "feedback": "Choices made where the instructions left room: (1) The B45 correction moves the result by -1.14% under the cell the note links and by +0.23% under the other candidate; I marked the size moderate because the note names the cell, and gave both figures in the basis. (2) The finding cea-main-b112-adjustment-reads-empty-cell was written by this model and had no review; I found it independently from the blank cell B13 in my rows and wrote a repeat-find review as TASK.md says. (3) whence.py answers 'no entered numbers in the cells given' for B6 (=2.82+0.01*2*5), although it does search the constant typed inside B45 (=1-0.814308654691176); the 2.82 had to be compared by hand with the cited cell (2.824339887, 0.15% away after rounding to cents).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
