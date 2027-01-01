@@ -1,0 +1,68 @@
+{
+  "id": "effect-size-mccts-a134-note-cites-penta-2-row",
+  "snapshot": "2b1cfde27e35",
+  "unit": "effect-size-mccts-r0168-r0210",
+  "category": "label-mismatch",
+  "cells": [
+    "Effect size - mCCTs!A134"
+  ],
+  "claim": "The note on A134 (benchmark 3, Measles 2) says the New Incentives effect on the unvaccinated share that it reuses for the second measles dose is in row 192, but row 192 is the Penta-2 row of the reference table marked as not used; the Measles 1 figure the formulas in row 134 read is in row 188 (and is restated without the division by the incentive in row 194).",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!A134",
+      "value": "Measles 2"
+    },
+    {
+      "cell": "Effect size - mCCTs!C134",
+      "formula": "=(1-C127)*$B188*C$2"
+    },
+    {
+      "cell": "Effect size - mCCTs!A183",
+      "value": "% decrease in unvaccinated / $ (with adjustments)"
+    },
+    {
+      "cell": "Effect size - mCCTs!A188",
+      "value": "Measles 1"
+    },
+    {
+      "cell": "Effect size - mCCTs!B188",
+      "value": 0.07450110865
+    },
+    {
+      "cell": "Effect size - mCCTs!A189",
+      "value": "% decrease in unvaccinated (not used in calculations; just for reference)"
+    },
+    {
+      "cell": "Effect size - mCCTs!A192",
+      "value": "Penta-2"
+    },
+    {
+      "cell": "Effect size - mCCTs!B192",
+      "formula": "=B171/(1-B165)*$B$176"
+    },
+    {
+      "cell": "Effect size - mCCTs!B192",
+      "value": 0.5225806452
+    },
+    {
+      "cell": "Effect size - mCCTs!A194",
+      "value": "Measles 1"
+    },
+    {
+      "cell": "Effect size - mCCTs!B194",
+      "value": 0.4097560976
+    }
+  ],
+  "expected": "The note on A134 should point to row 188, the Measles 1 row of '% decrease in unvaccinated / $ (with adjustments)', which is the cell B134 and C134 read. The formulas need no change.",
+  "proposed_fix": [],
+  "explanation": "The note on A134 reads: \"We assume New Incentives' effect on % unvaccinated (see row 192) would be the same for the second dose of measles vaccine as for the first dose.\" The New Incentives trial had no second measles dose, so row 134 borrows the first dose's rate, and the formulas do that correctly: B134 and C134 multiply the unvaccinated share by $B188, as the Measles 1 row above them (B133, C133) does. Row 188 is the Measles 1 line of the table '% decrease in unvaccinated / $ (with adjustments)' (rows 183 to 188), value 7.5% per dollar. Row 192, where the note sends the reader, is the Penta-2 line of the next table, '% decrease in unvaccinated (not used in calculations; just for reference)' (rows 189 to 194), value 52%; the Measles 1 line of that table is row 194 (41%). So a reader who follows the note to check the assumption lands on another visit's figure in a table the model does not use. The likely history is that rows were added above after the note was written and the typed row number did not move with them; the workbook cannot show which of rows 188 and 194 was meant at the time, but both are Measles 1 and row 192 is neither. I looked for a reading under which row 192 is right (Penta-2 as the benchmark for Measles 2) and there is none: the note itself says the first dose of measles, and the formula reads the Measles 1 row. I came across this while following the readers of my unit's rows 184 to 188 up the tab; the audit of rows 128 to 167 recorded that Measles 2 reading Measles 1's rate is explained by this note, which is right, and did not remark on the row number.",
+  "impact": {
+    "size": "none",
+    "basis": "Only the text of a note is wrong; no formula reads a note. recalc.py shows the cells as they stand: 'Effect size - mCCTs'!B188 0.07450110865 (read by B134 and C134; C134 = 0.06316092546), B192 0.5225806452, B194 0.4097560976; CEA Main!C68 stays 9.264793619."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
