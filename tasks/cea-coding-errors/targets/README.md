@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 1138 of 1392 |
+| Units audited at least once | 1139 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 1052 |
+| Findings | 1054 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 414 |
+| Unreviewed | 416 |
 
 ## Models
 
@@ -96,7 +96,7 @@ Cost-effectiveness models.
 | [`founders-pledge-maps`](founders-pledge-maps/README.md) | Founders Pledge, MAPS CEA (MDMA-assisted therapy for PTSD, 2020) | 3 | 10 of 10 | 0 of 10 | 0 | 0 of 0 |
 | [`founders-pledge-usona`](founders-pledge-usona/README.md) | Founders Pledge, Usona CEA (psilocybin-assisted therapy for depression, 2020) | 3 | 7 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`founders-pledge-womens-empowerment`](founders-pledge-womens-empowerment/README.md) | Founders Pledge cause area report on Women's Empowerment: cost-effectiveness analyses (2018 to 2019) | 3 | 4 of 4 | 0 of 4 | 0 | 0 of 0 |
-| [`givewell-maternal-newborn-care`](givewell-maternal-newborn-care/README.md) | Facility-based MNH BOTEC (public) | 3 | 6 of 7 | 0 of 7 | 3 | 0 of 3 |
+| [`givewell-maternal-newborn-care`](givewell-maternal-newborn-care/README.md) | Facility-based MNH BOTEC (public) | 3 | 7 of 7 | 0 of 7 | 5 | 0 of 5 |
 | [`givewell-path-vaccine-threshold`](givewell-path-vaccine-threshold/README.md) | Threshold CEA: PATH Accelerator Grant for Malaria Vaccines [January 2025] (public) | 3 | 9 of 9 | 0 of 9 | 11 | 0 of 11 |
 
 ## Supporting workbooks
