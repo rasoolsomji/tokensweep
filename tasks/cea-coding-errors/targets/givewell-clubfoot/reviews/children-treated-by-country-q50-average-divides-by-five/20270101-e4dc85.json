@@ -1,0 +1,57 @@
+{
+  "finding": "children-treated-by-country-q50-average-divides-by-five",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the model that wrote the finding: I reached the same point independently while auditing the unit historical-growth-of-other-prog-r0002-r0034, from the reading side (C5:C7), before looking at any filed record. What I derived myself: B5:B7 and C5:C7 of 'Historical growth of other prog' are headed 'Unadjusted' and 'Adjusted average growth in grant country vs. comparators' and share their denominators (I7 for the Philippines, P7 for Chad and Cote d'Ivoire), so the only intended difference between the two columns is the 25% optimism adjustment named in the note on A3. The numerators are not on one basis. B reads F7, L7 and M7, averages of 'Children treated by country'!L31:O31, L34:O34 and L37:O37: four yearly increases for the Philippines (2024 to 2027, (1900-560)/4 = 335) and three for Chad and Cote d'Ivoire (L34 and L37 are empty, so 2025 to 2027). C reads Q50:Q52: the 2023-to-2027 rise over 5 for the Philippines ((1425-560)/5 = 173), and the whole 2027 figure over 5 for the other two (487.425/5 and 662.025/5), which counts the launch from nothing. So C/B is 51.6%, 66.5% and 66.7% where the adjustment alone gives 64.6% (the 2023 base of 560 is not adjusted), 75% and 75%. Two things I can add to the finding. (1) Which side matches the comparators. The comparators' increases in rows 11, 15, 19 and 23 start from the second year of data (AA19 = AA18-Z18 from Madagascar's first figure of 20, AE23 = AE22-AD22 from Morocco's 56), so a programme's first-year enrolment is not counted as growth there, and no flat year is appended. F7, L7 and M7 are built the same way (observed steps only, launch year and exit year left out); Q50:Q52 are the cells that depart from it. That supports the finding's main proposed fix (Q50 over 4, Q51 and Q52 as the 2024-to-2027 rise over 3) over its alternatives, and it answers the handoff left on L6:M7 about the launch year: leaving it out is what the comparator rows do too. (2) Where the 5 most likely comes from. The block's header runs 2023 to 2028 (K49:P49) and the totals above it are headed 'Total - Five Year Grant Period' (Q29), so the 5 is probably the five grant years 2024 to 2028 with the flat exit year counted; under that reading Q50 is exactly the mean of the five steps L50:P50, and Q51 and Q52 the mean of five steps from zero. That makes column Q defensible on its own and is why I hold this at medium and not high: the authors might say the exit year belongs in the average. It does not rescue the comparison, because the unadjusted side and the comparators leave that year out. I looked for a note or label saying the two columns are meant to cover different years and found none (the only notes on the tab are A3 and the births source on F5, L5, M5). The finding's cells, category and size are right; nothing reads the tab, and the 0.75 in row 5 of the main model is typed.",
+  "impact_check": "My own recalc.py runs. With Q50 =(O50-K50)/4, Q51 =(O51-L51)/3, Q52 =(O52-L52)/3: Children treated by country!Q50 173 -> 216.25, Q51 97.485 -> 109.9875, Q52 132.405 -> 148.85; Historical growth of other prog!C5 1.039385848 -> 1.29923231, C6 0.926747397 -> 1.045603214, C7 1.258716614 -> 1.41505206; B5:B7 unchanged; Cost-effectiveness analysis (CE!B191:O191 and Simple CEA!B22 unchanged (E191 8.104560541 -> 8.104560541, B22 8.402046949 -> 8.402046949). With the unadjusted side changed instead (F7, L7, M7 averaging columns L:P of rows 31, 34, 37): B5 2.012683578 -> 1.610146862, B6 1.394137619 -> 1.045603214, B7 1.88673608 -> 1.41505206, C5:C7 unchanged. Same figures as the finding reports.",
+  "evidence": [
+    {
+      "cell": "Historical growth of other prog!C5",
+      "formula": "='Children treated by country'!Q50/I7"
+    },
+    {
+      "cell": "Historical growth of other prog!B5",
+      "formula": "=F7/I7"
+    },
+    {
+      "cell": "Historical growth of other prog!L7",
+      "formula": "=AVERAGE('Children treated by country'!L34:O34)"
+    },
+    {
+      "cell": "Historical growth of other prog!N7",
+      "formula": "=AVERAGE(AA19:AG19)"
+    },
+    {
+      "cell": "Historical growth of other prog!AA19",
+      "formula": "=AA18-Z18"
+    },
+    {
+      "cell": "Historical growth of other prog!Z18",
+      "value": 20
+    },
+    {
+      "cell": "Historical growth of other prog!O7",
+      "formula": "=AVERAGE(AE23:AG23)"
+    },
+    {
+      "cell": "Historical growth of other prog!AE23",
+      "formula": "=AE22-AD22"
+    },
+    {
+      "cell": "Historical growth of other prog!AD22",
+      "value": 56
+    },
+    {
+      "cell": "Children treated by country!Q29",
+      "value": "Total - Five Year Grant Period"
+    },
+    {
+      "cell": "Children treated by country!Q51",
+      "formula": "=O51/5"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
