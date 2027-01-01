@@ -1,0 +1,54 @@
+{
+  "unit": "sensitivity-analyses-r0121-r0150",
+  "snapshot": "12a05689a1e8",
+  "completed": true,
+  "checked": "All thirty rows, every formula pattern, in columns C to U. (1) Pattern breaks: in rows 121 to 150 columns F to U hold one pattern per row with no exception, so no scenario overrides anything in this unit; the only breaks are between the superseded columns C to E and F to U (rows 128, 130 to 133, 135, 140, 145 to 150). (2) Own column: trace.py --brief over F122:U150 and F3:U3 reports every cell reading its own column or a $-fixed Main cell; row 3 reads each column's own row 150. (3) Base column against Main, row by row matched on labels, read side by side with rows.py: 122/123 = Main 126/127, 126/127 = Main 130/131, 128 to 141 = Main 132 to 145, 144 = Main 148, 145 to 149 = Main 149 to 153, 150 = Main 155; each reference lands on the matching row (for example rows 45, 34, 26, 22, 13, 14 against Main 48, 37, 29, 25, 15, 16), each link in F128:F149 points at the Main row of the same label, and the only difference in kind is row 132 (filed). Row 150 combines the adjustments exactly as Main!C155 does: income, benefits and downsides, grantee factors as separate factors, leverage and funging added inside one factor, ACT stocks as a last factor. (4) recalc.py: with F60 and F61 pointed at the national rates Main reads (CFRs!$B79 and $B99), F3 becomes 13.54545547 = Main!C2, F144 becomes 0.1192146705 = Main!C148, F122:F123 become Main!C126:C127 and F116 becomes 1520.316849 = Main!C120, so the base column differs from Main only by the known choice of eleven-state rates. With every scenario's typed cells set back to the base formulas (G41, G55, H41, H55, I40, I54, J40, J54, K92, L92, M69:N70 without the 0.4 and 2.1 factors, O14, P14, P40, P41, P54, P55, R54, T17, T91, T92, U37, U51), all of F3:U3 equal 13.24492409. (5) Listed every bare link to Main in column F with the row's type tag in both tabs and the number formats, to see which calculated rows are links. (6) whence.py on the typed C128:E135.",
+  "not_checked": "The values behind the Main cells that rows 128 to 149 link to (Main!C132 to C153) belong to Main's units and to GW adjustments and ACT stock savings; I checked only that each link points at the right row. The typed figures in the superseded columns C to E (0.00645 income increase, 15 years, 40 years, 2) were not traced to a source: whence.py finds no cell for 0.00645, the columns end in #REF! and nothing reads them. Rows 1 to 120 of the tab were read for context and to follow references, not audited.",
+  "findings": [
+    "sensitivity-analyses-f132-links-to-main-calc",
+    "sensitivity-analyses-a126-label-says-successfully-treated"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Sensitivity analyses!F149:U149",
+      "suspicion": "Every column applies Main's ACT-stock adjustment as a fixed percentage (=Main!$C153, 9.79%), a ratio whose denominator is Main's units of value (Main!C118:C119), while the income adjustment one block up (row 144) is recomputed against each column's own units of value. Found in my own examination; the auditor of act-stock-savings-r0001-r0057 had left the same point as a handoff for these rows.",
+      "why_dismissed": "Not filed: my confidence that the authors would call this a slip is low, and the workbook cannot settle it. Every 'supp' adjustment (rows 145 to 149) is taken from Main as a percentage, and recomputing the stock benefit per scenario would need the ACT stock savings tab repeated per column. Figures for a person, holding the absolute stock benefit fixed (=Main!$C153*SUM(Main!$C$118:$C$119)/SUM(F114:F115) in F149:U149): F3 13.24492409 -> 13.27498795 (+0.23%), G3 +1.93%, H3 -1.45%, I3 +1.80%, J3 +0.52%, K3 11.95822207 -> 12.11911851 (+1.35%), L3 28.25644755 -> 26.87457166 (-4.89%), R3 +2.86%; these are the columns that change only non-malaria inputs, where the stock benefit itself does not change. In M, N, O, P, T and U the stock benefit would itself change with the scenario (malaria fatality, prevalence, ACT effectiveness), so that formula is not the right value there (it gives M3 +8.19%, N3 -3.98%, T3 -4.86%). One further figure: if column Q is given the change its header names, as the filed finding sensitivity-analyses-q45-scenarios-not-applied proposes (Q45 = Q34, no difference in ACT use), Q3 is 2.642440726 and still carries the +9.79% for ACTs saved although the scenario saves none; with Q149 = 0 it is 2.406897584."
+    },
+    {
+      "cells": "Sensitivity analyses!C149",
+      "suspicion": "The old Nigeria column reads 'ACT stock savings'!$C22 and $C55 (the adjustments line and the cash benchmark) where Main!C153 reads $C24 and $C57.",
+      "why_dismissed": "Third audit to see it; I agree with the two before and have no new evidence. The column is superseded, C150 has no ACT-stock factor and is #REF!, D149:E149 are empty, and nothing reads C149. Not filed."
+    },
+    {
+      "cells": "Sensitivity analyses!C150:E150",
+      "suspicion": "The final row of columns C to E has no (1+C149) factor, unlike F150:U150 and Main!C155.",
+      "why_dismissed": "Superseded columns that end in #REF! (they read the removed 'Supplementary calcs' tab through rows 37 and 51, and rows 91 and 92 are =#REF!*#REF!); the README says so and nothing reads them. The same goes for C146:E146 (GW adjustments!B27, -7.8%, where the live columns take Main's -40%) and the typed C128:E135."
+    },
+    {
+      "cells": "Sensitivity analyses!F126:U127",
+      "suspicion": "The income block counts newly treated cases with no ACT effectiveness, so column U ('Assume lower ACT efficacy') leaves the income effect untouched, and the 5 to 14 row uses the blended over-5 prevalence.",
+      "why_dismissed": "Both are exact copies of Main!C130:C131, and earlier audits of Main left both for a person as modelling choices; the copy is faithful. Only the label is filed (sensitivity-analyses-a126-label-says-successfully-treated). With effectiveness applied in F126:U127, F3 13.24492409 -> 13.01407407 and U3 12.26353079 -> 11.90282764."
+    },
+    {
+      "cells": "Sensitivity analyses!F122:U123",
+      "suspicion": "Calculated rows that nothing reads.",
+      "why_dismissed": "Display rows, as Main!C126:C127 are; the two shares sum to 1 in every column, R122 is 1 and R123 is 0 as the 'no non-malaria benefits' scenario requires, and with national rates F122:F123 equal Main's."
+    },
+    {
+      "cells": "Sensitivity analyses!F140:U140",
+      "suspicion": "A row tagged 'input' that links to a Main formula (=1/ln(2)), in a row where the formula changes between C:E and F:U.",
+      "why_dismissed": "A constant with no inputs in this tab; the link and the old typed formula give the same 1.442695041. Rows 145 to 149 likewise have no inputs of their own here."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sensitivity analyses!F66:U66",
+      "note": "Same construction as the filed sensitivity-analyses-f132-links-to-main-calc, one block up: the weight on WHO estimates is =Main!$C69 in F to U, where columns C to E of the row and Main!C69 compute one minus the weight on IHME (=1-C65, =1-C68). The row is tagged 'input' in both tabs, so I left it out of that finding. recalc.py with F65 = 0.5: F66 stays 0.3 (weights total 0.8), F69 0.006164649717 -> 0.004988133561 and F3 13.24492409 -> 11.27184897 (-14.9%); with F66:U66 = 1-F65 as well, F69 -> 0.006352695674 and F3 -> 12.77445423 (-3.55%). For the auditor of sensitivity-analyses-r0057-r0119 to decide."
+    }
+  ],
+  "feedback": "Choices made: (1) the ACT-stock point on F149:U149 was handed to this unit by an earlier audit to settle; I kept it out of the findings under the rule that low confidence means coverage, and gave the figures above. (2) I filed the A126:A127 label although the earlier auditor who handed it over had not; the ground is that Main relabelled the same formula and that column U shows the label failing (effectiveness falls, 'successfully treated' cases do not). The filed finding sensitivity-analyses-f132-links-to-main-calc could take F66:U66 into its cells if a maintainer judges the two to be one cause. Tool note: unit.py --leads cuts a long handoff note off mid-sentence; the full text had to be read from the coverage record.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

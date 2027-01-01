@@ -1,0 +1,35 @@
+{
+  "id": "sensitivity-analyses-f132-links-to-main-calc",
+  "snapshot": "12a05689a1e8",
+  "unit": "sensitivity-analyses-r0121-r0150",
+  "category": "inconsistent-formula",
+  "cells": ["Sensitivity analyses!F132:U132"],
+  "claim": "In the base and scenario columns, the calculated row 132 (discounted increase in ln(income) per case) is a link to Main's result (=Main!$C136) instead of the column's own calculation from rows 129 to 131, so a changed income increase (row 128) or delay (row 130) in any column has no effect and a changed discount rate (row 131) is only half applied.",
+  "evidence": [
+    {"cell": "Sensitivity analyses!B132", "value": "calc"},
+    {"cell": "Sensitivity analyses!C132", "formula": "=C129/(1+C131)^C130"},
+    {"cell": "Sensitivity analyses!F132", "formula": "=Main!$C136"},
+    {"cell": "Sensitivity analyses!U132", "formula": "=Main!$C136"},
+    {"cell": "Sensitivity analyses!F132", "value": 0.003912863593},
+    {"cell": "Main!C136", "formula": "=C133/(1+C135)^C134"},
+    {"cell": "Sensitivity analyses!F128", "formula": "=Main!$C132"},
+    {"cell": "Sensitivity analyses!F129", "formula": "=ln(1+F128)-ln(1)"},
+    {"cell": "Sensitivity analyses!F130", "formula": "=Main!$C134"},
+    {"cell": "Sensitivity analyses!F131", "formula": "=Main!$C135"},
+    {"cell": "Sensitivity analyses!F134", "formula": "=pv(F131,F133,-F132,0,1)"}
+  ],
+  "expected": "Row 132 of columns F to U should discount the column's own row 129 by the column's own rows 130 and 131, as columns C to E of the same row and Main!C136 do.",
+  "proposed_fix": [
+    {"cell": "Sensitivity analyses!F132:U132", "formula": "=F129/(1+F131)^F130"}
+  ],
+  "explanation": "The tab restates Main down its rows, one scenario per column. In columns F to U every input row is a link to Main (=Main!$C...) that a scenario replaces with a typed value, and every calculated row works from the column's own cells, so that a typed change flows to the column's result in row 150 and row 3. Row 132 is tagged 'calc' in column B, is a calculation in Main (C136 = C133/(1+C135)^C134) and is a calculation in the older columns C to E of the same row (=C129/(1+C131)^C130), but in F to U it holds =Main!$C136. I listed every cell of column F that is a bare link to Main with the type tag of its row in both tabs: row 132 is the only one tagged 'calc' in both tabs whose Main cell is a formula while the column holds that formula's inputs (rows 128, 130 and 131 are the links to Main!C132, C134 and C135). The consequence is that F129:U129 and F130:U130 are read by nothing (the mechanical leads list them), and the chain 128 -> 129 -> 132 is cut. The number format points to how it happened: F132:U132 are formatted 0.00% like the input link four rows up (F128, =Main!$C132), where C132 and Main!C136 are 0.000; copying F128 down four rows gives exactly =Main!$C136 with that format. What I checked to rule out intent: no note on the row; the other link-to-a-Main-formula cells in my rows (row 140, =1/ln(2) in Main, and the 'supp' adjustments in rows 145 to 149) are rows with no inputs of their own in this tab, so a link is the only way to hold them; here the inputs are in the column and are bypassed. Nothing changes today because no scenario overrides rows 128, 130 or 131 and Main's own inputs still flow through Main!C136. The slip bites as soon as a scenario on the income effect is added in the tab's usual way (a typed value in one column): the result would silently stay at the base.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py with the proposed formula alone: Sensitivity analyses!F3:U3 and Main!C2 all unchanged (+0%). With the income increase doubled in one column (F128 = 0.0116176): as the sheet is, F132 0.003912863593, F144 0.1222503773 and F3 13.24492409 do not move; with the proposed formula F132 -> 0.007803194352, F144 -> 0.2437967568, F3 -> 14.67942801 (+10.8%). With F130 = 20: no change as is; with the formula F144 -> 0.08258797455 and F3 -> 12.77682399 (-3.53%). With the discount rate F131 = 0.05: as is, only the annuity in F134 responds (F134 0.08054428131 -> 0.0704982225, F3 -> 13.06496618, -1.36%) while F132 stays discounted at Main's 4%; with the formula F132 -> 0.003555781864, F134 -> 0.06406466646, F3 -> 12.94972006 (-2.23%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
