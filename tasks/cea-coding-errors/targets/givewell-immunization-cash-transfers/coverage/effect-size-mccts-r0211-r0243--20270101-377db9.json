@@ -1,0 +1,65 @@
+{
+  "unit": "effect-size-mccts-r0211-r0243",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Read rows 1 to 243 of the tab to place the unit: rows 211 to 231 are the end of the reference table for the Korangi trial (column B high incentive arms, column C low incentive arms, as row 196 heads them), and rows 233 to 243 are the reference table for benchmark 4 (the University of Chicago study). Every formula row traced with trace.py. Rows 212 to 217 (incentive per visit in the trial, USD): each cell averages the flat and the rising schedule as the note on A211 says; four visits at 2.4 and 2.25 and two at 2.4 and 3 give 14.4 and 15 per child in the high arms, 0.8/0.75 and 0.8/1 give 4.8 and 5 in the low arms, in line with the 'about USD 15' and 'about USD 5' quoted in the note on A5; the twelve formulas are the same as 'Effect size - High incentive'!D4:D9 and 'Effect size - Low incentive'!D4:D9 of the older version of this model in sources/1__kYp-jvn. Rows 220 to 224 (fall in the unvaccinated share per dollar): each visit divides its own effect (rows 206 to 210) by one minus its own baseline (rows 199 to 203) and by its own incentive (rows 213 to 217), in its own column; the older version's formula is the same, (C5/(1-B5))/D5; values recomputed by hand. Rows 227 to 231 repeat that without the incentive and are labelled as not used; nothing reads them. Readers: C43 and C44 average B212:B217 and C212:C217 (six visits each, high under 'High incentive', low under 'Low incentive'); benchmark 1 (rows 81 to 86) reads $B220:$B224 and benchmark 2 (rows 105 to 110) reads $C220:$C224, each visit its own row, with BCG reading Penta-1 as the notes on A81 and A105 say; nothing reads the '-' in row 219. Rows 235 to 240 and C242:C243: C146:C151 each divide their own visit's count by $C$242*$C$243, C159 weights the six by the shares in C153:C158, C27 reads C159, C32 multiplies by the adjustments in rows 28 to 31, and C39 and C58:C63 take benchmark 4 with the weight C38, in column C only; column B has no benchmark 4 (B27:B32 empty, B38 0, no fourth term in B39 or B58:B63), which fits a study of the seven mCCT districts. The change in benchmark 4 is a count of additional vaccinations divided by a count of children, so it is a share of children like the other benchmarks' effects. No other tab reads rows 211 to 243 (searched every tab's formulas). Typed figures: the arithmetic in the note on C242 is consistent (527,014 + 1,475,371 = 2,002,385; 527,014/484,374 = 1.088) and the value is the seven-district figure it quotes; 277,480/459,454 = 0.6039 as the note on C243 says. whence.py on the unit: no source workbook holds C235:C240 or C242 (the near matches it lists are coincidences in unrelated rows). Followed the benchmark 4 block one step further and found the shifted copy already filed as effect-size-mccts-e146-benchmark-4-reads-shifted-rows; wrote a repeat-find review of it. Tested the handoff left for C243 (below).",
+  "not_checked": "C235:C240 against Glennerster et al. (a PDF, not in the repository), and C242 and C243 against IRD's unpublished data and 2022 annual report: the values could only be compared with the quotations in their own notes. The incentive amounts in rows 212 to 217 against Figure 1 of Chandir et al. 2022 (not in the repository); they match the older version of the model, which is all I could compare them with. The trial baselines and effects in rows 198 to 210, which my rows divide, belong to the unit for rows 168 to 210 and were read, not audited (handoff below).",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Effect size - mCCTs!C243",
+      "suspicion": "Typed 0.6 where the note on the cell gives 60.4% (277,480/459,454). Also the handoff left for this cell by the audit of rows 87 to 127.",
+      "why_dismissed": "Rounding of an entered value, which the task says not to report, and the authors round the matching figure in the Costs tab the same way (Costs!C25 is typed 0.65 where its note gives 65.3%). Measured for the record: with C243 set to 0.604, C146:C151 and C159 fall by 0.662%, 'Effect size - mCCTs'!C39 goes 0.09702022412 -> 0.09662297656 (-0.409%), CEA Main!C68 9.264793619 -> 9.242368337 (-0.242%), C88 4461.8954 -> 4472.925941 (+0.247%), C77 11.98477005 -> 11.95808496 (-0.223%). The shares are not a set that must add to 100%, so the exception in the rounding rule does not apply."
+    },
+    {
+      "cells": "Effect size - mCCTs!C242:C243",
+      "suspicion": "The share in C243 and the count in C242 are not measured on the same population, so their product may not be the number of infants eligible for the transfers in 2022. For a person with the IRD reports; I could not settle it.",
+      "why_dismissed": "Not filed: both sources are unpublished and the workbook cannot show what was meant. The figures, from the two notes: C242 is 527,014 children enrolled in the seven districts over the whole of 2022 (about 43,900 a month). The 60.4% in C243 is 277,480 eligible out of 459,454 children enrolled from 25 January to 31 August 2022, which is 219 days, so about 63,800 a month: 45% more per month than the seven-district figure, so the 459,454 cannot be the same population as the 527,014 unless 87% of the year's enrolments fell in those seven months. The product C242*C243 is 316,208 eligible children for the year, while the report's own count is already 277,480 in 219 days (462,467 at an annual rate, 88% of 527,014). The Costs tab has the same pattern a year later: Costs!C25 (0.65, from 595,386/911,645 over 13 months) is applied to 543,215 enrolments in 12 months, and 595,386*12/13 is 549,587, slightly more than all 543,215. That the eligible count exceeds the enrolment count there shows the annual report counts a wider group than 'new enrolments in the seven districts' (perhaps older children registered for later doses), so the authors may well have taken only the share from it on purpose, in both tabs; equally the share may not carry over to the narrower group. Size of the question: with C243 set to 277480*365/219/527014 (0.8775), C159 goes 0.1499609545 -> 0.1025347704, C39 0.09702022412 -> 0.07804975049, CEA Main!C68 9.264793619 -> 8.186279524 (-11.6%), C88 4461.8954 -> 5062.210397 (+13.5%), C77 11.98477005 -> 10.70141826; with C243 set to 1 (the reading an earlier audit raised, that every child in these districts is eligible) C68 goes to 7.898071748 (-14.8%) and C88 to 5250.965078. The earlier audit of rows 128 to 167 left the same point without the monthly rates and the Costs parallel."
+    },
+    {
+      "cells": "Effect size - mCCTs!C242",
+      "suspicion": "Lead from the coordinating session: 527,014 here against 543,215 (Costs!C24) and 911,645 (note in Costs!D25) for what looks like the same population.",
+      "why_dismissed": "527,014 and 543,215 are the same kind of count for different periods: calendar 2022 here (the note on A242 says why 2022 is used) and October 2022 to September 2023 in Costs!D24; they differ by 3.1%, the growth rate the Costs note assumes. 911,645 is the annual report's wider count, discussed in the entry above. C242 is written as the formula =527014, which changes nothing."
+    },
+    {
+      "cells": "Effect size - mCCTs!C235:C240",
+      "suspicion": "Typed counts with an irregular pattern across visits (Penta-3 10,628 and Measles 2 1,240 against Measles 1 52,196) could be misplaced rows of the study's table.",
+      "why_dismissed": "Cannot be checked: the cited table is in a PDF outside the repository and whence.py finds the figures in no source workbook. Each row is read by its own visit in C146:C151, and nothing in the workbook contradicts the values."
+    },
+    {
+      "cells": "Effect size - mCCTs!B212:C217",
+      "suspicion": "Mechanical lead: numbers typed into formulas. Also whether the flat schedule's 2.4 and 0.8 are consistent with totals of about USD 15 and USD 5 per child.",
+      "why_dismissed": "The constants are the trial's incentive amounts averaged over the two schedules, as the note on A211 says, and are identical to the older version of the model (sources/1__kYp-jvn, 'Effect size - High incentive'!D4:D9 and 'Effect size - Low incentive'!D4:D9, which also holds the totals 14.7 and 4.9). Six flat payments of 2.4 make 14.4 against 15 for the rising schedule; a currency conversion could explain that and the paper is not in the repository. These rows barely move the result: changing B213 to average(2.5,2.25) moves CEA Main!C68 by -0.004%."
+    },
+    {
+      "cells": "Effect size - mCCTs!B227:C231",
+      "suspicion": "Mechanical lead: calculated numbers that nothing reads.",
+      "why_dismissed": "The heading in A225 says they are not used in calculations and are for reference; the formulas are right for what the heading says (effect over one minus baseline, each visit its own rows)."
+    },
+    {
+      "cells": "Effect size - mCCTs!B219:C219",
+      "suspicion": "A text '-' in the BCG row of a table whose other rows are read by formulas could put text into a product.",
+      "why_dismissed": "Nothing reads row 219: the BCG rows of benchmarks 1 and 2 (B81:C81, B105:C105) read the Penta-1 row 220, as their notes say, because the trial could not measure an effect on BCG (note on A197)."
+    },
+    {
+      "cells": "Effect size - mCCTs!C146",
+      "suspicion": "C146 is =MIN(C235/($C$242*$C$243)), a MIN with one argument, where C147:C151 have no MIN.",
+      "why_dismissed": "Outside my unit and already recorded by the audit of rows 128 to 167, with which I agree: the value is the same as without the MIN, and nothing shows what a second argument would have been."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effect size - mCCTs!B199:C210",
+      "note": "Seen, not audited (rows 168 to 210 have no audit yet): the Korangi trial baselines and effects are typed to ten digits with the note 'Rough, internal calculations' (A196), the baselines are the same in both columns, and they differ from the older version of the model (sources/1__kYp-jvn, 'Effect size - High incentive'!B5:C5 has Penta-1 baseline 0.9357898 and effect 0.0236076 as formulas from the trial's percentages, against 0.944942888 and 0.01315649118 here). Rows 220 to 224 divide by one minus these baselines, so a mistyped baseline near 1 would move benchmarks 1 and 2 a good deal. whence.py finds none of them in any source workbook."
+    },
+    {
+      "cells": "Costs!C25",
+      "note": "For a person, not a slip I can show: the 65.3% behind this cell (595,386 eligible of 911,645 enrolled over 13 months, note in D25) comes from a count about 55% larger per month than the 543,215 yearly enrolments in the seven districts that Costs!C24 applies it to, and the eligible count alone, at an annual rate (549,587), exceeds those enrolments. The same pair of sources is used in 'Effect size - mCCTs'!C242:C243, where I give the figures under leads_dismissed. If the share were higher than 0.65 here, the cost per eligible infant in Costs!C28:C30 would be lower."
+    }
+  ],
+  "feedback": "The unit was assigned by a coordinating session, so I did not call the audit picker. The repeat-find review of effect-size-mccts-e146-benchmark-4-reads-shifted-rows is by the model that wrote that finding; I wrote it because TASK.md asks for one when a filed finding matches something found independently, and no review of it was on file. The rounding rule in TASK.md could be read two ways for a value like C243 (0.6 for a quoted 60.4%): 'rounding of an entered value' is excluded outright, while the 0.1% limit in the same sentence is about differences from a cited source, and here the rounding moves the result by 0.24%. I took the cautious reading and did not file it; a sentence saying whether rounding that moves a result by more than 0.1% is reportable would remove the doubt. The point about C242:C243 and Costs!C24:C25 (a share taken from one count and applied to another) needs the two unpublished IRD reports and is the one thing in this unit a person may want to look at.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
