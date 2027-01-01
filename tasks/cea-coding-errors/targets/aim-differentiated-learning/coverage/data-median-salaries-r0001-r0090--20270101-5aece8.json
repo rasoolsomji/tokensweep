@@ -1,0 +1,58 @@
+{
+  "unit": "data-median-salaries-r0001-r0090",
+  "snapshot": "9fdab1602390",
+  "completed": true,
+  "checked": "Every formula column of the tab, by pattern. With a read-only script over the cells file I reduced each formula to its position-relative form and confirmed one pattern per column down the country rows, for the whole tab and not only rows 3 to 90: A and B (=Countries!B and I of the row above), C (the nested MATCH of the country's seven names in M3:M1003), D:F (INDEX into N3:CC1003 by the heading in row 2), G and H:I (own figure, else the fallback chosen in K16), L (the spelling check), O (=N*365*1.28) and R (=IFERROR(O/(P*(1-Q)),\"\")), each with its first and last row read in full; this agrees with unit.py's grouping (nine patterns in every row, ten in row 6 because of a stray S6). Row alignment: for every country row I checked that the source row its C value points at carries one of that country's names from the Countries tab (no mismatch, no source row matched twice, no name listed under two countries), and that O and R read N, P and Q of their own row, first row included (O3 reads N3, Afghanistan; the sister workbooks have O3 reading N4). Headings and units: N per day in 2017 dollars (linked to Our World in Data's daily median income), O per year in 2024 dollars with the note on O2 for the 1.28, P '% working age', Q unemployment as a fraction, R and G dollars per year. The P column: range (0.20 to 1.05), the twelve lowest and highest countries, the one value above 100%, and the hyperlink on P2, which names the age dependency ratio; filed. Readers: trace.py and a search of all other tabs' formulas show one reader of the tab, Main CEA!B18, which takes column G of the row matching Main CEA!B4 (row 142, Philippines, whose G comes from source row 145 through C142 = 143); I followed B18 to B20, B22 and B23 and found that nothing reads B22:B23, which is already filed (I wrote a review of that finding as an independent find). Measured with recalc.py: the corrected salary for the Philippines, India, Kenya, Nigeria and Niger, with the model as it stands and with the filed fixed-cost finding corrected first. Fallbacks: which countries take a regional average (40 listed countries), the averages block in rows 276 to 296, and the range of the global average and median, which stop at row 199; filed, together with the same cells of the fertility tab. Compared the pasted columns M, N, P and Q with the same tab in aim-battery-recycling and aim-brick-kilns (identical in every row) and the formulas in O and R (identical except O3 and O4, corrected here). After my own examination: unit.py --leads (no handoffs, no findings on these rows), pick.py --existing on each set of cells, and a search of the target's five coverage records for handoffs naming this tab or the fertility tab (none).",
+  "not_checked": "The pasted figures in N, P and Q against Our World in Data: the series are not in the repository (whence.py finds nothing for them in the two source workbooks, which are unrelated), so I checked them only for plausibility and for agreement with the sister workbooks' copies. Rows 91 to 296 belong to other units; I covered their formula patterns and the averages block as described but did not read their pasted values one by one. The Countries tab's names and regions were taken as given apart from the duplicate check. Main CEA!B19 (a typed Glassdoor salary) is outside the unit and cannot be checked from the repository.",
+  "findings": [
+    "data-median-salaries-r3-dependency-ratio-as-share",
+    "data-median-salaries-d276-global-average-stops-at-row-199"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Data Median salaries!O3:O4",
+      "suspicion": "From the sister target aim-aid-quality: the first country row reads the next country's row of the source table (Afghanistan taking Albania's income).",
+      "why_dismissed": "Not present here. O3 is =N3*365*1.28 and O4 is =N4*365*1.28; Afghanistan's income is 'NA', so R3 is blank and G3 takes the South Asia average. In aim-battery-recycling and aim-brick-kilns the same tab has O3 =N4*365*1.28 and no formula in O4, so this workbook is the corrected version."
+    },
+    {
+      "cells": "Data Median salaries!Q6:Q185",
+      "suspicion": "Nineteen cells of the unemployment column hold a pasted error value (#VALUE!, no formula). Nine of those countries have an income figure (Grenada, Kiribati, Kosovo, Marshall Islands, Micronesia, Nauru, Seychelles, Taiwan, Tuvalu), so R is blank for them only because of the error cell, and column G gives them their region's average instead.",
+      "why_dismissed": "The error values are what the paste holds where the unemployment series has no figure, IFERROR in R handles them on purpose, and falling back to the regional average is the tab's stated rule for missing data (K14:K17). None of these is the chosen country. Recorded for a person; not a slip I can show."
+    },
+    {
+      "cells": "Data Median salaries!L1",
+      "suspicion": "The banner tests COUNTIF(...)>1, so with exactly one unlisted name it stays blank. One source row is unlisted today (M196, 'World', flagged in L196) and L1 shows nothing.",
+      "why_dismissed": "Template formula, the same on the fertility tab (where 62 names are flagged and the banner shows). The one unlisted name is an aggregate that should not match a country, so nothing is lost today, and I cannot show that >1 and not >0 was unintended."
+    },
+    {
+      "cells": "Data Median salaries!S6",
+      "suspicion": "A lone formula =IFERROR(R6,\"\") beside the source block, and a typed 'XX' in J200.",
+      "why_dismissed": "Leftovers read by nothing; S6 is blank because R6 (Andorra) is blank. Untidy, not an error."
+    },
+    {
+      "cells": "Data Median salaries!O3:O199",
+      "suspicion": "The typed 365 and 1.28 in every row; and that N is in international (purchasing-power) dollars while the result is used as a dollar salary.",
+      "why_dismissed": "1.28 is the 2017 to 2024 inflation factor that the note on O2 cites, the same in all 197 rows. Treating purchasing-power dollars as dollars, a median income as a salary, and unemployment as the only gap between working-age people and workers are the authors' method, not slips."
+    },
+    {
+      "cells": "Data Median salaries!B3:B90",
+      "suspicion": "Mechanical lead: the row labels of =Countries!I2 and so on do not match.",
+      "why_dismissed": "Column B is the region from column I of the country's own row in Countries; the script compares it with the alternative name in the label. Intended."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Data Fertility rate (2022)!L1",
+      "note": "The banner shows 'CHECK SPELLINGS': 62 names in the pasted World Bank table are not in the Countries tab. Most are regional aggregates, but seventeen are countries under World Bank spellings ('Congo, Dem. Rep.' 6.106, 'Egypt, Arab Rep.' 2.878, 'Iran, Islamic Rep.', 'Korea, Rep.' 0.778, 'Gambia, The', 'Lao PDR', 'Bahamas, The', 'St. Lucia' and others), so 24 listed countries, among them DR Congo, Egypt, Iran, South Korea, Turkey, Venezuela and Yemen, show the global average 2.54 in column G and not their own figure. The tab flags this itself and feeds nothing, so I did not file it; whoever audits that tab should confirm nothing reads it."
+    },
+    {
+      "cells": "Data Fertility rate (2022)!D276:F277",
+      "note": "Included in my finding data-median-salaries-d276-global-average-stops-at-row-199 (the global average and median stop at row 199, leaving out Zimbabwe in row 200). On this tab K16 is 'Use global average', so the 24 fallback cells in column G show 2.540882928 where the full range gives 2.546033026."
+    }
+  ],
+  "feedback": "1. unit.py and trace.py do not show a cell's hyperlink, only its note. Here the decisive evidence was the link on the heading P2 (the age-dependency-ratio series under a heading that says '% working age'), which is visible only in the link column of snapshot/cells. A '[link]' marker in unit.py's header rows and the link in trace.py would have surfaced it. I quoted P2's value in the evidence and gave the link in the explanation, since I did not know whether an evidence entry may quote a link. 2. For the maintainers of the sister targets: the finding new-median-salaries-d2-dependency-ratio-as-share in aim-aid-quality was filed at medium confidence because the published series is not in the repository, but that workbook's heading cell 'NEW median salaries'!D1 carries the same link to the age-dependency-ratio series in its snapshot, which settles what the column holds. The same tab in aim-brick-kilns has the same column, link and formula; I did not audit it. 3. Choices made: I was pointed to the share column by the coordinating session from the sister finding, did my own examination of the whole unit first, and say in the finding that it is not an independent discovery. I sized both findings 'small' on the ground that stored numbers are wrong today but reach no output cell. The review of main-cea-b38-staff-salaries-left-out-of-fixed-costs is a repeat find by the model that wrote it, written in place of a duplicate finding.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
