@@ -1,0 +1,41 @@
+{
+  "unit": "probability-of-success-r0001-r0039",
+  "snapshot": "4a178bb48b39",
+  "completed": true,
+  "checked": "All 16 formula cells and all 24 typed numbers of the tab, row by row, before looking at any other agent's record. Method 1 (rows 12 to 21): the eight success scores (B12:B19) are each one of the three levels the text in A10 defines (100%, 25%, 0%); the eight comparability values (C12:C19) are 50% for exactly the three evaluators A10 names as less comparable (Founders Pledge, Maximum Impact, CEARCH) and 100% for the rest; D12:D19 is one pattern, =C12/SUM($C$12:$C$19), whose fixed range holds all eight rows and whose results sum to one; B21 averages B12:B19 with weights D12:D19, the same eight rows, and I recomputed it by hand (4.125/6.5 = 0.6346153846). Method 2 (rows 26 to 30): each typed chance and score matches the fraction and the outcome in its own row's text (two fifths at 100%, two fifths at 25%, one fifth at 0%), the three chances are exclusive outcomes and sum to one, B30 pairs B26:B28 with C26:C28 and gives 0.5. Method 3 (rows 35 to 39): B35 takes the Method 2 result, which is the tab's figure for AIM charities as its label says; B36 is 0.075 shown as 7.50%, matching its note (7.5 percentage points), so no percent is mixed with a fraction; B39 adds the increase times B37 to B35, 0.5375. Results (rows 4 to 7): each of B4, B5, B6 reads its own method's result row (the mechanical leads on these only reflect that the section headings repeat the labels), and B7 averages exactly those three. Readers: trace.py shows B7 is read only by 'Main CEA'!B11 and 'Main CEA - Alt Data'!B11, both as ='Probability of Success'!$B$7. In each CEA tab B11 is read by three cells: the heading of the expected block (A68, A90: 'Expected - 56%', correct) and the expected NPV of costs and of benefits (B69:B70, B91:B92), each of which multiplies the successful row's NPV by B11 and the unsuccessful row's by 1-B11, naming the rows their labels call for (44 and 52, 48 and 56; 66 and 74, 70 and 78 in the Alt Data tab). The probability is applied once to each, and the ratios below (B71:B73, B93:B95) divide those two without applying it again. With recalc.py I confirmed that the chain is live end to end: setting C18 to 1 moves B21 from 0.6346 to 0.5893, B7 to 0.5423 and 'Main CEA'!B73 from 44.85 to 45.41; setting C28 to 0.3 (chances no longer summing to one) is renormalised by the weighted average (B30 0.5 to 0.4545), so the tab does not depend on the chances summing to one.",
+  "not_checked": "The target has no sources folder and the audit does not use the network, so nothing typed here was compared with the two forum posts linked in A24 and A33: the two-fifths, two-fifths, one-fifth split, the quoted sentence in A36, and the claim that these describe AIM's charities rest on the tab's own text. A24 reads 'Source (also here)', which suggests two links; the snapshot keeps one. The eight subjective scores and the 7.5 points and 50% of Method 3 are judgements and were checked only for consistency with the tab's own text and notes. I read 'Main CEA' rows 60 to 73 and 'Main CEA - Alt Data' rows 82 to 95 only as readers of the probability; the first of these is a unit no one has audited yet.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Probability of Success!B39",
+      "suspicion": "B37 is labelled 'Discount because EGIs are not evaluators' (50%), and B39 multiplies the increase by the discount itself, =B35+(B36*B37), where a discount of d would normally be applied as 1-d. At 50% the two are equal, so nothing is wrong today; the two readings part as soon as B37 is changed.",
+      "why_dismissed": "Not filed: the workbook cannot settle which was meant, and what it does show leans towards intent. The same author enters the one other discount in the workbook as the share kept and multiplies by it directly: 'Main CEA'!B33 is 69%, labelled 'True effect size', described in D33 as 'a discount' and in A32 as 'apply some discounts', and used as ='Reference Evaluator Financials'!E$30*($B$33). Read the same way, B37 is the half of the increase that is kept and B39 is right; only the word 'Discount' is loose. For a person deciding: with B37 set to 0.3, B39 as written gives 0.5225, B7 0.5524 and 'Main CEA'!B73 45.03 (from 44.85), 'Main CEA - Alt Data'!B95 11.848 (from 11.845); with =B35+(B36*(1-B37)) it gives 0.5525, B7 0.5624, B73 44.67 and B95 11.842."
+    },
+    {
+      "cells": "Probability of Success!B21",
+      "suspicion": "Methods 1 and 2 produce an average success score (a 'progressing' organisation counts as 25% of a success), not a probability, and the CEA tabs then use it as the probability of the full successful timeline, with the remainder given the unsuccessful timeline (three years at 20% of the money moved, 'Main CEA'!B13). The partial successes are therefore represented both in the score and in the unsuccessful branch.",
+      "why_dismissed": "A modelling choice, stated in the tab's own text (A10 defines the three levels and A2 calls it a rough estimation). No cell reads a wrong cell or mixes units because of it."
+    },
+    {
+      "cells": "Probability of Success!B35",
+      "suspicion": "Method 3 starts from the Method 2 result (B35 =B30), so the simple average in B7 gives the AIM track record twice the weight of the list of evaluators; the mechanical lead also flags that the row labels differ ('AIM charities' against 'Result method 2').",
+      "why_dismissed": "The reference is the one the label calls for: Method 2 is the tab's estimate for AIM charities, and A33 says Method 3 compares effective giving organisations with 'our non-profits'. The weighting that follows is a choice, not a slip."
+    },
+    {
+      "cells": "Probability of Success!B4:B6",
+      "suspicion": "Mechanical leads: each result row reads a row labelled 'Result method n' while a row labelled exactly 'Method n' exists nearer.",
+      "why_dismissed": "Rows 9, 23 and 32 are section headings with nothing in column B; rows 21, 30 and 39 hold the results, and each of B4, B5, B6 reads its own method's."
+    },
+    {
+      "cells": "Main CEA - Alt Data!B95",
+      "suspicion": "The sixteen-year result hardly responds to the probability of success (a 2.7% fall in B11 moves B95 by 0.07%, against 1.25% for 'Main CEA'!B73), which could mean the probability is not applied there.",
+      "why_dismissed": "It is applied, once, in B91 and B92. The weak response is arithmetic: over sixteen years the successful branch dominates both the expected cost and the expected benefit, so the probability nearly cancels in their ratio."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "No finding from this unit; the tab is small and its formulas do what their labels say. Choice made where the instructions left room: the 'discount multiplied as entered' point in B39 is left here and not filed, because the formula and its reading coincide at the entered 50% and the workbook's one comparable cell ('Main CEA'!B33) uses the same convention. recalc.py recomputes the Google-only AVERAGE.WEIGHTED cells correctly (tested by changing a weight and a chance), which the README's note on unsupported formulas does not mention either way. unit.py --leads showed no handoffs for these rows, and a search of the target's four earlier coverage records found none naming this tab.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
