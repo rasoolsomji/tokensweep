@@ -1,0 +1,69 @@
+{
+  "id": "household-size-extrapolation-e32-reads-fit-table",
+  "snapshot": "dcd9e9381c93",
+  "unit": "household-size-extrapolation-r0001-r0097",
+  "category": "inconsistent-formula",
+  "cells": [
+    "Household size extrapolation!E32"
+  ],
+  "claim": "Household size extrapolation!E32, the logarithm of the 1998 data point, is =ln(G15), reading the copy of that data point in the fit table above, where the other five cells of the column read the data point in their own row (=ln(D27), =ln(D37), =ln(D42), =ln(D48), =ln(D56)); it should be =ln(D32).",
+  "evidence": [
+    {
+      "cell": "Household size extrapolation!E26",
+      "value": "ln(datapoints)"
+    },
+    {
+      "cell": "Household size extrapolation!E32",
+      "formula": "=ln(G15)"
+    },
+    {
+      "cell": "Household size extrapolation!E32",
+      "value": 1.81319475
+    },
+    {
+      "cell": "Household size extrapolation!E27",
+      "formula": "=ln(D27)"
+    },
+    {
+      "cell": "Household size extrapolation!E37",
+      "formula": "=ln(D37)"
+    },
+    {
+      "cell": "Household size extrapolation!E42",
+      "formula": "=ln(D42)"
+    },
+    {
+      "cell": "Household size extrapolation!E48",
+      "formula": "=ln(D48)"
+    },
+    {
+      "cell": "Household size extrapolation!E56",
+      "formula": "=ln(D56)"
+    },
+    {
+      "cell": "Household size extrapolation!D32",
+      "value": 6.13
+    },
+    {
+      "cell": "Household size extrapolation!G15",
+      "value": 6.13
+    }
+  ],
+  "expected": "E32 should read the data point in its own row, like the rest of column E.",
+  "proposed_fix": [
+    {
+      "cell": "Household size extrapolation!E32",
+      "formula": "=ln(D32)"
+    }
+  ],
+  "explanation": "Column E of the year-by-year table ('ln(datapoints)') has a formula only in the six rows that hold a survey value in column D ('Data points'). Five of the six take the logarithm of column D in the same row. E32 (1998) instead reads G15, the 1998 entry of the separate table in rows 14 to 19 that feeds the LINEST fits. The six survey values are typed twice in this tab, once in D27, D32, D37, D42, D48 and D56 and once in G14:G19, and the two copies agree today (D32 and G15 are both 6.13), so E32 shows the right number. It is the only cell of the year-by-year table that reaches into the fit table, and it would stop matching its own row if D32 were revised without G15. Nothing explains the exception, and a cell in another table of the same tab is an easy thing to click when both show 6.13. No formula reads column E (trace.py: E32 is read by 0 cells), so nothing outside E32 can be affected.",
+  "impact": {
+    "size": "latent",
+    "basis": "Today D32 = G15 = 6.13, so E32 is 1.81319475 under either formula (recalc.py with E32 set to =ln(D32): 1.81319475 -> 1.81319475; Main CEA!B366 12.13999039 unchanged). If the 1998 data point in the table is revised, say D32 = 6.5: as written E32 stays 1.81319475, while with =ln(D32) it becomes 1.871802177, the logarithm of the value beside it. No result can change, because no formula reads column E."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

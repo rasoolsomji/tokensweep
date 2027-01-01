@@ -1,0 +1,68 @@
+{
+  "unit": "household-size-extrapolation-r0001-r0097",
+  "snapshot": "dcd9e9381c93",
+  "completed": true,
+  "checked": "The whole tab, rows 1 to 97, every formula. It is not a table of countries: it holds six survey values of rural household size in Kenya (1993 to 2022), fits a straight line to ln(size-1) twice (all six values; the last three), and projects both to 2063. Fit table, rows 14 to 19: compared the six typed values and time indices with the year-by-year table (D and B of rows 27, 32, 37, 42, 48, 56; they agree), checked F = E+1993 and H = ln(G-1), and recomputed both LINEST fits by hand from the typed values; the stored coefficients in B5:C5 and G5:H5 are reproduced (slope -0.016854, intercept 1.802215; slope -0.032378, intercept 2.167999), the ranges are H14:H19 on E14:E19 and H17:H19 on E17:E19, y first and x second. Year-by-year table, rows 27 to 97: listed every formula by column with a read-only script and confirmed one pattern per column with the single exception E32 (filed): A = previous+1 from a typed 0, C typed to 2023 and previous+1 from row 58, J = B$5*A+C$5, G = exp(J)+1 (rows 27 to 97), K = G$5*A+H$5 and H = exp(K)+1 (rows 42 to 97), I = ln(F), E = ln(D) at the six survey rows. Recomputed every J, G, K, H and I value from the stored coefficients; all agree. Checked that the anchors are on the coefficient rows only and that the time index in column A (years since 1993) is the one the regressions were fitted on. Checked the typed interpolation in F against straight lines between the survey values (it matches to the two decimals shown). What reads the tab: searched the formulas of every tab for the tab's name. 'Per-month farm economics'!AA3:AA362 are 360 identical lookups, =vlookup((A+2024), $C$26:$H$97, 6); with a script I confirmed that each returns column H of the row whose year is 2024 plus the month's year number (2025 to 2054, rows 59 to 88), that the range covers those rows, and that the year column is sorted as the approximate-match lookup needs. Followed it on through AB = AA/Z (Z is 1 in all 360 rows, with a note saying why), AC = Y*AB, AC364 = SUM(AC3:AC362) and Main CEA!B104 to B113; all uniform. Main CEA!B127 reads G79 (row 79 is 2045); see the review I wrote of the filed finding on it. Nothing reads columns E, I, L:AA or F14:F19. After the examination: git pull, unit.py --leads (one handoff, on I27, tested and answered in the first finding), pick.py --existing for the cells of both findings and for B127, and a search of the target's coverage records for handoffs naming this tab.",
+  "not_checked": "The typed data (D, F, L:AA of rows 27 to 56, and the copies in G14:G19) could not be compared with the Global Data Lab table named in A2: the target has no sources folder and I did not use the network. I read L:AA (other population groups and provinces; read by nothing) only for plausibility. Charts cannot be seen in the snapshot, so I cannot say whether columns E and I are plotted. The hidden tab 'Household size extrapolation te' (a blank template version, no units, read by nothing) was read only for comparison, not audited. recalc.py cannot follow the lookup in column AA or the LINEST fits, so the figures below that go through them were worked out by hand from the stored values and then fed to recalc.py at Main CEA!B104.",
+  "findings": [
+    "household-size-extrapolation-i27-log-omits-minus-one",
+    "household-size-extrapolation-e32-reads-fit-table"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Household size extrapolation!G79",
+      "suspicion": "Main CEA!B127 takes the 2045 household size from column G (fit to all six values, 3.52) while the income effect looks up column H (fit to the last three, 2.62 for 2045).",
+      "why_dismissed": "Already filed as main-cea-b127-reads-1993-fit-column. I found it independently from this tab's side and wrote a review (a repeat find by the same model) instead of a second finding, with the check of both fits and one new figure."
+    },
+    {
+      "cells": "Household size extrapolation!H59:H88",
+      "suspicion": "The income effect uses the steeper of the two curves (last three survey values only), which rests on one fall, from 5.91 in 2014 to 4.27 in 2022.",
+      "why_dismissed": "Which curve to use is the authors' choice, and the tab labels it plainly ('last 3 values only', 'Exponential decay since 2008'). For a person, the figures: household-adjusted doublings (Main CEA!B104) are 11.13 on column H as published, 16.84 on column G, and 22.45 if the 2022 value of 4.27 were held constant; B366 is then 12.14, 8.03 and 6.02 dollars per doubling. The fall of 28% in the eight years to 2022, after 16% in the 21 years before, is in every group's column and not only the rural one (Total 5.47 to 3.85, Urban 4.63 to 3.22), so it is not a typing slip in one column; whether the source measures 2022 on the same basis as the earlier years cannot be checked from the repository."
+    },
+    {
+      "cells": "Household size extrapolation!K26",
+      "suspicion": "K26 is headed 'Expected ln(rural), exponential decay since 2008' but holds the fitted ln(rural-1); row 10 gives the functional form as 'ln(size)=slope*timeindex+intercept' though the fit is to ln(size-1).",
+      "why_dismissed": "Imprecise headings over formulas that are right (H = exp(K)+1 restores the 1, and row 3 says the model is of co-livers). Not filed; mentioned in the finding on column I because it bears on which side is stale there."
+    },
+    {
+      "cells": "Household size extrapolation!G14:G19",
+      "suspicion": "The six survey values and their time indices are typed twice, in the fit table (E14:E19, G14:G19) and in the year-by-year table (B and D), so the fit could drift from the table.",
+      "why_dismissed": "The two copies agree in all six rows today. A layout choice; only E32, which crosses between the two tables, is filed."
+    },
+    {
+      "cells": "Household size extrapolation!C26:H97",
+      "suspicion": "The monthly tab's VLOOKUP has no fourth argument, so it matches approximately, and its range starts on the header row (text in C26).",
+      "why_dismissed": "The year column is sorted ascending and every key (2025 to 2054) is present, so approximate and exact matching give the same rows; I confirmed all 360 stored values against column H of the matching year. The table runs to 2063, nine years past the last year looked up."
+    },
+    {
+      "cells": "Household size extrapolation!C59",
+      "suspicion": "The lookup key is the month's year number plus a typed 2024, so every loan is treated as starting in 2025 whatever year the charity makes it in, and later cohorts would meet smaller households.",
+      "why_dismissed": "A simplification of the model, in the monthly tab and not in this one; no cell states a calendar start year that it contradicts."
+    },
+    {
+      "cells": "Household size extrapolation!K94:K97",
+      "suspicion": "The fitted logarithm goes negative from 2060, giving household sizes under 2.",
+      "why_dismissed": "That is what an exponential decay towards one co-liver fewer does; the lookups stop at 2054 (H88, 2.21)."
+    },
+    {
+      "cells": "Household size extrapolation!X27:X36",
+      "suspicion": "Column X (North Eastern) is empty for 1993 to 2002 while every other group has values.",
+      "why_dismissed": "Nothing reads the column, and a province missing from the early surveys is a property of the data; could not be checked against the source."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Household size extrapolation te!J16",
+      "note": "In the hidden blank version of this tab, the 'Multiplier' column J16:J86 is =I16*B$11, predicted household size times the number of earners per household (12.01 for a household of 8.01 with 1.5 earners), where the model's own income sharing multiplier in 'Per-month farm economics'!AB3 is household size divided by earners (=AA3/Z3). The tab is hidden, has no units and is read by nothing, so I did not file it; it may be shared with other Ambitious Impact workbooks, where it would matter if something reads it."
+    },
+    {
+      "cells": "Main CEA!D127",
+      "note": "For whoever merges main-cea-b127-reads-1993-fit-column: the description still says 'Average rural household size from latest census (2022)' (that value is 4.27, 'Household size extrapolation'!D56) over a cell that reads the 2045 projection. The reply in G127 explains the change, so it is not a finding of its own."
+    }
+  ],
+  "feedback": "The launch description expected a table of countries with regional fills and lookups by country name; the tab is a single-country curve fit, so those checks did not apply and I audited what is there. Choices the instructions left to me: (1) the finding on column I is filed although the workbook cannot show whether the heading or the formula is the stale side, because the two disagree for certain and neither reading changes a result; I gave it size 'small' following the convention for stored numbers that are wrong but reach no output, and said in the basis that it is 'none' if the heading is the stale side. (2) I wrote a review of main-cea-b127-reads-1993-fit-column although my own model wrote it, as AGENTS.md asks for a finding found again independently; it carried no review before. (3) The multiplier column of the hidden template tab is left as a handoff and not filed, by analogy with the rule for the template's hidden data tabs that nothing reads. Tool note: recalc.py prints its 'could not be recomputed' note for the 360 lookups whenever any cell inside $C$26:$H$97 is set, including a cell in a column the lookup never returns (D32), which makes a harmless change look as if it might reach the result.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
