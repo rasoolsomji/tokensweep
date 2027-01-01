@@ -1,0 +1,33 @@
+{
+  "finding": "effect-size-mccts-c76-reads-high-coverage-adjustment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, before reading the finding or its review, while auditing rows 87 to 127 of 'Effect size - mCCTs' (unit effect-size-mccts-r0087-r0127). This is a repeat find by the model that wrote the finding, and the second such review, so it is not a second family's confirmation. I reached it from the other side: rows 98 to 103 (benchmark 2's baselines) and rows 122 to 127 (benchmark 3's baselines, which copy rows 74 to 79) should hold the same twelve numbers, and compare.py shows eleven pairs equal and one different, C76 = 0.545392 against C100 = 0.5590268, which is carried into C124. The two formulas are the same except that C76 ends in 'Baseline vaccination coverage i'!B$35 (1, the high coverage districts' cell phone adjustment) and C100 in C$35 (1.025). trace.py --brief on rows 98 to 103 reports that every cell reads its own column, so C100 is the sound one. I looked for a reason why Penta-2 alone would go unadjusted in benchmarks 1 and 3 but not in benchmark 2 and found none: no note on the row, the note on A73 is the same pointer to the baseline tab as on A97, and the Penta-1 and Penta-3 cells either side of C76 read C$35. Category, fix and size are right as filed.",
+  "impact_check": "recalc.py with 'Effect size - mCCTs'!C76 set to the same formula ending in 'Baseline vaccination coverage i'!C$35: C76 0.545392 -> 0.5590268 (+2.5%); C124 0.545392 -> 0.5590268; C60 0.07679188152 -> 0.0764055084 (-0.503%); C67 0.6221838815 -> 0.6354323084 (+2.13%); C39 0.09702022412 -> 0.09690963722 (-0.114%); 'CEA Main'!C68 9.264793619 -> 9.248989182 (-0.171%); 'CEA Main'!C88 4461.8954 -> 4470.032886 (+0.182%); 'CEA Main'!C77 11.98477005 -> 11.96491748 (-0.166%). Small, as filed.",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!C76",
+      "value": 0.545392
+    },
+    {
+      "cell": "Effect size - mCCTs!C100",
+      "value": 0.5590268
+    },
+    {
+      "cell": "Effect size - mCCTs!C100",
+      "formula": "=average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!C$35"
+    },
+    {
+      "cell": "Effect size - mCCTs!C124",
+      "formula": "=C76"
+    },
+    {
+      "cell": "Effect size - mCCTs!C124",
+      "value": 0.545392
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

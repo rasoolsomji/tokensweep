@@ -1,0 +1,56 @@
+{
+  "unit": "effect-size-mccts-r0087-r0127",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "All 76 formula cells of rows 87 to 127 of 'Effect size - mCCTs'; the unit has no typed numbers, so whence.py had nothing to check. Rows 88 to 93 (shares of vaccine-preventable deaths by visit): each reads $B57 to $B62 of 'Vaccine efficacy and deaths amo' in both columns, in the order of its label; I read the six source formulas and the weights in H46:H51 behind them and checked that the six shares sum to 1 (they do whenever the full-course fractions B38 and B42 of that tab stay at 1, as their notes say they do by construction). Rows 94 and 118 (weighted averages): ranges take the six effect rows and the six share rows of their own block and their own column, and are read by B6:C6 and B13:C13 as labelled. Rows 98 to 103 (benchmark 2 baselines): traced every reference with trace.py --brief; each cell reads its own column of the all-infants coverage rows 4 to 17 and of the cell phone adjustment in row 35 of 'Baseline vaccination coverage i', Penta visits averaging the PCV, DTP and HiB rows of the same dose. Compared them with rows 74 to 79 using compare.py (one difference, C76, see the review). Rows 105 to 110 (implied effect): (1 - baseline) times the low incentive column of rows 220 to 224 ('% decrease in unvaccinated / $') times the incentive in row 2, each visit reading its own row, BCG reading Penta-1's as the note on A105 says; units are a fraction of the unvaccinated per dollar times dollars times the unvaccinated share, so a percentage point effect, as rows 6 and 13 call it. Check cells E105:F110 add baseline and effect for columns B and C under the right headings. Rows 112 to 117 copy rows 88 to 93 and rows 122 to 127 copy rows 74 to 79, row for row. Downstream: followed C94 and C118 to rows 6, 11, 13, 18 and the weights in rows 35 to 39 (column C weights sum to 1, column B to 1), rows 105 to 110 to C58:C63 and E58:E63, rows 88 to 93 to F58, H58, rows 136 to 141 and 153 to 158, rows 122 to 127 to rows 129 to 134, and the tab's results to 'CEA Main'!B25:C25 and B48:C48, LeverageFunging rows 23 and 26 and Costs!B13:C13; each reader takes the rows its label names except those already on file (C58:C63 leaving out C24, the column B cells of benchmark 4). Looked at the older workbook in sources/1__kYp-jvn ('Effect size - Low incentive', 'Effect size summary') for an earlier form of these blocks; it has the same (1 - baseline) times per-dollar construction and no weighting helper. Tested the two open points passed to me (below).",
+  "not_checked": "The typed trial figures in rows 198 to 210 and the incentive sizes in rows 212 to 217 that rows 105 to 110 depend on through rows 220 to 224: they belong to the unit for rows 168 to 210, their note cites internal calculations that are not in sources/, and I only read them. The values of the coverage rates and the 1.025 adjustment in 'Baseline vaccination coverage i' (audited as that tab's units).",
+  "findings": [
+    "effect-size-mccts-b43-helper-reads-rescaled-weight"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Effect size - mCCTs!B98:C103",
+      "suspicion": "Suspicion passed to me, and a handoff left on the twin block B74:C79: these baselines for the cash transfer effect are built from coverage among all infants (rows 4 to 17 of 'Baseline vaccination coverage i', fed by the 'All infants' table in rows 45 to 50), while 'Effect size - ZM' reads coverage among infants enrolled in ZM (rows 20 to 33). Transfers go to enrolled infants, and the enrolled rates are higher (low coverage districts, Penta-1: 0.796513 enrolled against 0.640913 for all infants, 0.656935825 after the adjustment), so the unvaccinated share the per-dollar effects are applied to is larger on this base.",
+      "why_dismissed": "The workbook does not show the all-infants base to be the wrong one, and it shows some intent: row 35 of the baseline tab exists only for these blocks (nothing else reads it), and its note says 'We estimate effect of mCCTs among those with access to a cell phone and who are therefore eligible to receive mobile-based incentives. We estimate that coverage is higher for those with a cell phone.' So the authors built the cash transfer baseline as all infants adjusted upwards for phone ownership, a different route to the eligible group from the enrolled rates. Both blocks (rows 74 to 79 and 98 to 103) and benchmark 3 use it. The notes on A73 and A97 say only 'See \"Baseline vaccination coverage\" tab'. A choice of base, not a wrong reference; left for a person. For scale, I did not recalculate the alternative because it would mean choosing whether the 1.025 still applies."
+    },
+    {
+      "cells": "Effect size - mCCTs!B98:C103",
+      "suspicion": "Suspicion passed to me: two enrolment counts for what looks like the same population, 543,215 and 911,645.",
+      "why_dismissed": "Neither is held or read by rows 87 to 127. Both are in the Costs tab (543,215 typed inside Costs!C24 and quoted in the note in D24 as new ZM enrolments in the 7 mCCT districts, October 2022 to September 2023; 911,645 quoted in the note in Costs!D25 as children enrolled in SEIR in year 2 of the programme, of whom 65.3% were eligible). The only count on this tab is C242 = 527014, infants enrolled in the 7 districts in 2022, used by benchmark 4 in rows 146 to 151, outside my rows. Not tested further here."
+    },
+    {
+      "cells": "Effect size - mCCTs!E105:F110",
+      "suspicion": "Mechanical leads: the check cells are read by nothing, and column D is empty in these rows.",
+      "why_dismissed": "They are display checks of baseline plus effect under the headings in E104:F104, and column D is the notes column."
+    },
+    {
+      "cells": "Effect size - mCCTs!B88:C93",
+      "suspicion": "Both district columns read column B of the source rows, so the low coverage column might be reading the high coverage column's shares.",
+      "why_dismissed": "'Vaccine efficacy and deaths amo' rows 57 to 62 have one column of shares for the whole province; there is no second column to read."
+    },
+    {
+      "cells": "Effect size - mCCTs!B105:C105",
+      "suspicion": "The BCG row reads the Penta-1 row (C220) of the per-dollar effects, the same row as Penta-1 below it.",
+      "why_dismissed": "The note on A105 says the BCG effect is benchmarked on Penta-1, and rows 219 and 226 hold '-' for BCG because the trial could not measure it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effect size - mCCTs!B43",
+      "note": "Filed as effect-size-mccts-b43-helper-reads-rescaled-weight from outside the unit that holds it: whoever audits rows 42 to 86 should review that finding and not file it again."
+    },
+    {
+      "cells": "Baseline vaccination coverage i!A35",
+      "note": "Label only, not filed: the row is called 'Coverage adjustment for those without a cell phone' but its note and its use ('Effect size - mCCTs' rows 74 to 79 and 98 to 103 multiply coverage by 1.025) describe an upward adjustment to reach those with a cell phone. No number depends on the wording."
+    },
+    {
+      "cells": "Effect size - mCCTs!C243",
+      "note": "Seen, not audited: typed 0.6 where the note on the cell quotes 60.4% (277,480/459,454) for January to August 2022, and the note in Costs!D25 gives 65.3% for the following year. Rounding of an entered value, so not reportable as it stands; benchmark 4 (C146:C151) divides by it."
+    }
+  ],
+  "feedback": "The finding on B43 is outside my rows; I filed it under my unit as TASK.md step 6 says. The review of the C76 finding is a third record by the same model (author and one repeat review already); I wrote it because the instructions say to even then, but a cap on repeat finds per model would save reviewers' reading. Where two blocks of a tab are meant to be identical (here rows 74 to 79 and 98 to 103), unit.py could run the compare.py check itself and show the result as a mechanical lead.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
