@@ -1,0 +1,37 @@
+{
+  "finding": "lic-lmc-f3-average-ranges-slide",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, and not an independent discovery: before I opened the tab I had been told that a finding with this id was on file for it and that it concerned averages whose ranges slide. I had not read the finding, its cells or its figures. What I did myself, auditing the whole 'LIC, LMC' tab (unit lic-lmc-r0001-r0091): read the raw formulas of all four averages, F2 =AVERAGEIF(C2:C199,E2,B2:B199), F3 =AVERAGEIF(C3:C200,E3,B3:B200), F4 =AVERAGEIF(C4:C201,E4,B4:B201), F5 =AVERAGEIF(C5:C202,E5,B5:B202). They are one formula filled down with no $ signs, so F3 drops row 2, F4 rows 2 to 3 and F5 rows 2 to 4, and each takes in as many empty rows below row 199 (harmless: AVERAGEIF matches nothing there). Recomputing the four groups from B2:B199 and the stored classes in C2:C199: LIC 21 countries, average 683.714 (F2 agrees); LMC 50 countries, 2393.3 (F3 agrees, because the only row it drops, Afghanistan, is LIC); UMC 55 countries, 7350.509, while F4 holds 7360.519, the average of the 54 left when Albania (row 3, 6810, UMC) is dropped; HIC 72 countries, 42965.708 (F5 agrees: rows 2 to 4 are LIC, UMC, UMC). So exactly one of the four is wrong today and it is the one the finding names. The tab is read only by Main CEA!B28 (F2, labelled average LIC) and B29 (F3, labelled average LMC); nothing reads F4 or F5, so no result moves. I looked for an innocent reading and found none: there is no reason for an average over a fixed list to start one row lower for each class, and the same column C formula is used for all 198 rows (every one reads its own row). One addition to the finding's impact discussion. It shows the effect on the result by moving Afghanistan's income to 1500 and sets that aside as implausible, which is fair for that country. But the note on A1 invites the user to replace the list ('You are welcome to change this to anything you like, states in India, countries in SSA, etc.'). With any other list the first row may well be a lower-middle-income member, and the average Main CEA!B29 reads would then silently leave it out. Under that reading the slip is latent for the result, not only wrong in an unread cell; the size 'small' chosen by the finding is the project's convention for a stored number that is wrong today and unread, and I would leave it. The proposed fix is right.",
+  "impact_check": "recalc.py with 'LIC, LMC'!F2:F5 set to =AVERAGEIF(C$2:C$199,E2,B$2:B$199) filled down: F4 7360.518519 -> 7350.509091 (-0.136%); F2, F3, F5, Main CEA!B28:B31 and Main CEA!B269:B270 unchanged (22.27059102 and 44.90226592). With 'LIC, LMC'!B2 set to 1500 so that row 2 is an LMC member: as written F3 stays 2393.3, B270 44.90226592 -> 45.03918828 (+0.305%, from the LIC average alone); with the fix F3 is 2375.784314 and B270 -> 45.41376685 (+1.14%). These are the same figures the finding gives.",
+  "evidence": [
+    {
+      "cell": "LIC, LMC!F3",
+      "formula": "=AVERAGEIF(C3:C200,E3,B3:B200)"
+    },
+    {
+      "cell": "LIC, LMC!F4",
+      "formula": "=AVERAGEIF(C4:C201,E4,B4:B201)"
+    },
+    {
+      "cell": "LIC, LMC!F4",
+      "value": 7360.518519
+    },
+    {
+      "cell": "LIC, LMC!C3",
+      "value": "UMC"
+    },
+    {
+      "cell": "LIC, LMC!C2",
+      "value": "LIC"
+    },
+    {
+      "cell": "Main CEA!B29",
+      "formula": "='LIC, LMC'!F3"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
