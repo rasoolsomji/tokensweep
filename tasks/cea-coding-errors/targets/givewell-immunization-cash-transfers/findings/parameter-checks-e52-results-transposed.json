@@ -1,0 +1,38 @@
+{
+  "id": "parameter-checks-e52-results-transposed",
+  "snapshot": "2b1cfde27e35",
+  "unit": "parameter-checks-r0038-r0063",
+  "category": "transcription-error",
+  "cells": ["Parameter checks!E52:F52"],
+  "claim": "In the row 'Adjustment for coverage in trials', the two typed results sit in each other's columns: E52 ('CE lower 20%', for the adjustment at 0.9) holds 6.8 and F52 ('CE upper 20%', for the adjustment at 1) holds 8.8, but the model divides vaccine efficacy by this adjustment, so the lower adjustment gives the higher cost-effectiveness and the gap in G52 should be negative, as it is in the cost rows 40 and 41.",
+  "evidence": [
+    {"cell": "Parameter checks!B52", "value": 0.95},
+    {"cell": "Parameter checks!C52", "value": 0.9},
+    {"cell": "Parameter checks!D52", "value": 1},
+    {"cell": "Parameter checks!E52", "value": 6.8},
+    {"cell": "Parameter checks!F52", "value": 8.8},
+    {"cell": "Parameter checks!G52", "formula": "=F52-E52"},
+    {"cell": "Parameter checks!E40", "value": 8.9},
+    {"cell": "Parameter checks!F40", "value": 6.7},
+    {"cell": "Parameter checks!B45", "value": 0.831621527335614},
+    {"cell": "CEA Main!B13", "formula": "=B10*B11/B12"},
+    {"source": "1VGE6PqqxZ", "cell": "CEA Main!B14", "formula": "=B10*B11*B12/B13"},
+    {"source": "1VGE6PqqxZ", "cell": "CEA Main!B14", "value": 0.832250402},
+    {"source": "1__kYp-jvn", "cell": "CEA Main!B12", "formula": "=B8*B9*B10/B11"}
+  ],
+  "expected": "E52 (result with the adjustment lowered to 0.9) should hold the higher figure, 8.8, and F52 (result with the adjustment raised to 1) the lower one, 6.8, so that G52 shows -2.",
+  "proposed_fix": [
+    {"cell": "Parameter checks!E52", "value": 8.8},
+    {"cell": "Parameter checks!F52", "value": 6.8}
+  ],
+  "explanation": "The tab records, for each parameter, the cost-effectiveness of the 2021 model with the parameter set to the value in column C (column E) and to the value in column D (column F); G is F minus E. Where a lower parameter raises the result the tab shows it: row 40 (cost per routine immunization, 10 and 50) has 8.9 then 6.7 and a gap of -2.2, and row 41 and rows 8 and 23 do the same. Row 52 says the result is 6.8 with the coverage adjustment at 0.9 and 8.8 with it at 1. That is the wrong way round for this parameter. Every version of the model in the repository divides by it: the 2021 public model ('CEA Main'!B14 =B10*B11*B12/B13, with B13 the adjustment), the outdated earlier version in sources/1__kYp-jvn ('CEA Main'!B12 =B8*B9*B10/B11) and the present model ('CEA Main'!B13 =B10*B11/B12). A lower adjustment therefore means higher efficacy and a higher result. The model of 24 August 2021 that the checks were run on is not public, so I tested whether it could have multiplied instead. The tab's own 'Current value' for overall adjusted efficacy, B45 = 0.8316, is what division gives: the 2021 public model has 0.8323 in 'CEA Main'!B14, and with the same inputs multiplying by 0.95 in place of dividing gives 0.7670 (recalc.py on the source, with 'All-cause mortality'!B3 and B5 and 'CEA Main'!B14:C14 rewritten to multiply). The sizes fit a transposition too. Against the tab's base result of 7.7 (rows 42, 48 and 59, where the parameter changes nothing), the typed figures are -11.7% at 0.9 and +14.3% at 1. recalc.py on the 2021 public model gives +12.6% at 0.9 ('CEA Main'!C64 8.330774124 -> 9.380506724) and -10.2% at 1 (-> 7.48502794): the same sizes in the opposite order. The other rows of the unit agree in direction with the same recalculation, and rows 55 and 56 agree to the decimal (plus and minus 6.5% and 18.4% recomputed, against 7.2 and 8.2, and 6.3 and 9.1, typed), so the public model is a fair stand-in for the one used. I cannot tell from the workbook whether the results or the two parameter values were entered in the wrong order; the fix proposed is the one that keeps columns C and D ascending like every other row. Nothing reads the tab, and H52 stays 'No' either way because the gap is below 3 in absolute value.",
+  "impact": {
+    "size": "small",
+    "basis": "Two stored figures are in the wrong columns today and G52 shows 2 where it should show -2; no output cell is reached. The tab stands alone (no formula outside it reads it), so 'CEA Main'!C68, C77 and C88 cannot change, and H52 is 'No' with either sign. For the direction in the present model: recalc.py --set 'CEA Main!B12=0.9' moves 'CEA Main'!C68 from 9.264793619 to 10.24308684 (+10.6%), and --set 'CEA Main!B12=1' moves it to 8.47004255 (-8.58%)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

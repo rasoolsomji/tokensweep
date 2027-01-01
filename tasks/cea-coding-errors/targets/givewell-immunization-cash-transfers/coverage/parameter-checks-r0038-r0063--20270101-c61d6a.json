@@ -1,0 +1,41 @@
+{
+  "unit": "parameter-checks-r0038-r0063",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "The tab is a typed sensitivity table: for each parameter a 'Current value', a lower and an upper value (B:D), the 2021 model's result at each (E:F), and formulas for the gap (G =F-E), a flag (H, |gap| > 3) and a priority (J, only where column I is filled). I read every row of the unit. Formulas: G39:G59 and H39:H59 are one pattern each, each reading its own row; J45 and J53 read H and I of their own row; C56:D59 are the row's B times 0.8 and 1.2. Nothing outside the tab reads it (grep of the cells files). Typed 'Current value' cells against the model: the six vaccine efficacies (B46:B51), the coverage adjustment (B52), indirect deaths (B53, 0.5), the mortality adjustment (B55) and the four probabilities of death (B56:B59) match the 2021 public model in sources/1VGE6PqqxZ after rounding, each on the row its label names; B45 (0.8316) is within 0.08% of that model's 'CEA Main'!B14. B39:B41 and B43 (0.32, 31.83, 4,862,537, 0.85) differ from the public 2021 model (0.45, 36.19, 3,473,768, 0.9), which was revised after the checks were run; the workbook the checks cite is not public, so these cannot be checked and I make no claim about them. Typed results (E:F): because the checks workbook is not public, I recomputed every row of the unit on the 2021 public model with recalc.py (setting the parameter to the tab's lower and upper values and reading 'CEA Main'!C64) and compared direction and relative size with the typed figures against the tab's base of 7.7. Thirteen of the fifteen varied rows agree in direction and roughly in size (rows 55 and 56 to the decimal); row 52 is reversed (filed); row 49 is reversed by 0.1 (below).",
+  "not_checked": "The typed results cannot be reproduced exactly: the model of 24 August 2021 and the checks workbook (1T6WhssCD1...) are not in sources/. Sizes that differ from my recomputation on the later public model (for example rotavirus, typed -5% and +6%, recomputed -2.5% and +2.7%) are not evidence of anything. I did not audit rows 2 to 37, which belong to the tab's other unit.",
+  "findings": ["parameter-checks-e52-results-transposed"],
+  "leads_dismissed": [
+    {
+      "cells": "Parameter checks!E49:F49",
+      "suspicion": "Measles efficacy: the typed results are 7.7 at the lower value (0.8) and 7.6 at the upper (0.95), so the table says higher measles efficacy lowers the result. On the 2021 public model the direction is the other way ('CEA Main'!C64 8.330774124 -> 8.174143453, -1.88%, at 0.8; -> 8.434404822, +1.24%, at 0.95), and on the present model too ('CEA Main'!C68 9.264793619 -> 9.099628268 at 0.8; -> 9.373885827 at 0.95). The two figures may be transposed like row 52.",
+      "why_dismissed": "Not filed: the difference is one unit in the last decimal shown, and in the model of August 2021 the weights that depend on measles efficacy may have fed the effect sizes differently, so a small negative response cannot be ruled out without that model. For a person to look at."
+    },
+    {
+      "cells": "Parameter checks!C47:D48",
+      "suspicion": "The headers say 'Lower 20%' and 'Upper 20%', but DTP and HiB are varied by 10% (0.756 and 0.924; 0.738 and 0.902) and most other rows by round judgement values (0 and 0.6; 10 and 50; plus and minus 500,000).",
+      "why_dismissed": "A 20% increase would take DTP and HiB efficacy above 1; the ranges are the authors' choices and the header is merely imprecise."
+    },
+    {
+      "cells": "Parameter checks!B49",
+      "suspicion": "The note on B49 refers to 'footnote in cell B16', which in this tab is a baseline coverage figure.",
+      "why_dismissed": "The note came along when the value was pasted from the 2021 model's efficacy tab. Untidy, no number involved."
+    },
+    {
+      "cells": "Parameter checks!E56:F59",
+      "suspicion": "The gaps for the four age groups' probabilities of death, scaled to a 100% change, add up to more than the base result of 7.7 (2.8, 0.1, 0.6 and 0 for a 40% swing), which looked like one figure too large.",
+      "why_dismissed": "The leverage and funging step subtracts a term that does not depend on benefits, so the result responds more than in proportion to benefits. The public 2021 model gives plus and minus 18.4% for under-fives, the same as the typed 6.3 and 9.1."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Parameter checks!E3:F23",
+      "note": "For whoever audits rows 1 to 37: the 2021 public model in sources/1VGE6PqqxZ reproduces the direction and rough size of this tab's typed results when a parameter is set with recalc.py and 'CEA Main'!C64 is read (base there 8.33, here 7.7). In rows 38 to 59 that test showed row 52 reversed. I only read rows 3 to 23 (their directions look right) and did not recompute them."
+    }
+  ],
+  "feedback": "README for this target says the values of this tab 'are not expected to match the present model' and that its cited workbook is not public. I took that to rule out findings about sizes but not about a result that contradicts the direction of a formula every version of the model shares; I filed one such case at medium confidence and left the weaker one (row 49) here. I used recalc.py on a source folder (sources/1VGE6PqqxZ), which worked without trouble. Impact 'small' follows the convention of earlier records for a stored number that is wrong but reaches no output cell.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
