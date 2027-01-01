@@ -1,0 +1,52 @@
+{
+  "unit": "other-economic-impacts-r0001-r0012",
+  "snapshot": "d8aba7130eaf",
+  "completed": true,
+  "checked": "Every cell of the tab (rows 1 to 12; 12 typed numbers, 17 formulas). Typed numbers B4:C9: compared each with the abstract of Gould (2009) as quoted in the note on A1, in billions of dollars: health care 11 to 53, lifetime earnings 165 to 233, tax revenue 25 to 35, special education 0.03 to 0.146 (the note's $30 to $146 million), ADHD 0.267 in both columns ($267 million), direct costs of crime 1.7 in both columns; all twelve agree and all are in one unit. whence.py on B4:C9 finds only chance matches in the three source workbooks, as expected for figures from a paper. Formulas: D4:D9 are each the mean of their own row's B and C; B10:D10 sum rows 4 to 9 of their own column; E4:E10 divide their own row's D by $D$10; B12 is =(E4+E7+E8+E9)/E5, which is health care, special education, ADHD and crime over lifetime earnings, leaving out tax revenue (as the note on E6 says) and lifetime earnings itself, and recomputes by hand to 34.055/199 = 0.1711. Readers: searched all formulas of the workbook for the tab's name; four cells read it, all reading B12: 'CEA point estimate'!B32 (=B31*B12), 'CEA with counterfactuals'!B36 (=B35*B12), CEA!B32 (=B31*B12) and CEA!E32 (=E31*B12). In each, the cell multiplied is that tab's own 'Annual earnings costs in country X', in the same column, so the share is applied once, to the country-level figure, after the regional figure has been scaled to the country. Followed the three results one step further: rows 45 to 47 of 'CEA point estimate' and CEA and rows 51 to 53 of 'CEA with counterfactuals' add the earnings cost and the other impacts once each, (B31+B32) or (E31+E32) or (B35+B36). With recalc.py: setting C4 to 60 moves B12 and all four readers by +10.3% and 'CEA point estimate'!B59 from 53.89851098 to 54.59495247, so the chain is live; setting B12 to 0 takes B59 to 47.1221353 (-12.6%) and 'CEA with counterfactuals'!B65 from 13.47196455 to 6.976427523 (-48.2%), which is the whole weight of this tab in the results. Then pulled, ran unit.py --leads and pick.py --existing on the tab and on CEA!C32:E32 (no leads, no findings), and searched the target's coverage records for the tab's name and for rows 32 and 36 of the CEA tabs.",
+  "not_checked": "The figures against the Gould paper itself: it is not in sources/, so the check is against the abstract as the workbook quotes it in the note on A1. Whether United States ratios of health-care, education and crime costs to lifetime earnings carry over to Sub-Saharan Africa, and whether a midpoint of each range is the right central value: both are the authors' choices. The formulas of the three CEA tabs beyond the cells that read this tab and the rows that read those. No simulation was run: CEA!E32 was read, not recalculated under a new draw.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Other economic impacts!E4:E10",
+      "suspicion": "The 'Percent' column divides by D10, which sums rows 4 to 9 including tax revenue (30 of 263.055), while the note on E6 says tax revenue is excluded. The sister model aim-alcohol-tax has a finding about shares that include a component the model says it excludes.",
+      "why_dismissed": "It cannot change a result here. B12 is a ratio of shares, (E4+E7+E8+E9)/E5, so the common denominator cancels, and the numerator leaves out E6. Shown with recalc.py: setting D10 to =D4+D5+D7+D8+D9 raises every share by 12.9% and leaves B12 at 0.1711306533 and all four output cells unchanged. The Percent column is then only a display of each item's share of the paper's total, and nothing else reads it."
+    },
+    {
+      "cells": "Other economic impacts!B10",
+      "suspicion": "B10, C10, E6 and E10 are calculated and read by nothing (mechanical lead 8), and row 10 has no label.",
+      "why_dismissed": "They are the totals of the lower and upper columns, the tax-revenue share and the 100% check of a small display table. The model needs only B12, which reads the shares it should. No later formula looks as if it was meant to read these cells."
+    },
+    {
+      "cells": "Other economic impacts!B12",
+      "suspicion": "Health-care costs (12.2% of the paper's total, 94% of the numerator of B12) might count again the health burden that the model already values as DALYs in rows 40 to 44 of the CEA tabs.",
+      "why_dismissed": "Not a mechanical double count. The DALY rows value lost healthy life from the GBD burden of lead exposure; the paper's health-care item is spending on treatment. Whether to count both is the authors' choice, and the workbook's overview describes this tab as the non-earnings economic impacts. For a person: the item matters, since without row 4 B12 would be 0.0103 and not 0.1711."
+    },
+    {
+      "cells": "Other economic impacts!B12",
+      "suspicion": "The readers multiply B12 by the earnings cost after the 'Discount factor to IQ effect' of 0.5 ('CEA point estimate'!B31 is =B29*(B20/B19)*B30), so health-care, crime, ADHD and special-education costs are halved along with earnings, although the description of the discount concerns only the link between IQ and earnings.",
+      "why_dismissed": "A consequence of expressing other impacts as a proportion of earnings impacts, which the description of row 32 states outright. All three tabs do the same. A modelling choice, not a slip; recorded for a person only because it halves the other-impacts figure (268,087,260 against 536,174,521 if taken before the discount)."
+    },
+    {
+      "cells": "Other economic impacts!A1",
+      "suspicion": "Asked to test whether this tab settles the point left for a person in the three CEA tabs: row 28 subtracts a typed 53.3bn for North Africa where the description says 48.8bn in 2020 prices.",
+      "why_dismissed": "It does not bear on it. The tab holds no figure from the Attina and Trasande paper, no price-year factor and no regional or country cost: only the six ranges from Gould (2009) and ratios of them. B12 is dimensionless, so no price-year or currency conversion arises in this tab at all. The 53.3bn point stays as the earlier records left it."
+    },
+    {
+      "cells": "CEA!C32:D32",
+      "suspicion": "Outside the unit, in a reader of this tab: row 32 of the CEA tab has a minimum and a maximum (B32 less and plus half) that nothing reads, because E32 is =E31*'Other economic impacts'!B12 and not a draw, so the 17.1% share is never varied in the simulation.",
+      "why_dismissed": "Found on my own while reading the readers, and already recorded in the coverage record of unit cea-r0001-r0034 (same model) as not settleable from the workbook. I agree and have no new evidence: the other rows of that tab whose column E is a calculation and not a draw (8, 11, 20, 26, 29, 31) have no range, the rows linked to other tabs (25, 33) have a range and a draw, and row 32 sits between the two patterns, so either the range is a leftover or the draw was never built. Nothing in this tab offers a range for B12 that would decide it (the lower and upper columns B and C exist, but B12 is built only from the midpoints)."
+    },
+    {
+      "cells": "CEA!E32",
+      "suspicion": "CEA!E32 multiplies B12 by E31, which is =E28*(E20/E19) while its best-guess counterpart B31 is =B29*(B20/B19)*B30.",
+      "why_dismissed": "This is the finding already on file for CEA!E31 (cea-e31-randomized-earnings-skip-uplift-and-discount); E32 only inherits it and is itself built like B32. Nothing further to file for this tab."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The session that handed me this unit told me in general terms what earlier audits of this target and of the sister model aim-alcohol-tax had reported (including the CEA!E31 finding and the 53.3bn point), so the last two entries above are not independent of that. whence.py cannot help with a tab whose figures come from a paper; the note on A1 quoting the abstract was what made the typed values checkable. Choice not covered by the instructions: the unused range in CEA!C32:D32 is already in another coverage record under leads_dismissed and not as a handoff; since it lies outside my unit I considered a handoff, but the unit that contains it has been audited by this model and I have nothing new, so I recorded my agreement here instead of adding a handoff that would only repeat it."
+  ,
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
