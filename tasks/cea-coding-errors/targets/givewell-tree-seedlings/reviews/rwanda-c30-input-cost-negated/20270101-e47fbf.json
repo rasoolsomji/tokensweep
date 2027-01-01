@@ -1,0 +1,57 @@
+{
+  "finding": "rwanda-c30-input-cost-negated",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, by the same model as the finding, and not an independent find: I audited the Malawi tab (unit malawi-r0001-r0053) and had been told before I started that a minus sign on the Rwanda tab's input cost was on file. I had not read the finding and did not know it already named Malawi!C32. Reading the Malawi cost block row by row I reached the same cell. 'Input Costs (one time)' C32 is =-H17. H17, 'Total Input Costs (USD)', is =H14+H15, the sum of 'Cost of Seedlings' and 'Other Input Costs', both typed 0 under a dollar format. The other two cost lines are positive amounts: labour in row 33 (0.6472972973 in year 0) and land in row 34 (0.003952186805). 'TOTAL COSTS' C35 is =SUM(C32:C34) and profit C38 is =C30-C35, so costs are positive numbers that are taken off revenue, and a positive input cost would go into the sum as a negative number and raise profit. The only other reader of Malawi!H17 is Summary Tables!F6, which Summary Tables!F17 adds to labour and land as a positive cost (=sum(F6,F10,F15)), so the workbook uses the same cell with both signs. Against the sister tabs: Burundi!C38 and Ethiopia!C29 are =H17 and Kenya!C45 is =H18, with positive input costs in all three; only Rwanda!C30 shares the minus. Innocent readings tried for Malawi: there is no note on B32, C32, H14, H15 or H17; the cells H14 and H15 have the same labels and dollar format as in the tabs where the amounts are positive; nothing in the tab suggests inputs were to be typed negative. Apart from this cell and the country inputs, the Malawi cost block (rows 32 to 38) is the same as Burundi's and Ethiopia's, so the minus is the only structural difference. Category sign-error and size latent are right for Malawi: both inputs are zero, C32 stores as 0, and setting C32 to =H17 today changes no number.",
+  "impact_check": "My own recalc.py runs for Malawi. Malawi!C32 set to =H17 with inputs as they are: C32, C35, C38, C10, C52, C53, Cost-effectiveness analysis!K132:M132, 'Cost-effectiveness analysis at '!E132, Updated VOI!B44 and B51 all unchanged. Malawi!H15 set to 0.15 (Burundi's value) as the workbook stands: C32 -0 -> -0.15, C35 0.6512494841 -> 0.5012494841, C38 -0.6512494841 -> -0.5012494841, C10 4.782544936 -> 4.932544936, C52 0.01639102506 -> 0.01879335299 (+14.7%), C53 -0.03024891996 -> -0.02784659203, Cost-effectiveness analysis!K132 1.161217594 -> 1.22181526 (+5.22%), L132 1.257078041 -> 1.33172536 (+5.94%), M132 0.06430162818 -> 0.1185810538 (+84.4%), 'Cost-effectiveness analysis at '!E132 1.401796262 -> 1.497654008 (+6.84%). Same input with Malawi!C32 set to =H17: C32 -> 0.15, C35 -> 0.8012494841, C38 -> -0.8012494841, C10 -> 4.632544936, C52 -> 0.01398741396 (-14.7%), C53 -> -0.03265253105, K132 -> 1.100587561 (-5.22%), L132 -> 1.18239085 (-5.94%), M132 -> 0.009993209954 (-84.5%), E132 -> 1.305887316 (-6.84%). Updated VOI!B44 (17.83825255) and B51 (9.919126274) do not move in either run: the value of information estimate does not use Malawi. The direction and size agree with the finding's figures for an input of 0.02.",
+  "evidence": [
+    {
+      "cell": "Malawi!C32",
+      "formula": "=-H17"
+    },
+    {
+      "cell": "Malawi!H17",
+      "formula": "=H14+H15"
+    },
+    {
+      "cell": "Malawi!H14",
+      "value": 0
+    },
+    {
+      "cell": "Malawi!H15",
+      "value": 0
+    },
+    {
+      "cell": "Malawi!C35",
+      "formula": "=SUM(C32:C34)"
+    },
+    {
+      "cell": "Malawi!C38",
+      "formula": "=C30-C35"
+    },
+    {
+      "cell": "Summary Tables!F6",
+      "formula": "=Malawi!H17"
+    },
+    {
+      "cell": "Summary Tables!F17",
+      "formula": "=sum(F6,F10,F15)"
+    },
+    {
+      "cell": "Burundi!C38",
+      "formula": "=H17"
+    },
+    {
+      "cell": "Ethiopia!C29",
+      "formula": "=H17"
+    },
+    {
+      "cell": "Kenya!C45",
+      "formula": "=H18"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
