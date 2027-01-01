@@ -1,0 +1,57 @@
+{
+  "finding": "cea-with-counterfactuals-b32-delay-typed-20",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate while auditing rows 41 to 58 of this tab (the timeline and the results). My model wrote the finding and has reviewed it once already, so this is a repeat find and not a confirmation by another model. What was and was not independent: I was told before I started that a typed delay in this tab was on file, so B32 is not an independent discovery. B14 = 8 against its own description, and the missing ROUND in this tab's year row, I was not told of; I reached both before opening the record, by the test described next. The test. This tab is described in the overview as the central-value model 'including input values for cofounder and fundraising counterfactuals', so with those inputs switched off its results should be the point estimate's. Setting B6 to 0 (which makes B7 and B8 0 and so rows 45 and 46 and B53) leaves B54 at 206504683.1, B57 at 108.8611 and B58 at 100.8000103, against 'CEA point estimate'!B48 212178738, B51 111.8522373 and B52 98.10443017. The discounted costs already agree (B55 = 'CEA point estimate'!B49 = 1896955.691), and compare.py shows rows 43 and 44 equal to the point estimate's rows 39 and 40 cell for cell over the years both tabs run, and rows 47 and 48 equal to its rows 42 and 43 in every year from 21 to 38; the whole gap is that benefits here start in year 21 (V47, after round(B32) = 20) and end in year 40 (AO42), where the point estimate's run from year 19 to year 38. Three changes close it exactly: B14 = 7, B32 as the point estimate's formula on this tab's rows (17.7419354), and ROUND in the year row. With those and B6 = 0, B54, B57 and B58 equal 'CEA point estimate'!B48, B51 and B52 to every digit shown. Leaving out the ROUND does not: the year row then stops at 37 (AM42 becomes '-'), because C42 compares with the unrounded $B$17+$B$32 = 37.74 while rows 47 and 48 start after round($B$32,0) = 18, and only 19 years of benefits are counted. So every difference between the two tabs that the counterfactual rows do not account for is one of the three things the finding names, and I found no fourth. I also rebuilt rows 43 to 48 and B51:B58 from the inputs in a short script and matched every stored cell, so the timeline itself does what its formulas say with the typed 20. On intent: B14's description says 7 and both other tabs hold 7, which is a value contradicting its own note. B32's description is the one the other tabs carry over a formula, and the formula reduces to B14 plus 15 years times the average delayed share; with this tab's B14 = 8 and today's shares that is 18.74, not 20. One possible origin, which the workbook cannot confirm: 8 + 15 * DALYs!D51 (0.8198, the delayed share of DALYs alone) is 20.3, so 8 and 20 fit together as an earlier state of the model in which the delay used the DALY shares only and was entered as a whole number. That would make the pair stale, not mistyped, and supports the finding's reading that the tab was copied early and these cells were not brought up to date; it also means a person could see the round 20 as a deliberate simplification, which is why I stay at medium. Category and size as filed look right: the effect is on this tab's own result cells, which the README lists as outputs.",
+  "impact_check": "recalc.py, my own runs, on 'CEA with counterfactuals'. As the workbook stands: B51 158354512.6, B52 48150170.44, B53 112243272.4, B54 94261410.65, B55 1896955.691, B57 49.69088688, B58 220.8292242. B14 = 7, B32 = the point estimate's formula, C42:BN42 with ROUND: B32 20 -> 17.7419354, B51 -> 162705562.6, B52 -> 49473175.37, B54 -> 99935465.58, B57 -> 52.68202418 (+6.02%), B58 -> 208.2911614 (-5.68%), B55 unchanged. The same with B6 = 0 as well: B54 -> 212178738, B57 -> 111.8522373, B58 -> 98.10443017, equal to 'CEA point estimate'!B48, B51 and B52. B14 = 7 and the B32 formula without the ROUND: AM42 38 -> '-', B51 -> 155574894.8, B57 -> 47.78003352 (-3.85%), B58 -> 229.6607849. The B32 formula alone with B14 left at 8: B32 -> 18.7419354, B57 -> 46.34031867 without the ROUND and 51.17632099 with it. B14 = 7 alone: B15 4 -> 3.5 and no result moves. B6 = 0 alone: B53 -> 0, B54 -> 206504683.1, B57 -> 108.8611, B58 -> 100.8000103. These agree with the finding's figures where they overlap.",
+  "evidence": [
+    {
+      "cell": "CEA with counterfactuals!B32",
+      "value": 20
+    },
+    {
+      "cell": "CEA with counterfactuals!B14",
+      "value": 8
+    },
+    {
+      "cell": "CEA with counterfactuals!C14",
+      "value": "Assume this will take 7 years, see main report for full explanation"
+    },
+    {
+      "cell": "CEA with counterfactuals!C42",
+      "formula": "=if(B42+1<=$B$17+$B$32, B42+1, \"-\")"
+    },
+    {
+      "cell": "CEA with counterfactuals!AO42",
+      "value": 40
+    },
+    {
+      "cell": "CEA with counterfactuals!V47",
+      "value": 20459356.29
+    },
+    {
+      "cell": "CEA with counterfactuals!B55",
+      "value": 1896955.691
+    },
+    {
+      "cell": "CEA point estimate!B49",
+      "value": 1896955.691
+    },
+    {
+      "cell": "CEA point estimate!B51",
+      "value": 111.8522373
+    },
+    {
+      "cell": "CEA point estimate!B52",
+      "value": 98.10443017
+    },
+    {
+      "cell": "DALYs!D51",
+      "value": 0.8198397522
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

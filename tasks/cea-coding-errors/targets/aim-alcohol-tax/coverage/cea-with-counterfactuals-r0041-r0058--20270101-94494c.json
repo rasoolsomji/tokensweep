@@ -1,0 +1,61 @@
+{
+  "unit": "cea-with-counterfactuals-r0041-r0058",
+  "snapshot": "5e8d24a32543",
+  "completed": true,
+  "checked": "All eighteen rows, every formula pattern. (1) Patterns: printed each row's formula in relative-reference form with a read-only script; rows 44, 45, 47, 48 and each result cell hold one pattern; rows 42, 43 and 46 hold two, in each case column B (year 1: the typed 1, the fixed cost B2, the fixed cost's funding deduction) against C:BN. (2) References: trace.py --brief on B43:D43, B44, B45, B46:C46, B47, B48 and B51:B58; every reference lands on this tab's own inputs, in the row the label calls for, and every input reference is fully anchored. (3) Independent rebuild: recomputed rows 43 to 48 for years 1 to 65 and B51:B58 from the typed and calculated inputs in a short script (own arithmetic, NPV with year 1 discounted one year); the largest relative difference from a stored cell is 4e-10, and B51 158354512.6, B52 48150170.44, B53 112243272.4 (cofounder 49574663.13 plus funding 62668609.31), B55 1896955.691 (charity 988849.72 plus government 908105.97), B57 49.69088688 and B58 220.8292242 are all reproduced. (4) Periods against the inputs: charity costs year 1 fixed, years 2 to 5 full, 6 to 10 reduced and in expectation, as the note on A43 and B9 = 10, B10 = 5 say; government costs years 4 to 24 (21 years, see the review of the filed finding); cofounder deduction years 1 to 5 full and 6 to 10 in expectation, as the note on A45 says; funding deduction year 1 on the fixed cost, 2 to 5 on the ongoing cost, 6 to 10 on the reduced cost in expectation, as the note on A46 says, and equal in every year to row 43 times the blended return B5*B6+(1-B5)*B7 = 58.18 times income growth; health and economic benefits years 21 to 40, twenty years after round(B32) = 20. (5) The counterfactual: the share B18 (0.8) and the probability of success B26 enter each benefit row once (row 47 through B35*B18*B26, row 48 once at the end), the government cost once, and the post-stopping branches of rows 43, 45 and 46 once; B35 and B38 do not already contain either. The cofounder and funding deductions are subtracted once, in B54, and reach B56, B57 and B58 only through B54. (6) Discounting: each of rows 43 to 48 is discounted once, by one NPV over its whole row at B16, with year 1 one year out, the same in all six rows and in the point estimate; the FALSE cells at the end of rows 43, 45 and 46 and the label in column A are skipped by NPV (the rebuild confirms the totals). Growth is applied once per row: population on government costs, income on the two deductions and the health benefit, consumption trend and income on both benefits. (7) Row-by-row comparison with 'CEA point estimate' rows 38 to 52 (rows.py and compare.py): row 43 = its row 39 and row 44 = its row 40 in every year both tabs run; rows 47 and 48 are its rows 41 to 43 with the DALY row folded into the health row, equal in years 21 to 38; differences accounted for: the year row has no ROUND (part of a filed finding), row 44 ends in ', 0' where the point estimate returns FALSE and anchors $B$12 where it has $B8 (no effect), rows 45, 46 and 53 are the counterfactual design, B54 subtracts B53. (8) Switch-off test with recalc.py: B6 = 0 alone gives B57 108.8611 and B58 100.8000103, not the point estimate's 111.8522373 and 98.10443017; adding B14 = 7, B32 as the point estimate's formula and ROUND in the year row gives the point estimate's B48, B51 and B52 to every digit, so the three parts of the filed finding cea-with-counterfactuals-b32-delay-typed-20 are the only differences not explained by the counterfactual rows. (9) After that: the three filed findings on these rows and the handoffs for them; I wrote a review of each finding with this tab's figures and tested the two handoffs on B45:BN46 and the one on A47 (below). No new finding.",
+  "not_checked": "The inputs in rows 1 to 39 beyond reading them as this unit's formulas use them: in particular the constants inside B6 (already examined by the audit of rows 1 to 39) and the typed B33 (subject of the filed finding cea-point-estimate-b29-total-dalys-typed, which I did not review because I did not examine that cell). whence.py was not run: the unit's only typed number is the 1 in B42. The CEA tab's timeline was read for comparison only.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA with counterfactuals!B43:BN43",
+      "suspicion": "Mechanical lead: the formula changes after column B in rows 43 and 46; and B46 has no isnumber test where C46:BN46 do.",
+      "why_dismissed": "Year 1 carries the fixed cost B2 and the funding deduction on it, years 2 on the ongoing cost; the notes on A43 and A46 say so. B42 is a typed 1, so B46 needs no test."
+    },
+    {
+      "cells": "CEA with counterfactuals!B43:BN48",
+      "suspicion": "Mechanical lead: rows 43 to 48 are 'calculated numbers that nothing else reads'.",
+      "why_dismissed": "They are read by the whole-row references in B51, B52, B53 and B55 (npv($B$16, 47:47) and so on), which the lead script does not follow. B56, B57 and B58 are results."
+    },
+    {
+      "cells": "CEA with counterfactuals!C43:BN46",
+      "suspicion": "In years 6 to 10 the charity cost and both deductions are multiplied by the counterfactual share B18 (0.8) as well as the probability of success, while the notes on A43, A45 and A46 speak only of 'in expectation'; and the cofounder deduction stays at the full B8 while the cost moves to the reduced B4. (Two handoffs for B45:BN46 and one for the point estimate's row 39 raise this.)",
+      "why_dismissed": "Not shown to be unintended, and I have no evidence the earlier audits lacked: the same construction is in all three tabs and was found in the sister model aim-lead-paint. For a person, the figures on this tab with B18 taken out of the second branch of rows 43, 45 and 46: G43 5500 -> 6875, B53 112243272.4 -> 113091704.6, B55 1896955.691 -> 1901986.917, B57 49.69088688 -> 49.11336542 (-1.16%), B58 220.8292242 -> 223.4259433."
+    },
+    {
+      "cells": "CEA with counterfactuals!B45:BN46",
+      "suspicion": "Handoff: the second branch of rows 45 and 46 compares with the unrounded B10 and B9 while the first branch rounds B10.",
+      "why_dismissed": "Tested. For B10 it can never matter: the first branch takes every year up to round(B10) and any later whole year is above B10 (B10 = 5.4 moves nothing; B10 = 5.6 moves year 6 through the first branch in rows 43, 45 and 46 alike). For B9 the rows agree today with row 43, whose ROUNDs do nothing (B9 = 9.6 drops year 10 in all three rows). It would matter only after the filed fix to row 43: with B9 = 10.6 and that fix L43 becomes 5500 while L45 and L46 stay 0. So the fix proposed in cea-point-estimate-c39-round-wraps-comparisons should, in this tab, also give rows 45 and 46 the rounded end (B42<=round($B$9,0)); I have said so in my review of that finding. Same cause, no effect with the whole numbers this tab holds; not filed separately."
+    },
+    {
+      "cells": "CEA with counterfactuals!A47",
+      "suspicion": "Handoff: the note says a DALY is 'equivalent to three times per capita income' while B39 is 2.8 and the note on A58 says 2.8.",
+      "why_dismissed": "Row 47 multiplies by B30*B39, so the calculation uses 2.8. The same wording is on the other two tabs. The workbook cannot show whether it is loose wording or left from an earlier weight; seen by several audits and again not filed."
+    },
+    {
+      "cells": "CEA with counterfactuals!A58",
+      "suspicion": "The note, carried over from the point estimate, says the figure is the discounted costs divided by 'the discounted health and income benefits' in DALY terms; here B54 is those benefits less the counterfactual deductions.",
+      "why_dismissed": "The formula reads B54, labelled 'Total discounted benefit' and defined two rows above as B52+B51-B53, in a tab named for the counterfactuals; a reader is not misled about what the number is."
+    },
+    {
+      "cells": "CEA with counterfactuals!B44:BN44",
+      "suspicion": "Regulation costs stop in year 24 while the benefits they pay for run from year 21 to year 40.",
+      "why_dismissed": "The window is written as the cost start plus the time horizon in all three tabs; how long enforcement is paid for is the authors' choice. The one-year overrun of that window is the filed finding I reviewed."
+    },
+    {
+      "cells": "CEA with counterfactuals!B58",
+      "suspicion": "The cost per DALY divides by B30*B39 at year-0 income while row 47 values a DALY at income grown to each year; and NPV discounts year 1 by a full year.",
+      "why_dismissed": "Both are the template's conventions, identical in 'CEA point estimate'!B52 and B46:B49."
+    },
+    {
+      "cells": "CEA with counterfactuals!B56",
+      "suspicion": "Net benefit is formatted as a plain number where the point estimate's is in dollars.",
+      "why_dismissed": "Formatting only."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "No finding: everything I reached in these rows is already on file. Following TASK.md step 8, I wrote a review of each of the three filed findings that list this unit's cells (all written by my own model, two already reviewed by it), so they are repeat finds and should not be counted as confirmations; I was also told of all three before I started, and each review says what was and was not independent. Choice not covered by the instructions: the unrounded end in rows 45 and 46 is not listed in the cells of cea-point-estimate-c39-round-wraps-comparisons; I treated it as part of that cause and put it in the review and above, not in a new finding. A maintainer may want to add 'CEA with counterfactuals'!B45:BN46 to that finding's proposed fix. Tool note: the 'calculated numbers that nothing else reads' lead does not follow whole-row references such as npv($B$16, 47:47), so rows 43 to 48 of this tab, and the cost and benefit rows of 'CEA point estimate', are listed there although the results read them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
