@@ -1,0 +1,77 @@
+{
+  "id": "government-and-gavi-costs-c15-year-count-reads-afghanistan",
+  "snapshot": "914cb2f66376",
+  "unit": "government-and-gavi-costs-r0001-r0037",
+  "category": "wrong-reference",
+  "cells": [
+    "Government and Gavi costs!C15:C16"
+  ],
+  "claim": "C15 and C16 turn Nigeria's five-year spending totals into yearly averages by dividing by a count of cells M3:Q3 of the two WHO tabs, but in this workbook row 3 of those tabs is Afghanistan's spending, not the row of year headings (now row 2) that the count was written for; the divisor is 5 only because Afghanistan happens to have a figure for every year from 2014 to 2018.",
+  "evidence": [
+    {
+      "cell": "Government and Gavi costs!C15",
+      "formula": "=C13/count('Source WHO gov expenditure'!M3:Q3)"
+    },
+    {
+      "cell": "Government and Gavi costs!C16",
+      "formula": "=C14/counta('Source WHO total expenditure'!M3:Q3)"
+    },
+    {
+      "cell": "Government and Gavi costs!C13",
+      "formula": "=sum('Source WHO gov expenditure'!M129:Q129)/10^6"
+    },
+    {
+      "cell": "Source WHO gov expenditure!B3",
+      "value": "Afghanistan"
+    },
+    {
+      "cell": "Source WHO gov expenditure!M3",
+      "value": 2050000
+    },
+    {
+      "cell": "Source WHO gov expenditure!M2",
+      "value": 2014
+    },
+    {
+      "cell": "Source WHO gov expenditure!Q2",
+      "value": 2018
+    },
+    {
+      "cell": "Source WHO total expenditure!B3",
+      "value": "Afghanistan"
+    },
+    {
+      "cell": "Source WHO total expenditure!M3",
+      "value": 44820404
+    },
+    {
+      "cell": "Source WHO total expenditure!M2",
+      "value": 2014
+    },
+    {
+      "cell": "Source WHO gov expenditure!B129",
+      "value": "Nigeria"
+    }
+  ],
+  "expected": "The number of years summed in C13 and C14 (2014 to 2018, five), taken from the year headings in M2:Q2 of each WHO tab (or from Nigeria's own cells M129:Q129), not from another country's spending figures.",
+  "proposed_fix": [
+    {
+      "cell": "Government and Gavi costs!C15",
+      "formula": "=C13/count('Source WHO gov expenditure'!M2:Q2)"
+    },
+    {
+      "cell": "Government and Gavi costs!C16",
+      "formula": "=C14/counta('Source WHO total expenditure'!M2:Q2)"
+    }
+  ],
+  "explanation": "Rows 15 and 16 are labelled 'Average government spending per year' and 'Average total spending per year on routine vaccination (millions USD)'. Each divides the 2014-2018 sum for Nigeria (C13, C14, which read row 129 of the WHO tabs, the NGA row) by a count of five cells, M3:Q3, on the same WHO tab. The divisor is meant to be the number of years. In this workbook row 3 of both WHO tabs is the first country, Afghanistan (A3 'AFG'), and the year headings 2014 to 2018 are in M2:Q2. So the formulas count how many of Afghanistan's five cells are filled. \n\nThe tab was copied from GiveWell's workbook 'New Incentives cost per infant immunized' (in this repository as targets/givewell-support-new-incentives-cost-per-infant, tab 'Government and Gavi costs'), where every formula is the same except the WHO references. There the WHO tabs have a blank row 2, the year headings in row 3 and Nigeria in row 130, and the formulas read =C13/count('Source WHO gov expenditure rout'!M3:Q3) with the sum over M130:Q130: the count is of the year headings. For this workbook the WHO tables were pasted afresh (they now run to 2021 and start one row higher). The Nigeria reference was moved up with them, from row 130 to row 129, but the count was left on row 3, which moved it off the headings and onto Afghanistan. \n\nI looked for a reading under which counting Afghanistan's cells is meant and found none: nothing else on the tab concerns Afghanistan, and the cited original counts headings. The result is right today because Afghanistan reported in all five years in both tables. It would not be if the tables were refreshed or re-sorted again and row 3 had a gap: the second country, Angola, has one figure in M:Q, which would make the divisor 1. The two cells can also diverge from each other (C15 uses count, C16 counta, on different tabs), which would break C27, the government share, although C17 computes the same share from the sums.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: recalc.py with the proposed formulas leaves C15 (91.9293174), C16 (313.7401332), C36, C37, CEA - Main!B264 (11.73348996) and B271 (4689.330582) as they are. To show what the wrong row can do, I made one of Afghanistan's cells non-numeric (--set 'Source WHO gov expenditure!M3==\"\"'), which has nothing to do with Nigeria: C15 91.9293174 -> 114.9116468 (+25%), C27 0.293011023 -> 0.3662637788, C36 34.28597592 -> 36.59065268, C37 28.63798473 -> 26.33330797, CEA - Main!B264 11.73348996 -> 11.7550642 (+0.184%), B271 4689.330582 -> 4680.724187. With the proposed formulas in place the same change moves none of these cells."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
