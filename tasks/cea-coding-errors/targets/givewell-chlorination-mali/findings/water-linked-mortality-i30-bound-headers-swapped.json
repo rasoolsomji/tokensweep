@@ -1,0 +1,97 @@
+{
+  "id": "water-linked-mortality-i30-bound-headers-swapped",
+  "snapshot": "7bc238f20dda",
+  "unit": "water-linked-mortality-r0001-r0062",
+  "category": "label-mismatch",
+  "cells": [
+    "Water-linked mortality!I30:J30"
+  ],
+  "claim": "In the pasted table 'GBD 2021 raw estimates (for Uduma countries of operation)', rows 30 to 62, column I is headed 'upper' and column J 'lower', but in all 32 data rows column I holds the smaller number (below 'val' in H) and column J the larger (above it): the two headers are the wrong way round.",
+  "evidence": [
+    {
+      "cell": "Water-linked mortality!H30",
+      "value": "val"
+    },
+    {
+      "cell": "Water-linked mortality!I30",
+      "value": "upper"
+    },
+    {
+      "cell": "Water-linked mortality!J30",
+      "value": "lower"
+    },
+    {
+      "cell": "Water-linked mortality!H31",
+      "value": 218412.0892
+    },
+    {
+      "cell": "Water-linked mortality!I31",
+      "value": 191972.7123
+    },
+    {
+      "cell": "Water-linked mortality!J31",
+      "value": 249301.4467
+    },
+    {
+      "cell": "Water-linked mortality!H60",
+      "value": 6706.656324
+    },
+    {
+      "cell": "Water-linked mortality!I60",
+      "value": 4256.952894
+    },
+    {
+      "cell": "Water-linked mortality!J60",
+      "value": 9957.117642
+    },
+    {
+      "cell": "Water-linked mortality!I211",
+      "value": "upper"
+    },
+    {
+      "cell": "Water-linked mortality!J211",
+      "value": "lower"
+    },
+    {
+      "cell": "Water-linked mortality!H212",
+      "value": 0.117682713
+    },
+    {
+      "cell": "Water-linked mortality!I212",
+      "value": 0.147003699
+    },
+    {
+      "cell": "Water-linked mortality!J212",
+      "value": 0.091416931
+    },
+    {
+      "cell": "Water-linked mortality!J66",
+      "value": "Lower"
+    },
+    {
+      "cell": "Water-linked mortality!K66",
+      "value": "Upper"
+    }
+  ],
+  "expected": "I30 should read 'lower' and J30 'upper', to match the numbers pasted under them (or the two columns of numbers should be exchanged).",
+  "proposed_fix": [
+    {
+      "cell": "Water-linked mortality!I30",
+      "value": "lower"
+    },
+    {
+      "cell": "Water-linked mortality!J30",
+      "value": "upper"
+    }
+  ],
+  "explanation": "Rows 31 to 62 hold GBD death counts for Burkina Faso, Cote d'Ivoire, Mali and Low SDI, for all ages and under 5, in 2021 and 2022. The header in row 30 is 'measure, location, sex, age, cause, metric, year, val, upper, lower'. An upper bound cannot lie below the central value, yet in every one of the 32 rows the column headed 'upper' (I) is below H and the column headed 'lower' (J) is above it; I checked all 32 with a read-only script and none is the other way. For example row 31 (Burkina Faso, all ages, all causes, 2021) has val 218412.0892, 'upper' 191972.7123, 'lower' 249301.4467. The same header is used correctly in the tab's other table with this layout, the GBD 2019 table for the trial countries (row 211): there column I is at or above H and column J at or below it in all 672 rows (row 212: 0.117682713, 0.147003699, 0.091416931). The tab's other two GBD tables (headers in rows 66 and 1066) are in the newer export layout 'Value, Lower, Upper', and their numbers follow that order. The likely history is that the figures in rows 31 to 62 were pasted in the 'value, lower, upper' order under a header kept from the older 'val, upper, lower' layout. The values in column H, which the model uses, are not in doubt: for each country the all-ages totals in H39:H44 equal the under-5 figures in H55:H60 plus the over-5 totals on the Over-5 mortality scaling tab (for Mali 100525.4418 + 95622.05891 = 196147.5007). No note on the table mentions the bounds.",
+  "impact": {
+    "size": "none",
+    "basis": "No formula in the workbook reads I31:J62. Rows 7 and 9 of this tab and Over-5 mortality scaling!B16:D16 read only column H of rows 39 to 44 and 55 to 60 (searched every tab's formulas for this tab's name and for references into rows 31 to 62). A reader taking uncertainty bounds from the table would take them the wrong way round; no number in the workbook changes."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
