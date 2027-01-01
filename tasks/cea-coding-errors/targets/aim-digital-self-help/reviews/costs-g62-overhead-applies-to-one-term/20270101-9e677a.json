@@ -1,0 +1,16 @@
+{
+  "finding": "costs-g62-overhead-applies-to-one-term",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing results-r0001-r0020. I reached this independently, before reading any record of this target and without having been told of it: the sister workbook of this one was reported to have a cost row converted from a different price year than its neighbours, so I read every typed India figure in Costs column G to see whether each carries the same conversion, 'Assumptions & Guidance'!B80. The author is my own model, so this is a repeat find and should not count as a confirmation. Every other Kaya Guides figure in column G is a number or a bracketed sum times B80 (G19, G21, G26, G28, G31, G33, G34, G48, G49, G50, G57, G66, G67, G69). G62 alone is a sum of two products in which B80 and the 30% overhead follow the second product only, so 0.0014*(2+5) = 0.0098 enters as it stands and 15*0.0024 = 0.036 is converted and marked up. The description in B62 says the overhead is applied to the data from Kaya Guides' CEA, with no exception for one component, and where the tab means to convert a sum it brackets the whole of it (G28, G21). I looked for a reason to treat the first component differently and found none in the row, the notes or the source column. H62:Q62 scale G62 by each country's price-level factor, so the slip is carried to ten more countries (Ethiopia's is zero for the separate reason filed as cost-conversions-k9-ethiopia-price-level-missing, which is why Results!P17 does not move below).",
+  "impact_check": "recalc.py with Costs!G62 set to =((0.0014*(2+5))+(15*0.0024))*'Assumptions & Guidance'!B80*(1+30%): Costs!G62 0.05459379374 -> 0.05698765981 (+4.38%), Costs!H62 0.05335170652 -> 0.0556911087 (+4.38%), Costs!G60 9663.386502 -> 10087.11329, Results!F17 97.25096175 -> 97.27766088 (+0.027%), G17 92.78828277 -> 92.81285524 (+0.026%), I17 187.6757853 -> 187.7284458 (+0.028%), N17 188.6491538 -> 188.6956186 (+0.025%), P17 40.55651305 unchanged, Results!F20 25.45836695 -> 25.46535625 (+0.027%). Small, as filed.",
+  "evidence": [
+    {"cell": "Costs!G62", "formula": "=(0.0014*(2+5))+(15*0.0024)*'Assumptions & Guidance'!B80*(1+30%)"},
+    {"cell": "Costs!G28", "formula": "=((499+35+5+10)*12)*'Assumptions & Guidance'!B80"},
+    {"cell": "Costs!G60", "formula": "=$F$61*G62"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
