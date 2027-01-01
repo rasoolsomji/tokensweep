@@ -1,0 +1,57 @@
+{
+  "unit": "government-and-gavi-costs-r0001-r0037",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "All 24 formula cells and the one typed input of the tab (the unit is the whole tab), before reading any record of this target. Rows 4-9: each vaccine's average reads its own row of 'Baseline vaccine coverage and p' over C:G, which are headed 2014 to 2018 as the label says (PCV3 reads row 9 and skips the all-zero rotavirus row 8, which matches its label); row 10 averages the six. Rows 13-14: the sums read row 129 of each WHO tab, which is NGA/Nigeria in both, over M:Q, headed 2014 to 2018 in both; gov tab for the government row, total tab for the total row. Rows 15-16: see the finding. Row 17 equals row 27 (compare.py: no difference). Row 20 reads the population row over the same five years. Rows 21, 23, 24: units followed (millions times 10^6, less the fixed share, over children); C23 is read by nothing and is superseded by C36. Rows 27-37: government and 'Gavi' shares are of the same total and sum to one in each of the three pairs; C36 + C37 = C24 (34.28597592 + 28.63798473 = 62.92396064). Readers: searched every tab's formulas for the tab's name; only CEA - Main!B197 (reads C36, government) and B198 (reads C37, Gavi) read it, each the cell its label names, once. Followed those two steps on: B202 and B203 multiply by B21 (infants counterfactually vaccinated), matching a cost per additional child; B204 and B208 sum dollar rows only; both B202 and B203 are read by the unfunded scenario (B228, B229). Compared the leverage and funging section row by row with the two New Incentives models in sources/ (1B1fODKVbn and 18ROI6dRdK, 'New Incentives' tab): this model divides value by the grantee's $100,000 (B191 = B190/B131) where the parent divides by all actors' spending, types 0 in B237:B238 where the parent has formulas, and flips signs in B228:B229 and B250:B251; worked through the algebra and the two scenarios give the same net value as the parent's construction (scenario 1: donation times the government's value per dollar; scenario 2: all value less the counterfactual value of the leveraged government and Gavi dollars), so I take the restructuring as deliberate. Compared the whole tab, formula by formula, with the same tab of targets/givewell-support-new-incentives-cost-per-infant, from which it was copied: identical apart from the WHO tab names and rows; its results (34.28597591, 28.63798472) equal this tab's, and the New Incentives model in sources/18ROI6dRdK types the same two figures (34.28598, 28.63798). whence.py on C22, C30 and CEA - Main!B211:B212. The 'Baseline vaccine coverage and p' values used are identical to that sister workbook's; Nigeria's 2014-2018 WHO figures are the sister's rounded to whole dollars. Suspicions passed on from sister targets, tested here: costs by actor sum to the total (B204); no government cost is left unread where its Gavi twin is read; no per-enrolled label sits on these rows; the typed Gavi value 0.007 equals the cited source's F53; no sum takes in a row of counts. I agree with the filed finding cea-main-a262-label-names-new-incentives (row 262 still names New Incentives); it already carries repeat-find reviews by this model and I have nothing to add, so I wrote no review.",
+  "not_checked": "The pasted WHO tables and the coverage and population figures against their original publications (not in the repository). The typed figures in C30 against the NSIPSS document (not in the repository). The rest of CEA - Main beyond rows 190-271, and those rows only as far as they use this tab's two results.",
+  "findings": [
+    "government-and-gavi-costs-c15-year-count-reads-afghanistan"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Government and Gavi costs!C30",
+      "suspicion": "Handoff from the audit of cea-main-r0206-r0271: the typed numerators 146, 163, 181 (of totals 192, 205, 218) might be Gavi's amounts and not the government's, since the government share jumps from 29% (2014-2018) to 80% (2022-2024).",
+      "why_dismissed": "Cannot be settled from the repository: the NSIPSS figure is in no sources/ folder. What the workbook does show is consistent with the numerators being the government's: the note on B33 and B34 describes 'the plan from 2018 to scale down Gavi spending and scale up government spending', and the same formula stands in the New Incentives cost workbook this tab was copied from. For a person with the document: if the shares were the other way round, recalc.py (C30 set to 1 minus its formula) gives C36 34.28597592 -> 15.61341849, C37 28.63798473 -> 47.31054216, CEA - Main!B264 11.73348996 -> 11.55869488 (-1.49%), B271 4689.330582 -> 4760.244462."
+    },
+    {
+      "cells": "Government and Gavi costs!A12",
+      "suspicion": "The notes on A3 and A12 say 2014 to 2018 are the only recent years with WHO expenditure data, but the WHO tabs pasted into this workbook now also hold Nigeria's figures for 2020 and 2021 (gov S129 109408441, T129 46512245; total S129 641898214, T129 73081351). The notes were carried over from the New Incentives cost workbook, whose WHO tables stop at 2019.",
+      "why_dismissed": "The calculation does what its labels say (2014-2018 throughout, for spending, coverage and population), so no formula is wrong; whether to extend the period is the authors' choice, and the coverage and population tab stops at 2019, so the later years could not be used without new data. For scale: the government share of spending in 2020-2021 is 155920686/714979565 = 21.8%, against 29.3% for 2014-2018 (C27)."
+    },
+    {
+      "cells": "Government and Gavi costs!C28",
+      "suspicion": "'Gavi spending as % of total' is one minus the government share, so all spending that is not the government's (other donors included) is labelled Gavi's and later valued at Gavi's counterfactual value.",
+      "why_dismissed": "A simplification inherited unchanged from the New Incentives cost workbook and used the same way in the sister model (givewell-immunization-cash-transfers, Costs!B52 =1-B51); a modelling choice, not a slip."
+    },
+    {
+      "cells": "Government and Gavi costs!C15:C16",
+      "suspicion": "C15 uses count and C16 uses counta for the same purpose.",
+      "why_dismissed": "Both give 5 on numeric cells and the original workbook has the same pair; untidy only. The row they point at is the subject of the finding."
+    },
+    {
+      "cells": "Government and Gavi costs!C9",
+      "suspicion": "PCV3 reads row 9 of the coverage tab where the five rows above read consecutive rows 3 to 7, and its 2014 value is 0, which pulls the six-vaccine average down.",
+      "why_dismissed": "Row 9 is PCV3 and row 8 is rotavirus (all zeros, not introduced in Nigeria per its note), so the reference matches the label; including PCV3's introduction year is the authors' choice and is the same in the original workbook."
+    },
+    {
+      "cells": "Government and Gavi costs!C22",
+      "suspicion": "Typed 30% fixed-cost share with no source.",
+      "why_dismissed": "Labelled 'Rough guess' in column D; same value in the original workbook. A judgement value."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA - Main!B211",
+      "note": "Typed 0.0051 where the workbook linked in C211 (sources/1zl2r2tHhz, 'Value of counterfactual spendin'!F49, government spending on malaria, VAS and immunization programs) computes 0.00505715056: the typed figure is the source rounded to two significant figures, 0.85% above it. Setting B211 to the unrounded value moves CEA - Main!B264 from 11.73348996 to 11.73945084 (+0.051%). I read this as rounding of an entered value (not reportable under TASK.md) and did not file it; the Gavi twin B212 (0.007) equals the source's F53 exactly. Matches the 0.005 against 0.005071 point reported in givewell-immunization-cash-transfers."
+    },
+    {
+      "cells": "CEA - Main!B219:B220",
+      "note": "'What fraction of the program would still happen?' (typed 1 and 0) is read by nothing; the scenario rows below are wired by hand to the same effect (B224 =B207, B237:B238 typed 0). The parent New Incentives models in sources/ have the same unread rows, so I take it as an inherited display block, not a slip; noted in case the auditor of those rows sees more."
+    }
+  ],
+  "feedback": "The coordinator's brief listed per-vaccine checks (price, doses, wastage per vaccine); this tab has none of those: it works from WHO's aggregate routine-immunisation expenditure, so those checks did not apply. recalc.py has no way to empty a cell, so a blank was imitated with a formula returning an empty string; that lowers count but not counta, which is why the finding's demonstration uses the government tab only. A choice the instructions left open: whether a wrong reference whose only exposure is to a pasted data row of another country is 'latent' or 'none'; I used 'latent' because the pasted tables have already been replaced once (that is what moved the row) and a refreshed table is the plausible change.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
