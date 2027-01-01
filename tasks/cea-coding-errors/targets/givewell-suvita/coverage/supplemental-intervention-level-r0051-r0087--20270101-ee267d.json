@@ -1,0 +1,41 @@
+{
+  "unit": "supplemental-intervention-level-r0051-r0087",
+  "snapshot": "5fea61ebb33d",
+  "completed": true,
+  "checked": "The unit holds three blocks of the copied GiveWell supplemental-adjustments tab: SMC (rows 52 to 66), HKI (rows 69 to 79) and Cash (rows 82 to 87), 32 adjustment rows, each with three formulas (K score, L weight, M weighted best guess). No block has a total row. (1) Readers: searched the formula column of every tab's cells file for the tab's name and for the codes in column A. Nothing anywhere reads the SMC or HKI blocks: no formula uses the codes \"SMC\" or \"HKI\", and the only fixed ranges into this tab are rows 19 to 34 (AMF tab) and rows 90 to 109 (model tabs). The Cash block is read: GiveDirectly!A74 and A78 list its labels with FILTER on code \"Cash\", and GiveDirectly!B78:B81 look up M84:M87 by label and code (whole-column INDEX/MATCH), giving -0.07, 0.05, 0.04, 0.04; GiveDirectly!B83 =1+sum(B77:B82) is 1.06 and multiplies the benchmark in B86. Confirmed with recalc.py: setting E84 to -0.2 moves M84 and GiveDirectly!B78 from -0.07 to -0.14, B83 from 1.06 to 0.99, B86 from 335.453394 to 313.3008114, and every result in Overall summary!B3:B8 by +7.07%; setting E55 and E71 to 0.5 (SMC, HKI) moves M55 and M71 and nothing in GiveDirectly, Overall summary or the results rows of the two model tabs. (2) Formulas: with a read-only script, checked that all 32 K cells are =sum(F:H) of their own row, all 32 L cells are =index($L$3:$L$11,MATCH(K,$K$3:$K$11,0)) on their own row's K, and all 32 M cells are =iferror(if(D=\"Not explicitly modeled\",L*E,0),\"Not specified\") on their own row; recomputed every K, L and M from the typed F, G, H, D and E and got the stored values in every row (rows 60, 63 and 77 give \"Not specified\" because E holds text; the seven \"Explicitly modeled\" rows give 0). The weight table K3:L11 runs 1 to 9 and 10% to 90%. (3) Downstream: the four labels GiveDirectly!A78:A81 are exactly C84:C87 in order, the two in A74:A75 are C82:C83; \"Developmental effects\" and \"Investment of income increases\" also occur in the SMC and HKI blocks but the lookups require code \"Cash\", so they cannot land there; B82 is a spare row returning blank; the sum B77:B82 takes in all four. (4) Source comparison: compared every cell of rows 51 to 87 (380 cells: type, value, number format, formula, link) and of the header rows 1 to 13 (33 cells) with the same cells of the Supplemental intervention-level tab of sources/1OnKTKE8x2, by script over the two cells files: no difference in any cell. The whole-tab comparison shows differences only in rows 49, 97, 98, 111 to 129 and 137 to 142, all outside this unit. The GiveDirectly tab differs from the source's only in the number format of B87. So this unit is an untouched copy of the 2023 analysis; two of its three blocks are read by nothing in this workbook, and the third (Cash) feeds the benchmark exactly as it does in the source. (5) Signs and flags: read every label, note, best guess and column N flag. Negative guesses sit on the rows whose labels are harms or overstatements (rebound effects, drug resistance, adverse events, failure to ingest, PPP changes) with one exception described under leads_dismissed (E64). Column N (\"Impacts cost per life saved estimates?\") is read by nothing in rows 52 to 87. (6) After my own examination: unit.py --leads shows no handoff and no finding for these rows; no coverage record's handoffs name rows 51 to 87 of this tab; pick.py --existing on 'Supplemental intervention-level!A51:N87' and 'GiveDirectly!A72:B83' finds nothing.",
+  "not_checked": "The typed best guesses in column E and the scores in F to H are GiveWell's judgements; beyond confirming they equal the cited 2023 analysis cell for cell, I did not assess them (whence.py on E55:E87 returns hundreds of coincidental matches for round values such as 0.1 and 0.15 and cannot add anything). The documents and internal files the notes in column I link to are not in the repository. The rest of the GiveDirectly tab (rows 1 to 70) was read but not audited; it belongs to its own unit.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Supplemental intervention-level!E64",
+      "suspicion": "The SMC row 'Counterfactual mortality rates' has a best guess of -0.02 (M64 = -0.016), but its note in I64 says mortality in areas receiving SMC 'might be even higher in absence of SMC', which on its face means the model understates the benefit and the adjustment should be positive.",
+      "why_dismissed": "The value is an exact copy of the cited analysis (sources/1OnKTKE8x2 Supplemental intervention-level!E64 = -0.02, and the same in the 2021 version in sources/1eNQFOpaij), where the Malaria Consortium tab row 179 applies it as -1.6% in every column. It is a judgement value whose reasoning is not in the workbook, so I cannot show which of the sign and the note is meant. In this workbook nothing reads the SMC block, so no number here can change. Left for a person who audits GiveWell's main analysis."
+    },
+    {
+      "cells": "Supplemental intervention-level!M84:M87",
+      "suspicion": "mechanical.md section 8 and trace.py both report these weighted guesses as read by nothing, which would make the Cash block dead.",
+      "why_dismissed": "They are read by GiveDirectly!B78:B81 through whole-column INDEX/MATCH lookups by label and code \"Cash\"; recalc.py confirms a change in E84 reaches every output. The report is a tool gap (see feedback), not a wiring slip."
+    },
+    {
+      "cells": "Supplemental intervention-level!N82:N87",
+      "suspicion": "Column N ('Impacts cost per life saved estimates?') is '-' for every Cash row, including 'Child mortality effects' (row 87), and GiveDirectly!B83 sums all four Cash adjustments without regard to the flag, whereas the Suvita model tabs use the flag in a SUMIF over the New Incentives block.",
+      "why_dismissed": "The GiveDirectly tab has no cost-per-life-saved result, so the flag has no use for cash, and nothing reads column N in rows 52 to 87 (its only readers are fixed ranges N19:N34 and N90:N109). B83 sums every excluded adjustment, as the corresponding total does in the source's Malaria Consortium tab (row 184); the flag only selects the subset applied to cost per life saved elsewhere. Flags and formula are identical to the cited analysis."
+    },
+    {
+      "cells": "Supplemental intervention-level!E63",
+      "suspicion": "The note on E63 ('Varies by country') sends the reader to the 'Malaria Consortium' sheet, and I75 and I79 describe HKI's programmes; this workbook has no Malaria Consortium or Helen Keller tab.",
+      "why_dismissed": "The SMC and HKI blocks are kept whole from GiveWell's multi-charity workbook and nothing reads them here; the dangling pointer is a property of the copied tab, not a statement about Suvita, and changes no number. Not worth a finding; noted so a maintainer knows the blocks are inert in this workbook."
+    },
+    {
+      "cells": "Supplemental intervention-level!M52",
+      "suspicion": "Mechanical lead 4: M52, M53, M54, M69, M70, M82 and M83 read an empty E cell.",
+      "why_dismissed": "These are the 'Explicitly modeled' rows; the IF takes its 0 branch before E is used, and the stored values are 0. Same construction in every block of the tab and in the source."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "trace.py and section 8 of mechanical.md do not see whole-column lookups into this tab: they report M84:M87 as read by nothing although GiveDirectly!B78:B81 read them and they scale every result. An earlier audit of rows 89 to 142 reported the same gap. Readers of this tab have to be found by searching the other tabs' formulas for its name. compare.py takes two ranges of one snapshot, so a target tab cannot be compared with the same tab of a source folder; I compared the two cells files with a short read-only script instead. A flag for compare.py to take the second range from a sources folder would make this routine. No finding and no review in this cycle: the unit is an unedited copy of the cited analysis and its formulas are uniform.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
