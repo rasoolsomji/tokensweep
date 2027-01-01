@@ -1,0 +1,13 @@
+{
+  "finding": "cea-3-cash-a38-label-says-per-100",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat check by the author's model (the third such review), so it does not count as a confirmation, and not a blind one: I was told at the start of my audit of cea-1-education-best-buys-r0001-r0059 that a label saying 'per 100' was on file. I met it while reading the cash tab's first rows beside the rows of my unit. A38 reads 'Cost-effectiveness of cash - DALYs/$100'; B38 is =B37/(B35/1000), DALYs divided by thousands of dollars; the unit cell C38 says 'DALYs/$1000'; and B39 multiplies B38 by B35/1000 to return the DALYs of B37. The value, 1.196172249, is 1000/836, the reciprocal of the $836 per DALY in B36. The matching rows of the other tabs (CEA 2!A39, 'DALYs/$1000'; CEA 1!C36) use per $1,000. The label is the only thing wrong; 'none' is right.",
+  "impact_check": "A label; no formula reads A38. recalc.py shows B38 = 1.196172249 and B39 = 2673.253176 = B37, so the arithmetic around the label is per $1,000 throughout.",
+  "evidence": [
+    {"cell": "CEA 3 - Cash!A38", "value": "Cost-effectiveness of cash - DALYs/$100"},
+    {"cell": "CEA 3 - Cash!B38", "formula": "=B37/(B35/1000)"},
+    {"cell": "CEA 3 - Cash!C38", "value": "DALYs/$1000"}
+  ],
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

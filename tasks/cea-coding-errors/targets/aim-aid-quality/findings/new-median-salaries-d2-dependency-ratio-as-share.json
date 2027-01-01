@@ -1,0 +1,35 @@
+{
+  "id": "new-median-salaries-d2-dependency-ratio-as-share",
+  "snapshot": "d2c8272ddb8f",
+  "unit": "cea-1-education-best-buys-r0001-r0059",
+  "category": "unit-mismatch",
+  "cells": [
+    "NEW median salaries!D2:D198",
+    "NEW median salaries!F2:F198"
+  ],
+  "claim": "Column D of 'NEW median salaries' is headed '% working age' and column F divides income per person by it as the share of people who are of working age, but the pasted figures are not shares of the population (the Central African Republic's is 105.2%, Qatar's 20.1%, Niger's 98.2%): they behave as the ratio of dependants to working-age people, so every median salary is divided by the wrong quantity, including the United States figure of $59,979 that sets the policy cost in all three models.",
+  "evidence": [
+    {"cell": "NEW median salaries!D1", "value": "% working age"},
+    {"cell": "NEW median salaries!F1", "value": "Median salary of working people"},
+    {"cell": "NEW median salaries!D36", "value": 1.0517741},
+    {"cell": "NEW median salaries!F36", "formula": "=C36/(D36*(1-E36))"},
+    {"cell": "NEW median salaries!D147", "value": 0.20095161},
+    {"cell": "NEW median salaries!D187", "value": 0.22002642},
+    {"cell": "NEW median salaries!D133", "value": 0.9816409},
+    {"cell": "NEW median salaries!D189", "value": 0.5387894},
+    {"cell": "NEW median salaries!F189", "formula": "=C189/(D189*(1-E189))"},
+    {"cell": "CEA 1 - Education best buys!B15", "formula": "=50000+(5*'NEW median salaries'!F189)"},
+    {"cell": "CEA 1 - Education best buys!D15", "value": "Policy costs: $50,000 + 5 x median local salary ($59,979)"}
+  ],
+  "expected": "Column D should hold what its heading and column F's formula need, the share of the population that is of working age (a number below 1, highest where there are few children and old people), or column F should turn the pasted ratio into that share before dividing: working-age share = 1/(1 + dependants per working-age person).",
+  "proposed_fix": [
+    {"cell": "NEW median salaries!F2:F198", "formula": "=C2/((1/(1+D2))*(1-E2))"}
+  ],
+  "explanation": "B15 of the education tab (my unit) is the policy cost, $50,000 plus five times 'NEW median salaries'!F189, the United States row; CEA 2!B15 and CEA 3!B14 are the same formula. Following it: column F, 'Median salary of working people', is =C/(D*(1-E)) in all 197 rows, that is annual income per person (C) divided by the share of people of working age (D, headed '% working age') and by the share of those in work (1 minus unemployment, E). That only gives a salary per worker if D is the fraction of the population that is of working age. The typed figures in D cannot be that. (1) D36, Central African Republic, is 1.0517741: 105.2% of the population of working age is impossible for a share. (2) The ordering is the reverse of any working-age share: the lowest values are the Gulf states with large migrant workforces (Qatar 0.201, United Arab Emirates 0.220, Kuwait 0.275, Bahrain 0.292, Singapore 0.331) and the highest are the countries with the youngest populations (Niger 0.982, Somalia 0.970, DR Congo 0.967, Mali 0.956, Chad 0.954, Angola 0.901, Afghanistan 0.838). A working-age share is highest in the first group and lowest in the second; the number of dependants (children and old people) per person of working age runs exactly this way, and can exceed 1. So the column was pasted from a dependency-ratio series under a working-age heading. (The values are consistent with the World Bank's 'age dependency ratio (% of working-age population)', which for the United States is about 54%, against a working-age share of about 65%; that series is not in the repository, so I could not check it there, and I rest the claim on the impossible value and the ordering, which the workbook shows by itself.) The consequence in column F: where there are many dependants the formula divides by a number near 1, so the 'salary of working people' comes out barely above income per person (Central African Republic: income 731.91, salary 743.00), and where there are few dependants it divides by a small number and inflates the salary (United Arab Emirates: income 30,435, salary 142,561). With D read as dependants per working-age person the working-age share is 1/(1+D): 0.650 for the United States, giving 49,728 in place of 59,979. Innocent readings considered: that D is a labour-force participation figure (it would not exceed 1, nor be lowest in the Gulf states); that the authors meant to divide by the dependency ratio (nothing in the tab says so, the heading says the opposite, and the result is then not a salary per working person). The same pasted columns are in three sister workbooks (aim-battery-recycling and aim-brick-kilns 'Median salaries', aim-differentiated-learning 'Data Median salaries', columns P and R: the rows I compared, Afghanistan, Albania, Algeria and the United States, hold the same values and the same division), so this comes with the shared data tab and is not special to this model; I found no finding on it in those targets. A handoff in this target's coverage (botecs-r0001-r0019) had already remarked that column D varies more than a working-age share would, and asked for it to be checked; I saw the column independently while tracing B15 and read that handoff afterwards. The description in D15 (and CEA 2!D15, CEA 3!D14) quotes the $59,979, so it would need updating with the figure.",
+  "impact": {
+    "size": "large",
+    "basis": "recalc.py with 'NEW median salaries'!F2:F198 set to =C2*(1+D2)/(1-E2) (the same as the proposed fix): F189 (United States) 59979.22952 -> 49727.78459 (-17.1%); CEA 1!B15 349896.1476 -> 298638.923 (-14.6%); CEA 1!B26 730083.6476 -> 678826.423 (-7.02%). Outputs, dollars per DALY: CEA 1!B134 100.2640532 -> 93.22478155 (-7.02%), B137 314.7000365 -> 292.6057867 (-7.02%), B140 81.19758973 -> 75.49166239 (-7.03%); CEA 2!B137 95.37016764 -> 88.67448267, B140 191.6036481 -> 178.1516673, B302 60.38020096 -> 56.14106817 (each -7.02%); CEA 3!B113 1610.656808 -> 1443.838379 (-10.4%, because the cash tab's cost has no study-trip row, so the policy cost is a larger part of it). 'large' is for the cash result; the other seven results move by 7%, which is 'moderate'. Through BOTECs!I9 (Tonga, 6525.566857 -> 8254.635451) the comparison grant's BOTECs!CM9 moves by +0.69%, which is the extra 0.01 points on B140. The size depends on reading D as dependants per working-age person; if the authors replace the column with true working-age shares the effect will be close to this but not identical."
+  },
+  "confidence": "medium",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
