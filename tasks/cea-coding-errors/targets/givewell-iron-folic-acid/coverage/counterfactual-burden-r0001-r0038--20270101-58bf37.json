@@ -1,0 +1,41 @@
+{
+  "unit": "counterfactual-burden-r0001-r0038",
+  "snapshot": "c2702c7b210b",
+  "completed": true,
+  "checked": "Read every row of the unit: the two India tables (anaemia from all causes, rows 5 to 17; anaemia due to dietary iron deficiency, rows 26 to 38; years 2010 to 2022; five age bands in D:H), their weights (rows 4 and 25), the weighted averages in column B, the yearly changes in column C, and the typed trend in B19. Lookups: with a read-only script I rebuilt all 130 FILTER cells (D5:H17, D26:H38) from the pasted tab 'Addl GBD 2021 estimates' and compared them with the stored values: all 130 agree exactly, each with its own cause ('All causes' in the first table, 'Dietary iron deficiency' in the second), its own age band under its own header (D '28 to 364 days (post neonatal)', E '1 to 4', F '5 to 9', G '10 to 14', H '15 to 19') and the year in column A of its own row. The filters key on cause, age and year only, so I counted the distinct values in the other columns of the pasted table: one condition (Anemia), one sex (Both), one location (India), one measure (YLDs), one unit (Rate (per 100,000)), and each cause-age-year key occurs once, so no filter can return a second row and the unit in the titles of rows 1 and 22 is right. Weighted averages: recomputed B5:B17 and B26:B38 from the stored values and weights; all 26 agree. The first table anchors $D$4:$H$4 and the second $D$25:$H$25; compare.py shows rows 4 and 25 identical; each set sums to 1. Column C: each cell is (this year - last year)/last year of its own table; C5 and C26 are empty because 2010 has no earlier year. Weights: whence.py finds all five in GiveWell's 2022 model of the programme (sources/1H2titzaTS, 'Counterfactual burden'!D4:H4), where they are formulas: 0.5/14.5, 4/14.5 and 5/14.5 of the share of targeted children aged 0 to 14 ('Source Targeted children'!C17 = 0.8343802395) and the share aged 15 and over (C18 = 0.1656197605); the note on A4 describes that construction. They are faithful typed copies. Readers: trace.py shows column B is read only by column C, and column C by nothing; B19 is read by the anaemia forecast (B46:C53) and B40 by the iron deficiency forecast. With recalc.py I set H4 and H25 to 0.5: B16, B17, B37, B38 and column C move, and 'Iron supplementation CEA'!E70:F70 and 'Simple iron supplementation CEA'!B30:D30 do not, which confirms the handoff left for these rows (tested: true). One and two steps downstream, read but not audited: rows 45 and 58 (each state lookup matches one 2021 'Under 20' rate row of 'GBD 2021 estimates', which holds only 2021), the forecasts, the 2025-2029 averages, rows 72 to 75, and 'Iron supplementation CEA'!E15:F15 and E19:F19, which take B74, C74 and B75/B74, C75/C74 under their own states. I agree with what the audit of rows 40 to 75 recorded and have no new figures to add to its leads (B58:C58 reading the header in row 44; 1.21 against the cited 1.208709616; the uplift applied to all anaemia in row 74) or to its handoff on 'Iron supplementation CEA'!E50:F50. While watching the output cells I saw that 'Simple iron supplementation CEA'!B30 (15.22) does not equal 'Iron supplementation CEA'!D68 (16.59), traced it to the empty B27, and found that already filed as simple-iron-supplementation-cea-b27-india-adjustments-empty; I wrote a review of it as a repeat find and did not file it again. Then pulled, ran unit.py --leads (one handoff, no findings on these rows) and searched the target's coverage records for handoffs naming this tab (the same one).",
+  "not_checked": "The pasted values in 'Addl GBD 2021 estimates' were not compared with IHME's published data, which is not in the repository; that tab is a data unit of its own. In particular I could not check where its 2022 rows come from: the tab is titled GBD 2021 and the 2022 values break the earlier trend (see leads). B19 and B40 (-4%) are stated rough guesses with no source to check. Rows 40 to 75 and the main model were read only as far as needed to follow this unit's results.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Counterfactual burden!H4",
+      "suspicion": "The 15-19 band has a weight of 16.6%, which is 2.88 years' worth at the per-year weight given to the younger bands (0.5, 4, 5 and 5 years), not 5; and the main model puts the share of beneficiaries aged 15 and over at 26.3% ('Iron supplementation CEA'!D23:F23, from GBD population).",
+      "why_dismissed": "The weights are faithful copies of the 2022 model's, where the 15-19 weight is the share of targeted children aged 15 and over (sources/1H2titzaTS 'Source Targeted children'!C18 = 0.1656197605) and the rest is spread evenly over 14.5 years, as the note on A4 says. A choice of weighting, and no number outside rows 5 to 38 depends on it (recalc with H4 and H25 at 0.5 leaves every output cell unchanged)."
+    },
+    {
+      "cells": "Counterfactual burden!D4:H4",
+      "suspicion": "Weights typed as numbers (and typed again in D25:H25) where the workbook they came from computes them.",
+      "why_dismissed": "This workbook does not hold the targeted-children table the formulas read, so there is nothing here for them to drift from; the two typed rows are identical; nothing reaches an output."
+    },
+    {
+      "cells": "Counterfactual burden!A17",
+      "suspicion": "The India tables run to 2022 although the pasted tab is titled GBD 2021 estimates, whose published estimates end in 2021; the 2022 values break the trend (the post-neonatal and 1-4 bands rise in 2022, and the weighted decline is 0.27% and 0.32% against 1.1% to 1.7% in every earlier year), which is what a forecast row or a row from another release would look like. The 2022 model this tab was adapted from marked its later years 'IHME forecast. Not used in calculations.'",
+      "why_dismissed": "Cannot be checked without IHME's data, and nothing reads the 2022 rows except C17 and C38. The state forecasts start from 2021 (A45, A58). The notes in C19 and C40 (declines of 1% to 2% a year) hold for 2011 to 2021."
+    },
+    {
+      "cells": "Counterfactual burden!C6:C17",
+      "suspicion": "The column is headed 'Percent decline per year' but holds the change, so a decline shows as a negative number.",
+      "why_dismissed": "A sign convention that the values make plain, matched by the typed trend of -4% in B19 and B40, which the forecasts apply as (1+trend). No number depends on column C."
+    },
+    {
+      "cells": "Counterfactual burden!F3:G3",
+      "suspicion": "Two age-band headers are stored as dates (44690, 44848), here and in F24:G24.",
+      "why_dismissed": "The README explains them (5-9 and 10-14 turned into dates by the spreadsheet); the formulas under them filter on '5 to 9' and '10 to 14' and nothing reads the header cells."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The launch instructions asked me not to write a second repeat-find review where one by this model exists; the filed finding on 'Simple iron supplementation CEA'!B27 had no review at all, so I wrote one as TASK.md says, marked as a repeat find by the author's model. For a unit like this one, whose 130 FILTER cells print one pattern per cell, unit.py's output runs to 60 KB; grouping FILTER formulas that differ only in one quoted criterion would make it readable.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

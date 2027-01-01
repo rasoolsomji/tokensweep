@@ -1,0 +1,33 @@
+{
+  "finding": "simple-iron-supplementation-cea-b27-india-adjustments-empty",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the same model that wrote the finding, so not an independent confirmation by another model. I came to it from a different direction and before reading the finding: while auditing 'Counterfactual burden' rows 1 to 38 I watched the README's output cells with recalc.py and saw that the short version's India result, 'Simple iron supplementation CEA'!B30 = 15.21798995, is not the main model's India result, 'Iron supplementation CEA'!D68 = 16.58760905, although the other two columns of the short version reproduce the main model exactly (C30 = E70 = 17.27614705, D30 = F70 = 17.01926537). The ratio of the two India figures is 1.09. Reading the short version row by row, every India cell from row 2 to row 25 reads column D of the main model as its neighbours read E and F; the one difference is row 27, where C27 and D27 are =sum('Iron supplementation CEA'!E58:E63) and the like, and B27 is empty, while B30 still multiplies by (1+B27). The main model applies 2% + 2% + 5% to India in D65 (=sum(D37,D55)*(1+sum(D61:D63))), which is the missing 1.09. I looked for a reason India would be meant to go without: the main model has no organisation-level adjustment for India (D58 is empty) and no leverage and funging, and B30 correctly drops the leverage term, but it keeps (1+B27), which only makes sense if B27 was meant to be filled. The proposed formula sums D58:D63; D58:D60 are empty, so it gives the same 9% as D61:D63. Category and size are fair: B30 is one of the cells the README names as outputs, and it is 8.3% below the figure it restates.",
+  "impact_check": "recalc.py with 'Simple iron supplementation CEA'!B27 set to =sum('Iron supplementation CEA'!D58:D63): B27 empty -> 0.09; B30 15.21798995 -> 16.58760905 (+9%), equal to 'Iron supplementation CEA'!D68 (16.58760905, unchanged); C27:D27 stay -0.01; C30 17.27614705 and D30 17.01926537 unchanged; 'Iron supplementation CEA'!E70:F70 unchanged.",
+  "evidence": [
+    {
+      "cell": "Simple iron supplementation CEA!B30",
+      "formula": "=B13/B24*(1+B27)"
+    },
+    {
+      "cell": "Simple iron supplementation CEA!B30",
+      "value": 15.21798995
+    },
+    {
+      "cell": "Simple iron supplementation CEA!C27",
+      "formula": "=sum('Iron supplementation CEA'!E58:E63)"
+    },
+    {
+      "cell": "Iron supplementation CEA!D65",
+      "formula": "=sum(D37,D55)*(1+sum(D61:D63))"
+    },
+    {
+      "cell": "Iron supplementation CEA!D68",
+      "value": 16.58760905
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
