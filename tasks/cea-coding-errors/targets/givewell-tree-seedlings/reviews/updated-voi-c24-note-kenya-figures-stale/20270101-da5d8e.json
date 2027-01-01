@@ -1,0 +1,21 @@
+{
+  "finding": "updated-voi-c24-note-kenya-figures-stale",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the author's model, with one correction to the finding's explanation. While auditing rows 112 to 133 of 'Cost-effectiveness analysis' I followed the readers of the result row of its sister tab ('Program costs and room for more'!B3:B5 read 'Cost-effectiveness analysis at '!B132:D132, each under its own country) and on into Updated VOI, and saw before reading any finding that the note on C24 quotes 9.3 for Kenya while the cell it links to, 'Program costs and room for more'!B3, holds 9.089286182. So the mismatch between the note and the cell it cites is as the finding says, and only the text of a note is concerned. The correction: the explanation states that no cell in the workbook holds 9.3 for Kenya. One does. 'Cost-effectiveness analysis at '!B27, 'Cost-effectiveness in multiples of cash transfers, before adjustments', is 9.301951479, and 9.301951479 x 1.15 = 10.69724420, which rounds to the note's 10.7. Both figures of the note are therefore the at-scale tab's row 27 for Kenya: the result before the 5.5% addition for excluded effects (row 35, giving 9.81355881 in B41) and before the leverage and funging adjustment (giving 9.089286182 in B132). The 2023 version (sources/1GEQDO03Zt) has the same three values. This makes it less likely that the note records an older run of the model, as the finding supposes, and more likely that it was written from row 27, or when the summary cell read that row; the workbook cannot say which. Either way the note does not describe the cell it links to, whose label is the current best guess, and the proposed wording (from 9.1 to 10.5) is right for that cell. Kenya clears 10 under both figures, so the assumption in C24 stands.",
+  "impact_check": "None on any number: a note is read by no formula. recalc.py --watch gives 'Cost-effectiveness analysis at '!B27 9.301951479, B41 9.81355881, B132 9.089286182, 'Program costs and room for more'!B3 9.089286182 and Updated VOI!B25 11.10086806 (the live weighted average of B3:B5 times 1.15, which does not use the note's figures). 9.089286182 x 1.15 = 10.45; 9.301951479 x 1.15 = 10.70.",
+  "evidence": [
+    {"cell": "Cost-effectiveness analysis at !A27", "value": "Cost-effectiveness in multiples of cash transfers, before adjustments"},
+    {"cell": "Cost-effectiveness analysis at !B27", "formula": "=B25/335"},
+    {"cell": "Cost-effectiveness analysis at !B27", "value": 9.301951479},
+    {"cell": "Cost-effectiveness analysis at !B41", "value": 9.81355881},
+    {"cell": "Cost-effectiveness analysis at !B132", "value": 9.089286182},
+    {"cell": "Program costs and room for more!B3", "formula": "='Cost-effectiveness analysis at '!B132"},
+    {"cell": "Program costs and room for more!B3", "value": 9.089286182},
+    {"source": "1GEQDO03Zt", "cell": "Cost-effectiveness analysis at !B27", "value": 9.301951479}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
