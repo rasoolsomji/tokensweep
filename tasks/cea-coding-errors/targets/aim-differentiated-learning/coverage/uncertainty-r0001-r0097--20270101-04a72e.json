@@ -1,0 +1,50 @@
+{
+  "unit": "uncertainty-r0001-r0097",
+  "snapshot": "9fdab1602390",
+  "completed": true,
+  "checked": "All 23 formula cells and every other filled cell of the tab. The tab is the template's simulation sheet and holds no simulation output: rows 15 to 1014 hold only the trial numbers 1 to 1000 in column A (checked from the cells file that each equals its row minus 14 and that columns B to F are empty in every one of those rows, not only in rows 15 to 97), so there are no trials to test for variation, no summary to compare with the point estimate, and no typed copies of model figures. B4, B5 and B6 (each a TRANSPOSE that spills into C:E): checked that the headings read 'Main CEA'!A87:A90, the current draw reads 'Main CEA'!K87:K90 and the units read 'Main CEA'!C87:C90, so heading, number and unit in each of the four columns come from the same row of Main CEA (R1 cost per year, number reached, impact per year, impact per $1000), that these are the rows the tab's own notes name (G4: the first interim result; G5: column K of the main tab; F1: use impact/$1000, not $/impact, which is why row 91 is left out), and that the unit of E (consumption doublings/$1000) is the unit of the result Main CEA!B269. B5:E5 are #REF! today because Main CEA!K87:K90 are #REF!. B9:F12 (mean, standard deviation, 95th and 5th percentile): each reads rows 15 to 1014 of its own column, which is exactly the 1000 numbered trial rows; the $ anchoring differs between rows 9 to 10 and rows 11 to 12 but the ranges are the same; 'Credible interval upper' takes 0.95 and 'lower' takes 0.05, in line with the p05 and p95 headings of the input columns; all twenty return an empty string through IFERROR because there are no trials. Searched every tab's formulas for the tab's name: nothing reads this tab (the only mention is the text in Key!B18). Upstream, read every filled cell of Main CEA columns I to L against column B, and compared them with the same columns of the sister target aim-smallholder-loans: the typed minimums (60,000, 120,000, 0, 0.1, 0.01), the NORMINV draw formula and the #REF! formula in the cost-per-person row (=K39+IF(#REF!=\"\",0,#REF!/#REF!) there, the same with K26 here) are the same, so this workbook's uncertainty section is the template's, not filled in for this model. Also compared the tab with the Uncertainty tab of aim-brick-kilns, where the simulation was run: the same summary formulas in B9:F12, trials written to B:E only, and column F left empty. recalc.py: Main CEA!B269 = 22.27059102, B270 = 44.90226592; Main CEA!B90 (the best-guess counterpart of the tab's column E) = 22.27251739.",
+  "not_checked": "Nothing in the unit was skipped. Rows 98 to 1014 of the tab belong to other units; I looked at them only to confirm they hold the trial numbers and nothing else. I did not audit Main CEA column B behind rows 87 to 90; those rows belong to the Main CEA units. The Apps Script that the tab's note E1 says runs the simulation is not in the snapshot, so what it would write here could be judged only from the sister workbook named above.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Uncertainty!B5:E5",
+      "suspicion": "The row for the current draw shows #REF! in all four columns, so a simulation run today would record 1000 errors.",
+      "why_dismissed": "B5 reads the cells its label and note G5 name ('Main CEA'!K87:K90); the errors come from Main CEA column K (K82 is =#REF!*#REF!, K75 is =K71+#REF!-#REF!, K33 is =K26+IF(#REF!=\"\",0,#REF!/#REF!)). The section is marked optional in Uncertainty!B1 and Main CEA!I4, was never run (no trials are stored), is described as such in the README, and nothing reads it. The same residue is in aim-smallholder-loans. An unfilled optional section, not a slip in this tab."
+    },
+    {
+      "cells": "Uncertainty!F9:F12",
+      "suspicion": "The summary rows run to column F while the headings, draws and units fill only B:E, so a fifth summary column has no trials behind it.",
+      "why_dismissed": "Column F is empty in rows 4 to 6 and 15 to 1014 and the four cells return an empty string. Note G4 says the box may be edited to model something else, and in aim-brick-kilns, where the simulation was run, the trials fill B:E and F9:F12 are likewise empty: a spare summary column of the template. Nothing is wrong today and nothing reads it."
+    },
+    {
+      "cells": "Uncertainty!F1",
+      "suspicion": "The note on F1 says to scroll to the bottom of the sheet for the results, but the results are in rows 8 to 12 at the top.",
+      "why_dismissed": "Template wording over correct formulas; layout, not reportable."
+    },
+    {
+      "cells": "Uncertainty!B9:F12",
+      "suspicion": "Number formats: row 5 and rows 9 to 12 show column B in dollars and C:E as whole numbers; column E (about 22 doublings per $1000) would be shown without decimals.",
+      "why_dismissed": "Formatting only."
+    },
+    {
+      "cells": "Uncertainty!B5",
+      "suspicion": "Sister-workbook leads given to me: stored trials that are all one row, typed percentile results that no longer match the model, a simulated result in a different unit from the point estimate.",
+      "why_dismissed": "None can arise here: no trials and no typed results are stored, and the unit of column E matches Main CEA!B269. The leads about ranges and about a draw cell that skips factors concern Main CEA columns I to K; see the handoffs. Two earlier audits by this model (main-cea-r0001-r0059 and main-cea-r0060-r0116) already left K33, K67 and the I14 range in their coverage records as residue of the unfilled section; I read the same cells independently, agree with them, and have no new evidence that would turn either into a finding."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main CEA!K14",
+      "note": "Template-wide point, left for a person because it changes nothing in this workbook. The draw formula is =IF(($J14-$I14)=0,B14, NORMINV(rand(), AVERAGE($B14,(I14+J14)/2), (($J14-$I14)/(1.96*2)))) (the same in K15, K16, K26, K44, K45, K49, K51, K56, K57, K69, K70). Columns I and J are headed 'Min (p05)' and 'Max (p95)' and the note on I6 asks for a 90% confidence interval, and Uncertainty rows 11 and 12 report the 95th and 5th percentiles; but dividing the range by 1.96*2 treats it as a 95% interval (a 90% interval of a normal is 1.645*2 standard deviations wide). With I14 = 60,000 and J14 = 200,000 the formula's standard deviation is 35,714 where the 90% reading gives 42,553, so the draws' own 5th to 95th interval would be 71,250 to 188,750, 84% of the width typed. Not filed: the section is unfilled and never run here, no result reads it, and the authors may regard 1.96 as a deliberate approximation (aim-lead-paint, whose range columns are headed only 'Minimum' and 'Maximum', uses the same 1.96 without contradiction). aim-brick-kilns has the same p05 and p95 headings, the same formula and a simulation that was run; the point could be measured there."
+    },
+    {
+      "cells": "Main CEA!K67",
+      "note": "Agreement with the lead already recorded by the audit of main-cea-r0060-r0116, no new evidence: K67 is =K49 (0.1, income gain per SD) where B67 is =B65 (0.06395823285 consumption doublings); K61:K65 are empty, so the draw column skips the effect size in B62, the resource-sharing multiplier in B64 and the log conversion in B65, and the stored K71 is 1.660890809 against B71 = 0.9309375728. It reaches only K75, which is #REF!, and then Uncertainty!B5:E5. Whoever fills in the uncertainty section would have to rebuild K61:K67, K75 and K82:K83 first."
+    }
+  ],
+  "feedback": "A choice the instructions left to me: I filed nothing for the unfilled uncertainty section (the #REF! cells behind Uncertainty!B5:E5 and the K67 mismatch), following the brief's rule that a point an earlier auditor left in coverage is filed only on new evidence, and I put the 1.96 against p05/p95 point in a handoff because in this workbook it can change no stored result. The unit's mechanical leads list each of rows 15 to 97 separately under 'entered numbers that no formula reads'; one line for the run A15:A1014 would be easier to read. unit.py showed no handoffs for these rows, and a search of this target's coverage records found no handoff naming the Uncertainty tab.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
