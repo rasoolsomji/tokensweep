@@ -1,0 +1,83 @@
+{
+  "id": "adherence-adjustments-a109-gross-chlorine-coverage",
+  "snapshot": "7bc238f20dda",
+  "unit": "adherence-adjustments-r0001-r0047",
+  "category": "label-mismatch",
+  "cells": [
+    "Adherence adjustments!A109"
+  ],
+  "claim": "A109 says counterfactual chlorine coverage has already been subtracted ('Intervention chlorine coverage (minus counterfactual chlorine coverage)'), but B109 is =D99, the weighted chlorine coverage of the trials' intervention arms with nothing taken off for the control arms; the counterfactual is deducted once, in the next row.",
+  "evidence": [
+    {
+      "cell": "Adherence adjustments!A109",
+      "value": "Intervention chlorine coverage (minus counterfactual chlorine coverage)"
+    },
+    {
+      "cell": "Adherence adjustments!B109",
+      "formula": "=D99"
+    },
+    {
+      "cell": "Adherence adjustments!B109",
+      "value": 0.5232772414
+    },
+    {
+      "cell": "Adherence adjustments!D93",
+      "value": "Intervention chlorine coverage"
+    },
+    {
+      "cell": "Adherence adjustments!D99",
+      "formula": "=SUMPRODUCT(D94:D98,E94:E98)"
+    },
+    {
+      "cell": "Adherence adjustments!D94",
+      "formula": "=average(0.36,0.44)"
+    },
+    {
+      "cell": "Adherence adjustments!D95",
+      "value": 0.32
+    },
+    {
+      "cell": "Adherence adjustments!D97",
+      "formula": "=average(0.39, 0.23)"
+    },
+    {
+      "cell": "Adherence adjustments!B108",
+      "formula": "=B107*B104"
+    },
+    {
+      "cell": "Adherence adjustments!B110",
+      "formula": "=B109-B108"
+    },
+    {
+      "cell": "Adherence adjustments!B3",
+      "formula": "=B110"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Adherence adjustments!A116",
+      "value": "Intervention chlorine coverage (minus counterfactual chlorine coverage)"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Adherence adjustments!B116",
+      "formula": "=D106"
+    }
+  ],
+  "expected": "A109 should read 'Intervention chlorine coverage', as the column it reads is headed in D93. The formulas stay as they are: the deduction for treatment that would have happened anyway is made in B110.",
+  "proposed_fix": [
+    {
+      "cell": "Adherence adjustments!A109",
+      "value": "Intervention chlorine coverage"
+    }
+  ],
+  "explanation": "This is not an independent discovery. The same label is filed on two sister workbooks of this model family (adherence-adjustments-a116-gross-chlorine-coverage in givewell-chlorine-vouchers and adherence-adjustments-a121-gross-chlorine-coverage in givewell-water-quality-2025), and an earlier audit of rows 49 to 90 of this tab left it as a handoff without filing it. I was told of the sister findings before I looked and tested the point on this workbook's own cells. Row 109 is outside my unit; I reached it from B3, the first formula of my unit, which is =B110, and B110 is =B109-B108.\n\nWhat the row holds: B109 is =D99, the weighted average of column D of the trial table, and that column is headed 'Intervention chlorine coverage' (D93). The five figures in it are coverage in the intervention arms as measured. D94 is =average(0.36,0.44), and its note describes the two bleach treatment groups of Reller 2003 only. D95 (Boisson 2013) is 0.32; its note says 'Residual free chlorine in intervention from table 3', and the quotation in the note on F95 gives 32% of intervention samples positive and 2% of control samples, so a figure net of the control arm would be 0.30. D96 and D97 average two years of the water arm, with no control figure. Nothing is subtracted in D99 or B109.\n\nWhere the counterfactual is taken off: in B110, =B109-B108, where B108 is the baseline water treatment that the intervention displaces (adjusted baseline treatment B107 times the displaced share B104). So the figure under a label that says '(minus counterfactual chlorine coverage)' has had nothing removed, and the row after it removes the counterfactual. A reader who trusts the label would conclude that the counterfactual is deducted twice, in row 109 and again in row 110, and that B3, the benchmark every Uduma adherence adjustment is divided by, is too low. It is deducted once.\n\nWhy the label and not the formula is the stale side: the first public version of the model, which is held as sources/1dxRfhPnTB of the sister target givewell-chlorine-vouchers (it is not among this target's sources, so I cannot quote it as evidence here), had a trial column headed 'Intervention coverage (minus counterfactual water treatment coverage)' whose figures really were net, with Boisson at 0.30 and the note 'Residual free chlorine in intervention minus control groups from table 3'. When the tab was rebuilt with gross coverage and a separate displacement calculation, the parenthesis stayed on the row that now holds the gross figure. The November 2022 model in this target's sources carries the same label over the same formula (A116, =D106), so this workbook inherited it. I looked for a reading under which the label is right (that D99 is net of something) and found none: every entry of column D matches the intervention-arm figure its own note quotes.",
+  "impact": {
+    "size": "none",
+    "basis": "A label only. B109 (0.5232772414) and B110 (0.4709640988) are right for the method rows 102 to 110 describe; rewording A109 changes no number, and Uduma CEA!C2:I2 are unaffected."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

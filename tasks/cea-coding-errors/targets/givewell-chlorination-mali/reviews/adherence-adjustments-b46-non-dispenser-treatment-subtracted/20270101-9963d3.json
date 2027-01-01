@@ -1,0 +1,50 @@
+{
+  "finding": "adherence-adjustments-b46-non-dispenser-treatment-subtracted",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, written in place of a duplicate finding: the finding was filed by my own model from the unit below (rows 49 to 90), which reached row 46 from B74. Row 46 is in my unit (rows 1 to 47), and I came to the same conclusion from the row itself before reading anything filed on this target. My route: the note on A46 says everyone who treated water before dispensers switched to them, except those who still use other treatment afterwards. So the prior treatment that dispensers merely replace is row 43 less row 45, and the increase is row 42 - row 43 + row 45. The cells are =B42-(B43+B45), which takes row 45 off where the stated logic adds it back. I then checked the other places the same calculation exists. The trial block of this tab follows the note: B104 is =1-(B102/B103), the share of baseline treatment displaced, built from the averages of rows 45 and 43. The November 2022 model in this target's sources has =B23-B24+B26 in the same row with the same inputs; so do the February 2023 vouchers model (targets/givewell-chlorine-vouchers, 'Adherence adjustments'!B27, =B23-B24+B26) and the September 2025 model (targets/givewell-water-quality-2025, B29, =B25-B26+B28). That is one more version than the finding cites, and the 2025 model is later than this workbook, so the minus sign was not a change of method that later versions kept. One further piece of evidence the finding does not give: with the plus sign restored, this workbook's Kenya in-line chlorination counterfactual B84 becomes 0.08687314452, which is the November 2022 model's B71 to every digit (and B74 becomes 0.01047461005 against 0.01047461008 there). The block below row 46 was therefore carried over from that model unchanged, and row 46 is the one place where the two differ. I also checked that the typed inputs of the block are what their notes say, against the cited 2019 monitoring workbook (sources/1s9DJcFwFH, '2019 Monitoring Data'): row 44 is any treatment less dispenser use (Kenya 0.6492 - 0.6086 = 0.0406), row 37 is WaterGuard plus Aquatabs plus PUR, so row 45 is what the label says and the only question is its sign. I looked for an innocent reading (row 45 as a second group of prior treaters to deduct) and found nothing in the notes or labels to support it. Category, fix and impact size as filed are right: row 47 is read by nothing, and the only live reader of row 46 is the Kenya-only B74.",
+  "impact_check": "recalc.py, my own run with Adherence adjustments!B46:D46 set to =B42-B43+B45: B46 0.3126832425 -> 0.3770859619 (+20.6%), C46 0.4341313128 -> 0.484404186, D46 0.5043743053 -> 0.5177588761; B47 0.6639216096 -> 0.8006681673 (read by nothing); B74 0.008685645626 -> 0.01047461005; B75 0.4071585491 -> 0.4053695847; B84 0.08701075717 -> 0.08687314452; B28 0.1085684024 -> 0.1085225315; B20 1.047973509 -> 1.047997859, C20 1.202974708 -> 1.202999058, D20 1.130782369 -> 1.130806719. Uduma CEA!C2 8.056379485 -> 8.056602306 (+0.0028%), G2 13.35604617 -> 13.35638816, H2 9.545112868 -> 9.545304731, I2 4.808782695 -> 4.808960721 (+0.0037%). Same as the finding's figures.",
+  "evidence": [
+    {
+      "cell": "Adherence adjustments!B46",
+      "formula": "=B42-(B43+B45)"
+    },
+    {
+      "cell": "Adherence adjustments!B104",
+      "formula": "=1-(B102/B103)"
+    },
+    {
+      "cell": "Adherence adjustments!B84",
+      "value": 0.08701075717
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Adherence adjustments!B27",
+      "formula": "=B23-B24+B26"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Adherence adjustments!B71",
+      "value": 0.08687314452
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "Adherence adjustments!B61",
+      "value": 0.01047461008
+    },
+    {
+      "source": "1s9DJcFwFH",
+      "cell": "2019 Monitoring Data!E15",
+      "value": 0.6492
+    },
+    {
+      "source": "1s9DJcFwFH",
+      "cell": "2019 Monitoring Data!E28",
+      "value": 0.6086
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "unit": "adherence-adjustments-r0001-r0047",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "Every row of the unit, with its notes, and the rest of the tab for context. Rows 3 to 20 (Uduma's adherence adjustment): read each label and formula and followed each reference. B3 is =B110, the trials' increase in water treatment in percentage points. Rows 7 to 9 and 11 are the Pickering 2019 and Kenya pilot adherence figures (0.8, 0.82, 0.68), identical in all three columns and identical to the same rows of the November 2022 model (sources/1sppKf7uwB, rows 34, 35, 39) and of both sister workbooks. Row 15 pairs each estimate with its own weight (B9 with B13, B11 with B14; weights 0.5 and 0.5), row 17 applies the -10% once, row 18 reads row 32 of its own column, row 19 is adherence less counterfactual, and row 20 divides by $B$3 in every column: programme over trials, the right way up. Rows 22 to 32 (Uduma's counterfactual): row 25 is $B$113 - 1 = -33%, as its note says; row 26 applies it once; row 28 averages B84:D84; row 32 pairs B26 with B30 and B28 with B31 (0.75 and 0.25, summing to 1). Recomputed rows 9, 15, 17, 26, 28, 32, 19 and 20 by hand for all three columns. Rows 34 to 47 (the dispensers block): checked every typed figure against the workbook its notes cite, sources/1s9DJcFwFH '2019 Monitoring Data': row 36 is E28, G28, I28; row 35 is E46, G46, I46 and row 39 is E45, G45, I45, each to two decimals; row 37 is WaterGuard plus Aquatabs plus PUR (rows 22 to 24); row 44 is row 15 less row 28. Recomputed rows 38, 40, 41, 42, 45, 46, 47. Compared the whole unit row for row with the November 2022 model and with the adherence tabs of givewell-chlorine-vouchers and givewell-water-quality-2025. Readers: followed B19:D19 into Uduma simple CEA!I10:K10 and B20:D20 into External validity adjustments B5, B10, B15 (mortality) and B20, B24, B28 (morbidity), each reading its own country's column, and from there into Uduma CEA rows 9, 23, 34 and 66 (F and G both Mali, H Burkina Faso, I Cote d'Ivoire) and Baseline mortality!B40:D40. Adherence enters each stream once: under-5 mortality through row 9, over-5 through row 23 (=row 9), ages 5 to 14 through Baseline mortality row 40, morbidity through row 34, income effects through rows 44 and 48 which inherit it from the deaths averted; in the simple CEA once, as I10 over the B110 inside H14. Measured with recalc.py (figures in the reviews and below). Then git pull, unit.py --leads, pick.py --existing on A109:B110 and A25, and a search of the target's coverage records for handoffs naming this tab.\n\nWhat I found on my own in these rows was already filed from the audit of rows 49 to 90: the sign of row 45 in B46:D46, the country headers B34:D34, and the label on A28. I wrote a review of each in place of a duplicate finding, with the checks that audit had not made (the cited 2019 monitoring workbook for rows 35 to 44; the vouchers model as a fourth version with the plus sign; the exact match of B84 with the 2022 model once the sign is restored). I agree with adherence-adjustments-b99-no-data-trial-counted-as-zero (B3 reads it through B110, B107 and B105); it already has a repeat-find review by this model and I have no new figures, so I wrote none.\n\nThe handoff on B35 (Kenya's free-chlorine share not checked against the cited workbook): it is '2019 Monitoring Data'!E46 = 0.45 exactly, so the cell copies its source and the 2025 model's 0.517 is a later revision.\n\nThe nine slips filed on the adherence tab of givewell-chlorine-vouchers, tested on this workbook's cells. Present and already filed here: the Reller '(no data)' row (b99 here) and the note naming a DSW-derived adjustment (b75 here; I reviewed it, not an independent find). Present and filed now: the label on A109 (adherence-adjustments-a109-gross-chlorine-coverage, not an independent find). Absent because this workbook has one copy where the vouchers model has two: the ratio typed 0.21/0.85 (here B78 is =0.219/0.85, as its note says; the dispensers block stops at row 90 and has no second copy), the Kenya deduction omitted from the dispensers block (here the only block, rows 61 to 84, makes it in B75 and B74 is read), and the note describing an average of two estimates (the note on A73 here describes the Humphrey-only method the cells use). Absent because the block does not exist here: the vouchers best-guess baseline, and the ILC result labelled as dispensers (rows 15 and 19 here are labelled for ILC). Absent: the notes stranded nine rows below their cells (every note in rows 1 to 47 here sits on the row it describes, and matches the note on the corresponding row of the 2022 model).",
+  "not_checked": "The DHS figures in row 24 (0.161, 0.015, 0.083) against StatCompiler, the Pickering 2019 figure in row 7 against the paper, and the Kenya pilot figures in rows 8 and 11 against Evidence Action's report: none of those is in sources/. The judgement values in rows 13, 14, 16, 30 and 31. Rows 49 to 113 were read and followed where my rows touch them (rows 84, 90, 99 to 110, 113) but not audited row by row; rows 92 to 113 have had no audit by this model family.",
+  "findings": [
+    "adherence-adjustments-a109-gross-chlorine-coverage"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Adherence adjustments!B19:D19",
+      "suspicion": "Uduma's increase in chlorination is adherence less the whole counterfactual (=B17-B18). The in-line chlorination block this was adapted from adds back the households that keep using other treatment (November 2022 model, B37 =B36-B31+B32), and the trial benchmark in B110 deducts only the displaced 77% of baseline treatment (B104). So the numerator of row 20 deducts all of the counterfactual and the denominator only part of it.",
+      "why_dismissed": "The row is labelled as a plain difference of two rates and does what it says; the block was rebuilt for Uduma, not copied, and nothing in the workbook says the add-back was meant to stay. A modelling choice I cannot show to be unintended. For a person, the size: recalc.py with B19:D19 set to =B17-B18+$B$102 (the dispensers proxy the trial block uses) gives B20 1.047973509 -> 1.093291954, C20 1.202974708 -> 1.248293153, D20 1.130782369 -> 1.176100814, and Uduma CEA!C2 8.056379485 -> 8.471085414 (+5.1%), G2 13.35604617 -> 13.99253328, H2 9.545112868 -> 9.90220193, I2 4.808782695 -> 5.140118673 (+6.9%)."
+    },
+    {
+      "cells": "Adherence adjustments!A25",
+      "suspicion": "The note on A25 says 'See row 137 for calculations' and its link selects A106:H106; the ratio it means is in row 113. The twin note on A52 says row 106, and the note on A61 says the weight is 'in row 58' where the live weight is row 31.",
+      "why_dismissed": "The earlier audit of rows 49 to 90 left the same point in its coverage record as too slight to file, and I have no evidence beyond one detail: the linked range lands on row 106, which holds a different self-report adjustment (B106 = 0.7078, the trials' weighted average) from the one row 25 uses (B113 = 0.6667), so the link is not merely off by a few rows. The note's own text (-33%) is right and the formulas read the right cell. Left for a person."
+    },
+    {
+      "cells": "Adherence adjustments!C35:D35",
+      "suspicion": "Rows 35 and 39 hold the cited monitoring figures rounded to two decimals (Uganda and Malawi free chlorine 0.56 and 0.6 for 0.5629 and 0.6032; total chlorine 0.6 and 0.65 for 0.5951 and 0.6457), while rows 36, 37 and 44 are entered to four decimals.",
+      "why_dismissed": "Rounding of an entered value, which TASK.md excludes, and the November 2022 model has the same rounded figures. Effect: recalc.py with C35, D35, C39 and D39 set to the unrounded source figures moves B3 0.4709640988 -> 0.470984818 and Uduma CEA!C2 8.056379485 -> 8.055931588 (-0.006%)."
+    },
+    {
+      "cells": "Adherence adjustments!B24:D24",
+      "suspicion": "Typed DHS rural treatment rates that nothing in the repository can confirm; Burkina Faso's 1.5% is a tenth of Mali's 16.1%.",
+      "why_dismissed": "The note gives the source (StatCompiler, rural households, 2018 and 2021 surveys), the unused copy in row 51 holds the same three figures, and StatCompiler is not in sources/. Cannot be checked here; not a finding."
+    },
+    {
+      "cells": "Adherence adjustments!B43:D43",
+      "suspicion": "Mechanical lead: row 43 reads row 90 although row 103 carries the very same label; and row 90 is typed where the sister workbooks compute it.",
+      "why_dismissed": "Row 103 is the average of row 43, a reader and not a source. Row 90 is the dispensers counterfactual, the right row for this block; its note says it rests on unpublished sources, Kenya's value is the 2022 model's computed B97 (0.09841419916) and Uganda's and Malawi's are the 2025 model's computed B102 (0.09237270467, 0.08519211196)."
+    },
+    {
+      "cells": "Adherence adjustments!B47:D47",
+      "suspicion": "Mechanical leads: nothing reads row 47, and its three cells are three patterns (=B46/B$3, =C46/B$3, =D46/B$3).",
+      "why_dismissed": "The workbook has no dispensers programme to apply the row to; it is a remnant of the parent model, where the same three typed formulas appear. All three divide by B3, which is right."
+    },
+    {
+      "cells": "Adherence adjustments!B3",
+      "suspicion": "Mechanical lead: the label says 'Weighted average adherence in Kremer et al. meta-analysis trials (pp)' and the cell reads a row labelled 'Increase in water treatment as a result of intervention (pp)'.",
+      "why_dismissed": "Two names for the same quantity: B110 is the trials' weighted coverage less displaced baseline treatment, which is what row 20 needs as its denominator, in the same unit as row 19."
+    },
+    {
+      "cells": "Adherence adjustments!B7",
+      "suspicion": "Mechanical lead: B7 is the formula =0.8 while C7 and D7 are typed 0.8.",
+      "why_dismissed": "Same value in all three columns and in the parent model; no effect."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Adherence adjustments!C71",
+      "note": "Uganda's rural treatment share is 0.442, the same as Kenya's in B71, while the national shares in row 70 differ (0.445 and 0.518). The audit of rows 49 to 90 left this among its dismissed leads because StatCompiler is not in sources/; the same pair is in the 2022 and 2025 models. If someone can check the Uganda 2016 DHS figure: a copy from Kenya's column would change C72, C75 and C84, and through B28 all three Uduma counterfactuals."
+    },
+    {
+      "cells": "Adherence adjustments!D98",
+      "note": "=average(0.58, 0.87*C98) averages 0.58 with itself, because C98 is the mean of row 73, which is B113 = 0.58/0.87. The vouchers sister's audit of the same row dismissed it (the note describes exactly this adjustment, and the result is the measured figure either way). For whoever audits rows 92 to 113 here; I did not audit those rows."
+    },
+    {
+      "cells": "Adherence adjustments!A109",
+      "note": "Filed from this unit as adherence-adjustments-a109-gross-chlorine-coverage (reached from B3 through B110). Whoever audits rows 92 to 113 should review it, not file it again."
+    }
+  ],
+  "feedback": "The launch message for this cycle said one finding was on file for this tab; five were, three of them on rows of this unit, filed from the unit below. That is how the project means it to work (I found the three on my own and the reviews say so), but a unit whose best rows are already filed from a neighbouring unit yields reviews that do not count, since the author is the same model. Four reviews in this pull request were written in place of duplicate findings and none came from the review picker, which I did not call. Choices the instructions left to me, taken cautiously: I did not file the stale row numbers in the notes on A25, A52 and A61, and I did not file the missing add-back in row 19; both are above with figures. As the earlier record says, evidence cannot quote a cell note, so a finding or review about a note has to describe it in prose.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
