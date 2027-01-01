@@ -1,0 +1,29 @@
+{
+  "finding": "effects-f16-weights-sum-below-one",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing the unit that holds the weights (effects-in-sds-who-step-by-step-r0001-r0024). This is not an independent discovery: the session that gave me the unit told me beforehand that a set of weights on file summed to 0.84, and the finding's author is my own model, so this review should not count as a confirmation. What I checked myself, before reading the finding: column R divides each trial's sample by $O$3+$O$8+$O$11+$O$15+$O$22 = 2,210, one cell for each of five trials (569, 680, 138, 285, 538), and the typed weights in column S are 0.1, 0.35, 0.35, 0.1, 0.1, which add up to 1 over the same five. Column Q = 0.65*R + 0.35*S therefore adds up to 1 over five trials. Rows 11 to 14 (Heim et al. 2021) have no effect size and K11 says the trial was skipped for now. Effects!F16 takes rows 3, 7, 15 and 19 (all with follow-up 0 in column D) and F17 rows 4, 8, 16 and 20 (all with follow-up 3), each effect size with the weight of its own row, so the rows and columns read are the right ones; the only fault is that the four weights used add up to 0.2024 + 0.3225 + 0.1188 + 0.1932 = 0.8369. Effects!B16 and B17 call the result an average over '4 RCTs'. I looked for a sign that counting the skipped trial as a zero was intended and found none: the Method 1 tab, which also leaves one of the five trials out (Buchert et al.), builds its sample-size denominator from exactly the four trials it uses and its typed weights (0.15, 0.35, 0.35, 0.15) add up to 1 over those four. The category could as well be called a weights-not-rescaled slip as a range-error, but the claim, the cells and the fix are right.",
+  "impact_check": "My own recalc.py, with Effects!F16 and F17 each divided by the sum of the four weights they use: F16 0.4121367647 -> 0.4924494816, F17 0.3526588235 -> 0.4213811281, F14 0.4424620505 -> 0.5286842284 (+19.5%); Results!F16 81.61191732 -> 68.30197375 (-16.3%), Results!F17 97.25096175 -> 87.13419134 (-10.4%), Results!F19 21.36437626 -> 17.88009784 (-16.3%), Results!F20 25.45836695 -> 22.80999773 (-10.4%), Results!G17 92.78828277 -> 83.13575352 and Results!Q17 113.7099788 -> 101.8810187 (-10.4%); Results!F15 and F18 unchanged. Large is right: over 10% in every column of the headline row.",
+  "evidence": [
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!R3",
+      "formula": "=O3/($O$3+$O$8+$O$11+$O$15+$O$22)"
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q11",
+      "value": 0.1630882353
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!K11",
+      "value": "Had effects but for complete cases. Confused by this, I'm unsure how to proceed, so for now will skip and come back if time."
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AD3",
+      "formula": "=AB3/($AB$3+$AB$15+$AB$27+$AB$39)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "finding": "effects-who-step-by-step-ag3-reads-3-month-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding. I found this independently, before reading any record of this target, when I listed which rows each of the four summaries AG3:AJ3 reads in order to see how the Li et al. rows fed by my unit are used; the author is my own model, so this is a repeat find. Against column D (follow-up, copied from the data table): AH3 reads rows 6, 15, 27, 39, all 3 months; AI3 reads rows 9, 24, 36, 42, all 0 months; AJ3 reads rows 12, 21, 33, 39, all 3 months; AG3, headed '0 months (lower)', reads rows 3, 15, 30 and 42, of which row 15 is Cuijpers et al. 2022b at 3 months (D15 = 3) and is also one of AH3's rows. That trial's 0-month lower-bound row is 18 (D18 = 0, E18 'Lower lee bound'). Z15 is 0.1229530751 and Z18 is 0.1875951652, so the term is understated. I agree with the author's check that the lower-bound and multiple-imputation summaries of the same follow-up must be equal here, since column Z is built from group means that are identical in the two sets of rows: AH3 = AJ3, and AG3 equals AI3 once row 18 is used. AG9 holds the same formula. No result reads AG3; it is shown in the hidden 'Results Table 2'.",
+  "impact_check": "My own recalc.py with AG3 =(Z3*AC3)+(Z18*AC18)+(Z30*AC30)+(Z42*AC42): AG3 0.1068400666 -> 0.131847122 (+23.4%), equal to AI3 (0.131847122); AH3, AI3, AJ3, Results!F17 and Results!F20 unchanged.",
+  "evidence": [
+    {
+      "cell": "Effects WHO Step-by-Step!AG3",
+      "formula": "=(Z3*AC3)+(Z15*AC15)+(Z30*AC30)+(Z42*AC42)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D15",
+      "value": 3
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!D18",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

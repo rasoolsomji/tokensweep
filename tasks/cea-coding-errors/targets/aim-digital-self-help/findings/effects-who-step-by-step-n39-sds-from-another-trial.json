@@ -1,0 +1,94 @@
+{
+  "id": "effects-who-step-by-step-n39-sds-from-another-trial",
+  "snapshot": "4e8ac80051bb",
+  "unit": "effects-in-sds-who-step-by-step-r0001-r0024",
+  "category": "wrong-reference",
+  "cells": [
+    "Effects WHO Step-by-Step!N39",
+    "Effects WHO Step-by-Step!N42"
+  ],
+  "claim": "N39 and N42 turn the Hedges g of Li et al. 2024 into PHQ-9 points by multiplying it by the average of two baseline standard deviations, but the two cells they read, 'HLI data on Kaya Guides'!BF4 and BD4, are in the row of a different trial (Cuijpers et al. 2022a); Li et al.'s own baseline standard deviations are in rows 40 and 43 of the same columns.",
+  "evidence": [
+    {
+      "cell": "Effects WHO Step-by-Step!N39",
+      "formula": "='Effects in SDs WHO Step-by-Step'!H15*(average('HLI data on Kaya Guides'!BF4,'HLI data on Kaya Guides'!BD4))"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!N39",
+      "value": 1.505
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!N42",
+      "formula": "='Effects in SDs WHO Step-by-Step'!H16*(average('HLI data on Kaya Guides'!BF4,'HLI data on Kaya Guides'!BD4))"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!N42",
+      "value": 0.688
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!A39",
+      "formula": "='HLI data on Kaya Guides'!A40"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!A39",
+      "value": "Li et al. 2024"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!A42",
+      "formula": "='HLI data on Kaya Guides'!A43"
+    },
+    {
+      "cell": "HLI data on Kaya Guides!A4",
+      "value": "Cuijpers et al. 2022a"
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BD4",
+      "value": 4.19
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BF4",
+      "value": 4.41
+    },
+    {
+      "cell": "HLI data on Kaya Guides!A40",
+      "value": "Li et al. 2024"
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BD40",
+      "value": 4.07
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BF40",
+      "value": 4.52
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BD43",
+      "value": 4.07
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BF43",
+      "value": 4.52
+    }
+  ],
+  "expected": "N39 should multiply the effect size by the average of Li et al.'s own baseline standard deviations, 'HLI data on Kaya Guides'!BF40 and BD40 (the row that row 39 copies), and N42 by BF43 and BD43 (the row that row 42 copies; the same two values).",
+  "proposed_fix": [
+    {
+      "cell": "Effects WHO Step-by-Step!N39",
+      "formula": "='Effects in SDs WHO Step-by-Step'!H15*(average('HLI data on Kaya Guides'!BF40,'HLI data on Kaya Guides'!BD40))"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!N42",
+      "formula": "='Effects in SDs WHO Step-by-Step'!H16*(average('HLI data on Kaya Guides'!BF43,'HLI data on Kaya Guides'!BD43))"
+    }
+  ],
+  "explanation": "I reached these two cells from my unit: they are the only cells of the Method 1 tab that read 'Effects in SDs WHO Step-by-Step' (H15 and H16, the effect sizes of Li et al. at 0 and 3 months). Rows 39 and 42 of 'Effects WHO Step-by-Step' are the PHQ-9 rows of Li et al. 2024: every label and every trial figure in them comes from rows 40 and 43 of the data table (A39 ='HLI data on Kaya Guides'!A40, H39 =...!BC40, K39 =...!BE40, AB39 =...!BA40+...!BB40, and the same with row 43 for row 42). The trial reported no follow-up means, so column N estimates the raw treatment-against-control difference as the trial's Hedges g times a standard deviation. The note on N39 describes the step: 'We estimated the raw effect size by multiplying the Hedges g at 0 months by the average of the treatment and control baseline SDs ... In principle, Hedges g should be multiplied by the SD at follow-up, but the study did not report those values, so we used baseline SDs as a substitute.' That is a statement about this study: its follow-up standard deviations are missing, so its baseline ones stand in for them. Those are in the data table at BD40 = 4.07 (treatment) and BF40 = 4.52 (control), repeated in row 43. The formula instead reads BF4 and BD4, 4.41 and 4.19, which are the baseline standard deviations of Cuijpers et al. 2022a (row 4 is the first data row of the table, and the address is also that of row 40 with its last digit missing). A standardised effect can only be turned back into raw points with the standard deviation of the sample it was computed on, and nothing in the note or the tab suggests that another trial's were wanted: had another trial been meant, its follow-up standard deviations (BU4, BW4) were available and would have been the closer match to what the note says is needed in principle. These are the only references in rows 39 and 42 that leave the trial's own rows for trial data (the averages in column L take other trials' control-group changes on purpose, as the note on L39 explains). By coincidence the two averages are almost equal, 4.30 against 4.295, so the slip is nearly invisible today. An earlier audit of the data table left this as a handoff, unsure whether another trial's values were meant; the wording of the note quoted above is what persuades me they were not. This is a separate point from the finding effects-who-step-by-step-l39-li-rows-built-for-other-follow-up (which effect size and which control-group changes each row uses); that finding's proposed formulas keep BF4 and BD4. Category wrong-reference.",
+  "impact": {
+    "size": "small",
+    "basis": "No headline result changes. recalc.py with the two proposed formulas: N39 1.505 -> 1.50325 and N42 0.688 -> 0.6872 (both -0.116%), I39 4.928333333 -> 4.930083333, J39 5.191666667 -> 5.189916667; Z39 stays 0.01394344205, Z42 stays 0.03377766855, AJ3 stays 0.1252543677, and Results!F15, F17 and F20 are unchanged, because columns Q and S round each estimated mean to a whole PHQ-9 point before looking up its disability weight. Marked small, not none, because stored numbers are wrong today although none reaches a result (the convention earlier records in this target use). The slip can move a result only at a rounding boundary. For example, with 'Effects in SDs WHO Step-by-Step'!H15 set to 0.45 the workbook as it stands gives I39 = 4.498333333, which rounds to 4: Z39 0.01394344205 -> 0.03377766855, AJ3 0.1252543677 -> 0.1284932067, Results!F15 120.3045601 -> 117.2721266 (-2.52%) and Results!F17 97.25096175 -> 96.24505727 (-1.03%); with the proposed N39 the same input gives I39 = 4.500583333, which rounds to 5, and Z39, AJ3, Results!F15 and Results!F17 do not move."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
