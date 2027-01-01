@@ -1,0 +1,33 @@
+{
+  "id": "leveragefunging-h20-scenario-inputs-unread",
+  "snapshot": "d099fa4c0b32",
+  "unit": "leveragefunging-r0001-r0042",
+  "category": "other",
+  "cells": ["LeverageFunging!H20", "Inputs!H106", "Inputs!H108"],
+  "claim": "Inputs!H106 (probability of Scenario 1, domestic governments would replace the grantee's costs) and Inputs!H108 (probability of Scenario 3) are read by nothing: LeverageFunging has no rows for them and LeverageFunging!H20, the probability of Scenario 4, is =1-SUM(H19), so a probability entered for either scenario changes no number; H20 should subtract all three scenario probabilities, or the two inputs should be removed.",
+  "evidence": [
+    {"cell": "Inputs!E106", "value": "Scenario 1: Domestic governments would replace the grantee's costs"},
+    {"cell": "Inputs!H106", "value": 0},
+    {"cell": "Inputs!E108", "value": "Scenario 3: Other actors' upstream costs would stay the same (downstream costs would shrink in proportion to the total size of the program)"},
+    {"cell": "Inputs!H108", "value": 0},
+    {"cell": "LeverageFunging!E19", "value": "Scenario 2: Other actor(s) would replace the grantee's costs"},
+    {"cell": "LeverageFunging!E20", "value": "Scenario 4: Distributions would go unfunded"},
+    {"cell": "LeverageFunging!H20", "formula": "=1-SUM(H19)"},
+    {"cell": "LeverageFunging!I39", "formula": "=-($H8*I11)*(I29-$H34)*$H19"},
+    {"cell": "LeverageFunging!I40", "formula": "=-$H20*I11*$H$8/I12*(I13*$H32+I14*$H33)"}
+  ],
+  "expected": "The probability that nobody would fund the work (H20) is what is left after all three other scenarios, so it should be one minus the sum of Inputs!H106, the Scenario 2 probability in H19, and Inputs!H108. If Scenario 1 is meant to be usable it also needs its own funging term, valued at the government figure in H32 as Scenario 2 is valued at H34. If the two scenarios are not meant to be part of this model, rows 106 and 108 should come out of the Inputs tab.",
+  "proposed_fix": [
+    {"cell": "LeverageFunging!H20", "formula": "=1-SUM(H19,Inputs!H106,Inputs!H108)"}
+  ],
+  "explanation": "The Inputs tab has a block 'Probability of scenarios in the absence of philanthropic funding' with three rows, Scenarios 1, 2 and 3 (rows 106 to 108), each tagged 'input', sourced 'GW guesstimate' and carrying a note that explains the scenario. The LeverageFunging tab has a block with the same heading but only two rows: row 19, Scenario 2, and row 20, Scenario 4, which is the remainder. trace.py shows that nothing reads Inputs!H106 or Inputs!H108. H20 is =1-SUM(H19): a SUM over a single cell, which is what is left of a sum over a range of scenario rows when the other rows are taken out. The numbering in column E (2 and 4) also shows that rows for 1 and 3 were there once. The two models on the same template that are in this repository keep them. In GiveWell's SMC model (targets/givewell-smc), LeverageFunging rows 30 to 32 read the three probabilities from Inputs and row 33 is =1-SUM(I30:I32). In GiveWell's later malaria vaccine model for the same five countries (targets/givewell-malaria-vaccine-delivery), whose LeverageFunging tab has the same two value rows as this one ('The Global Fund and/or PMI would fund the program (funging)' and 'Nobody would fund the program (leverage)'), rows 33 to 35 read Scenarios 1, 2 and 3 from Inputs rows 177 to 179 and H36 is =1-SUM(H33:H35). So in the version GiveWell built afterwards the Scenario 4 probability does respond to all three inputs, and here it responds to none of them (H19 itself is a typed number, which is the subject of the finding leveragefunging-h19-typed-scenario-probability; this is a different fault with a different fix). Both inputs are 0 today, which is what the formulas assume, so no result is affected. But the Inputs tab presents them as live assumptions, and an author who revised the Scenario 1 guess would see no change and might not notice. I looked for an innocent reading: the notes on Inputs!E106 and E108 only describe the scenarios, they do not say the rows are for reference or unused; nothing in the Key or README says so either. This is not a wholly independent discovery: the earlier audit of the CEA tab noticed the same thing, mentioned it inside the H19 finding as 'not filed separately', and left a handoff on Inputs!H106:H108 for this tab's auditor. Before I began I had been told that a handoff named those three cells, though not what it said; I came to the point from H20's one-cell SUM during my own reading and read the handoff afterwards. The comparison with the two sister models and the recalc figures are new. Why the minimal fix is only a minimum: with H20 corrected alone, a Scenario 1 probability lowers the leverage deduction and adds no funging deduction, so the result rises; the SMC template also deducts, for Scenario 1, the grant times the difference between the programme's value per dollar and the government's counterfactual value per dollar.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today because both inputs are 0: recalc.py with LeverageFunging!H20 set to =1-SUM(H19,Inputs!H106,Inputs!H108) leaves H20 at 0.8 and CEA!I43:M43 at 10.0437047, 9.981619047, 10.04361381, 10.02276912, 10.01910219. As the workbook stands, Inputs!H106 = 0.1 also leaves H20 at 0.8, LeverageFunging!I42:M42 at -0.3555480454, -0.206757362, -0.2606337635, -0.2213948975, -0.2378909868 and CEA!I43:M43 unchanged. With the H20 fix, Inputs!H106 = 0.1 (or Inputs!H108 = 0.1) takes H20 from 0.8 to 0.7 and CEA!I43:M43 to 10.4617465, 10.10726494, 10.26158772, 10.17221259, 10.19638629 (+4.16%, +1.26%, +2.17%, +1.49%, +1.77%). With Scenario 1 also given a funging term as in the SMC template (I39:M39 = -($H8*I11)*(I29-$H34)*$H19-($H8*I11)*(I29-$H32)*Inputs!$H106), Inputs!H106 = 0.1 gives 9.055293337, 9.000968388, 9.055213803, 9.036974704, 9.03376614 (-9.8% in every column), and Inputs!H106 = 0 gives no change."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
