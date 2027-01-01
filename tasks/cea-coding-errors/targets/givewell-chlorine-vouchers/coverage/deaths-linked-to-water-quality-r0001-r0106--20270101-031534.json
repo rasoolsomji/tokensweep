@@ -1,0 +1,62 @@
+{
+  "unit": "deaths-linked-to-water-quality-r0001-r0106",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "All 19 formula cells, each against its label, and every reader of the tab. Row 5 (B5:E5): each cell looks up its own column's place (Kenya, Uganda, Malawi, Low SDI), year 2019 as the label says, measure 'deaths', age 'All Ages', cause 'Enteric infections'; the four formulas differ only in the place. Row 6 (B6:E6 =B5/$D18): each column divides its own share by the weighted trial average; the $ holds column D and the row is the same for all four, so every cell reads D18. D13:D17: each trial row looks up its own country (Guatemala, India, Bangladesh, Kenya, Zimbabwe, as column B says) with the same measure, age and cause as row 5; the two-year trials average both years of column C. E13:E17 read 'Mortality effect size'!Q5:Q9, which are Reller, Boisson, Luby, Null and Humphrey in the same order; the weights sum to 1, so D18 =SUMPRODUCT(D13:D17,E13:E17) needs no divisor. I recomputed all of row 5, D13:D18 and row 6 from the pasted table with a read-only script and got the stored values. Pasted table, rows 25 to 696 (all of it, not only the rows of this unit): 672 rows, every key (measure, place, sex, age, cause, metric, year) occurs once; sex is always 'Both' and metric always 'Percent', so the two columns the lookups do not filter on cannot add a second match; every place has all twelve years (1996, 2001, 2002, 2003, 2005, 2010, 2011, 2013 to 2016, 2019) for both ages and both measures; lower <= val <= upper in every row; each lookup term matches exactly one row. The whole tab is cell for cell the same as in the November 2022 model (sources/1sppKf7uwB) and in givewell-water-quality-2025, except that E13:E17 there read Q4:Q8 because the trial table starts one row higher (same values). The under-5 figures for 2019 in the table equal the ones typed in 'Adult mortality scaling factor'!B14:E14. Numerator and denominator of row 6 are the same measure, age group and cause. Readers (searched every tab's formulas for this tab's name): 'External validity adjustment'!B4 reads E6 (low SDI, the row the model uses), B9 and B14 read B6 (Kenya), B19 reads C6 (Uganda), B24 reads D6 (Malawi), each matching its block's heading; E35 reads G6, an empty cell. After my own examination I read the two handoffs for this tab and the coverage record and finding of external-validity-adjustment-r0001-r0049, and tested both handoffs (the age group: filed, see findings; the note on A6 and the heading D12: below).",
+  "not_checked": "The pasted GBD figures against the GBD Results Tool itself (the link is in A22; the data are not in the repository). I compared them only with the copies in the other versions of this model and, for the 2019 under-5 rows, with 'Adult mortality scaling factor'. The trial years in C13:C17 against the papers, beyond reading the three notes that quote them. The rest of 'Mortality effect size' behind the weights.",
+  "findings": [
+    "deaths-linked-to-water-quality-b5-age-group-contradicts-note"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Deaths linked to water quality!D16:D17",
+      "suspicion": "Null 2018 (2014-2016) takes 2015 alone and Humphrey 2019 (2013-2016) averages only 2013 and 2016, although the table holds 2014, 2015 and 2016 for both countries; the three two-year trials average both their years.",
+      "why_dismissed": "Each is the midpoint of its range, and every version of the model does the same. Averaging all the years in each range instead changes D16 0.086878 -> 0.086868, D17 0.040699 -> 0.040401, D18 0.065998 -> 0.065919, E6 1.5084 -> 1.5102 and Vouchers!B125 14.516 -> 14.534 (+0.13%). A choice with almost no effect."
+    },
+    {
+      "cells": "Deaths linked to water quality!D12",
+      "suspicion": "The heading says '% deaths attributed to diarrhea (GBD)' but D13:D17 look up the cause 'Enteric infections', which in GBD is wider than diarrhoeal diseases (it takes in typhoid and other intestinal infections). Handoff from external-validity-adjustment-r0001-r0049.",
+      "why_dismissed": "Not filed: A5 and the section heading A10 directly above both say 'enteric infections', and the workbook uses 'diarrhea' as shorthand for the same cause elsewhere (note on Vouchers!A20), so a reader is told what the number is. For a person who wants it tidy: the first public model (sources/1dxRfhPnTB) heads the column '% deaths attributed to enteric infections (GBD)', and the Mali model writes 'enteric infections' for its GBD columns and 'diarrhea' only for the IGME one."
+    },
+    {
+      "cells": "Deaths linked to water quality!A6",
+      "suspicion": "The note says the trial settings are compared with 'Kenya as a whole in 2019' over a row that holds Kenya, Uganda, Malawi and low-SDI countries, of which the model uses only low SDI. Handoff from external-validity-adjustment-r0001-r0049 and from vouchers-r0001-r0037.",
+      "why_dismissed": "Same carried-over wording as the filed finding external-validity-adjustment-a4-note-says-kenya, so not filed again: I wrote a review of that finding giving this cell. It is weaker here than on A4, because the row does hold Kenya in column B and the note read the same in the first model over three countries. If maintainers want every such note listed, 'Deaths linked to water quality'!A6 could be added to that finding's cells."
+    },
+    {
+      "cells": "Deaths linked to water quality!E13:E17",
+      "suspicion": "Mechanical lead: the row labels in 'Mortality effect size' do not match (for example row 9 shows a description of the trial's other interventions).",
+      "why_dismissed": "Column A of 'Mortality effect size' rows 5 to 9 names the same five trials in the same order; the lead compared a different text column. Q5:Q9 is the '% weight' column and sums to 1."
+    },
+    {
+      "cells": "Deaths linked to water quality!A25:J106",
+      "suspicion": "Mechanical lead: most pasted rows are read by nothing (the YLD rows, the 'Under 5' rows, the two other cause groups, Pakistan, Rwanda, Uzbekistan and Zambia, and the years 1996, 2003 and 2005).",
+      "why_dismissed": "A pasted download that is wider than its use. No formula in the workbook looks up those rows, and none of the lookups can match them by accident because each names measure, place, year, age and cause."
+    },
+    {
+      "cells": "Deaths linked to water quality!B5:E5",
+      "suspicion": "The criterion is typed 'deaths' while the table says 'Deaths', and the lookups do not filter on sex or metric.",
+      "why_dismissed": "SUMIFS ignores case, and the table has one sex ('Both') and one metric ('Percent') throughout; my recomputation and recalc.py both reproduce the stored values."
+    },
+    {
+      "cells": "External validity adjustment!E35",
+      "suspicion": "A reader of this tab that reads an empty cell: ='Deaths linked to water quality'!G6.",
+      "why_dismissed": "As two earlier audits recorded: it shows nothing, nothing reads it, and the first public model has the same formula at E26. Untidy, no number involved."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Internal validity adjustment!B19",
+      "note": "Labelled 'Percent of all-cause mortality caused by enteric infections, Kenya 2019' and holds 17.35%, which is the under-5 share ('Deaths linked to water quality'!H665, 0.1735); 'Deaths linked to water quality'!B5 gives 7.65% for Kenya 2019 under a near-identical label, the all-age share. An earlier handoff says the same. It bears on the finding deaths-linked-to-water-quality-b5-age-group-contradicts-note: whoever settles which age group the external validity adjustment was meant to use should look at this cell too."
+    },
+    {
+      "cells": "Vouchers locations!A1",
+      "note": "The text says the sheet ranks places by 'under-5 enteric disease rates', but column F holds all-age shares (note on F3: 'All ages'; O15: '% all-ages mortality from enteric infection'; the source workbook's heading says '(all ages)'). Probably loose wording in the text; not examined beyond that, and related to the same open question about age groups."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) The age-group point had been left in coverage twice by this model. TASK.md says to file a value and a note that contradict with impact 'unknown' and both readings; the helper brief says a point the workbook cannot settle goes to coverage unless confidence is not low and there is new evidence. I filed it, at medium confidence and impact unknown, because I found evidence the earlier records did not have (the Indian model's figures equal this tab's under-5 result to ten digits; 'Internal validity adjustment'!B19; the pair of notes in the first model), and the record states that my confidence is in the contradiction, not in which side is wrong. If maintainers prefer such points in coverage, it can be moved there without loss. (2) I used the category transcription-error because TASK.md names it for this case; label-mismatch would fit if the notes are the side at fault, wrong-reference if the lookups are. (3) The review of external-validity-adjustment-a4-note-says-kenya is by the model that wrote the finding and is written only to attach this tab's cell A6 to it, as the brief asks for a cause already on file in the target. (4) `git pull` prints the file names of newly merged findings, so I saw that finding's title before my own examination; the review says so. (5) Tool gap: evidence can quote a cell of a folder under sources/ but not a cell of a sister target, so the Indian model's cells are quoted in the explanation only.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
