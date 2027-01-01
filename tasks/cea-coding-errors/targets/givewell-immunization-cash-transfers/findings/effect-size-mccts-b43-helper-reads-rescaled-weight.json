@@ -1,0 +1,85 @@
+{
+  "id": "effect-size-mccts-b43-helper-reads-rescaled-weight",
+  "snapshot": "2b1cfde27e35",
+  "unit": "effect-size-mccts-r0087-r0127",
+  "category": "wrong-reference",
+  "cells": [
+    "Effect size - mCCTs!B43"
+  ],
+  "claim": "'Effect size - mCCTs'!B43, the largest weight benchmark 1 can take (its weight at the trial's high incentive), is =1-C37, but C37 is the low coverage column's benchmark 3 weight after it has been scaled down to make room for benchmark 4 (B37*(1-C38) = 0.1); it should be one minus the unscaled weight B37 (0.2), because C35 scales the helper's result by (1-C38) a second time and column B uses B37 directly, so at the high incentive the weights on benchmarks 1 and 3 add to more than their share and benchmark 2's weight turns negative.",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!B43",
+      "formula": "=1-C37"
+    },
+    {
+      "cell": "Effect size - mCCTs!B43",
+      "value": 0.9
+    },
+    {
+      "cell": "Effect size - mCCTs!C37",
+      "formula": "=B37*(1-C38)"
+    },
+    {
+      "cell": "Effect size - mCCTs!C37",
+      "value": 0.1
+    },
+    {
+      "cell": "Effect size - mCCTs!B37",
+      "value": 0.2
+    },
+    {
+      "cell": "Effect size - mCCTs!C38",
+      "value": 0.5
+    },
+    {
+      "cell": "Effect size - mCCTs!C35",
+      "formula": "=if(C2*$B$46+$B$47>$B$44,if(C2*$B$46+$B$47<$B$43,C2*$B$46+$B$47,$B$43),0)*(1-C38)"
+    },
+    {
+      "cell": "Effect size - mCCTs!C36",
+      "formula": "=1*(1-C38)-C35-C37"
+    },
+    {
+      "cell": "Effect size - mCCTs!B35",
+      "formula": "=if(B2*$B$46+$B$47>$B$44,if(B2*$B$46+$B$47<$B$43,B2*$B$46+$B$47,$B$43),0)"
+    },
+    {
+      "cell": "Effect size - mCCTs!B36",
+      "formula": "=1-B35-B37"
+    },
+    {
+      "cell": "Effect size - mCCTs!B46",
+      "formula": "=(B44-B43)/(C44-C43)"
+    },
+    {
+      "cell": "Effect size - mCCTs!B47",
+      "formula": "=B43-$B$46*C43"
+    },
+    {
+      "cell": "Effect size - mCCTs!C43",
+      "value": 2.45
+    },
+    {
+      "cell": "Effect size - mCCTs!C35",
+      "value": 0.02463857042
+    }
+  ],
+  "expected": "B43 should be one minus the benchmark 3 weight on the same scale as the helper's result, that is before the benchmark 4 scaling: =1-B37, which is 0.8. Then at the high incentive benchmark 1 takes all of the trial's weight and benchmark 2 takes none, in both columns and whatever weight benchmark 4 has.",
+  "proposed_fix": [
+    {
+      "cell": "Effect size - mCCTs!B43",
+      "formula": "=1-B37"
+    }
+  ],
+  "explanation": "Rows 35 to 38 weight four benchmarks. Benchmarks 1 and 2 are the high and low incentive arms of the same trial, and the helper in rows 42 to 47 splits the trial's weight between them by the size of the incentive: a straight line from weight B44 = 0 at the low arm's incentive (C44, 0.82 dollars) to weight B43 at the high arm's incentive (C43, 2.45 dollars), capped at B43. Benchmark 2 takes what is left after benchmarks 1 and 3 (B36 =1-B35-B37). So B43 is meant to be everything not given to benchmark 3: at the high incentive benchmark 1 gets it all and benchmark 2 gets zero. In column C a fourth benchmark was added with weight C38 = 0.5, and the other three weights were each scaled by (1-C38): C37 =B37*(1-C38), C35 = the helper's result *(1-C38), C36 =1*(1-C38)-C35-C37. The helper's result is therefore a weight before that scaling, and the benchmark 3 weight on the same footing is B37 = 0.2. B43 instead reads C37, the scaled 0.1, and gives 0.9. The two scales are mixed: with the incentive at the high arm's 2.45 dollars, C35 is 0.9*0.5 = 0.45, C37 is 0.1, C38 is 0.5, and C36 comes out at -0.05; in column B (which has no benchmark 4) B35 would be 0.9 against B37 = 0.2, and B36 -0.1. A negative weight on a benchmark is not something the layout intends; with =1-B37 both come out at zero. The reference also makes the split between the two trial arms depend on how much weight benchmark 4 has, which C35 already accounts for. It looks like a leftover from before benchmark 4: when C38 is 0, C37 equals B37 and the two formulas agree (recalc.py with C38 set to 0 gives B43 = 0.8 and identical results with either formula). There is no note on B43; D43 says only 'Calculation' and D35 points to the helper. Refutation tried: a reading in which 0.9 is intended would need the helper to work on the scaled weights, but then C35 should not multiply by (1-C38) again and the cap would have to be 1-C37-C38 = 0.4; that reading gives the same C35 as the proposed fix (0.0219), so under either reading the present 0.0246 is not what the formulas were built to give. Today the incentive (0.91 dollars) is close to the low arm's, so benchmark 1's weight is small and the effect is small: the slope of the line is 0.551 where it should be 0.490, and C35 is 0.0246 where it should be 0.0219. Rows 42 to 47 are outside my unit (rows 87 to 127); I came to them following my rows' results (C94 and C118) through rows 6, 13 and 39 to the weights.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with 'Effect size - mCCTs'!B43 set to =1-B37: B43 0.9 -> 0.8; B46 0.5510204082 -> 0.4897959184; C35 0.02463857042 -> 0.02190095148 (-11.1%); C36 0.3753614296 -> 0.3780990485; C39 0.09702022412 -> 0.09711377674 (+0.096%); 'CEA Main'!C68 9.264793619 -> 9.270049749 (+0.057%); 'CEA Main'!C88 4461.8954 -> 4459.318226 (-0.058%); 'CEA Main'!C77 11.98477005 -> 11.99102323 (+0.052%). The effect grows with the incentive. With 'CEA Main'!C6 set to 1.5: C35 0.1882653061 and C68 8.69616181 as built, C35 0.1673469388 and C68 8.750351884 with the fix (+0.62%). With 'CEA Main'!C6 set to 2.45 (the high arm's incentive, C43): as built C35 0.45, C36 -0.05, C68 7.453912145; with the fix C35 0.4, C36 0 (-2.8e-17), C68 7.616045911 (+2.2%). With 'CEA Main'!B6 set to 2.45: as built B35 0.9 and B36 -0.1; with the fix B35 0.8 and B36 0. With C38 set to 0, the results are identical with either formula (B43 = 0.8, C68 7.915618072)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
