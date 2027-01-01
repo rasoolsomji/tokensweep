@@ -1,0 +1,49 @@
+{
+  "finding": "main-cea-b176-variable-cost-charged-for-adherent-babies-only",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing main-cea-r0225-r0266 (the timeline), before looking at the findings, reviews or coverage records of this target. This is a repeat find by the model that wrote the finding, recorded as the task asks; it does not count as a confirmation. How I came to it: checking the at-scale year of the timeline against the interim result. Row 252 gives 1,001,350 dollars for a year at scale (H252 = 280,000 fixed + 721,350 variable), while B96, 'R1: Cost per year, at scale', gives 1,310,500 for the same year. The 309,150 between them is all in the variable cost: row 250 takes $B$176 = B$31*B175 with B175 =B$91 (12,600 babies who keep up more than 8 hours of contact), and B96 is =B$30+B$31*B84 (18,000 babies in the 15 hospitals). The cost per baby B31 = B25 is =SUM(B22:B24)/B19, a hospital's yearly 68,700 dollars divided by the 1,200 babies it reaches, so only the 18,000 reproduces what 15 hospitals cost (15 x 68,700 = 1,030,500); 721,350 is the cost of 10.5 hospitals. The scaling years have the same gap through B167 =B$31*B166, where B166 is built from B165 =B$91. Tried to refute: (1) Could the cost be meant per adherent baby? Then B25 would divide by 840, and the descriptions on rows 86 and 87 say '1,200 is the number of babies receiving the intervention'. (2) Could B96 be the odd one out? In the template's other models the R1 cost multiplies by the R1 reach row (aim-smallholder-loans 'Main CEA'!B181 =B$61+B$62*B182, aim-differentiated-learning 'Main CEA'!B87 =B$38+B$39*B88, aim-aid-quality 'CEA 2 - Health best buys'!B98 =B$26+B$27*B99), which here would be B95 = 12,600, so the B84 in B96 is a change made for this model, by someone who saw that cost follows babies reached; the timing section was left on the template's single reach figure. (3) Does a check cell cover it? No: C254 compares the timeline with the closed form B186, and both read B167 and B176. Impact rightly stays on B91, since the effect sizes are for babies given the full dose. I agree with the category, the fix and the size. One thing to add for the rows I audited: the variable cost of the unsuccessful case (row 257, B170, B179) reads the same cells, but is multiplied by B107 = 0 today, so the failure branch does not change.",
+  "impact_check": "My own recalc.py run, with B167 set to =B$31*B166*B$84/B$91 and B176 to =B$31*B$84 (B163 reads B161 = 0 and needs no change today): H250 721350 -> 1030500, H252 1001350 -> 1310500 (now equal to B96), B182 7262796.831 -> 10375424.04, B254 10397976.36 -> 13510603.57 (+29.9%), C254 still '$', B260 unchanged at 832574.08, B266 unchanged, B278 10754793.82 -> 13867421.03, B280 50.19168458 -> 64.71804425 (+28.9%), B281 19.92361899 -> 15.45164122, B270 176400 -> 252000. Together with the correction of B158 from the other finding: B280 -> 38.14867938.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B176",
+      "formula": "=B$31*B175"
+    },
+    {
+      "cell": "Main CEA!B175",
+      "formula": "=B$91"
+    },
+    {
+      "cell": "Main CEA!H250",
+      "formula": "=IF(H$243>=$B$173,IF(H$243<=$B$174,$B$176,0),0)"
+    },
+    {
+      "cell": "Main CEA!H252",
+      "value": 1001350
+    },
+    {
+      "cell": "Main CEA!B96",
+      "formula": "=B$30+B$31*B84"
+    },
+    {
+      "cell": "Main CEA!B96",
+      "value": 1310500
+    },
+    {
+      "cell": "Main CEA!B25",
+      "formula": "=SUM(B22:B24)/B19"
+    },
+    {
+      "cell": "Main CEA!B84",
+      "value": 18000
+    },
+    {
+      "cell": "Main CEA!B91",
+      "value": 12600
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
