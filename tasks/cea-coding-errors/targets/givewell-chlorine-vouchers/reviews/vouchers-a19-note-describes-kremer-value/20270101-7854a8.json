@@ -1,0 +1,21 @@
+{
+  "finding": "vouchers-a19-note-describes-kremer-value",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, written in place of a duplicate finding: the finding was filed by my own model from the Vouchers unit, where it says it was told of the sister findings beforehand. I was not told of it and had read nothing filed on this target or its sisters when I met it from the other end, auditing the 'Mortality effect size' tab and following its result B12 into the cells that read it. B12 has two readers: 'Internal validity adjustment'!B41 and Vouchers!B6; Vouchers!B19 is =B6. The note on the label of row 19 says 'We use the publication bias-corrected value reported in the Kremer et al. meta-analysis. We treat this odds ratio as equivalent to relative risk ...'. None of the three descriptions fits the number in the row. (1) It is not a value reported by Kremer et al.: it is computed in this workbook, B12 = EXP(B11), B11 being the weighted average of five ln(RR) values, and the text in 'Mortality effect size'!A2 says the authors began with that meta-analysis's 13 trials, kept five and 'took the weighted mean' themselves, with weights that include their own similarity weights (column O, typed 0.875, 1, 0.75, 1, 0.5). (2) It is not an odds ratio: column K is a ratio of risks, =(I5/H5)/(F5/E5), deaths over group size in each arm, and the standard error in column M is the one for a log relative risk. (3) Nothing on the tab corrects for publication bias; A2 mentions publication bias only as a reason for leaving out short trials. I looked for a reading that saves the note and found none: the note says 'reported in', and no cell of the workbook holds a mortality estimate typed from that paper (the only mortality ratios in the workbook are the five computed in column K of the pooling tab, their pooled value and the copies of these on 'Internal validity adjustment'; where the paper's name appears elsewhere it is in headings and notes about the set of trials or about adherence). Row 6, which holds the same number for under-5s, has no note, and the note on row 18 of the 2022 model's DSW tab (sources/1dxRfhPnTB) is word for word the same over a formula that already read that workbook's own pooled figure, so the sentence is older than the pooling tab and has been carried along with the row. The formula is right and the note is the stale side; category and impact 'none' are right. One thing to add from the pooling tab: the figure the note should describe is a relative risk with a 95% interval of 0.69 to 1.13 (B14:B15), which is worth saying in a corrected note since the present one implies a published, bias-corrected estimate.",
+  "impact_check": "No formula reads a note. recalc.py --watch with no change: Vouchers!B60 14.86776423, Vouchers!B125 14.51572784, Vouchers!B136 2867.994075; rewording the note cannot move them.",
+  "evidence": [
+    {"cell": "Vouchers!B19", "formula": "=B6"},
+    {"cell": "Vouchers!B6", "formula": "='Mortality effect size'!B12"},
+    {"cell": "Mortality effect size!B12", "formula": "=EXP(B11)"},
+    {"cell": "Mortality effect size!B11", "formula": "=AVERAGE.WEIGHTED(L5:L9,Q5:Q9)"},
+    {"cell": "Mortality effect size!K5", "formula": "=(I5/H5)/(F5/E5)"},
+    {"cell": "Mortality effect size!M5", "formula": "=SQRT((1/F5)+(1/I5)-(1/E5)-(1/H5))"},
+    {"cell": "Mortality effect size!B14", "value": 0.6930773383},
+    {"cell": "Mortality effect size!B15", "value": 1.1293162}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
