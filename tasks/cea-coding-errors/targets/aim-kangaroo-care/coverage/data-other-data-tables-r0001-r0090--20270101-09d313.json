@@ -1,0 +1,73 @@
+{
+  "unit": "data-other-data-tables-r0001-r0090",
+  "snapshot": "4e78984d8d78",
+  "completed": true,
+  "checked": "The unit's 172 formula cells are V1 (a heading built from AH4), S2 (an empty string), AC6:AC90 (median income per day times 365.25) and AH6:AH90 (market salary). I read every pattern and confirmed by script that AC6:AC167 and AH6:AH167 each hold one formula throughout. Because the AH lookups range over whole columns, I treated the salary block as a whole, rows 6 to 167: I recomputed all 162 AH cells independently from the pasted tables (which row of U, AA and Q each name matches, the two income figures, the ratio, the weights W3 and AE3, the multiple AH4) and compared with the stored values; all agree except where the findings say. I compared the four name lists (AG results, U first income table, AA second income table, Q price-level table) for names missing or spelled two ways, for duplicates, and for first and last rows (AG6 Albania reads U90, AA63 and Q6, all Albania; AG167 Zimbabwe reads U134, AA151 and Q201). I checked that the pasted tables are not offset by a row: the 2023 population in Y against the 2021 population in D for every country whose name is spelled the same in both (all within 13% except Ukraine at 0.84), and GDP per head at PPP (X) times the price-level ratio (R) against nominal GDP per head in the other table (AD), which lies between 0.6 and 1.7 and mostly near 1, so the three tables line up country by country. I checked that no cell of AB6:AB167 is empty and that V166 and V167 are the only empty cells of V6:V167, that the ranks in T and Z run 1 to 162, and that every numeric disability weight in AO lies inside the range quoted beside it in AP (1,828 rows, whole tab). I read the headings for unit and year: population and birth rate are for 2021, fetched 25/10/23; the growth table holds Afghanistan only, 2022 to 2100, medium variant; the price-level ratio is for 2021; both income tables are said to be PPP adjusted (the second with the note 'Not clear but I assume PPP adjusted' in Z3). I then followed what reads the tab: only three cells, all in 'Data Standard inputs  tools  re' (B8, a cost conversion by price-level ratio, which is the right way up and finds 'United States of America' in Q193; B10, a label; B13, the wage lookup, with B12 derived from it). Both calculators have an empty country cell and feed nothing; Main CEA has no salary or wage input and no typed copy of any figure from column AH (I searched for the Pakistan and India values and their halves). With recalc.py, none of the corrections moves Main CEA!B280 or B281. After my own examination I ran unit.py --leads (no handoffs, no findings on these rows), pick.py --existing on the cells of each finding (none), and searched the target's coverage records for handoffs naming this tab or the standard inputs tab (none).",
+  "not_checked": "The pasted figures themselves against the websites they came from (Our World in Data, worldpopulationreview, wisevoter, the GBD 2019 weights): none is in the repository, and whence.py can only search the three GiveWell and Fortify Health workbooks under sources/, which these tables do not cite. The population, birth-rate and growth tables beyond their headings, years and a few spot values, since nothing reads them. The text columns of the disability-weight table. The rest of 'Data Standard inputs  tools  re' apart from rows 3 to 13. The one formula in the disability-weight table, AR1959, which is in another unit.",
+  "findings": [
+    "data-other-data-tables-ah32-blank-income-averaged-as-zero",
+    "data-other-data-tables-ah61-country-spelled-two-ways",
+    "data-standard-inputs-tools-re-b12-divides-by-typed-two"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Data Other data tables!AG6:AH167",
+      "suspicion": "Three slips reported in the salary tab of sister workbooks (aim-aid-quality new-median-salaries-d2-dependency-ratio-as-share, aim-battery-recycling median-salaries-p3-dependency-ratio-as-share; the first country row reading the next country's source row; global average and median rows stopping one row short) might be in this workbook.",
+      "why_dismissed": "None of the three is present here. This workbook has no median salaries tab; its only salary calculation is AG:AH of this tab, which has no '% working age' column (no cell of the workbook contains 'working age' or 'dependen' outside the disability-weight text), no global or regional summary rows, and looks each country up by exact name, so there is no row offset: the first row, AG6 Albania, reads Albania in all three tables, and Afghanistan is not in the results list because neither income table has it. Nothing to file or to record as present."
+    },
+    {
+      "cells": "Data Other data tables!R5:R202",
+      "suspicion": "A note in the aim-battery-recycling audit said incomes might be in international dollars while costs are in US dollars, with an unused price-level ratio in this tab.",
+      "why_dismissed": "Here the ratio is used, and the right way up: column AH multiplies the PPP-adjusted median income by the country's price-level ratio (PPP conversion factor over market exchange rate, below 1 in poorer countries), which gives US dollars at market rates. The calculator in 'Data Standard inputs  tools  re'!B8 divides by the rich country's ratio and multiplies by the poor country's, also the right way up. Whether the second income source is PPP adjusted at all is the authors' own stated doubt (Z3). The ratio is for 2021 and the income years are not stated; that is a choice of data, not a slip."
+    },
+    {
+      "cells": "Data Other data tables!C1:M1",
+      "suspicion": "Two downloads of one quantity with different dates feeding one calculation, as found in aim-maternal-care-training.",
+      "why_dismissed": "Population and birth rate were both fetched on 25/10/23 and are both for 2021; the growth table is a separate quantity. Column Y ('2023 Population') comes with the first income table and is read by nothing. No formula combines any of these."
+    },
+    {
+      "cells": "Data Other data tables!AG6:AG167",
+      "suspicion": "The results list is exactly the country list of the first income table, so six countries that have a figure in the second income table get no result row: Indonesia (AA), Kosovo, Marshall Islands, Nauru, Palestine and Somalia. The formula's first fallback (use the second source when the country is missing from the first) can then never fire for a missing name.",
+      "why_dismissed": "A gap in the list, not a cell I can call wrong: the calculator simply returns #N/A for those countries. Left for a person; the authors may want the list to be the union of the two tables. Indonesia is the one of any size."
+    },
+    {
+      "cells": "Data Other data tables!V6:AC167",
+      "suspicion": "The two income sources might be for different things, since they differ by up to a factor of two for some countries (first over second: Mali 0.50, Albania 0.54, Poland 1.41, South Sudan 1.43; median 0.88).",
+      "why_dismissed": "Both are headed median income per person per year after AC converts days to years, and the spread shows no pattern by row that would suggest an offset paste. Disagreement between two websites is a data question; the authors average them on purpose with weights 60% and 40%."
+    },
+    {
+      "cells": "Data Other data tables!K5:O83",
+      "suspicion": "The growth table is headed 'Population growth rate, 1950 to 2100' but holds only Afghanistan for 2022 to 2100, with the 'estimates' column empty, in a model about Pakistan.",
+      "why_dismissed": "K2 says the full data made the template slow and tells the user to copy in the countries needed. Nothing reads the table, and Main CEA types its own figures for Pakistan."
+    },
+    {
+      "cells": "Data Other data tables!X6:AD167",
+      "suspicion": "GDP per head differs by up to five times between the two income tables for the same country.",
+      "why_dismissed": "X is headed GDP per capita (PPP) and AD plain GDP per capita; X times the price-level ratio is close to AD for nearly every country, so they are the same quantity in two units. Neither is read by anything."
+    },
+    {
+      "cells": "Data Other data tables!AC6:AC90",
+      "suspicion": "Mechanical leads: numbers typed into formulas (365.25 in AC, the /1 in AH), entered numbers no formula reads, calculated numbers nothing reads.",
+      "why_dismissed": "365.25 is days per year. The /1 is the subject of the first finding. The unread numbers are the template's stock of data, which the Key says may or may not be used in a given model."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Data Other data tables!AH135",
+      "note": "South Sudan's market salary is stored as 0 because its price-level ratio (R171) is empty. I included it in finding data-other-data-tables-ah32-blank-income-averaged-as-zero; the auditor of rows 91 to 180 may want to check it independently."
+    },
+    {
+      "cells": "Data Other data tables!AH147",
+      "note": "Timor Leste shows #N/A because the price-level table spells it 'East Timor' (Q57). I included it in finding data-other-data-tables-ah61-country-spelled-two-ways. The other four #N/A cells of the column (AH142 Syria, AH143 Taiwan, AH163 Venezuela, AH165 Yemen) have no row in column Q under any spelling I could find."
+    },
+    {
+      "cells": "Data Other data tables!AR1959",
+      "note": "The only formula in the disability-weight table (=1/AO1959 under 'Years = 1 DALY'). I did not examine it or what it was for; nothing reads it."
+    }
+  ],
+  "feedback": "1. recalc.py keeps the stored value of a cell whose formula uses a Google-only function (AVERAGE.WEIGHTED here), so a change to one of its inputs moves nothing unless the auditor first replaces the formula with an equivalent. I did that (a plain weighted sum, which reproduced all 162 stored values) and said so in each finding's basis. It would help if recalc.py said when a watched or downstream cell is frozen for this reason. 2. The same tab, cell for cell, is in aim-battery-recycling ('Data Other data tables'), aim-pulmonary-rehabilitation and aim-womens-groups ('Other data tables'), with the same stored values in AH32, AH61, AH67, AH135 and AH147, and the typed divisor is in B12 of the standard inputs tab of the latter two. I found no finding on those cells there; the first two findings of this cycle apply to those workbooks unchanged. In aim-womens-groups the wage calculator is filled in (Sierra Leone), so someone should check whether any model there took a wage for China, India, Guinea Bissau or Timor Leste from it. 3. Choices I made: I put cells from the next unit of the tab (AH135, AH147, Q57, AA138) into the two findings whose cause they share, instead of leaving them for that unit; and I filed the B12 finding, which is in a tab I did not audit, under this unit without a coverage record for that tab, because I met it while following what reads this unit's results. 4. The coordinator of this session narrowed one instruction while I was working: the three known slips of the template's salary tab were to be filed only if they change a number outside the data tab. It made no difference here, since none of the three is in this workbook.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "data-other-data-tables-ah32-blank-income-averaged-as-zero",
+  "snapshot": "4e78984d8d78",
+  "unit": "data-other-data-tables-r0001-r0090",
+  "category": "logic-slip",
+  "cells": [
+    "Data Other data tables!AH32",
+    "Data Other data tables!AH67",
+    "Data Other data tables!AH135"
+  ],
+  "claim": "The market salary formula in AH6:AH167 is written to fall back on the second income source when the first has no figure, but an empty cell divided by 1 is 0, not an error, so for China (AH32) and India (AH67), whose median income in column V is empty, it averages a zero at 60% weight with the second source and shows $2,036 and $352 where the fallback would give $5,090 and $881; South Sudan (AH135) shows $0 for the same reason, because its price-level ratio in R171 is empty.",
+  "evidence": [
+    {"cell": "Data Other data tables!AH67", "formula": "=$AH$4*(AVERAGE.WEIGHTED(IFERROR(INDEX(V:V,MATCH(AG67,U:U,0))/1,INDEX(AC:AC,MATCH(AG67,AA:AA,0))),$W$3,IFERROR(INDEX(AC:AC,MATCH(AG67,AA:AA,0))/1,INDEX(V:V,MATCH(AG67,U:U,0))),$AE$3))*INDEX(R:R,MATCH(AG67,Q:Q,0))"},
+    {"cell": "Data Other data tables!AH67", "value": 352.36398},
+    {"cell": "Data Other data tables!AG67", "value": "India"},
+    {"cell": "Data Other data tables!U166", "value": "India"},
+    {"cell": "Data Other data tables!V166", "value": ""},
+    {"cell": "Data Other data tables!W166", "value": 1314},
+    {"cell": "Data Other data tables!AC129", "formula": "=AB129*365.25"},
+    {"cell": "Data Other data tables!AC129", "value": 1420.8225},
+    {"cell": "Data Other data tables!R85", "value": 0.31},
+    {"cell": "Data Other data tables!AH32", "value": 2036.0496},
+    {"cell": "Data Other data tables!AG32", "value": "China"},
+    {"cell": "Data Other data tables!U167", "value": "China"},
+    {"cell": "Data Other data tables!V167", "value": ""},
+    {"cell": "Data Other data tables!AC73", "value": 3915.48},
+    {"cell": "Data Other data tables!R42", "value": 0.65},
+    {"cell": "Data Other data tables!AH135", "value": 0},
+    {"cell": "Data Other data tables!AG135", "value": "South Sudan"},
+    {"cell": "Data Other data tables!Q171", "value": "South Sudan"},
+    {"cell": "Data Other data tables!R171", "value": ""},
+    {"cell": "Data Other data tables!W3", "value": 0.6},
+    {"cell": "Data Other data tables!AE3", "value": 0.4},
+    {"cell": "Data Other data tables!AH4", "value": 2},
+    {"cell": "Data Standard inputs  tools  re!B13", "formula": "=INDEX('Data Other data tables'!AH:AH,MATCH(B11,'Data Other data tables'!AG:AG,0))"}
+  ],
+  "expected": "Where a country is listed in one income table with no median income, the formula should use the other table's figure for both terms, as its IFERROR fallbacks are written to do: India 2 x 1,420.8225 x 0.31 = 880.91 and China 2 x 3,915.48 x 0.65 = 5,090.12. Where the price-level ratio is empty (South Sudan), the cell should show an error, as it does for the countries missing from column Q, not $0.",
+  "proposed_fix": [
+    {"cell": "Data Other data tables!AH6:AH167", "formula": "=$AH$4*(AVERAGE.WEIGHTED(IFERROR(1/(1/INDEX(V:V,MATCH(AG6,U:U,0))),INDEX(AC:AC,MATCH(AG6,AA:AA,0))),$W$3,IFERROR(1/(1/INDEX(AC:AC,MATCH(AG6,AA:AA,0))),INDEX(V:V,MATCH(AG6,U:U,0))),$AE$3))*(1/(1/INDEX(R:R,MATCH(AG6,Q:Q,0))))"}
+  ],
+  "explanation": "Column AH (\"Market salary\", under \"RESULTS\") is 2 (AH4) times a weighted average of two median-income figures, times the country's price-level ratio from column R. The first figure is column V of the table pasted in T:Y (weight 60%, W3); the second is column AC of the table pasted in Z:AF (weight 40%, AE3). Each figure is wrapped as IFERROR(INDEX(...)/1, <the other source>), so the design is plain: if one source has nothing for the country, use the other source for both terms. The fallback only fires on an error, though, and that happens only when the country's name is missing from the table. The first table lists India (U166) and China (U167) at the bottom with mean income and GDP filled but the median income cell (V166, V167) empty. INDEX returns the empty cell, empty divided by 1 is 0, no error is raised, and the formula averages 0 at 60% with the second source at 40%. The stored values confirm this to the last digit: India 2 x (0.6 x 0 + 0.4 x 1,420.8225) x 0.31 = 352.36398, China 2 x (0.6 x 0 + 0.4 x 3,915.48) x 0.65 = 2,036.0496. Both are 40% of what the fallback would give. For comparison, Pakistan (AH112, both sources present) is $746 and Bangladesh (AH14) $913, so a yearly market salary of $352 for India is out of line with its neighbours as well. South Sudan (AH135) is the same mechanism on the third lookup: Q171 lists the country with an empty price-level ratio (R171), which is read as 0 and gives a salary of $0, while the five countries absent from column Q altogether show #N/A. There is no fallback for the ratio, so the honest result there is an error, not a number. I tried to find an innocent reading: V166 and V167 are the only empty cells in V6:V167, no cell of AB6:AB167 is empty, no note covers these rows, and there is no reading of \"market salary\" under which a missing figure should count as an income of zero. I recomputed all 162 cells of the column independently and every other stored value follows the formula as the authors meant it. The same tab, with the same stored values in AH32, AH67 and AH135, is in the snapshots of aim-battery-recycling, aim-pulmonary-rehabilitation and aim-womens-groups; I found no finding filed on those cells in any of them, so this is my own discovery, and those workbooks carry the same slip. AH135 lies in the next unit of this tab (rows 91 to 180); I include it because the cause is the same.",
+  "impact": {
+    "size": "small",
+    "basis": "The stored numbers are wrong today but reach no result: column AH is read only by the wage calculator in 'Data Standard inputs  tools  re'!B13, whose country cell B11 is empty, and that calculator feeds nothing. recalc.py with an equivalent of the column's formula written without the Google-only function, and with blanks treated as missing (1/(1/x) inside each IFERROR and on the price-level lookup), filled down AH6:AH167: AH32 2036.0496 -> 5090.124 (+150%), AH67 352.36398 -> 880.90995 (+150%), AH135 0 -> #DIV/0!, every other cell of the column unchanged, Main CEA!B280 50.19168458 and B281 19.92361899 unchanged. With 'Data Standard inputs  tools  re'!B11 set to India the calculator shows B13 = 352.36398 and B12 = 176.18199 today, and 880.90995 and 440.454975 with the correction. Size is small on the convention that a stored number wrong today which reaches no output cell is small; a model built on this template that took India's or China's wage from the calculator would understate it by 60%."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

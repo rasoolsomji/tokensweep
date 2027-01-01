@@ -1,0 +1,34 @@
+{
+  "id": "data-standard-inputs-tools-re-b12-divides-by-typed-two",
+  "snapshot": "4e78984d8d78",
+  "unit": "data-other-data-tables-r0001-r0090",
+  "category": "hardcoded-value",
+  "cells": [
+    "Data Standard inputs  tools  re!B12"
+  ],
+  "claim": "B12 (\"Median wage\") recovers the median wage from the charity wage in B13 by dividing by a typed 2, while the multiple that B13 was built with is the input 'Data Other data tables'!AH4 (2 today), which the label one row up (B10) reads; B12 should divide by AH4.",
+  "evidence": [
+    {"cell": "Data Standard inputs  tools  re!B12", "formula": "=B13/2"},
+    {"cell": "Data Standard inputs  tools  re!B13", "formula": "=INDEX('Data Other data tables'!AH:AH,MATCH(B11,'Data Other data tables'!AG:AG,0))"},
+    {"cell": "Data Standard inputs  tools  re!B10", "formula": "=\"Set at \"&'Data Other data tables'!$AH$4&\" times median salary data\""},
+    {"cell": "Data Standard inputs  tools  re!B10", "value": "Set at 2 times median salary data"},
+    {"cell": "Data Other data tables!AH4", "value": 2},
+    {"cell": "Data Other data tables!AG4", "value": "Times medium:"},
+    {"cell": "Data Other data tables!AH112", "formula": "=$AH$4*(AVERAGE.WEIGHTED(IFERROR(INDEX(V:V,MATCH(AG112,U:U,0))/1,INDEX(AC:AC,MATCH(AG112,AA:AA,0))),$W$3,IFERROR(INDEX(AC:AC,MATCH(AG112,AA:AA,0))/1,INDEX(V:V,MATCH(AG112,U:U,0))),$AE$3))*INDEX(R:R,MATCH(AG112,Q:Q,0))"},
+    {"cell": "Data Other data tables!AH112", "value": 745.69404}
+  ],
+  "expected": "B12 should divide the charity wage by the multiple it was built with, 'Data Other data tables'!AH4, so that it stays the median wage when the multiple is changed.",
+  "proposed_fix": [
+    {"cell": "Data Standard inputs  tools  re!B12", "formula": "=B13/'Data Other data tables'!$AH$4"}
+  ],
+  "explanation": "I came across this while following what reads my unit's results; it is in the tab before, which I did not audit. The wage calculator in rows 10 to 13 takes a country in B11, looks up its market salary in column AH of 'Data Other data tables' (B13, \"CE charity wage\") and shows the median wage beside it (B12). Every cell of column AH is AH4 times the weighted median income times the price-level ratio, with AH4 (\"Times medium:\", 2) an input of its own. The template plainly expects that multiple to be changed: the headings in 'Data Other data tables'!V1 and in B10 of this tab are both built from it (\"Set at \"&$AH$4&\" times median salary data\"). B12 does not read it; it divides by a typed 2. The two agree only while AH4 is 2. If the multiple is set to 3, B13 becomes three times the median and B12 shows one and a half times the median under the label \"Median wage\". I looked for a reason for the typed 2 and found none: there is no note on the cell, the label makes no mention of a fixed halving, and nothing else in the workbook reads B12. The calculator's country cell is empty in this workbook, so B12 and B13 show #N/A today. The same formula is in the snapshots of aim-pulmonary-rehabilitation and aim-womens-groups (B12 of their standard inputs tab, filled in for Sierra Leone in the latter); I found no finding filed on it there, so this is my own discovery.",
+  "impact": {
+    "size": "latent",
+    "basis": "Nothing changes today: AH4 is 2, and B11 is empty so the calculator shows #N/A and feeds nothing. Because column AH uses a Google-only function, recalc.py keeps its stored values, so for this test I filled AH6:AH167 with an equivalent written without that function (it reproduces all 162 stored values). recalc.py with B11 set to Pakistan: B13 = 745.69404, B12 = 372.84702. With AH4 also set to 3: B10 reads \"Set at 3 times median salary data\", B13 = 1118.54106 and B12 = 559.27053, which is 1.5 times the median wage. With AH4 = 3 and B12 set to =B13/'Data Other data tables'!$AH$4: B12 = 372.84702 again."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
