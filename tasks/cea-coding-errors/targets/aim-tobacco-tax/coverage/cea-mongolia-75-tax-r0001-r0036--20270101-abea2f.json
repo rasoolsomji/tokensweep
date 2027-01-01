@@ -1,0 +1,72 @@
+{
+  "unit": "cea-mongolia-75-tax-r0001-r0036",
+  "snapshot": "04aefacff052",
+  "completed": true,
+  "checked": "Read every row of the unit and its notes and did my own examination before looking at any record of this target. Inputs (rows 3 to 28): said what each label claims and read each formula (B8, B14, B17, B18, B19, B20, B24, B25, B26, B27); traced B18, B19, B20 and B24 with trace.py; followed B19 into Calculations!C8 and checked that its three weights add to 1; followed B24 into 'Future growth rates' (the MATCH lands on row 117, Mongolia, and A117 is =AVERAGE(AU117:AX117), the 2023 to 2026 columns, 5.25); checked B25 against B22 times B23 (they agree to 0.0002%); checked the sign and precedence of the elasticity term in B18 and that the probability of success enters each path once (in B20 for DALYs, in row 36 for the economic benefit, in rows 32 and 33 for costs). Ran whence.py on B3:B28. Timeline (rows 31 to 36): read each pattern with its first and last cell, compared the hand-laid columns with B5, B6 and B9 and with the notes on A32 to A36, recomputed B39 by hand from row 32. Sister tabs: compared this tab with the Mongolia 50% tab value by value with compare.py and formula by formula with a read-only script that allows for the 50% tab's extra row 17; the only differences are the price-increase cell (B17 here, B17:B18 there), the superseded formula in column H and its label, and '$' signs in the link to Calculations. Compared it the same way with the Lebanon 75% tab (same layout): the differences are the typed country inputs, the typed growth rate the README mentions, and the form of B18 (see leads). Compared the layout with the model it was adapted from (aim-alcohol-tax, 'CEA point estimate') and with aim-road-safety. Downstream: read rows 38 to 62, which take the unit's rows through whole-row NPV ranges, and checked that each total reads the row its label names and that B41 equals B39 plus B40. Tested with recalc.py: a zero price increase, a zero and a reversed trend, B5, B6 and B9 changed with and without corrected timeline formulas, B3 at 100,000. Then unit.py --leads, pick.py --existing on every cell concerned, and a search of the target's coverage records for handoffs naming this tab. The one earlier coverage record (Lebanon 50% tab) asks whoever audits this tab to confirm its three findings independently: I had found all three myself before reading them and wrote a review of each in place of filing them again.",
+  "not_checked": "The typed country figures (B12 DALYs, B13 prevalence, the two prevalences inside B14, B16 tax rate, B22, B23, the GDP inside B25) cite reports and web pages that are not in sources/; they were checked for plausibility and against each other only. The judgement inputs (B4, B7, B9 to B11, B15, the 75% target inside B17) were read against their descriptions only. Rows 38 to 62 were read as the readers of this unit, not audited cell by cell as a unit of their own. The Calculations tab was checked only as far as C8.",
+  "findings": [
+    "cea-mongolia-75-tax-c3-says-100k-setup"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA - Mongolia (75% tax)!B17",
+      "suspicion": "The price increase treats the excise rate as a mark-up on the price before tax: (1.75 - 1.474)/1.474 = 18.7%. If the 47.4% from the WHO report and the 75% target are shares of the retail price, as WHO tax shares usually are, going from 47.4% to 75% multiplies the price by (1-0.474)/(1-0.75) = 2.10, a rise of 110%, not 18.7%.",
+      "why_dismissed": "The publisher rewrote this cell on purpose and says so in G17 ('CORRECTED - cell was:', with the old formula =0.75-B16 kept in H17); the 50% tab uses the same base. Which base the WHO figure is on cannot be settled from the workbook, and the report is not in sources/. Left for a person: on the other base the DALYs averted would be several times larger."
+    },
+    {
+      "cells": "CEA - Mongolia (75% tax)!B18",
+      "suspicion": "The Mongolia tabs take prevalence, reduce it by the price effect and then add the trend; the Lebanon tabs add the trend first and reduce the sum. With the Lebanon form here B18 would be 0.1955962008 instead of 0.1952029851, B20 1.59% lower and B56 34.10 -> 34.65 (+1.61%).",
+      "why_dismissed": "Each tab's description in column C matches its own formula (here: '(reduction by initial level * price increase * elasticity) - trend in tobacco consumption'), so both forms were written deliberately. The workbook cannot show which one was meant for both countries."
+    },
+    {
+      "cells": "CEA - Mongolia (75% tax)!A33:A36",
+      "suspicion": "The notes describe things the rows do not do: government costs 'increased in line with population growth' (row 33 is constant and the workbook has no population growth input), DALYs 'multiplied by ... the counterfactual impact, adjusted in line with the trend in alcohol consumption' (row 34 is a constant), and a DALY worth 'three times per capita income' (B28 is 2.8).",
+      "why_dismissed": "These are the alcohol tax model's notes word for word (its rows 40 to 43 do all of these things), carried over with the layout; the README says so, and the descriptions in column C are right. The earlier auditor of the Lebanon 50% tab dismissed the same notes for the same reason and I kept to that. They do show what the template did and this adaptation dropped; the part that changes a number is the trend, which is on file."
+    },
+    {
+      "cells": "CEA - Mongolia (75% tax)!B32:AY36",
+      "suspicion": "Mechanical leads: rows 32, 33 and 36 are read by nothing; typed numbers among formulas; typed numbers no formula reads.",
+      "why_dismissed": "B39, B40, B41 and B45 read the rows through whole-row ranges (32:32, 33:33, 36:36) that the lead does not see. The typed zeros are the hand-laid timeline; that they do not follow B5, B6 and B9 is on file as cea-lebanon-50-tax-increase-b5-timing-inputs-unwired."
+    },
+    {
+      "cells": "CEA - Mongolia (75% tax)!B28",
+      "suspicion": "The moral weight is typed as 2.8 while the cell it cites (Moral weights!B18 of GiveWell's iron fortification model, in sources/) holds 2.844535114, 1.6% more.",
+      "why_dismissed": "The description says '2.8 years of income', so the value is the source rounded on purpose; rounding of an entered value is not reportable. It affects the dollar value of health (B44) and the benefit-cost ratios, not the cost per DALY."
+    },
+    {
+      "cells": "CEA - Mongolia (75% tax)!B14",
+      "suspicion": "The trend is the yearly change in a prevalence series of 24.5% and 26.6%, added to a daily smoking prevalence of 22%, and one year of it is applied to all 47 benefit years.",
+      "why_dismissed": "Two WHO indicators by the look of it, and a simplification; both are judgement, and neither figure can be checked against a source in the repository."
+    },
+    {
+      "cells": "CEA - Mongolia (75% tax)!B34",
+      "suspicion": "DALYs start at their full yearly size in year 4, with no lag between the price change and the health effect, where the alcohol model had a 'years until benefits will be felt' input.",
+      "why_dismissed": "The publisher's own note on the Notes tab acknowledges it ('does not discount for the delay between the intervention date and the health effect')."
+    },
+    {
+      "cells": "CEA - Mongolia (75% tax)!B39:B45",
+      "suspicion": "Slips known from the alcohol tax workbook, tested here as suspicions: totals labelled 'Discounted' that are plain sums; government costs missing from a total that names them; a cost row charging the full cost after the reduced cost begins; a year row rounded in one tab and not the other; a typed delay or total where the sister tab has a formula; a tax rate above 100%.",
+      "why_dismissed": "None applies. Every discounted total is an NPV; B41 is charity plus government and equals B39 + B40; row 32 charges the full cost through year 4 and the expected cost in years 5 to 7, as B6 = 4 and B5 = 7 describe; the year row is typed 1 to 50 in both Mongolia tabs; the two tabs are identical apart from the price-increase cells; the new rate is 75% here and 71.1% in the 50% tab. There is no uncertainty version in this workbook."
+    },
+    {
+      "cells": "CEA - Mongolia (75% tax)!B19",
+      "suspicion": "The link to the probability of success is =Calculations!$C$8 here and =Calculations!C8 in the Mongolia 50% tab.",
+      "why_dismissed": "Anchoring only; both read the same cell."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA - Mongolia (75% tax)!B39:B62",
+      "note": "Read as the readers of rows 32 to 36, not audited as a unit. Each total reads the row its label names and I saw nothing wrong. B41 and B45 write the discount rate as $B$10+B11 with B11 unanchored where B40, B43 and B44 anchor both; harmless in a single cell."
+    },
+    {
+      "cells": "CEA - Lebanon (75% tax)!B18",
+      "note": "Not audited. The Lebanon tabs build the new consumption level as (B13+B14) reduced by the price effect, the Mongolia tabs as B13 reduced by the price effect plus B14. Each matches its own description, so I did not file it; whoever audits this tab may find a reason to prefer one form."
+    }
+  ],
+  "feedback": "unit.py --leads showed no handoff for these rows although the earlier coverage record of this target has one naming this tab; its cells field lists three ranges separated by commas (the known gap). I found it by reading the record. Choices the instructions left to me: (1) the three slips I found on this tab were already filed for all four tabs by the auditor of the Lebanon 50% tab, a run of my own model; I wrote a review of each saying so, which the instructions ask for even though such reviews do not count. (2) For the new finding, no source workbook can show whether the value 125,000 or its description '$100k' is the stale side. I settled it from two sister targets on the same layout (aim-alcohol-tax has 100,000 with the same sentence, aim-road-safety has 125,000 with '$125k') and filed a label-mismatch with impact none, giving the figures for the other reading in the basis, rather than a transcription-error with impact unknown. (3) I listed the same cell of the other three country tabs in that finding without auditing those tabs, since the text and the value are identical there. A tool note: the validator cannot check a quotation from a sister target, so the evidence for (2) is in the explanation only.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

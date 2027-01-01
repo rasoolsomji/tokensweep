@@ -1,0 +1,84 @@
+{
+  "id": "cea-mongolia-75-tax-c3-says-100k-setup",
+  "snapshot": "04aefacff052",
+  "unit": "cea-mongolia-75-tax-r0001-r0036",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA - Mongolia (75% tax)!C3",
+    "CEA - Mongolia (50% tax increas!C3",
+    "CEA - Lebanon (75% tax)!C3",
+    "CEA - Lebanon (50% tax increase!C3"
+  ],
+  "claim": "The description of 'Fixed charity costs' says '$100k set up costs assumed' in all four country tabs, while the value beside it, which the model uses, is 125,000.",
+  "evidence": [
+    {
+      "cell": "CEA - Mongolia (75% tax)!A3",
+      "value": "Fixed charity costs"
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B3",
+      "value": 125000
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!C3",
+      "value": "Fixed costs of starting the charity. $100k set up costs assumed."
+    },
+    {
+      "cell": "CEA - Mongolia (75% tax)!B32",
+      "formula": "=$B$3"
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!B3",
+      "value": 125000
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!C3",
+      "value": "Fixed costs of starting the charity. $100k set up costs assumed."
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!B3",
+      "value": 125000
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!C3",
+      "value": "Fixed costs of starting the charity. $100k set up costs assumed."
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!B3",
+      "value": 125000
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!C3",
+      "value": "Fixed costs of starting the charity. $100k set up costs assumed."
+    }
+  ],
+  "expected": "The description should state the amount the model uses: 'Fixed costs of starting the charity. $125k set up costs assumed.'",
+  "proposed_fix": [
+    {
+      "cell": "CEA - Mongolia (75% tax)!C3",
+      "value": "Fixed costs of starting the charity. $125k set up costs assumed."
+    },
+    {
+      "cell": "CEA - Mongolia (50% tax increas!C3",
+      "value": "Fixed costs of starting the charity. $125k set up costs assumed."
+    },
+    {
+      "cell": "CEA - Lebanon (75% tax)!C3",
+      "value": "Fixed costs of starting the charity. $125k set up costs assumed."
+    },
+    {
+      "cell": "CEA - Lebanon (50% tax increase!C3",
+      "value": "Fixed costs of starting the charity. $125k set up costs assumed."
+    }
+  ],
+  "explanation": "Row 3 is the charity's fixed cost, charged in year 1 of the timeline (B32 is =$B$3). Its value is 125,000 and its description in column C says that $100k is assumed. The two cannot both be right, and the same pair stands in all four country tabs. To find which side is out of date I looked at the two other Ambitious Impact models built on this layout, both targets in this repository. In the alcohol tax model (aim-alcohol-tax, 'CEA point estimate' row 2) the value is 100,000 and the description is the same sentence, '$100k set up costs assumed': that is where the sentence comes from. In the road safety model (aim-road-safety, 'Seat belts - Improved law' row 3), which has the same 125,000 fixed cost and the same 225,000 ongoing cost as this workbook, the description reads '$125k set up costs assumed'. So the value here was raised to 125,000, as in the road safety model, and the sentence was left as it stood in the alcohol model. Other descriptions on this tab were brought up to date when their values changed (row 6 says 'after 4 years' beside a stopping point of 4, where the alcohol model says 5 years beside 5), which shows the descriptions are meant to track the values. I therefore take the description as the stale side and propose no change to the value. whence.py finds no source cell for 125000 (the one cited workbook is GiveWell's iron fortification model, cited only for the moral weight), so the value cannot be checked against a source; if the authors in fact meant 100,000, the effect is given under impact. Not a rounding matter: the two amounts differ by a quarter.",
+  "impact": {
+    "size": "none",
+    "basis": "On the reading that the description is stale, no number changes. For the other reading, recalc.py with B3 set to 100000: Mongolia 75% B39 865453.6478 -> 841415.1862, B56 34.10011496 -> 33.1529651 (-2.78%), B57 45.03160286 -> 44.084453 (-2.1%); Mongolia 50% B57 38.63470472 -> 37.56160408 (-2.78%), B58 51.01984792 -> 49.94674728 (-2.1%); Lebanon 50% B57 30.86760289 -> 30.01023787 (-2.78%), B58 51.4696078 -> 50.61224278 (-1.67%); Lebanon 75% B56 23.57897629 -> 22.92405697 (-2.78%), B57 39.31632353 -> 38.66140421 (-1.67%)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
