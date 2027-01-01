@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 1040 of 1392 |
+| Units audited at least once | 1043 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 984 |
+| Findings | 985 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 346 |
+| Unreviewed | 347 |
 
 ## Models
 
@@ -50,9 +50,9 @@ Cost-effectiveness models.
 | [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 30 of 31 | 3 of 31 | 24 | 0 of 24 |
 | [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 6 of 29 | 0 of 29 | 9 | 0 of 9 |
 | [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 4 of 16 | 0 of 16 | 4 | 0 of 4 |
-| [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 6 of 10 | 0 of 10 | 10 | 0 of 10 |
+| [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 7 of 10 | 0 of 10 | 11 | 0 of 11 |
 | [`aim-battery-recycling`](aim-battery-recycling/README.md) | Ambitious Impact, "2024- I&G - #16 ULAB regulation - S5 Cost Effectiveness Analysis (CEA)" | 2 | 4 of 15 | 0 of 15 | 8 | 0 of 8 |
-| [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 5 of 23 | 0 of 23 | 8 | 0 of 8 |
+| [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 6 of 23 | 0 of 23 | 8 | 0 of 8 |
 | [`aim-differentiated-learning`](aim-differentiated-learning/README.md) | Ambitious Impact, "2024 - I&G - #71 - S5 CEA Differential Learning" | 2 | 4 of 21 | 0 of 21 | 7 | 0 of 7 |
 | [`aim-digital-self-help`](aim-digital-self-help/README.md) | Ambitious Impact, "Treating depression with guided digital self-help programs", S5 CEA (2025) | 2 | 7 of 14 | 0 of 14 | 19 | 0 of 19 |
 | [`aim-education-information`](aim-education-information/README.md) | Ambitious Impact, "2024 SDG – CEA – #48 – Education information" | 2 | 2 of 2 | 0 of 2 | 5 | 0 of 5 |
@@ -90,7 +90,7 @@ Cost-effectiveness models.
 | [`givewell-suvita`](givewell-suvita/README.md) | Suvita CEA [March 2023] (public) | 2 | 8 of 22 | 0 of 22 | 6 | 0 of 6 |
 | [`givewell-syphilis-liberia`](givewell-syphilis-liberia/README.md) | GiveWell, CEA of 2023 top-up grant - Evidence Action technical assistance to Liberia for syphilis screening and treatment (public) | 2 | 8 of 8 | 0 of 8 | 3 | 0 of 3 |
 | [`givewell-tb-mass-screening`](givewell-tb-mass-screening/README.md) | Mass screen and treatment for tuberculosis, India (public) | 2 | 5 of 5 | 0 of 5 | 0 | 0 of 0 |
-| [`givewell-tree-seedlings`](givewell-tree-seedlings/README.md) | GiveWell, Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant [2024] (public) | 2 | 8 of 18 | 0 of 18 | 11 | 0 of 11 |
+| [`givewell-tree-seedlings`](givewell-tree-seedlings/README.md) | GiveWell, Updated value of information analysis of One Acre Fund's Rwanda seedlings RCT grant [2024] (public) | 2 | 9 of 18 | 0 of 18 | 11 | 0 of 11 |
 | [`founders-pledge-action-for-happiness`](founders-pledge-action-for-happiness/README.md) | Founders Pledge, AfH CEA (Action for Happiness, 2019 to 2020) | 3 | 9 of 9 | 0 of 9 | 3 | 0 of 3 |
 | [`founders-pledge-humane-league`](founders-pledge-humane-league/README.md) | Founders Pledge, THL_cost-effectiveness analysis (The Humane League, November 2018) | 3 | 7 of 7 | 0 of 7 | 9 | 0 of 9 |
 | [`founders-pledge-maps`](founders-pledge-maps/README.md) | Founders Pledge, MAPS CEA (MDMA-assisted therapy for PTSD, 2020) | 3 | 10 of 10 | 0 of 10 | 0 | 0 of 0 |
