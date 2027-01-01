@@ -1,0 +1,46 @@
+{
+  "unit": "us-gdp-deflator-r0001-r0091",
+  "snapshot": "4a178bb48b39",
+  "completed": true,
+  "checked": "The tab is one table and I checked all of it, not only rows 1 to 91, since the yearly cells in my rows average quarters that lie in the other three units. Layout: A = year of the quarter (=year(B)), B = first day of the quarter (typed date), C = index value (typed), then a yearly table in E:G rows 2 to 79: E = year (E2 typed 1947, then =E+1), F = \"Average value\" (=averageif(A:A,E,C:C)), G = \"Inflation factor\" (=1/(F/F$78)); I1 links the FRED series GDPDEF. With a read-only script over snapshot/cells I confirmed for every row: column A is =year(B) in rows 2 to 311 and equals the year of the date in B (rows 312 and 313 are typed 2024, which is also right); the dates in B are the first day of consecutive quarters from 1947-01-01 to 2024-10-01 with none missing or repeated, so every year 1947 to 2024 has exactly four quarters and no year takes a neighbour's; column C has no formula, rises smoothly, and its largest quarter-to-quarter moves (falls in 1949, early 1950, 2009 and 2020 Q2, rises of 2.5 to 3.6% in 1947, 1951, 1974 and 1980 to 1981) are ones the series is known to have, with no isolated jump that would suggest a mistyped digit; E runs 1947 to 2024 one year per row (E3:E78 =E+1, E79 typed 2024); F and G are one pattern each down all 78 rows, and my own recomputation of every yearly average and factor matches the stored values. Base year: F$78 is the row whose E is 2023 (E78 = 2023, F78 = 122.266, G78 = 1), matching the \"US$ (2023)\" labels of the reader rows and the \"USD (2023)\" labels of the CEA tabs. Direction: G = 2023 average over the year's average (G62 = 1.416008941 for 2007, G79 = 0.9763802793 for 2024), so current dollars times G gives 2023 dollars, the right way up. The 2017 average is 99.995 (F72), consistent with an index whose base is 2017 = 100. Readers: searched every tab's cells for the tab's name; all 62 readers are in 'Reference Evaluator Financials' rows 11, 15, 19 (money moved) and 36, 40, 44 (operating costs), all of the form current-dollar cell times xlookup(year in row 8, 'US GDP deflator'!$E:$E, $G:$G). The match is exact (xlookup's default), each year 2007 to 2023 occurs once in column E, the text header in E1 cannot match, each converted cell multiplies the current-dollar cell directly above it in its own column, and each figure is converted once (rows 23 to 25 and 48 to 50 copy the converted rows; the mean rows 30 and 55 feed 'Main CEA'!B19:B23, B36:B40 and the HLOOKUPs in 'Main CEA - Alt Data'!B19:B34 and B47:B62, which take the tenth row of E46:T56 and E21:T31, that is rows 55 and 30, with exact match). The Animal Charity Evaluators cells T18, U18, T43, U43 turn a fifteen-month period and an April-to-March year into calendar 2022 and 2023 before the calendar-year factor is applied, so no fiscal-year figure meets a calendar-year factor unconverted there. The one thing I found in the readers, rows 36, 40 and 44 reading the year from row 8 and not from their own block's row 33, was already filed by this model as reference-evaluator-financials-e36-cost-deflator-reads-other-year-row; I wrote a review of it (a repeat find, with result-level recalc figures it did not have) and filed nothing new. For scale: setting every factor to 1 (no conversion at all) with recalc.py, lookups made exact as the README advises, gives 'Main CEA'!B66 35.57900788 -> 34.25075407 (-3.73%), B73 44.85134471 -> 43.16364302 (-3.76%), 'Main CEA - Alt Data'!B95 11.84493695 -> 11.73568779 (-0.92%), so the tab moves the results by a few percent at most. Then git pull, unit.py --leads (no handoffs, no findings on these rows), pick.py --existing on the tab and on the reader rows, and a search of the target's coverage records for handoffs naming the tab (the only one, in the Main CEA record, is the row 8 point now filed).",
+  "not_checked": "The 312 index values in column C were not compared with the FRED series: the target's sources folder is empty and the audit does not use the network. They are internally consistent (see above) but a vintage difference or a single wrong value of ordinary size would not show. The typed current-dollar figures of the three evaluators in 'Reference Evaluator Financials' belong to that tab's unit and were not checked against their web sources. Whether GiveWell's reporting years are calendar years (its later metrics years run February to January) cannot be settled from the workbook; the tab treats each as the calendar year in row 8.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "US GDP deflator!E79",
+      "suspicion": "The last year cell is a typed 2024 where every other year cell below E2 is =E+1, and A312:A313 (2024 Q3 and Q4) are typed 2024 where every other cell of column A is =year(B): the last two quarters and the 2024 row look added by hand later.",
+      "why_dismissed": "All three typed values equal what the formulas would give (E78+1 = 2024; B312 and B313 are 2024-07-01 and 2024-10-01), and nothing reads the 2024 row (the readers look up 2007 to 2023 only). Untidy, with no wrong number now or under any change of an input."
+    },
+    {
+      "cells": "US GDP deflator!F78",
+      "suspicion": "The base of the factor is fixed by position (F$78), not by looking up the year 2023, so inserting or deleting a row in the yearly table could move the base to another year.",
+      "why_dismissed": "Row 78 is 2023 and the reference would follow an inserted row as a spreadsheet adjusts it. A design choice, not a slip."
+    },
+    {
+      "cells": "US GDP deflator!C2:C313",
+      "suspicion": "Mechanical leads: column C is listed as entered numbers that no formula reads, columns A and G as calculated numbers that nothing reads, B:C as entered numbers among formulas, and D as an empty cell in a filled row.",
+      "why_dismissed": "The readers use whole-column references (averageif(A:A,E,C:C) and xlookup over $E:$E and $G:$G), which the lead script does not follow: C and A feed every yearly average, and G feeds the 62 conversion cells. B and C are the pasted series; D is a spacer column between the two tables."
+    },
+    {
+      "cells": "US GDP deflator!F79",
+      "suspicion": "A yearly average could be taken over an incomplete year (2024, the last year, or a year with a missing quarter), which averageif would not flag.",
+      "why_dismissed": "Every year from 1947 to 2024 has four quarters in the tab, 2024 included, and the only years read are 2007 to 2023."
+    },
+    {
+      "cells": "Reference Evaluator Financials!E11:T11",
+      "suspicion": "A lookup could land on a neighbouring year (approximate match, a year stored as text, a fiscal year against a calendar year).",
+      "why_dismissed": "xlookup matches exactly by default and returns an error, not a neighbour, when the key is missing; the keys in row 8 and the years in 'US GDP deflator'!E are both numbers; I recomputed all 62 conversion cells in rows 11, 15, 19, 36, 40 and 44 from the current-dollar cell above and the factor of the year in their own column (for example E11: 142000 x 1.416008941 = 201073.2696) and each matches the stored value."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "US GDP deflator!A312:A313",
+      "note": "For whoever takes the unit that ends at row 313: these two year cells are typed 2024 where the rest of column A is =year(B). Both are right (B312 and B313 are 2024-07-01 and 2024-10-01) and nothing reads the 2024 average. While auditing rows 1 to 91 I checked column A, the dates in B and the smoothness of C for all rows 2 to 313 with a script and found nothing else; the values in C were not compared with FRED, which is not in sources/."
+    }
+  ],
+  "feedback": "The lead script's 'read by nothing' lists (sections 7 and 8) do not follow whole-column references, so on this tab every cell of columns A, C and G is listed although all are read; trace.py has the same gap, as the coordinator had warned. The finding I would have filed was already on file from this model with no review yet, so following AGENTS.md ('Where things go') I wrote a repeat-find review of it and added the result-level figures; it does not count as a confirmation. The target's sources/README.md has a header and no rows; for a tab that is a pasted public series, a snapshot of the series in sources/ would let the values be checked.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

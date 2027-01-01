@@ -1,0 +1,37 @@
+{
+  "finding": "reference-evaluator-financials-e36-cost-deflator-reads-other-year-row",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the model that wrote the finding, so not an independent confirmation: I came to it while auditing the 'US GDP deflator' tab (unit us-gdp-deflator-r0001-r0091), by listing every formula that reads that tab, before looking at the filed findings. All 62 readers are in 'Reference Evaluator Financials' rows 11, 15, 19, 36, 40 and 44, and all six rows take the year for the lookup from row 8. Rows 11, 15 and 19 sit under row 8 (\"Money moved\", \"Year ->\"); rows 36, 40 and 44 sit under row 33 (\"Operating costs\", \"Year ->\"), which holds the same years built the same way (E33 typed 2007, F33:U33 =E33+1) and which trace.py shows is read by nothing except its own right-hand neighbour. The anchored row in E$8 explains how it happened: the block was copied down and the fixed row did not move. The facts in the finding are right and I re-derived each of them. On whether it is a slip the authors would own, I am less sure than the finding's 'high': a second year row that nothing reads is good evidence that the cost rows were meant to read it, but a reader could also say that one year row serves both blocks and row 33 is a repeated heading. I looked for a note or a third block that would settle it and found none. On the size: the only inputs that can separate the two rows are the typed start years E8 and E33, which TASK.md would probably count as structural constants, so 'none' is as defensible as 'latent'; the finding says as much. The lookups themselves are otherwise sound: the match is exact, every year 2007 to 2023 is present once in 'US GDP deflator'!E2:E79, the factor in column G is the 2023 average index over the year's average index (the right way up to bring earlier dollars forward to 2023), and each year's average takes its own four quarters.",
+  "impact_check": "My own recalc.py runs, with the timeline VLOOKUPs set to exact match and the Alt Data HLOOKUPs replaced by INDEX on the same mean rows (this reproduces every stored result). Correction alone (rows 36, 40, 44 reading row 33): 'Main CEA'!B66 35.57900788, B73 44.85134471 and 'Main CEA - Alt Data'!B95 11.84493695 all unchanged, as is 'Reference Evaluator Financials'!E36 150096.9477. Figures the finding does not give, at the level of the results: with E33 set to 2008 and the workbook as it stands, nothing moves (E36 150096.9477, E55 91603.09801, B73 44.85134471, B95 11.84493695); the same input with the correction gives E36 147247.7639 (-1.9%), E55 89328.43009 (-2.48%), 'Main CEA'!B66 34.79275417 (-2.21%), B73 43.83838969 (-2.26%) and 'Main CEA - Alt Data'!B95 11.45114527 (-3.32%). The reverse case shows the same thing from the other side: with E8 set to 2008 and the workbook as it stands, the cost row moves with the money-moved block's year (E36 147247.7639, E55 89328.43009) and B73 becomes 44.94474068 (+0.21%), B95 11.90512818 (+0.51%); with the correction the cost rows stay put (E36 150096.9477) and only money moved changes (E30 142464.6651 -> 137906.9278), giving B73 45.98325968 (+2.52%) and B95 12.31453182 (+3.96%).",
+  "evidence": [
+    {
+      "cell": "Reference Evaluator Financials!E36",
+      "formula": "=E35*_xlfn.xlookup(E$8,'US GDP deflator'!$E:$E,'US GDP deflator'!$G:$G)"
+    },
+    {
+      "cell": "Reference Evaluator Financials!K44",
+      "formula": "=K43*_xlfn.xlookup(K$8,'US GDP deflator'!$E:$E,'US GDP deflator'!$G:$G)"
+    },
+    {
+      "cell": "Reference Evaluator Financials!E33",
+      "value": 2007
+    },
+    {
+      "cell": "Reference Evaluator Financials!F33",
+      "formula": "=E33+1"
+    },
+    {
+      "cell": "Reference Evaluator Financials!E8",
+      "value": 2007
+    },
+    {
+      "cell": "US GDP deflator!G78",
+      "formula": "=1/(F78/F$78)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
