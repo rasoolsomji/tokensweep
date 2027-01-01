@@ -1,0 +1,33 @@
+{
+  "finding": "cea-point-estimate-c38-full-cost-ends-at-regulation-year",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the model that wrote the finding, and not a blind one: I audited CEA rows 36 to 61 and had been told beforehand that a finding on this row existed, though I had not read it. Working from the CEA tab alone I reached the same two points. (1) Reading row 38 against the stored draw: years 2 to 4 carry the full cost E3 (the test is the year against round(E10) = 4), year 5 (F38) is 0, years 6 and 7 carry the reduced cost times the probability of success, and year 8 on is 0. Year 5 is empty because it is past the rounded regulation year and below the stopping point E6 = 5.57; the note on A38 describes a single switch at the stopping point and names no regulation year, and the description of E6 says costs after the stopping point are incurred probabilistically. No year of operation should cost nothing. With every draw set to its best guess (E10 = E6 = 5) the row equals the point estimate's and 'Uncertainty analysis'!E2 equals 'CEA point estimate'!B57 (2604360.126), so the slip shows only when the two draws differ, which in this tab is nearly every trial. (2) The two ROUND calls in the second test wrap the comparisons (round(C37>=$E$6,0)), so they round TRUE or FALSE and leave the year compared with the raw draws: the reduced cost runs from the first year above E6 to the last year below E5. Row 39 of the same tab shows the form that was meant (B37>=round($E$11,0)). I measured the two parts separately because they differ in certainty and size. The misplaced ROUND is a plain slip with a small effect (one year of reduced cost on the stored draw, 0.2% of costs). The choice of E10 for the end of the full cost is the larger part (16% of the stored draw's costs) and is the part that rests on the note; the description of the reduced cost ('roughly aligned with point at which policy is introduced') is the one thing in the sheet that could make E10 deliberate, and as the finding says it would still not explain the empty year. I agree with the category, the cells listed for this tab and the proposed formula, and with 'unknown' for the size: the stored trials cannot be recomputed, and since E10 and E6 are drawn from the same distribution the errors go both ways across trials.",
+  "impact_check": "My own recalc.py runs on the stored draw, watching 'Uncertainty analysis'!E2 (discounted costs) and F2 (benefit-cost ratio). ROUND moved inside the two comparisons only (=if(isnumber(C37), if(C37<=round($E$10,0), $E$3, if(and(C37>=round($E$6,0), C37<=round($E$5,0)), $E$4*$E$15*$E$18, 0))) in CEA!C38:BU38): I38 0 -> 7454.772912, E2 2571703.014 -> 2577204.154 (+0.214%), F2 42.9845544 -> 42.89280224 (-0.213%). First test moved from E10 to E6 only, ROUND calls left as written: F38 0 -> 262798.3667, G38 7454.772912 -> 262798.3667, E2 -> 2992340.812 (+16.4%), F2 -> 36.94215166 (-14.1%). The finding's proposed formula (both): E2 -> 2997841.952 (+16.6%), F2 -> 36.87436159 (-14.2%), the figures the finding gives. In the point estimate with B10 = 3 and the formulas as written: E38 150000 -> 0, F38 150000 -> 15000, B57 2604360.126 -> 2389987.542, B59 53.89851098 -> 56.46299584, as the finding says.",
+  "evidence": [
+    {
+      "cell": "CEA!C38",
+      "formula": "=if(isnumber(C37), if(C37<=round($E$10,0), $E$3, if(and(round(C37>=$E$6,0), round(C37<=$E$5,0)), $E$4*$E$15*$E$18, 0)))"
+    },
+    {
+      "cell": "CEA!F38",
+      "value": 0
+    },
+    {
+      "cell": "CEA!I38",
+      "value": 0
+    },
+    {
+      "cell": "CEA!E5",
+      "value": 7.704201887
+    },
+    {
+      "cell": "CEA!B39",
+      "formula": "=if(isnumber(B37), if(and(B37>=round($E$11,0),B37<=round($E$13+$E$11,0)), $E$8*$E$9*$E$18*$E$15*(1+$E$21)^B37, 0))"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "finding": "cea-point-estimate-b39-government-cost-extra-year",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat check by the model that wrote the finding, and not an independent discovery: I audited CEA rows 36 to 61, which the finding lists, knowing that a finding on the government cost row existed, and tested it on that tab, for which the finding gives no figures. In the CEA tab the window is the year from round(E11) to round(E13+E11), both ends included. E11 is already a whole number (=round(E10*0.5, 0), 2 on the stored draw), so the row charges round(E13)+1 years: the stored draw has E13 = 6.91 and eight non-zero years, C39 to J39 (years 2 to 9), for a policy brought forward by seven years after rounding. The benefit rows of the same tab separate the two paths over round(E10+E13) - round(E10) years (4 to 11 on the stored draw, seven years of growth in the difference). So the extra year is present in the simulation for every draw, not only at the central values. The zero check the finding uses works here too: with E13 = 0 every benefit of the draw is zero and one year of regulation cost (C39) is still charged. I looked for a reason the inclusive end could be meant: the note on A39 gives only the start ('if the year is after the year the regulation costs are expected to begin'), and no input or note says for how long the costs run, so the count can only come from the years brought forward. I agree with medium confidence for the reason the finding gives: the construction is the template's and the authors may not have counted the years, but nothing in the workbook says nine was intended. One remark on the fix: the note's wording ('after the year ... begin') would equally support keeping the inclusive end and making the start strict, which moves the window one year later and not earlier; the number of years, which is the point of the finding, is the same either way.",
+  "impact_check": "My own recalc.py runs. 'CEA point estimate'!B39:BU39 with the end test strict: B57 2604360.126 -> 2400731.581 (-7.82%), B59 53.89851098 -> 58.47014882 (+8.48%), B60 203.5900399 -> 187.6718329 (-7.82%), as the finding says. CEA!B39:BU39 with the end test strict, on the stored draw: J39 (year 9) 298123.355 -> 0, 'Uncertainty analysis'!E2 2571703.014 -> 2359907.61 (-8.24%), F2 42.9845544 -> 46.84230334 (+8.97%). CEA!E13 set to 0 with the formulas as written: 'Uncertainty analysis'!B2, C2 and D2 -> 0, C39 stays 242091.496, E2 is 1051796.522. The 1,000 stored trials cannot be recomputed.",
+  "evidence": [
+    {
+      "cell": "CEA!B39",
+      "formula": "=if(isnumber(B37), if(and(B37>=round($E$11,0),B37<=round($E$13+$E$11,0)), $E$8*$E$9*$E$18*$E$15*(1+$E$21)^B37, 0))"
+    },
+    {
+      "cell": "CEA!E13",
+      "value": 6.906267135
+    },
+    {
+      "cell": "CEA!E11",
+      "formula": "=round(E10*0.5, 0)"
+    },
+    {
+      "cell": "CEA!E11",
+      "value": 2
+    },
+    {
+      "cell": "CEA!J39",
+      "value": 298123.3552
+    },
+    {
+      "cell": "CEA!K39",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
