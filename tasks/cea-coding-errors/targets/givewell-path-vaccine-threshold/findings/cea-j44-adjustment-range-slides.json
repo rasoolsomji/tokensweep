@@ -1,0 +1,36 @@
+{
+  "id": "cea-j44-adjustment-range-slides",
+  "snapshot": "d099fa4c0b32",
+  "unit": "cea-r0001-r0044",
+  "category": "wrong-reference",
+  "cells": ["CEA!J44:M44"],
+  "claim": "In 'Final cost per life saved' (CEA row 44) the supplemental adjustment sum(Inputs!H98:H101) has no $ on its column, so it slides to Inputs!I98:I101 ... L98:L101 in columns J to M; those cells hold the text '-', the sum is 0, and the -1.4% adjustment is applied to Burkina Faso (column I) only.",
+  "evidence": [
+    {"cell": "CEA!I44", "formula": "=I24*(I19/(sum(I19,I19*'Effect on malaria mortality'!I35)))/(1+sum(Inputs!H98:H101))"},
+    {"cell": "CEA!J44", "formula": "=J24*(J19/(sum(J19,J19*'Effect on malaria mortality'!J35)))/(1+sum(Inputs!I98:I101))"},
+    {"cell": "CEA!M44", "formula": "=M24*(M19/(sum(M19,M19*'Effect on malaria mortality'!M35)))/(1+sum(Inputs!L98:L101))"},
+    {"cell": "CEA!I44", "value": 3675.103512},
+    {"cell": "CEA!J44", "value": 4875.422961},
+    {"cell": "Inputs!H98", "value": -0.006},
+    {"cell": "Inputs!H99", "value": -0.04},
+    {"cell": "Inputs!H100", "value": 0.032},
+    {"cell": "Inputs!H101", "value": 0},
+    {"cell": "Inputs!I98", "value": "-"},
+    {"cell": "Inputs!L101", "value": "-"},
+    {"cell": "CEA!J43", "formula": "=J26/J33*(1+$H38)*(1+$H39)*(1+J40)"}
+  ],
+  "expected": "Every country column should divide by the same adjustment, read from the 'Overall' column H of Inputs rows 98 to 101, as column I does.",
+  "proposed_fix": [
+    {"cell": "CEA!I44:M44", "formula": "=I24*(I19/(sum(I19,I19*'Effect on malaria mortality'!I35)))/(1+sum(Inputs!$H98:$H101))"}
+  ],
+  "explanation": "Row 44 turns the initial cost per under-five life saved (row 24) into a final figure by adding the deaths averted in the untreated population and dividing by one plus four supplemental intervention-level adjustments. Those adjustments are single values for all countries, entered in the 'Overall' column H of Inputs (H98 = -0.006, H99 = -0.04, H100 = 0.032, H101 = 0, sum -0.014); columns I to M of those rows hold the placeholder text '-'. The formula was written in I44 with a relative reference, Inputs!H98:H101, and filled right, so J44 reads Inputs!I98:I101, K44 reads J98:J101, L44 reads K98:K101 and M44 reads L98:L101. A sum over text is 0, so in J to M the divisor is 1 and the adjustment is not applied. The stored values show it: I44 = I24/(1+0.1181107279)/0.986 = 3675.10, but J44 = J24/(1+0.08168028592) = 4875.42 with no division by 0.986. Every other formula of the model that reads a shared value in column H across the country columns anchors the column (row 43 in the same block uses $H38 and $H39; row 26 uses Inputs!$H76; row 29 uses Inputs!$H70), and there is no note on row 44 and nothing in the README about the countries differing here. I looked for a reason the four R21 countries would be treated differently from Burkina Faso and found none: Inputs rows 98 to 101 have no per-country values at all. Changing an adjustment shows the break directly: with Inputs!H99 set to -0.1, recalc.py moves CEA!I44 from 3675.10 to 3913.23 and leaves J44:M44 unchanged, while row 43 moves in all five columns. (Whether row 98, serious adverse events, belongs in the range at all is a separate question that I have left in the coverage record.) Nothing reads row 44; it is the second headline figure named in the target's README.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with the proposed formula filled across CEA!I44:M44: I44 3675.103512 -> 3675.103512 (+0%), J44 4875.422961 -> 4944.648034 (+1.42%), K44 5174.88114 -> 5248.358154 (+1.42%), L44 4622.947437 -> 4688.587664 (+1.42%), M44 4678.060222 -> 4744.482984 (+1.42%). CEA!I43:M43 (multiples of cash) do not change. The 1.42% is on the cost per life saved, the README's second headline figure, in four of the five countries; it would grow with any change to Inputs!H98:H101."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
