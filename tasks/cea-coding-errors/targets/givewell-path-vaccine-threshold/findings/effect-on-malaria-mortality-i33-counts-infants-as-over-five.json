@@ -1,0 +1,41 @@
+{
+  "id": "effect-on-malaria-mortality-i33-counts-infants-as-over-five",
+  "snapshot": "d099fa4c0b32",
+  "unit": "effect-on-malaria-mortality-r0001-r0045",
+  "category": "logic-slip",
+  "cells": ["Effect on malaria mortality!I33:M33"],
+  "claim": "Effect on malaria mortality!I33:M33 take the deaths of the untreated population as all malaria deaths minus those at 5-59 months (I32-1), which leaves in the deaths of children under 5 months; CEA!I29:M29 then labels and values every one of these as a death averted 'among people age 5 and older'. The numerator should be deaths at age 5 and over only (row 13 minus row 12).",
+  "evidence": [
+    {"cell": "Effect on malaria mortality!I32", "formula": "=I13/I15"},
+    {"cell": "Effect on malaria mortality!I33", "formula": "=$H31*(I32-1)"},
+    {"cell": "Effect on malaria mortality!I33", "value": 0.3825546563},
+    {"cell": "Effect on malaria mortality!E12", "value": "Annual malaria deaths among people under age 5"},
+    {"cell": "Effect on malaria mortality!I12", "value": 16395.36949},
+    {"cell": "Effect on malaria mortality!I13", "value": 26304.7468},
+    {"cell": "Effect on malaria mortality!E15", "value": "Annual malaria deaths that occur in 5-59 months old"},
+    {"cell": "Effect on malaria mortality!I15", "value": 13970.94179},
+    {"cell": "Effect on malaria mortality!J12", "value": 44077.9481},
+    {"cell": "Effect on malaria mortality!J13", "value": 57160.15456},
+    {"cell": "Effect on malaria mortality!J15", "value": 35491.75693},
+    {"cell": "CEA!E29", "value": "Adjustment to account for mortalities averted among people age 5 and older"},
+    {"cell": "CEA!I29", "formula": "=I19*'Effect on malaria mortality'!I35*Inputs!$H70/I21"},
+    {"cell": "Inputs!E70", "value": "Value assigned to averting a malaria-attributable death of a person age 5 or older"},
+    {"cell": "Inputs!H70", "value": 73.1914},
+    {"cell": "Inputs!H69", "value": 116.25262},
+    {"cell": "Inputs!C50", "value": "Mortality reduction among people over age 5"}
+  ],
+  "expected": "Row 33 should scale the Cisse ratio by malaria deaths at age 5 and over per malaria death at 5-59 months: (total malaria deaths, row 13, minus deaths under age 5, row 12) divided by row 15.",
+  "proposed_fix": [
+    {"cell": "Effect on malaria mortality!I33:M33", "formula": "=$H31*(I13-I12)/I15"}
+  ],
+  "explanation": "Row 32 is total malaria deaths at all ages over malaria deaths at 5-59 months, and row 33 multiplies the Cisse et al. ratio (H31, the effect on people too old to be treated relative to the effect on the treated) by row 32 minus 1. Row 32 minus 1 is every malaria death outside the 5-59 month band per death inside it. That remainder is not only people aged 5 and over: it also holds the under-five deaths that row 15 left out, namely 5/12 of deaths under 12 months (row 12 minus row 15). In Burkina Faso that is 16,395 - 13,971 = 2,424 infant deaths next to 26,305 - 16,395 = 9,909 deaths at 5 and over, so 20% of the 'untreated' deaths are infants under 5 months; in DRC it is 8,586 of 21,668 (40%) and in Uganda 40%. Everything downstream treats the whole figure as people aged 5 and over: row 35 feeds CEA!I29:M29, labelled 'mortalities averted among people age 5 and older', which multiplies by Inputs!H70, the value of averting the death 'of a person age 5 or older' (73.19, against 116.25 for an under-five in H69); the note on CEA!E29 speaks of 'deaths over 5 averted'; the inputs section holding the Cisse figures (Inputs!C50) is headed 'Mortality reduction among people over age 5'; and the Cisse figure itself (Inputs!H52) is the effect on the population too old to be treated. So deaths of children under 5 months are being counted as over-five deaths and given the over-five value. The two related GiveWell models in this repository do not do this. The SMC model, from which these rows were adapted, divides malaria deaths at age 5 and older by deaths at 3-59 months ('Counterfactual malaria' row 35, =I34/I18, where row 34 is total deaths minus deaths under age 5, =I33-I8) and so keeps deaths under 3 months out of both; the proposed formula has the same shape. The later malaria vaccine model divides deaths over age 5 by deaths under 5 ('Malaria mortality' row 93, =I92/I90 with I92 =I91-I90). What I considered against it: the labels of rows 32 and 33 describe the formula accurately ('all ages', 'untreated population'), so an author could have meant to include infants too young to be vaccinated as beneficiaries of lower transmission. Under that reading the formula in row 33 stands but CEA!I29:M29 is then wrong the other way, since it values under-five deaths at the over-five weight; valuing the infant part at Inputs!H69 instead moves CEA!I43:M43 by +0.44% to +0.89%. Either way the cells as they stand count under-five deaths as over-five ones. I judge the first reading the intended one because every label, note and weight downstream says age 5 and over and both sister models compute it that way.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py with --set 'Effect on malaria mortality!I33:M33==$H31*(I13-I12)/I15': row 33 goes I 0.3826 -> 0.3074, J 0.2646 -> 0.1597, K 0.8631 -> 0.7307, L 0.5484 -> 0.4905, M 0.2726 -> 0.1625 (-10.6% to -40.4%). CEA!I43:M43: I 10.0437047 -> 9.914821272 (-1.28%), J 9.981619047 -> 9.843578496 (-1.38%), K 10.04361381 -> 9.903259482 (-1.4%), L 10.02276912 -> 9.94828512 (-0.743%), M 10.01910219 -> 9.868462557 (-1.5%). CEA!I44:M44 (cost per life saved): I 3675.10 -> 3753.03 (+2.12%), J 4875.42 -> 5025.81 (+3.08%), K 5174.88 -> 5347.57 (+3.34%), L 4622.95 -> 4694.82 (+1.55%), M 4678.06 -> 4829.37 (+3.23%). Because this is a threshold model, the coverage gain needed to reach 10x would rise correspondingly."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "income-increases-h16-reads-mortality-effect",
+  "snapshot": "d099fa4c0b32",
+  "unit": "effect-on-malaria-mortality-r0001-r0045",
+  "category": "wrong-reference",
+  "cells": ["Income increases!H16"],
+  "claim": "Income increases!H16 takes the vaccine's effect on malaria mortality ('Effect on malaria mortality'!H45), which already includes the ratio of mortality reduction to incidence reduction (H44), and rows 17 and 20 use it as the reduction in malaria incidence; it should be the incidence effect after the validity adjustments and before that ratio.",
+  "evidence": [
+    {"cell": "Income increases!C15", "value": "Malaria incidence reduction"},
+    {"cell": "Income increases!E16", "value": "Effect of vaccination on malaria mortality, after adjustments"},
+    {"cell": "Income increases!H16", "formula": "='Effect on malaria mortality'!H45"},
+    {"cell": "Income increases!E17", "value": "Expected reduction in malaria incidence among people age 1 to 4"},
+    {"cell": "Income increases!I17", "formula": "=I10*$H16"},
+    {"cell": "Income increases!I20", "formula": "=I11*$H16*$H18*(1+$H19)"},
+    {"cell": "Effect on malaria mortality!H45", "formula": "=$H41*(1+H42)*(1+H43)*H44"},
+    {"cell": "Effect on malaria mortality!E44", "value": "Ratio of the reduction in malaria mortality to the reduction in malaria incidence"},
+    {"cell": "Effect on malaria mortality!H44", "value": 1},
+    {"cell": "Effect on malaria mortality!E38", "value": "Reduction in malaria mortality for children receiving four doses"},
+    {"cell": "Effect on malaria mortality!H38", "formula": "=Inputs!H43"},
+    {"cell": "Inputs!E43", "value": "Reduction in malaria incidence for children under age 5 who receive four doses of the vaccine (ITT effect)"},
+    {"cell": "Inputs!H47", "value": 1}
+  ],
+  "expected": "The incidence reduction used for the income benefit should be the trial's incidence effect with the internal and external validity adjustments and without the mortality-to-incidence ratio: 'Effect on malaria mortality'!H41*(1+H42)*(1+H43).",
+  "proposed_fix": [
+    {"cell": "Income increases!H16", "formula": "='Effect on malaria mortality'!H41*(1+'Effect on malaria mortality'!H42)*(1+'Effect on malaria mortality'!H43)"}
+  ],
+  "explanation": "The efficacy figures the model starts from are reductions in malaria incidence: Inputs!H43 and H44 (36.3% and 28.3%) are labelled 'Reduction in malaria incidence ... (ITT effect)' and their notes quote the trial's efficacy against clinical malaria episodes. The 'Effect on malaria mortality' tab relabels them as reductions in mortality (E38, E39, E41), applies the two validity adjustments, and only then multiplies by H44, the 'Ratio of the reduction in malaria mortality to the reduction in malaria incidence', to get H45, the effect on mortality. The note on that ratio (Inputs!E47) says a value below 100% means mortality does not fall as much as incidence, so the ratio belongs to the mortality result only. The Income increases tab values malaria cases averted, and its section 'Malaria incidence reduction' reads H45, the figure after the ratio, and multiplies it by incidence in rows 17 and 20. With the ratio at 100% the two figures are equal, so nothing is wrong today; if the ratio were lowered, the cases averted and the income benefit would fall with it although the incidence effect had not changed. The tab has no row holding the incidence effect after the validity adjustments, which is probably why the reader took H45. The related GiveWell models in this repository keep the two apart: the SMC model computes cases averted under five from the incidence row ('Main CEA' row 76 reads row 47, before the ratio in row 48), and the later malaria vaccine model has separate rows for the mortality effect ('Vaccine efficacy' row 92, which ends in *$H91, the ratio) and the incidence effect (row 93, which ends in *(1+$H89)*(1+$H90) without it), with its income tab reading row 93. I looked for a note saying the income effect is meant to scale with the mortality effect and found none. Found while following the unit's results into their readers; the cell is outside the unit.",
+  "impact": {
+    "size": "latent",
+    "basis": "Today Inputs!H47 = 1, so the proposed formula returns the same 0.31445 and CEA!I43:M43 are unchanged (recalc.py with the fix alone: +0% in every column). With --set 'Inputs!H47=0.8' and the workbook as it is, Income increases!I17:M17 and I20:M20 each fall by 20% (I17 0.1888617635 -> 0.1510894108) and CEA!I43:M43 go to 7.550124319, 7.96828924, 7.870160207, 7.963133173, 7.915654624. With the same input and the proposed formula in Income increases!H16, rows 17 and 20 stay as they are and CEA!I43:M43 go to 8.149100005, 8.557105184, 8.770524173, 8.560128124, 8.535681364. The results as built would be 7% to 10% too low."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
