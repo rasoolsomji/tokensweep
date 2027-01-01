@@ -1,0 +1,56 @@
+{
+  "unit": "work-capacity-supplementary-cal-r0001-r0049",
+  "snapshot": "c2702c7b210b",
+  "completed": true,
+  "checked": "Every cell of the tab (one value column, B; 15 formulas, 17 typed values, rows 1 to 49), reference by reference. Trials block: B8 (AVERAGE.WEIGHTED(B4:B5,B6:B7) = 0.15*0.7 + 0*0.3 = 0.105), B9 (=B18/B14, Edgerton's all-participant effect over Edgerton's assumed prevalence), B10 (=B19/B15, Li's effect over Li's prevalence), B15 (=44/80: the note on A15 gives 18+4 and 16+6 anaemic of 40+40, which is 44 of 80), B11 (=average(B8:B10), the three trials and nothing else). Each typed value against its note where the note gives a figure (B4 15%, B5 no effect, B7 about 30% weeders, B14 assumed 60%). Employment block, all ages: B31 simple mean of the two employment rates (50:50 population, stated in the note), B32 and B33 the occupation shares among the employed weighted by the employment rates, B35 = B31*(B32+B33); recomputed by hand as the mean of 0.252*(0.462+0.206) and 0.748*(0.324+0.322) = 0.325772. Same for the 15-19 block (B45, B46, B47, B49), whose weights B38:B39 sum to 0.384 and are normalised by AVERAGE.WEIGHTED; by hand B46 = 0.4100, B47 = 0.2270, B49 = 0.1223. recalc.py reproduces all fifteen stored results. All values are fractions shown as percentages; no percent and fraction mixed. B42 and B43: compared the two formulas term by term (see leads_dismissed). Readers: searched every other tab's formulas for the tab's name; only 'Iron fortification CEA'!D92 (reads B11, label 'Increase in productivity from iron supplementation in people with anemia working manual labor jobs') and D98 (reads B35, label 'Percentage of working-age beneficiaries who are employed and have physically demanding jobs') read it, each the cell its label names. Followed them through D94, D99 and D104 to D113 and to 'Simple iron fortification CEA'!B37:B47. The supplementation model does not read the tab: its work-capacity allowance is a typed 2% in 'Iron supplementation CEA'!D61:F61. Sensitivity: setting B29 to 0.35 moves B35 by +3.21% and 'Iron fortification CEA'!D124 and 'Simple iron fortification CEA'!B56 from 12.52349938 to 12.56533054 (+0.334%), and leaves 'Iron supplementation CEA'!E70:F70 unchanged, so nothing in this tab reaches the output cells. whence.py on every typed value and on the constants inside B42 and B43: no cited source workbook holds any of them (matches are coincidences in unrelated tabs), and no workbook in sources/ has a work-capacity calculation. Compared the tab cell by cell with its copy in targets/givewell-rice-fortification ('Work capacity supplementary cal'): every value and formula is identical, including B43; only the labels of A6 and A7 (the copy adds '(approximate)') and four notes differ. Tested the one handoff left for these rows (B43).",
+  "not_checked": "The typed trial and survey figures themselves (B4, B18, B19, B24 to B29, B38 to B41, and the constants in B42 and B43) against the three trial papers and the India DHS 2019-21 report: none is in the repository. The linked GiveWell report on the estimation strategy (note on A35 and A49) is not public.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Work capacity supplementary cal!B43",
+      "suspicion": "Handoff tested, and my own first suspicion too: the typed 0.2 in =0.421*(0.322/sum(0.322,0.055,0.2)) may be a slip for 0.02. The women's formula in B42 is =0.279*(0.206/sum(0.206,0.041,0.03)). In each, the first number in the sum is the all-ages production share held in B28 or B29, the other two are further all-ages occupation shares that the tab does not name, and the number in front is the 15-19 share of the three together. Figures from the tab only: women, all ages, agriculture 0.462, the three together 0.277, every other occupation 0.261; women 15-19, 0.533, 0.279, 0.188. Men 15-19: 0.36, 0.421, 0.219. Men, all ages, as typed: 0.324, 0.577, 0.099; with 0.02: 0.324, 0.397, 0.279. Ratio of 15-19 to all ages for the three groups: women 1.15, 1.01, 0.72; men with 0.02: 1.11, 1.06, 0.79; men as typed: 1.11, 0.73, 2.21. So as typed, employed men aged 15-19 would be more than twice as likely as all employed men to work outside agriculture and the combined group, where for women the same ratio is 0.72, and only a tenth of all employed men would work outside it against a quarter of women. As typed B43 returns 0.2349 against B29's 0.322 (27% lower) while B42 returns 0.2075 against B28's 0.206.",
+      "why_dismissed": "Not filed, although I think a slip more likely than not (I would put it near 70%). The tab does not say what the second and third shares are or what they should total, the four men's shares as typed still sum to under 1 (0.901), so the workbook does not contradict itself, and the DHS report (tables 3.10 and 3.11) is not in the repository; the argument rests on what a survey would plausibly show, not on a figure the workbook holds. The copy of the tab in givewell-rice-fortification has the same 0.2, so it gives no corrected version. Effect if it is 0.02: B43 0.2349428076 to 0.341465995, B47 0.2270064686 to 0.3027377971, B49 0.122306742 to 0.136847157 (+11.9%); nothing reads B49, and 'Iron fortification CEA'!D124, 'Simple iron fortification CEA'!B56 and 'Iron supplementation CEA'!E70:F70 do not change. A person with the report can settle it by reading the men's occupation column."
+    },
+    {
+      "cells": "Work capacity supplementary cal!B42:B43",
+      "suspicion": "0.206 and 0.322 inside the two formulas are typed copies of B28 and B29, so the 15-19 block would not follow a change to those cells (setting B29 to 0.35 leaves B43 at 0.2349428076).",
+      "why_dismissed": "True, but the other two shares and the 15-19 totals are typed in the same formulas from the same survey table, so the whole formula would be retyped together with B28 and B29 if the survey figures were replaced; and rows 37 to 49 are read by nothing. Untidy, not a slip the authors would be expected to agree on."
+    },
+    {
+      "cells": "Work capacity supplementary cal!B49",
+      "suspicion": "The 15-19 result is read by nothing, although the main model's beneficiaries are under 20 and it carries a typed 2% for work capacity and neonatal mortality together ('Iron supplementation CEA'!D61:F61).",
+      "why_dismissed": "No formula points at a wrong cell in its place: the fortification tab's D98 is labelled for working-age beneficiaries and correctly reads the all-ages B35, and the 2% in the main model is labelled an input with no stated derivation. Whether the 2% was once worked out from B49 cannot be told from the workbook."
+    },
+    {
+      "cells": "Work capacity supplementary cal!A38:A39",
+      "suspicion": "The notes on the 15-19 employment rates cite 'table 3.10, p. 107', the same note as the all-ages rates in A24 and A25. In the copy of this tab in givewell-rice-fortification, A38 cites 'table 3.8, p. 105' and A39 'table 3.9, p. 106', with identical values (0.111, 0.273). One of the two sets of citations is probably out of date.",
+      "why_dismissed": "A citation only, and the report is not in the repository, so I cannot say which workbook has it right. No number is affected."
+    },
+    {
+      "cells": "Work capacity supplementary cal!A45:A47",
+      "suspicion": "The note shared with A31 to A33 says the DHS figures for ages 15-49 are taken as representative of ages 15-64 'modeled in this CEA', which does not describe rows that are specifically for ages 15-19.",
+      "why_dismissed": "An imprecise shared note over correct formulas; the 50:50 assumption in the same note does apply. Not worth a finding."
+    },
+    {
+      "cells": "Work capacity supplementary cal!B24:B25",
+      "suspicion": "The two employment rates, 0.252 and 0.748, sum to exactly 1, as they would if one had been entered as the complement of the other.",
+      "why_dismissed": "Both are typed, and the note on 'Iron fortification CEA'!B102 independently says about three quarters of women are classified as not employed in the same survey, which fits 0.252. The men's rate cannot be checked without the report. Because the weights happen to sum to 1, B32 and B33 are unaffected by normalisation either way."
+    },
+    {
+      "cells": "Work capacity supplementary cal!B31",
+      "suspicion": "A simple mean of the sexes for the employment rate beside employment-weighted means for the occupation shares.",
+      "why_dismissed": "Correct pairing for a 50:50 population: B35 equals the mean of the two sexes' own products (0.168336 and 0.483208)."
+    },
+    {
+      "cells": "Work capacity supplementary cal!B8",
+      "suspicion": "Weights described as the share of trial participants, while the note on A6 and A7 gives weeders as about 30% of the total work force, not of the 302 sampled.",
+      "why_dismissed": "An approximation the note shows; the copy of the tab in the rice target labels both rows '(approximate)'."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "A choice the instructions left to me: the B43 point sits between the task's threshold (medium confidence may be filed) and the rule that a value which cannot be checked against a source outside the repository is a coverage note unless the workbook contradicts itself. I took the cautious reading and did not file. It has now been left in coverage three times (twice in this target, once in givewell-rice-fortification), so a maintainer with the India DHS 2019-21 report may want to look once and settle it for both targets. The tab's only readers are in 'Iron fortification CEA' rows 92 and 98, which the README says lead only to the hidden short version; a unit of this kind could be marked as not reaching the output cells when it is handed out.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
