@@ -1,0 +1,171 @@
+{
+  "id": "country-data-e47-lookup-miss-filled-with-regional-average",
+  "snapshot": "9fdab1602390",
+  "unit": "country-data-r0001-r0094",
+  "category": "source-error",
+  "cells": [
+    "Country data!E47",
+    "Country data!E27",
+    "Country data!E195"
+  ],
+  "claim": "The school-age population typed in 'Country data'!E47 for Côte d'Ivoire (and in E27 for Bosnia and E195 for the United States) faithfully copies the geographic assessment, but the figure there is the regional average that the assessment substitutes for missing data, and the data is not missing: the assessment holds both the population and the attendance rate for these three countries and loses them only because its attendance lookup searches for the raw spelling of the name ('Cote d'Ivoire', 'Bosnia and Herzegovina', 'United States') in a column that holds the standard spelling.",
+  "evidence": [
+    {
+      "cell": "Country data!A47",
+      "value": "Côte d'Ivoire"
+    },
+    {
+      "cell": "Country data!E47",
+      "value": 6.27494073
+    },
+    {
+      "cell": "Country data!F47",
+      "formula": "=10^E47 * 7/10"
+    },
+    {
+      "cell": "Country data!F47",
+      "value": 1318374.426
+    },
+    {
+      "cell": "Country data!E27",
+      "value": 5.619834728
+    },
+    {
+      "cell": "Country data!E195",
+      "value": 6.619396641
+    },
+    {
+      "cell": "Country data!E36",
+      "value": 6.619396641
+    },
+    {
+      "cell": "Main CEA!B81",
+      "formula": "=INDEX('Country data'!F:F,MATCH(B4,'Country data'!A:A,0))"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!M44",
+      "value": "Cote d'Ivoire"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!P44",
+      "value": 7279498
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!R44",
+      "formula": "=(VLOOKUP(M44,'Data Primary school attendance'!A:G,7,FALSE))/100"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!T44",
+      "formula": "=iferror(LOG10(S44),\"\")"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Primary school attendance!A44",
+      "value": "Côte d'Ivoire"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Primary school attendance!G44",
+      "value": 66.40748
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!G44",
+      "formula": "=IF(G$2=\"\",\"\", IF(D44=\"\",IF($K$16=\"Use global average\",D$276,IF($K$16=\"Use regional average\",INDEX(D$279:D$295,MATCH($B44,$B$279:$B$295,0)),IF($K$16=\"Leave blank\",\"\",\"Fill out I16\"))), D44))"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!G44",
+      "value": 6.27494073
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!D290",
+      "value": 6.27494073
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data summary!B44",
+      "value": 6.27494073
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!M27",
+      "value": "Bosnia and Herzegovina"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!P27",
+      "value": 342836
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!R27",
+      "formula": "=(VLOOKUP(M27,'Data Primary school attendance'!A:G,7,FALSE))/100"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Primary school attendance!A24",
+      "value": "Bosnia"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Primary school attendance!G24",
+      "value": 97.06695
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!M254",
+      "value": "United States"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!P254",
+      "value": 40551967
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Population!R254",
+      "formula": "=(VLOOKUP(M254,'Data Primary school attendance'!A:G,7,FALSE))/100"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Primary school attendance!A192",
+      "value": "United States of America"
+    },
+    {
+      "source": "1ufzA6eJHr",
+      "cell": "Data Primary school attendance!G192",
+      "value": 96.8582
+    }
+  ],
+  "expected": "Each of the three cells should hold log10 of the country's own population aged 5 to 14 times its own primary school attendance rate, both of which the cited workbook has: 6.684318431 for Côte d'Ivoire (7,279,498 x 66.40748%), 5.522157803 for Bosnia (342,836 x 97.06695%) and 7.594148319 for the United States (40,551,967 x 96.8582%).",
+  "proposed_fix": [
+    {
+      "cell": "Country data!E47",
+      "value": 6.684318431
+    },
+    {
+      "cell": "Country data!E27",
+      "value": 5.522157803
+    },
+    {
+      "cell": "Country data!E195",
+      "value": 7.594148319
+    }
+  ],
+  "explanation": "Column E is described in the note on E5 as log10 of the population aged 5 to 14 times primary school attendance, taken from the publisher's geographic assessment for this idea; column F turns it into the number of children eligible for the programme (=10^E * 7/10) and Main CEA!B81 reads F for the country chosen in B4. All 198 typed values in column E equal the assessment's 'Data summary'!B (and 'Data Population'!G) for the same country, so nothing was mistyped here. In the assessment, 'Data Population' holds the raw table in columns M onwards, one row per country under the spelling of the data's publisher, and works out the figure there: P = population aged 5 to 14, R = attendance rate, S = P x R, T = log10(S). R is =(VLOOKUP(M..,'Data Primary school attendance'!A:G,7,FALSE))/100: it takes the raw spelling in column M and searches column A of the attendance tab, which is the assessment's standard country list. Where the two spellings are the same the lookup works. For 'Cote d'Ivoire' (standard list: 'Côte d'Ivoire'), 'Bosnia and Herzegovina' ('Bosnia') and 'United States' ('United States of America') it returns #N/A, S is #N/A, T is wrapped in iferror and comes out blank, and the matched cell in column D of the country's standard row is blank. Column G then applies the tab's setting for missing data (K16, 'Use regional average') and fills in the average of the region's logs: 6.27494073 for Côte d'Ivoire, which is D290, the Sub-Saharan Africa average; 5.619834728 for Bosnia, the Europe average; and 6.619396641 for the United States, which is simply Canada's own figure (Country data!E36) because Canada is the only other country of the region. Yet the attendance tab has a value for each of the three under its standard name (66.40748, 97.06695 and 96.8582 in column G of rows 44, 24 and 192), and the population tab has P for each. The assessment's data tabs otherwise resolve spellings through the alternative names on its 'Countries' tab (the seven nested MATCHes in column C of 'Data Population' and of 'Data Primary school attendance', which do find all three countries); this VLOOKUP bypasses that and uses the wrong key. The result is that Côte d'Ivoire is given 1.88 million children aged 5 to 14 in school where its own data give 4.83 million, and the United States 4.16 million where its own data give 39.3 million. The fill itself is a documented choice of the assessment for data that are missing (its own note on K17 warns against using regional averages for absolute numbers), and I do not question it for the countries whose data really are absent there: 28 other rows of column E in this tab hold a regional average, 23 because the assessment's table has no under-5 population for them (among them DR Congo, Egypt, Iran, Russia, Turkey, Vietnam and Yemen) and 5 because the country's name matches no row of the raw table (Bahamas, Cook Islands, Niue, Palestine, Taiwan); those are recorded in the coverage record, not here. These three are different: nothing is missing, a lookup failed. Kyrgyzstan fails the same lookup ('Kyrgyz Republic') but also lacks the under-5 figure, so it is counted among the 23.",
+  "impact": {
+    "size": "small",
+    "basis": "The published result is for the Philippines, whose row is not affected: with the three corrected values Main CEA!B269:B270 stay at 22.27059102 and 44.90226592. Stored numbers in this tab are wrong today: recalc.py with E27 = 5.522157803, E47 = 6.684318431, E195 = 7.594148319 gives F27 291697.541 -> 232946.3141 (-20.1%), F47 1318374.426 -> 3383891.823 (+157%), F195 2914034.445 -> 27494533.73 (+844%). The result changes when one of the three is the chosen country, through the share of fixed costs: with Main CEA!B4 = Côte d'Ivoire, B270 is 34.28887213 as the workbook stands and 32.86525288 with the corrected E47 (-4.15%); with B4 = Bosnia, 107.1097448 against 109.7683177 (+2.48%); with B4 = United States of America, 980.8279992 against 979.8846556 (-0.10%). The pasted results for the three countries in column C (rows 27, 47, 195) were produced with the uncorrected values."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

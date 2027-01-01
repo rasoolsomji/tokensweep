@@ -1,0 +1,72 @@
+{
+  "unit": "country-data-r0001-r0094",
+  "snapshot": "9fdab1602390",
+  "completed": true,
+  "checked": "Read every row of the unit and the tab's notes, then the rest of the tab (rows 95 to 221) because the three units share one layout. What the columns hold: A country, B region, C the result pasted by the template's script (US dollars per consumption doubling, Main CEA!B270 as shown in J1), D GDP per capita (the source says current US dollars, 2022), E log10 of population aged 5 to 14 times primary school attendance, F = 10^E * 7/10, the children aged 8 to 14. J1 and K1: read Main CEA!B270 and its unit cell C270, the final result row, as the note on G1 requires. Column F: one formula in all 198 rows (checked by script as well as from unit.py's grouping), 7/10 agrees with the note on F5 (seven of ten single-year ages). Columns D and E: compared all 198 rows, not a sample, with the geographic assessment in sources/1ufzA6eJHr by country name ('Data GDPcapita'!G and 'Data Population'!G, which 'Data summary' reads); every value equals its own country's row (D after rounding to a whole dollar), every region in column B equals the source's, no row is offset and no name is duplicated or blank. For the rows whose source value is a fill-in, followed the source's own formulas to see why (finding on E27, E47, E195; the rest under leads_dismissed). What Main CEA reads from this tab: B5 (INDEX of column D, exact MATCH on column A) and B81 (INDEX of column F, the same MATCH); each takes the column its label names; B4's name is matched exactly and all 198 names also find a row with a numeric salary in 'Data Median salaries'. Column C: ran the model with recalc.py for all 198 countries, as published and with Main CEA!B49 = 0.4 (finding on C6:C203). Regional averages in C206:C221 (outside the unit): recomputed each by hand over the range as written and over the full list (finding on C207:C221). Compared 'LIC, LMC'!B2:B199 with column D: the same 198 values in the same order. Checked that no country gives an error or a negative cost per learner in Main CEA (lowest GDP per capita is 259, cost per learner 2.78 before inflation). Then pulled, ran unit.py --leads and pick.py --existing for the cells of each finding, and searched the coverage records for handoffs naming this tab: one handoff (C6:C203, below), no finding on any cell of the tab.",
+  "not_checked": "Whether the source data pasted into the geographic assessment (World Bank population and GDP, attendance rates) are themselves right: the underlying datasets are not in the repository. The assessment's other tabs beyond the cells column D and E come from. The typed judgement inputs of Main CEA. Rows 95 to 221 were read and the whole-column checks above cover them, but they belong to the two other units of this tab, which should still be audited in their own right.",
+  "findings": [
+    "country-data-c207-regional-average-ranges-slide",
+    "country-data-c6-results-run-at-40-percent",
+    "country-data-e47-lookup-miss-filled-with-regional-average"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Country data!E17:E85",
+      "suspicion": "Several countries in one region share the same value to every digit: Cape Verde, Congo, Côte d'Ivoire, DR Congo and Gambia all hold 6.27494073; Brunei holds Laos's 6.791960831 (4.3 million eligible children for a country of under half a million people); Bahamas 5.206847142, Cook Islands 4.477090258, Egypt 6.533313436, Iran 6.07756362. Neighbour's cell copied, or a lookup that failed?",
+      "why_dismissed": "They are the regional averages (of the logs) that the cited geographic assessment substitutes for missing data under its setting 'Data Population'!K16 = 'Use regional average', and the typed values copy the assessment faithfully. In the assessment's raw table the under-5 population (column O) is blank for these countries, so population aged 5 to 14 (column P) is not computed; for Bahamas and Cook Islands the name matches no raw row at all. The assessment's own note on K17 warns against regional averages for absolute numbers, so the fill is a known choice, not a slip I can demonstrate from the workbook: nothing shows why column O is blank for 77 of 265 raw rows (they include most countries whose World Bank name differs from the common one: DRC, Egypt, Iran, Laos, Russia, Turkey, Vietnam, Yemen, South Korea). Left for a person because the effect is large for big countries: DR Congo is given 1.32 million eligible children (0-14 population in the source: 47.6 million), Egypt 2.39 million (0-14: 36.8 million), Iran 0.84 million (0-14: 20.7 million). It matters only if one of them is chosen in Main CEA!B4, and then only through the share of fixed costs. The three countries where the blank comes from a failed lookup and not from missing data are filed (country-data-e47-lookup-miss-filled-with-regional-average)."
+    },
+    {
+      "cells": "Country data!D45:D61",
+      "suspicion": "GDP per capita for Cook Islands (5419, the same as Niue), Cuba (15887) and Eritrea (2575, the same as South Sudan) look like fill-ins.",
+      "why_dismissed": "They are: 'Data GDPcapita'!D is blank for these countries in the assessment (no World Bank figure, or no name match for Cook Islands) and column G fills in the regional average, which the typed value copies. Missing data handled as the assessment says it handles it; a modelling choice. Further down the list the same fill gives North Korea and Taiwan 21030 and Palestine and Syria 25927, noted in a handoff."
+    },
+    {
+      "cells": "Country data!C6:C94",
+      "suspicion": "Handoff left by the audit of Main CEA rows 60 to 116: the pasted results reproduce with Main CEA!B49 = 0.4, not the published 0.1. Also the coordinator's question whether the column reproduces and, if not, whether the pattern points to an earlier state of the model.",
+      "why_dismissed": "Not dismissed: confirmed for all 198 rows and filed as country-data-c6-results-run-at-40-percent. Nothing else differs: with B49 = 0.4 every row matches to nine digits, so the country data, salaries, costs and timeline are as they were when the script ran. The runs for countries other than the Philippines use the fertility typed for the Philippines in Main CEA!B63 (the note on F63 acknowledges this) and the teacher salary typed in B19; both are as the model stands and are not part of the finding."
+    },
+    {
+      "cells": "Country data!F6:F94",
+      "suspicion": "Mechanical lead: constants 10 and 7 typed in the formula; and whether 7/10 is the right share.",
+      "why_dismissed": "The note on F5 gives the reason (ages 8 to 14, three years fewer than the ten single-year ages 5 to 14 in column E). The formula is the same in all 198 rows. The note on E1 asks for no calculation in this tab's columns, which this column breaks, but that is layout."
+    },
+    {
+      "cells": "Country data!J1:K1",
+      "suspicion": "Mechanical lead: 'Headline result:' reads a row labelled 'R4: Cost effectiveness per year ($/Impact)'.",
+      "why_dismissed": "B270 is the model's final result and the note on G1 says the script expects it in J1; K1 reads the unit cell of the same row."
+    },
+    {
+      "cells": "Country data!B14",
+      "suspicion": "Australia's region is 'Australia', and New Zealand's too, where the other regions are continents or sub-continents.",
+      "why_dismissed": "The source's country list has the same region for both, and rows 206 to 221 have an 'Australia average' for it. Deliberate. (That average leaves Australia out because of the sliding range; see the finding on C207:C221.)"
+    },
+    {
+      "cells": "Country data!D6:D94",
+      "suspicion": "Coordinator's lead from the sister aim-brick-kilns: a column of typed factors where a lookup into another tab was meant, and blank inputs that the model would run as zero.",
+      "why_dismissed": "Not present here. Columns D and E are typed by design (the note on D1 says to paste them from the geographic assessment) and all 198 rows of each are filled and equal their source; there is no growth-rate column, and columns G and H ('Data 4', 'Data 5') are empty headers that nothing reads."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Country data!E95:E184",
+      "note": "Rows whose value is the source's regional-average fill and not the country's own figure (all copy the geographic assessment faithfully; see the dismissed lead on E17:E85 for the mechanism): Kyrgyzstan 97, Laos 98, Micronesia 117, Niue 133, North Korea 134, Palestine 140, Russia 151 (Europe average, 0.29 million eligible children against a 0-14 population of 25.3 million in the source), Saint Kitts 153, Saint Lucia 154, Saint Vincent 155, Slovakia 165, South Korea 170, Syria 178, Taiwan 179, Timor-Leste 183. I did not file these because the source data are blank, not mislooked-up; a person may want to look at the large countries."
+    },
+    {
+      "cells": "Country data!E185:E203",
+      "note": "As for rows 95 to 184: Turkey 188, Venezuela 199, Vietnam 200 and Yemen 201 hold the source's regional-average fill (Vietnam 4.3 million eligible children, the Southeast Asia average, against a 0-14 population of 21.9 million in the source). E195, United States, is in the filed finding country-data-e47-lookup-miss-filled-with-regional-average: it holds Canada's figure."
+    },
+    {
+      "cells": "Country data!D95:D203",
+      "note": "GDP per capita that is a regional-average fill in the source because the World Bank series has no value or the name finds no row: Niue 133 (5419), North Korea 134 and Taiwan 179 (21030, the East Asia average), Palestine 140 and Syria 178 (25927, the West Asia average), San Marino 157, South Sudan 171 (2575), Venezuela 199 (9359). Faithful copies of a documented fill, so not filed; the cost per learner in Main CEA!B31 is linear in this number, so the result for each of these rows rests on its region's average income and not on its own."
+    },
+    {
+      "cells": "LIC, LMC!B2:B199",
+      "note": "This column is a second typed copy of Country data!D6:D203 (the same 198 values in the same order today). Main CEA!B5 reads the Country data copy and B28:B29 read averages of this one, so an update of GDP per capita in one tab would not reach the other. Equal today; I did not judge it a slip the authors would own, so it is left here for whoever audits this tab."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) I filed the sliding regional averages in Country data!C207:C221 as a finding of its own although lic-lmc-f3-average-ranges-slide, already filed in this target, is the same kind of fill-down: the two are different formulas in different tabs (one the template's, one added for this model) and are corrected separately, so I read them as two causes. If maintainers prefer one record, the Country data cells can be folded into the earlier one. (2) The column C mismatch had been left as a handoff by an earlier audit by this model, which noted that the README treats it as known; I filed it because the check of all 198 rows shows one uniform cause and because 40% is neither end of the range the workbook's own description gives, and marked it medium. (3) For the source-error finding I used 'small', not 'latent': numbers in the tab (column F for three countries) are wrong today although the published result is unaffected. Tools: recalc.py cannot evaluate the template's AVERAGEIFS formula with LEFT and FIND in the criterion and silently keeps the stored value, also when the formula is set with anchored ranges, so the correction had to be measured with an equivalent AVERAGEIF. unit.py shows the typed results in column C to ten significant digits where the cells file has fifteen; the validator accepts the shorter form. The 198 model runs were made by calling recalc.py once per country from a short read-only script.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

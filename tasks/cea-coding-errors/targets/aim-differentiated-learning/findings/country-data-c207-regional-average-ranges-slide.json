@@ -1,0 +1,101 @@
+{
+  "id": "country-data-c207-regional-average-ranges-slide",
+  "snapshot": "9fdab1602390",
+  "unit": "country-data-r0001-r0094",
+  "category": "range-error",
+  "cells": [
+    "Country data!C207:C221"
+  ],
+  "claim": "The regional averages in 'Country data'!C206:C221 were filled down with unanchored ranges, so each one starts a row lower than the one above (C6:C203, C7:C204, ... C21:C218) and five of them leave out countries of their own region: the 'Australia average' in C220 starts at row 20 and so leaves out Australia itself (row 14), and the South Asia, Latin America, Caribbean and Europe averages leave out Afghanistan, Argentina, Antigua and Barbuda, and Albania, Andorra, Armenia and Austria.",
+  "evidence": [
+    {
+      "cell": "Country data!C206",
+      "formula": "=IF(B206=\"\",\"\", IFERROR(AVERAGEIFS(C6:C203,B6:B203,LEFT(B206,FIND(\" average\",B206)-1)),\"–\"))"
+    },
+    {
+      "cell": "Country data!C207",
+      "formula": "=IF(B207=\"\",\"\", IFERROR(AVERAGEIFS(C7:C204,B7:B204,LEFT(B207,FIND(\" average\",B207)-1)),\"–\"))"
+    },
+    {
+      "cell": "Country data!C210",
+      "formula": "=IF(B210=\"\",\"\", IFERROR(AVERAGEIFS(C10:C207,B10:B207,LEFT(B210,FIND(\" average\",B210)-1)),\"–\"))"
+    },
+    {
+      "cell": "Country data!C220",
+      "formula": "=IF(B220=\"\",\"\", IFERROR(AVERAGEIFS(C20:C217,B20:B217,LEFT(B220,FIND(\" average\",B220)-1)),\"–\"))"
+    },
+    {
+      "cell": "Country data!B220",
+      "value": "Australia average"
+    },
+    {
+      "cell": "Country data!A14",
+      "value": "Australia"
+    },
+    {
+      "cell": "Country data!B14",
+      "value": "Australia"
+    },
+    {
+      "cell": "Country data!C14",
+      "value": 213.6677175
+    },
+    {
+      "cell": "Country data!B129",
+      "value": "Australia"
+    },
+    {
+      "cell": "Country data!C129",
+      "value": 159.9387771
+    },
+    {
+      "cell": "Country data!C220",
+      "value": 159.9387771
+    },
+    {
+      "cell": "Country data!B210",
+      "value": "South Asia average"
+    },
+    {
+      "cell": "Country data!B6",
+      "value": "South Asia"
+    },
+    {
+      "cell": "Country data!C6",
+      "value": 1.45978448
+    },
+    {
+      "cell": "Country data!C210",
+      "value": 16.17471763
+    },
+    {
+      "cell": "Country data!C216",
+      "value": 69.51729844
+    },
+    {
+      "cell": "Country data!C215",
+      "value": 32.40218069
+    },
+    {
+      "cell": "Country data!C219",
+      "value": 176.3303164
+    }
+  ],
+  "expected": "Every regional average should cover the whole country list, rows 6 to 203, as C206 does.",
+  "proposed_fix": [
+    {
+      "cell": "Country data!C206:C221",
+      "formula": "=IF(B206=\"\",\"\", IFERROR(AVERAGEIFS(C$6:C$203,B$6:B$203,LEFT(B206,FIND(\" average\",B206)-1)),\"–\"))"
+    }
+  ],
+  "explanation": "Rows 206 to 221 of the tab hold one average of the pasted results in column C for each region named in column B of the country list (rows 6 to 203). C206 is written for the whole list, C6:C203 with regions in B6:B203. The cells below are the same formula filled down without $ signs, so C207 covers rows 7 to 204, C210 rows 10 to 207, C220 rows 20 to 217 and C221 rows 21 to 218: each average drops one more country from the top of the alphabetical list (the rows it gains at the bottom are the empty row 204 and the average rows themselves, whose labels end in ' average' and so never match a region). Whether a number changes depends on the regions of the first rows. Recomputing from the cells: South Asia (C210, starts at row 10) loses Afghanistan in row 6 and holds 16.17, the average of 7 countries, where all 8 give 14.34. Latin America (C215, from row 15) loses Argentina in row 12: 32.40 against 33.03. Caribbean (C216, from row 16) loses Antigua and Barbuda in row 11: 69.52 against 76.25. Europe (C219, from row 19) loses Albania, Andorra, Armenia and Austria in rows 7, 9, 13 and 15: 176.33 against 172.24. The region 'Australia' has two members, Australia in row 14 and New Zealand in row 129; C220 starts at row 20, so the 'Australia average' is New Zealand's figure alone, 159.9387771, where the two average 186.80. The other eight averages happen to lose no member. The stored values equal the formulas as written in every case, so this is not a stale paste. There is no note about the ranges; the note in D206 only says the average is unweighted. The block is part of the publisher's template: aim-smallholder-loans has the same sixteen formulas, but its column C is empty there and every average shows a dash, so no number is wrong in that workbook. A finding already filed in this target, lic-lmc-f3-average-ranges-slide, describes the same kind of fill-down in a different block ('LIC, LMC'!F2:F5, four AVERAGEIF formulas added for this model); I treated the two as separate causes because they are different formulas in different tabs and correcting one leaves the other as it is. The cells are in the unit country-data-r0185-r0221; I came to them from the column of results in my own rows.",
+  "impact": {
+    "size": "small",
+    "basis": "Stored numbers are wrong today but no output reads them, which neither 'none' nor 'latent' describes, so 'small' is used. recalc.py cannot evaluate the formula as written (it keeps the stored values), so the corrected figures were obtained with the equivalent =AVERAGEIF(B$6:B$203,\"<region>\",C$6:C$203) set in the five affected cells: C210 16.17471763 -> 14.33535098 (-11.4%), C215 32.40218069 -> 33.03005895 (+1.94%), C216 69.51729844 -> 76.24817209 (+9.68%), C219 176.3303164 -> 172.2367856 (-2.32%), C220 159.9387771 -> 186.8032473 (+16.8%); Main CEA!B269:B270 unchanged at 22.27059102 and 44.90226592. The same figures come out of averaging the snapshot's cells by hand, and the hand calculation over the ranges as written reproduces each stored value."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
