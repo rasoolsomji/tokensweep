@@ -1,0 +1,58 @@
+{
+  "unit": "cea-2-health-best-buys-r0172-r0235",
+  "snapshot": "d2c8272ddb8f",
+  "completed": true,
+  "checked": "Every formula cell of rows 172 to 235 was read against its label and each reference followed. The unit is the template's 'Timing for impacts and variable costs', 'Total discounted costs' and optional 'Costs/savings to governments' blocks, inside the section that A142 says was not completed: the rate and year cells it needs (B145, B147, B148, B159, B160, B166, B167, B176, B178:B180, B191) are empty, so nearly every result is #DIV/0! or 0. I therefore tested the formulas in three ways. (1) Algebra: the increasing-series formulas in B187, B188 and B189 were checked against the closed form of the sum of (a + k*b)*(1-d)^k, and the steady-series formulas in B196:B198 and B232 against the difference of two annuities, including the 'ongoing' and failure branches. (2) Recalculation with the section filled in (B145 0.04, B176 0.05, years 1 to 3 and 4 to 10, a per-person cost of 10, a reach of 100 in the first year rising to 1,000, B110 0.4): the unit's totals then agree with the year-by-year timeline below them, B204 = B272 = 2,566,739.537, B205 = B278 = 701,408.1476, B210 = B284 = 363,105,667.7, and the check cells C272, C278 and C284 show no error. (3) Sister tabs: rows 172 to 260 were lined up by row label with 'CEA 1 - Education best buys' rows 173 to 261 and 'CEA 3 - Cash' rows 148 to 236 and the column B and C formulas read side by side; after allowing for the row offsets they are the same formula in all three tabs, and each reference lands on the row of the same label. I also compared the equivalent row of the template in other Ambitious Impact targets: there the 'Effective discount rate, for reach of impacts over time' is a formula (for example =B$45+B$102-(B144+B145) in aim-differentiated-learning) and here B176 is empty in all three tabs. Typed values in the unit (B217 0.33, B220 0.57, B223:B225 0, B228 3, B230 4, B233 3, B241 100000) are the template's defaults and equal in all three tabs. Upstream I read rows 1 to 171 of the tab and downstream rows 236 to 313, comparing both with the sister tabs in the same way (columns B, D and E); the one finding comes from the block that feeds B204, and five things I noticed there were already on file, for which I wrote reviews. Handoffs from earlier audits that name this tab were tested: B124 (with 836/16.58, the multiple in the Taimaka source's Main!B173, B124 goes 126.5471265 -> 127.5511328 and B140 191.6036481 -> 190.7574869, -0.44%; the source may simply have been revised, so still not a finding), B118 (equals 'NZ Health Funding'!B251, 2,119,264), B33 (in the template B176 would read it; with B176 empty it feeds only B62, which nothing reads), AK271 and D108 (as described, nothing new). None of them concerns rows 172 to 235.",
+  "not_checked": "Columns I to L do not exist in these rows. I did not audit the other units of the tab: rows 1 to 171 and 236 to 313 were read and compared with the sister tabs but not traced cell by cell, and the funding tabs behind B41, B44, B47, B123 and B128 were only checked to be the cells their labels name. B36 and B37 cite a workbook that is not public and could not be checked. The timeline rows 261 to 284 were only used as a cross-check on my unit's totals within ten years; I did not test the 'ongoing' case or periods beyond year 27 there.",
+  "findings": [
+    "cea-2-health-best-buys-b168-misses-added-cost-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA 2 - Health best buys!B176",
+      "suspicion": "The effective discount rate for impacts is an empty cell, where the template holds a formula built from the impact discount rate (B33), the yearly chance the change happens anyway (B112) and the two growth rates; B189, B198 and B210 divide by it and so show #DIV/0!. The same for B145, which B175 reads.",
+      "why_dismissed": "Empty in all three tabs, together with every year cell of the section, and A142 states that the section was not completed because the estimate the model uses is already discounted. Cleared on purpose, not lost. The README says the same."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B182",
+      "suspicion": "B182, B186 and B195 multiply a number of people by B82, which in this workbook is not an impact per person but New Zealand's total DALYs from one grant (=B42, 54,213); if the reach rows were ever filled the impact would be people times a total.",
+      "why_dismissed": "The model does not work per person (README), the reach rows are empty and the section is unused, so the template formulas here have nothing to act on. The same in the education and cash tabs. Not a slip in a formula; the template block does not fit this model and the authors did not use it."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B181",
+      "suspicion": "B181 takes the cost per person from $B$21 while B185, B188 and B194 take it from B$27; B188 reads B110 without a row anchor where B197 reads B$110.",
+      "why_dismissed": "B27 is =B21, and the anchoring makes no difference in a single column. Template formulas, identical in the sister tabs."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B231",
+      "suspicion": "Placeholders that look odd: B231 takes the end year of government costs from the impact period (=B192); B243 (just below the unit) is =B110/2; B241 holds 100000 in a percent format; the unit text in C251 says 'per person' on a total.",
+      "why_dismissed": "All are the template's own defaults in an optional block the key describes as hidden, equal in the three tabs, with non-charity costs B223:B225 all 0. Nothing for the authors to correct in this workbook."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!C189",
+      "suspicion": "Mechanical leads: C189, C198 and C210 read $B$6 under a different row label, B209 reads B206, B231 reads B192.",
+      "why_dismissed": "The unit cells build their text from the impact name in B6; B209 restates B206 under a summary heading; B231 is the template default noted above."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!AK271",
+      "suspicion": "The shared template's known slips are present in the rows that read my unit: AK271 divides the variable-cost term by $B$145 where AK277 uses $B$175; B278, B284 and B289 sum only to column AG (year 27) while B272 sums to AK, and rows 274 and 275 are filled only to AG; AK263 and AK267 continue from column AI and not AJ; B170 has #REF! in its failure branch.",
+      "why_dismissed": "On file for many Ambitious Impact targets and, as the brief for this cycle says, to be filed only where they change a number today. Here every cell of those rows is 0 or #DIV/0! and the section is unused; with the section filled for ten years the totals agree (see 'checked'). An earlier audit of rows 287 to 313 recorded the same."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!B137",
+      "suspicion": "New Zealand's result reads the R1 rows (B98, B100) while Sweden's and Australia's read B26 and the DALY rows directly; in the education tab it is Sweden that reads the R1 cost. Filling a per-person cost and reach in my test moved B137 by +1.37% and left B140 and B302 unchanged.",
+      "why_dismissed": "B98 is B26 plus an empty variable term, so the forms are equal unless the unused per-person rows are filled, which the model is not built for. Two earlier audits reached the same conclusion."
+    },
+    {
+      "cells": "CEA 2 - Health best buys!D108",
+      "suspicion": "The remark on the probability of success says 'Downward adjustment in 2025' here and 'in 2026' in the education tab; and 0.15 lies below the 20 to 30% range whose 'lower end' the same text says is used.",
+      "why_dismissed": "Nothing in the workbook dates the adjustment, and the bracketed remark is the authors' explanation of why the value is below the range. Already tested by an earlier audit."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "1. The whole unit lies inside a section the target's README describes as left unfilled, so a cell-by-cell audit could only confirm template formulas; the useful work was upstream of the unit and in the sister tabs. The picker might rank such units last. 2. Five of the six things I noticed outside the unit were already filed by my own model from neighbouring units. TASK.md says to write a review of each in that case, so this cycle has five repeat-find reviews although the coordinator's brief said to skip the separate review step; I took them to be part of the audit step, not of the review step. Two of them (the cash tab's missing study-trip cost and its probability of success) I had only as unsettled suspicions before reading the findings, and the reviews say so. 3. The message that started this cycle listed kinds of slip found in sets of sister tabs in other workbooks (a correction made in one tab only, a typed value where the sister has a formula, and so on) as things to test. It named no cell or finding of this target, and I had read none of this target's records when I noticed the items reviewed, but the reviews' statements of independence should be read with that in mind. 4. Choices made where the instructions leave room: the finding's category is 'range-error' although the formula has no range (it takes one of two rows that belong together); its impact is 'small' following the convention for a stored number that is wrong today but reaches no output cell, and the basis says so; it names cells in two tabs because one cause (a second upfront cost row added without widening the block that reads it) produced both. 5. unit.py --leads printed no handoffs for this unit; the search of coverage records by tab name found five that name the tab, none for these rows.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
