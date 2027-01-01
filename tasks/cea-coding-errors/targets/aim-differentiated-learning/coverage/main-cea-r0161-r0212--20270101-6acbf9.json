@@ -1,0 +1,56 @@
+{
+  "unit": "main-cea-r0161-r0212",
+  "snapshot": "9fdab1602390",
+  "completed": true,
+  "checked": "These rows are the template's closed formulas for period 2 (running at scale) of variable costs and impact, the closed totals that the timeline is checked against, and the optional section on costs to governments, which is unfilled. Read the whole Main CEA tab first so that each reference could be judged (rows 1 to 160 for what feeds these rows, rows 213 to 270 for what reads them). Rows 162 to 181: read every formula and followed every reference with trace.py --brief. B163 takes the end year from B131; B164 the at-scale reach B83; B165 and B166 multiply it by the cost per person B39 and the lifetime discounted impact per person B75 (the delay of 9 years before earnings start is applied once, in B71); B167 and B169 are the value of a level stream from year B162 to the end, discounted as (1-r)^(year-1), at B146 for costs and B147 for impact; B168 is the same stream cut at the failure year B99 and scaled by B100; B171, B175, B176, B177 and B181 add the right components (each of the five cost blocks once in B175 and once in B176; both impact periods in B181). Tested the closed formulas against the year-by-year timeline with recalc.py instead of trusting the check cells on today's inputs alone: B176 equals B249 with B98 = 0.5 and B99 = 4, 7, 8, 9, 12 and 20; B175 equals B243 and B181 equals B255 with a finite end year (B131 = 16 and 30) and with B144 = 2%. They disagree only when B146 is given a value different from B116, which is the slip already filed on AK242, not a fault in these rows. The one typed number in rows 162 to 181, B162, is wrong (8 where the label calls for the year after period 1 ends, 9); it was already on file, so I wrote a review of main-cea-b162-period-2-start-typed-8 and did not file it again. Compared B162, B151 and B130 with the same rows of every sister workbook on the template. Rows 185 to 212: read each formula (B200, B202, B203, B205, B206, A210:B211) and each typed value; compared the section with aim-kangaroo-care, where the typed defaults (0.33, 0.57, 100000) and the formulas are the same; traced what reads B171, B206, B216 and B224. whence.py on B162 and B188:B191 found nothing relevant (template defaults, not copied from the two source workbooks). Downstream: the timeline rows 239 and 252 that read B162, B163, B165 and B166; the check cells C243, C249 and C255; B261 and B268, which read B181; Country data J1, which reads B270. After my own examination: unit.py --leads (no handoffs shown), pick.py --existing on B162 and on B161:B212, and a search of this target's coverage records for handoffs naming Main CEA, which turned up one for B202 and B205 that the leads tool does not show; tested below.",
+  "not_checked": "Columns I to L (the optional uncertainty columns) have no cells in these rows. The inputs behind the rows these formulas read (effect size, cost per learner, reach, discount rates) belong to other units and were read, not audited. The optional government section was checked for what its formulas do, but with every cost input at 0 and population and GDP blank, none of it can be tested against a sensible filled-in case from this workbook. I did not review the other findings filed on this tab.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main CEA!B162",
+      "suspicion": "Typed 8 where the label says previous period end + 1 and period 1 ends in year 8, so year 8 is counted in both periods for variable costs and impact.",
+      "why_dismissed": "Not dismissed: real, and already filed as main-cea-b162-period-2-start-typed-8. Reviewed there as an independent repeat find, with my own recalc figures (outputs move 0.014%, total cost and total impact fall 3.3%)."
+    },
+    {
+      "cells": "Main CEA!B167:B169",
+      "suspicion": "Suspicions from sister workbooks tested here: period 2 discounted twice, or the closed formula using a different start year or discount rate from the timeline.",
+      "why_dismissed": "B167 and B169 reduce to annual amount x (1-r)^(B162-1) / r, the same as the timeline's sum of (1-r)^(year-1) from year B162 with the '31 +' perpetuity. No second discount factor. Closed totals and timeline agree to the dollar under every input change I tried except a B146 different from B116, which is the AK242 slip already on file (with B146 = 6%, B175 is 1028356295 and B243 is 1122031062; AK242 is the cell at fault)."
+    },
+    {
+      "cells": "Main CEA!B168",
+      "suspicion": "The failure branch compares the failure year B99 with B163, which holds the text 'ongoing'.",
+      "why_dismissed": "A number is never greater than or equal to text, so the formula falls through to the partial sum from year B162 to B99, which is what is wanted. B176 matches the timeline total B249 for B99 = 8, 9, 12 and 20. Today B99 = 4 is before period 2 and the cell is 0."
+    },
+    {
+      "cells": "Main CEA!B180",
+      "suspicion": "Mechanical lead: a calculated total that nothing reads.",
+      "why_dismissed": "A restatement of B177 under a summary heading, same in the sister workbooks. The final result takes its cost from the timeline (B243, B249), which the check cells tie to B175 and B176."
+    },
+    {
+      "cells": "Main CEA!B205",
+      "suspicion": "Handoff from the auditor of rows 214 to 270: B205 multiplies the whole of B171, already a discounted total, by a further (1-B146)^B204.",
+      "why_dismissed": "The extra factor is the delay in B204 ('Delay on variable costs to gov or others', 3 years): a stream that starts B204 years later is worth (1-r)^B204 of the same stream started on time, so this is a shift, not a second discount. The note on A205 discusses which rate to use. Same formula in aim-kangaroo-care (B216). B196 is 0, so nothing changes today."
+    },
+    {
+      "cells": "Main CEA!B202",
+      "suspicion": "Handoff from the auditor of rows 214 to 270, and a mechanical lead: the end year of the government's annual fixed costs is read from B163, the end of the impact period.",
+      "why_dismissed": "A template default meaning that the government's costs run as long as the programme does; same link in aim-kangaroo-care (B213 reads that workbook's impact period end). B195 is 0."
+    },
+    {
+      "cells": "Main CEA!B212",
+      "suspicion": "Mechanical lead: a typed 100000 with a percent format under 'Total spending NPV', read by nothing; B209 holds the text 'Yes/no'.",
+      "why_dismissed": "Unfinished template stub: the same typed 100000 sits in the same row of the sister workbooks. The section it belongs to is optional, unfilled and reaches no result."
+    },
+    {
+      "cells": "Main CEA!B164:B166",
+      "suspicion": "A per-person lifetime gain multiplied by the number reached each year, under labels that say 'per person per year' and 'Annual Impact'.",
+      "why_dismissed": "Consistent: B75 is the discounted lifetime gain of one person reached, B164 the number reached in a year, so B166 is the lifetime gain created by one year's cohort, and cost is on the same per-person-reached basis (B39). Whether the same child is reached in more than one year is a question about rows 81 to 83, already handed off by the auditor of rows 1 to 59."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The coordinating session assigned this unit; I did not call the audit picker or the review picker. The one review in this cycle stands in for a duplicate finding and is by the same model that filed the finding, so it is a repeat find, not a confirmation. Tool gap met in practice: unit.py --leads showed no handoffs for these rows, but the coverage record for main-cea-r0214-r0270 has one whose cells field is 'Main CEA!B202, Main CEA!B205'; I found it only by searching the coverage records. The known slips of the shared timeline template that touch what these rows feed (AK242, B260 and rows 245 to 246 stopping at year 27, the #REF! in B141) are already filed for this target and I did not file or review them again.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
