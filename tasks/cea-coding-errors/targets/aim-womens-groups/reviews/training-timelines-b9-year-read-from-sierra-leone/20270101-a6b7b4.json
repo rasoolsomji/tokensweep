@@ -1,0 +1,25 @@
+{
+  "finding": "training-timelines-b9-year-read-from-sierra-leone",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding, so it is not a second opinion from another family. I found it independently: while auditing rows 204 to 257 of 'Nigeria CEA' I read Training timelines to see how many replacement facilitators the model trains each year at scale, and noticed that Nigeria's rows 9 and 10 and Guinea's rows 15 and 16 compare B$2 with their own country's start and end years, before I had run unit.py --leads or read any finding of this target. Row 2 is the Year row of Sierra Leone's block; Nigeria's block has its own Year row 8 and Guinea's its own row 14, built the same way (1 in column B, =B8+1 and =B14+1 after it), and nothing reads either. Every other input of rows 9, 10, 15 and 16 was repointed to the country's own tab, so the $2 is what a copied block keeps when the row is anchored. I looked for a reason to share one year scale on purpose: if that were meant, rows 8 and 14 would not have been built. I agree with the impact of none as the workbook stands, because the three Year rows hold the same numbers; the dependency is real, though, as the second run below shows. One remark on the fix, which the finding already makes: B10 needs the same change of year row, and its sum range is the subject of training-timelines-b10-reads-sierra-leone-row.",
+  "impact_check": "My own runs. recalc.py with B9:DU9 rewritten to test B$8: Training timelines!B9 31.16336853, K9 31.16336853, L9 0, 'Nigeria CEA'!B137 654.880495 and Update change log!D20:E20 (27.266983, 45.67999248) all unchanged. Setting Nigeria's own year cell Training timelines!B8 to 3 (C8 2 -> 4) changes nothing in B9:C10, 'Nigeria CEA'!B137 or Update change log!D20, so row 8 is wired to nothing. Setting Sierra Leone's year cell Training timelines!B2 to 3 moves Nigeria and Guinea as well: Training timelines!J9 31.16336853 -> 0, 'Nigeria CEA'!B137 654.880495 -> 514.8458997, 'Guinea CEA'!B137 175.6664192 -> 138.0461709, Update change log!D20 27.266983 -> 27.18830685 (-0.289%) and F20 66.31769567 -> 66.20471611 (-0.17%). That run is an illustration of the wiring, not a plausible input change.",
+  "evidence": [
+    {
+      "cell": "Training timelines!B9",
+      "formula": "=if(B$2<'Nigeria CEA'!$B$26+1,0, if(and(B$2>='Nigeria CEA'!$B$26+1,B$2<='Nigeria CEA'!$B$27),'Nigeria CEA'!$B$31/'Nigeria CEA'!$B$124*('Nigeria CEA'!$B$48/1000)/'Nigeria CEA'!$B$109, if(B$2>'Nigeria CEA'!$B$27,0,)))"
+    },
+    {
+      "cell": "Training timelines!A8",
+      "value": "Year"
+    },
+    {
+      "cell": "Training timelines!C8",
+      "formula": "=B8+1"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

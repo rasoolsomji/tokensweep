@@ -1,0 +1,25 @@
+{
+  "finding": "training-timelines-b10-reads-sierra-leone-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding, so it is not a second opinion from another family. I found it independently: while auditing rows 204 to 257 of 'Nigeria CEA' I read Training timelines to see how many replacement facilitators the model trains each year at scale (for the at-scale cost in 'Nigeria CEA'!B249), and saw in the tab's view that Nigeria's attrition row holds two patterns, B10 and C10:DU10, before I had run unit.py --leads or read any finding of this target. B10 takes its timing and its attrition rate from 'Nigeria CEA' but sums $B3:B3, the first cell of Sierra Leone's 'Facilitators trained to allow operation at this scale'; C10 onwards sum Nigeria's own row 9 ($B9:C9), Sierra Leone's B4 sums its own row 3 and Guinea's B16 its own row 15. Nothing in the tab gives a reason for Nigeria's first-year attrition to depend on Sierra Leone's trainees, so this is a range left behind when the block was copied down. I agree with the impact of none: in column B the year is 1 and the formula returns 0 at the test B$2<'Nigeria CEA'!$B$26+2 for any start year of 0 or more (the row for B26 suggests 0, range 0 to 2), so the sum is never reached. The category and the proposed formula are right.",
+  "impact_check": "My own runs. recalc.py with only the range changed to $B9:B9: Training timelines!B10 0 -> 0 and Update change log!B20:G20 unchanged (56.11036581, 98.71881948, 27.266983, 45.67999248, 66.31769567, 111.8552152). To show the dead branch, with 'Nigeria CEA'!B26 set to -1 (outside its range): as the workbook stands B10 0 -> 1.122752267, which is Training timelines!B3 (7.485015111, Sierra Leone) x 0.15; with the corrected range B10 0 -> 4.249550255, which is Nigeria's own B9 (28.33033503 in that run) x 0.15.",
+  "evidence": [
+    {
+      "cell": "Training timelines!B10",
+      "formula": "=if(B$2=\"ongoing\", if(B$2<'Nigeria CEA'!$B$26+2,0,SUM($B3:B3)*'Nigeria CEA'!$B134), if(B$2<'Nigeria CEA'!$B$26+2,0, if(and(B$2>='Nigeria CEA'!$B$26+2,B$2<='Nigeria CEA'!$B$36),SUM($B3:B3)*'Nigeria CEA'!$B134, if(B$2>'Nigeria CEA'!$B$36,0,))))"
+    },
+    {
+      "cell": "Training timelines!B10",
+      "value": 0
+    },
+    {
+      "cell": "Nigeria CEA!B26",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

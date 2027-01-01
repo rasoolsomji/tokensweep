@@ -1,0 +1,60 @@
+{
+  "unit": "nigeria-cea-r0204-r0257",
+  "snapshot": "a5f8e8b0c53e",
+  "completed": true,
+  "checked": "Read every row of the unit and recomputed each formula from the cells it reads, following every reference with trace.py --brief: the post-neonatal block (rows 205 to 216), the stillbirth block (219 to 230), the totals (233 to 237), the hand-over rows 240 and 243 and the at-scale block (246 to 256). The post-neonatal block got the closest look. B205 is a typed under-five rate per birth (0.111) less the neonatal rate of row 191, so it does not overlap the neonatal block above it and is scaled per birth once; B206 applies the same rural multiplier (B$172) as the maternal, neonatal and stillbirth chains; B211 applies the two typed -40% adjustments once each; B213, B214 and B216 follow the neonatal chain step for step (rate x effect, x the rural birth rate B$166, x the DALYs of its own row 169), and the stillbirth chain does the same with row 170. The totals take each of the four streams once, with stillbirths left out where the label says so. Read rows 5 to 203 for what the unit reads (reach, participants per 1,000, cost per participant, fixed cost, birth rate, rural adjustment, DALYs per death) and rows 258 to 286 for what reads it; the only readers outside the tab are Update change log!C15 and D20, through B177 and B263. Read rows 162 to 258 of the Sierra Leone and Guinea main tabs beside Nigeria's, row by row: the formulas are the same (Sierra Leone's references sit one or two rows lower and land on the same labels, checked with trace.py for B246:B249), the study-based inputs are identical (0.27, -0.27 to 0.68, -40%, -40%, 7%, -20%, 1.5) and the country inputs differ (under-five rate 0.111, 0.105, 0.099; stillbirth rate 0.0225, 0.0231, 0.0232; neonatal 0.035, 0.032, 0.031). Ran compare.py on Nigeria against Guinea for rows 204 to 257, and on Nigeria against its 'wo <5' twin for all columns A to P of the maternal, neonatal and stillbirth rows and columns C to P of the totals and at-scale rows. Ran whence.py on the typed values of rows 205 to 225: nothing relevant in sources/. Checked that the old results in Update change log!D19:E19 are reproduced from the old inputs recorded for Nigeria: recalc.py with 'Nigeria CEA'!B219 = 0.225, B177 = 0.00917 and 'wo <5 Nigeria CEA'!B203 = 0.225 gives D20 21.46181472 and E20 30.64889195 against the typed 21.46 and 30.65, so the chain through my rows is the one the authors ran. Read Training timelines to measure the replacement training left out of B249. Then pulled, ran unit.py --leads (no handoffs, no findings on these rows), pick.py --existing on rows 204 to 257 of the three main tabs and on Training timelines, and searched the coverage records for handoffs naming this tab. Tested the one that bears on my rows (from update-change-log-r0001-r0021, cells 'wo <5 Nigeria CEA'!B174:B214: columns D to H never compared with the main tab): apart from B174 and what follows from it (filed as wo-5-nigeria-cea-b174-maternal-mortality-not-updated) and the 'Was:' remarks in column P, the twin's rows 174 to 214 equal the main tab's rows 177 to 230 less the post-neonatal block in every column. Filed findings that cover cells next to my rows and already list Nigeria's cells and figures: sierra-leone-cea-a260-npv-total-labelled-per-year and sierra-leone-cea-b281-ignoring-counterfactuals-uses-cost-reach. I agree with both (B260 is B259 x B48 / 1000, a discounted total under a 'per year' label; B281 reads B$42, the reach discounted for costs) and have no figures to add; I had been told of them before I started, so this is not an independent find. Two findings on Training timelines (training-timelines-b10-reads-sierra-leone-row and training-timelines-b9-year-read-from-sierra-leone) I did come to independently while measuring replacement training, and wrote a review of each.",
+  "not_checked": "The typed under-five, neonatal and stillbirth rates against Our World in Data, and the effect sizes against Prost et al. 2013 and Heys et al. 2018: none is in sources/, and 'Other data tables' holds only population, birth rate, growth rate, price level and income series. Whether the 27% of Heys et al. is an effect on deaths after the first month only or on all under-five deaths, which decides whether row 205 is the right base for it. Rows 1 to 203 and 258 to 286 were read, not audited. The 'wo <5' tabs beyond the comparison described. The third Training timelines finding (the test for \"ongoing\" on the year cell): I read the formula but did not notice the point myself, so wrote no review of it.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Nigeria CEA!B249",
+      "suspicion": "The at-scale yearly cost is operating cost plus fixed cost (=B247*B131+B66) and leaves out the training of facilitators who replace those who leave, which the model itself counts once at scale: Training timelines!L11:Q11 is 46.7450528 facilitators a year (B135 x B134), at B97 = $283.25 each.",
+      "why_dismissed": "Not filed: the same point was left for a person in the Sierra Leone audit of these rows (coverage sierra-leone-cea-r0204-r0257) because the publisher's template has an at-scale block of just a per-person cost and a fixed cost, and I have no new evidence of what was intended, only Nigeria's figures, which are larger. recalc.py with B249 set to =B247*B131+B66+B135*B134*B97: B249 1520827.417 -> 1534068.077 and B250 27.51839995 -> 27.75798121 (+0.871%), B252 to B256 up by the same 0.871%; the same change gives +0.522% in 'Guinea CEA'!B250 and +0.408% in 'Sierra Leone CEA'!B250. Update change log!B20:G20 do not move, since nothing reads the at-scale block. The two readings: the block is a deliberate steady-state simplification, or a restatement written before the training section was added that no longer matches the full model."
+    },
+    {
+      "cells": "Nigeria CEA!B208:E208",
+      "suspicion": "The expected reduction in post-neonatal mortality is 0.27 but its Normal distribution has 5% and 95% points of -0.27 and 0.68, so the distribution mean (K208) is 0.205. Read as a ratio, the three figures are 0.73 with an interval of 0.32 to 1.27, and such an interval is normally symmetric on the log scale: the square root of 0.32 x 1.27 is 0.64, not 0.73. An interval of 0.42 to 1.27 would centre on 0.730 (E208 = 0.58, K208 = 0.155), and so would 0.32 to 1.665 (D208 = -0.67, K208 about 0.01). The maternal, neonatal and stillbirth rows do pass this test (0.29 x 0.89, 0.60 x 0.75 and 0.82 x 1.05 give square roots of 0.51, 0.67 and 0.93, their point estimates).",
+      "why_dismissed": "Not filed: Heys et al. 2018 is not in the repository, so I cannot say which bound, if either, was mistyped, or whether the interval in its Table 3 is of a kind that need not be log-symmetric. Column B does not depend on D and E, so no result moves under either reading; only the Monte Carlo distribution would. The same three values are in the Sierra Leone and Guinea main tabs (the 'wo <5' tabs have no such row). For a person with the paper: compare D208 and E208 with Table 3."
+    },
+    {
+      "cells": "Nigeria CEA!B205",
+      "suspicion": "The post-neonatal base could count neonatal deaths twice, or mix units or years: it is a typed 2021 under-five rate (0.111) less the 2020 neonatal rate of row 191 (0.035).",
+      "why_dismissed": "Both are deaths per live birth as fractions, the subtraction is what the description says ('adjusted to avoid double-counting neonatal deaths'), and the neonatal block uses row 191 alone, so no death enters twice. The one-year difference in source years is not a mechanical slip. The three countries use the same construction with their own figures."
+    },
+    {
+      "cells": "Nigeria CEA!B240",
+      "suspicion": "Mechanical leads: row 240 reads a row with a different label (236), and row 246 reads row 37 where row 30 carries its exact label.",
+      "why_dismissed": "Row 240 hands the total of row 236 to the results section, and B37 is itself =B30, so both land on the right figure."
+    },
+    {
+      "cells": "Nigeria CEA!B219",
+      "suspicion": "The stillbirth rate is written as =22.5/1000 where the twin tab and the other countries have typed fractions; a typed rate is where another country's figure has turned up elsewhere in this workbook.",
+      "why_dismissed": "It equals 'wo <5 Nigeria CEA'!B203 (0.0225) and Update change log!C13 (0.0225), and differs from Sierra Leone's 0.0231 and Guinea's 0.0232, so it is Nigeria's own figure, scaled per birth once."
+    },
+    {
+      "cells": "Nigeria CEA!B222:E222",
+      "suspicion": "The stillbirth effect has 5% and 95% points but no distribution name in column C, so column K is blank for it.",
+      "why_dismissed": "Already left for a person by earlier audits of this target; the same in all six tabs, column B does not depend on it, and the workbook cannot show whether a distribution was meant."
+    },
+    {
+      "cells": "Nigeria CEA!J237",
+      "suspicion": "The unit tag of row 237 lacks the '/ yr' that the August 2024 update added to the other DALY rows.",
+      "why_dismissed": "An imprecise unit tag on a row nothing reads; outside what the task asks to report."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Nigeria CEA!O169",
+      "note": "The source cell beside 'DALYs per post-neonatal life saved' says 'Used ratio of benefits of post-neonatal child life saved to maternal life saved from a GiveWell CEA', but B169 is =average('Standard inputs tools resourc'!B28:B29), the plain average of the DALYs for deaths at ages 0 and 5 (34.8), and does not read the maternal row. Possibly a description left from an earlier method. The same was handed off for Sierra Leone CEA!N170:O170; B169 feeds B216 in my unit. Not tested further."
+    },
+    {
+      "cells": "Nigeria CEA!B61",
+      "note": "The 'single line formula version' of the period 1 fixed cost ends with *(1-B$171)^(B52-1), where B171 is the discount rate for impacts per person (1.4%), while the stepwise version in B56 ends with *(1-B$47)^(B52-1), the discount rate for costs (4%). The exponent is 0 while B52 is 1 (marked fixed) and nothing reads B61, so nothing can move. All six tabs have the same construction ('Sierra Leone CEA'!B62 uses B$16), so it may come from the publisher's template. Seen in passing; not tested."
+    }
+  ],
+  "feedback": "Two choices the instructions left to me. First, the at-scale cost without replacement training (B249) is wrong by 0.87% under one reading and deliberate under the other; since an earlier audit by this model left the same point unfiled for the Sierra Leone tab and I have no new evidence of intent, I left it in leads_dismissed with Nigeria's figures and did not file. Second, I wrote repeat-find reviews of two findings written by my own model, as TASK.md asks when a filed finding matches something found independently; they do not count as confirmations. On the tools: unit.py showed no handoffs for these rows, and the one that bears on them names cells of the twin tab ('wo <5 Nigeria CEA'!B174:B214), so it is shown only to whoever audits those rows; a handoff asking for two tabs to be compared reaches one auditor at most.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
