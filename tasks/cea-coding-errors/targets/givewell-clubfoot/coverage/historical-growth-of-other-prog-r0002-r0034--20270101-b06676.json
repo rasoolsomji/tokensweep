@@ -1,0 +1,36 @@
+{
+  "unit": "historical-growth-of-other-prog-r0002-r0034",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "Every cell of the tab (rows 2 to 34; the tab holds nothing outside them). Summary block A3:C7: B5:B7 divide the grant country's unadjusted average yearly increase (F7, L7, M7) by the comparator average of the matching size group (I7 for the Philippines, P7 for Chad and Cote d'Ivoire); C5:C7 divide 'Children treated by country'!Q50:Q52 by the same denominators; each row reads its own country and the right comparator group. Rows 5 to 7, columns E to P: G5, H5, N5, O5 read the annual births of Uganda, Tanzania, Madagascar and Morocco (AI10, AI14, AI18, AI22; the 'label mismatch' leads are only the births sitting on the enrollment rows); F5, L5, M5 match the cited budget (whence.py: 3 Country Scenario!H4:H6 = 3190, 1077, 1473); I and P are plain averages of the two comparators. Rows 6 and 7 take MAX and AVERAGE over the same ranges in every column: for comparators the whole of each added row of absolute increases except Tanzania (see leads_dismissed), for grant countries columns L:O of rows 31, 34, 37 of 'Children treated by country' (2024 to 2027; the flat exit year P is left out, and L34, L37 are empty). Recomputed G7 = (1010-375)/5 = 127, H7 = (2150-297)/9 = 205.89, N7 = (690-20)/7 = 95.71, O7 = (400-56)/3 = 114.67, F7 = (1900-560)/4 = 335. Added rows 11, 15, 19, 23: each cell is its own year's enrollment minus the previous year's, same row, one pattern per row, starting in the second year of data. Pasted MiracleFeet table S5:AJ34: with a read-only script, recomputed every typed 'coverage' (enrollments over annual births) and every typed 'year over year growth' (this year over last, minus one) for all eight programmes from the typed enrollments; all agree to the two decimals shown, and the fiscal-year headers line up (the merged U:V header is FY 2012). Readers: searched every tab's formulas for this tab's name; nothing reads it. The figure it supports, the 0.75 in row 5 of the main model, is typed and described in its note as mostly subjective, so there is no computed figure here that a typed assumption elsewhere should equal. Followed C5:C7 upstream into 'Children treated by country'!Q50:Q52 and rows 29 to 52, and checked the infants there against the cited budget (infants plus neglected cases equal the budget's enrolled children in every year). That is where the one slip I found sits; it is already filed as children-treated-by-country-q50-average-divides-by-five, which lists this tab's C5:C7 with their formulas and values, so I wrote a review of it (a repeat find by the same model) and filed nothing new. Tested the handoff on L6:M7 (launch year left out for Chad and Cote d'Ivoire): the comparator rows also start at the second year of data, so the unadjusted side treats grant countries and comparators alike; the cells that differ are Q51:Q52, which the filed finding covers.",
+  "not_checked": "The pasted enrollment figures themselves (rows 7 to 34, columns V to AI) come from MiracleFeet's 'Program enrollment trends', which is not in sources/, so I could check only their internal consistency, not the numbers. The choice of comparator countries and of the years averaged for each is the authors' judgement and was not questioned.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Historical growth of other prog!H7",
+      "suspicion": "H6 and H7 take MAX and AVERAGE over Y15:AG15, leaving out X15, the first of the added Tanzania increases (=X14-W14 = 0, FY 2013 and FY 2014 both 297). The other three comparators' ranges take in every added cell (AC11:AG11, AA19:AG19, AE23:AG23), and X15 is read by nothing.",
+      "why_dismissed": "MiracleFeet's own 'year over year growth' row for Tanzania (row 17) is also blank in X and starts at Y, unlike every other programme in the table, whose growth row starts in the second year of data; the range follows that row, so the skip looks deliberate (the repeated 297 may be one figure shown for two years). The workbook cannot settle it. Figures for a person: with X15 in, H7 205.8888889 -> 185.3, I7 166.4444444 -> 156.15, B5 2.012683578 -> 2.145373039, C5 1.039385848 -> 1.107909062 (recalc.py); H6 is unchanged at 472."
+    },
+    {
+      "cells": "Historical growth of other prog!F7",
+      "suspicion": "Rows 6 and 7 are labelled 'year on year growth in # of patients enrolled' and the note on A3 speaks of 'clubfoot patients treated' on both sides, but the grant-country cells F6:F7, L6:M7 read the '# Infants' block of 'Children treated by country' (rows 31, 34, 37), while the comparator 'enrollments' appear to count children of all ages (Liberia's coverage, enrollments over annual births, runs to 206%). Infant targets grow faster than total enrollment because the infant share rises (Philippines 70% to 95%).",
+      "why_dismissed": "Low confidence that this is unintended: the optimism adjustment this tab supports is applied to infant targets in the model, 'Children treated by country' has yearly increases only for infants, and the pasted table does not say what its enrollments count. Left for a person. Figures on an all-patients basis (infants plus neglected cases, rows 30+42, 33+43, 36+44, equal to the budget's 800 to 2000, 323 to 670, 442 to 910): average yearly increase 300, 115.67 and 156 against 335, 146.65 and 198.47, so B5:B7 would be 180%, 110% and 148% in place of 201%, 139% and 189%."
+    },
+    {
+      "cells": "Historical growth of other prog!G5",
+      "suspicion": "Mechanical lead: G5, H5, N5, O5 ('Number of babies born with clubfoot per year') read cells on rows labelled 'enrollments'.",
+      "why_dismissed": "They read column AI, 'Annual Clubfoot Births', of each comparator's first row (2555, 3520, 1415, 904); the row label belongs to the enrollment figures to the left. Each column reads its own country."
+    },
+    {
+      "cells": "Historical growth of other prog!AI27",
+      "suspicion": "India (first partner) has its annual births (30000) on the 'coverage' row, one row below where every other programme has it.",
+      "why_dismissed": "Layout of the pasted table only; nothing reads it, and the typed coverage in row 27 equals row 26 over 30000 in every year."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The finding children-treated-by-country-q50-average-divides-by-five already lists this tab's C5:C7, so no cells need adding to it. It had no review on file when I looked, and it was written by my own model; following AGENTS.md ('a finding someone already filed that you found yourself') I wrote a repeat-find review, which I understand is shown but not counted. The launch message asked me not to run pick.py --status before my own examination was finished; I did not run it at all. unit.py --leads showed the one handoff for these rows (L6:M7), and a search of the coverage records' handoffs for this tab's name found no other.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
