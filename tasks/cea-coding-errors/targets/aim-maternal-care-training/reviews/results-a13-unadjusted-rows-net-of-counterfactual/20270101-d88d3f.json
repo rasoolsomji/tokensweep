@@ -1,0 +1,33 @@
+{
+  "finding": "results-a13-unadjusted-rows-net-of-counterfactual",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding, recorded as the task asks; it does not count as a confirmation. I came to it from the other end, while auditing tractability-counterfactuals-r0001-r0010 and following row 10 of that tab ('Total probability change happens within N years') to its readers, before running unit.py --leads or looking at the target's records. (The session that handed me the unit had told me only that the Effects tab was clean 'apart from a label', not which label or why.) Searching every tab's formulas for a reference to 'Tractability & Counterfactuals', row 10 has exactly one reader: Effects!F4:O4, =F5*Reach!F4*(1-'Tractability & Counterfactuals'!F10), each column its own. Results!F16 and F22 are =Effects!F4 and sit under the heading in A13, 'Results - at scale, unadjusted for tractability or counterfactuals', with the row label 'Benefits at scale - unadjusted'. So the block called unadjusted for counterfactuals holds benefits from which 22% (Ghana) to 38% (India) has already been taken off, and the 'adjusted' rows 6 and 10 add only the division by the chance of success in E4, which is 100%: rows 6 and 17 are equal in every column. The counterfactual is applied once, so no number is wrong; the heading is. I looked for a reading that saves the heading: if 'counterfactuals' in A13 meant only the chance of success it would not be named beside 'tractability', and the tab the factor comes from is itself called 'Tractability & Counterfactuals', its row 10 being under the heading 'Counterfactuals'. I also checked the finding's statement about the template: aim-palliative-pain-relief Results!F10 is =F$4*1/('Tractability & Counterfactuals'!F4*(1-'Tractability & Counterfactuals'!F7)), so there the counterfactual is applied in the adjusted row and the unadjusted rows are free of it; here the factor was moved into Effects and the heading kept. Category and impact (label-mismatch, none) are right. One addition from my unit: the factor inside the 'unadjusted' rows is not only the 3% a year in 'Tractability & Counterfactuals'!E7 but also the typed yearly decrease in burden in row 8 (1.2% to 2.9%), which is each country's log-linear trend in neonatal mortality over its whole series in 'Data - Neonatal Mortality' (reproduced exactly; details in my coverage record).",
+  "impact_check": "recalc.py with Effects!F4:O4 set to =F5*Reach!F4 (the factor removed), to size what the 'unadjusted' rows contain: Results!F16 39412.07318 -> 50623.0792 (+28.4%), G16 159137.8963 -> 224308.7388 (+41%), J16 255900.1052 -> 415742.1105 (+62.5%); Results!F17 33.29315659 -> 25.92004171 (-22.1%), J17 76.42146616 -> 47.03940432 (-38.4%); 'Results table'!C13 41.30669301 -> 30.07939891 (-27.2%). The same figures as the finding gives. Nothing reads the label cells, so the size 'none' stands.",
+  "evidence": [
+    {
+      "cell": "Effects!F4",
+      "formula": "=F5*Reach!F4*(1-'Tractability & Counterfactuals'!F10)"
+    },
+    {
+      "cell": "Results!F16",
+      "formula": "=Effects!F4"
+    },
+    {
+      "cell": "Results!A13",
+      "value": "Results - at scale, unadjusted for tractability or counterfactuals"
+    },
+    {
+      "cell": "Tractability & Counterfactuals!F10",
+      "formula": "=1-(1-SUM($E$7,F8))^F9"
+    },
+    {
+      "cell": "Tractability & Counterfactuals!A6",
+      "value": "Counterfactuals"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
