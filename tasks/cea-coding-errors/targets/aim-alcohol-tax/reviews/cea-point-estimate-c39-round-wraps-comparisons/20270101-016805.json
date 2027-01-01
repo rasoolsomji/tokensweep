@@ -1,0 +1,49 @@
+{
+  "finding": "cea-point-estimate-c39-round-wraps-comparisons",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate while auditing rows 41 to 58 of 'CEA with counterfactuals', which contain C43:BN43, one of the ranges the finding lists. My model wrote the finding, and I was told before I started that it was on file and named these cells; so this is a repeat find, not an independent discovery and not a confirmation by another model. I read the formula myself before opening the record and tested it on this tab. C43 is one formula from C to BN. Its first test, C42<=round($B$10,0), rounds the stopping point. Its second is and(round(C42>=$B$10,0), round(C42<=$B$9,0)): each ROUND encloses a comparison, whose result is TRUE or FALSE, so the ROUND changes nothing and the year is compared with the unrounded B10 and B9. The lower comparison can never matter: the first branch has already taken every year up to round(B10), and any later whole year is above B10 (I checked B10 = 5.4 and 5.6: the row changes only through the first branch, and no year falls between the branches). The upper one does: with B9 = 10.6 year 11 is not charged as the workbook stands and is charged once ROUND is moved onto the input; with B9 = 9.6 year 10 is dropped as the workbook stands and kept with the fix. With the whole numbers this tab holds (B9 = 10, B10 = 5) the row is right, 250000 in years 2 to 5 and 5500 in years 6 to 10, and the proposed formula changes no cell, so latent is the right size. A ROUND with 0 places round a comparison has no purpose; the same formula's first test and rows 44, 47 and 48 all round the input inside the comparison; I see no innocent reading. One addition for this tab, testing the handoff left for B45:BN46. The cofounder and fundraising rows have the same two branches with no ROUND in the second at all: and(B42>$B$10, B42<=$B$9). For B10 that is harmless, for the reason above. For B9 it means that after the proposed fix to row 43 the three rows would disagree on the last year for a fractional B9: with B9 = 10.6 and the fix, L43 charges 5500 of cost in year 11 while L45 and L46 deduct nothing for that year. A complete correction in this tab would give rows 45 and 46 the same rounded end (B42<=round($B$9,0)). This is the same cause seen from the rows that were built on the charity cost row, not a separate slip, and it changes nothing with whole-number inputs; I have noted in my coverage record that 'CEA with counterfactuals'!B45:BN46 belong with the fix.",
+  "impact_check": "recalc.py, my own runs, on 'CEA with counterfactuals'. The proposed formula in C43:BN43 with no input changed: B55 1896955.691, B57 49.69088688 and B58 220.8292242 do not move. B9 = 10.6 as the workbook stands: K43 5500, L43 0, and no result moves. B9 = 10.6 with the proposed formula: L43 0 -> 5500, B55 1896955.691 -> 1900528.386 (+0.188%), B57 49.69088688 -> 49.59747581, B58 220.8292242 -> 221.2451303, while L45 and L46 stay 0 and B53 stays 112243272.4. B9 = 9.6 as the workbook stands: K43 5500 -> 0, K45 564020.1582 -> 0, K46 413641.9513 -> 0, B55 -> 1893240.088, B53 -> 111582798.9, B57 -> 50.13726719; with the proposed formula in row 43: K43 stays 5500 and B55 stays 1896955.691, K45 and K46 still go to 0, B57 -> 50.03906238. B10 = 5.4: nothing moves. B10 = 5.6: G43 5500 -> 250000, G45 508985.2335 -> 11567846.22 and G46 373280.3555 -> 16967288.89 through the first branch of each row, as intended by round(B10) = 6.",
+  "evidence": [
+    {
+      "cell": "CEA with counterfactuals!C43",
+      "formula": "=if(isnumber(C42), if(C42<=round($B$10,0), $B$3, if(and(round(C42>=$B$10,0), round(C42<=$B$9,0)), $B$4*$B$18*$B$26, 0)))"
+    },
+    {
+      "cell": "CEA with counterfactuals!B9",
+      "value": 10
+    },
+    {
+      "cell": "CEA with counterfactuals!B10",
+      "value": 5
+    },
+    {
+      "cell": "CEA with counterfactuals!F43",
+      "value": 250000
+    },
+    {
+      "cell": "CEA with counterfactuals!G43",
+      "value": 5500
+    },
+    {
+      "cell": "CEA with counterfactuals!K43",
+      "value": 5500
+    },
+    {
+      "cell": "CEA with counterfactuals!L43",
+      "value": 0
+    },
+    {
+      "cell": "CEA with counterfactuals!B45",
+      "formula": "=if(isnumber(B42), if(B42<=round($B$10,0), $B$8*(1+$B$31)^B42, if(and(B42>$B$10, B42<=$B$9), $B$8*$B$18*$B$26*(1+$B$31)^B42, 0)))"
+    },
+    {
+      "cell": "CEA with counterfactuals!C46",
+      "formula": "=if(isnumber(C42), if(C42<=round($B$10,0), (($B$3*$B$5*$B$6)+($B$3*(1-$B$5)*$B$7))*(1+$B$31)^C42, if(and(C42>$B$10, C42<=$B$9), (($B$4*$B$5*$B$6)+($B$4*(1-$B$5)*$B$7))*$B$18*$B$26*(1+$B$31)^C42, 0)))"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

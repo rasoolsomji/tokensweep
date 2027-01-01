@@ -1,0 +1,53 @@
+{
+  "finding": "cea-point-estimate-b40-government-cost-extra-year",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate while auditing rows 41 to 58 of 'CEA with counterfactuals', which contain row 44, one of the three rows the finding lists. My model wrote the finding and has reviewed it once already, and I was told before I started that a finding about government costs running one year too long was on file for all three tabs; so this is a repeat find, not an independent discovery and not a confirmation by another model. What I did myself before opening the record: rebuilt rows 43 to 48 of this tab and its results from the inputs in a short script, and matched every stored cell. In that rebuild row 44 is non-zero from year 4 (E44) to year 24 (Y44), 21 years, while rows 47 and 48 are non-zero from year 21 to year 40, 20 years, and the time horizon B17 is 20. The figures for this tab. B44 is one formula from B to BN and reads this tab's own inputs, each once: B12 (ongoing cost of regulation), B13 (discount to government costs), B26 (probability of success), B18 (counterfactual share) and B29 (population growth). Its window is the year at least round(B15) and at most round(B15+B17). compare.py on B44:AO44 against 'CEA point estimate'!B40:AO40 shows no difference in 40 pairs. One thing differs from the point estimate and bears on confidence: here B15 is exactly 4 (B14 is 8 in this tab, which is part of another filed finding), not 3.5. The earlier review kept to medium partly because a start of 3.5 can be read as half way through year 4, with years 4 and 24 each half years; in this tab, as it stands, that reading is not available, and the window is 21 whole years for a horizon of 20. (If B14 is brought back to 7 as the other finding proposes, B15 is 3.5 again.) The note on A44 says the cost is charged 'if the year is after the year the regulation costs are expected to begin', which fits a strict start (years 5 to 24), the form the benefit rows use, better than the strict end the finding proposes (years 4 to 23). Both give 20 years; I give the figures for both below and agree with the earlier review that the workbook does not settle which year is the surplus one. Why medium: the formula's own B15+B17 says the window is meant to last the horizon, and the zero-horizon test shows a year charged against no benefit, but I cannot rule out that both ends were meant to be included. Not questioned here: that regulation costs stop in year 24 while benefits run to year 40, the 50% discount, and the counterfactual share on a cost.",
+  "impact_check": "recalc.py, my own runs, on 'CEA with counterfactuals'. Strict end in B44:BN44 (the finding's fix): Y44 97262.2361 -> 0, E44 unchanged at 57309.55681, B55 1896955.691 -> 1859011.604 (-2%), B57 49.69088688 -> 50.70512225 (+2.04%), B58 220.8292242 -> 216.4120608 (-2%); these agree with the finding. Strict start instead (B42>round($B$15,0)): E44 57309.55681 -> 0, Y44 unchanged, B55 -> 1847967.241 (-2.58%), B57 -> 51.00816104 (+2.65%), B58 -> 215.1263597 (-2.58%). Zero-horizon check as the workbook stands: B17 = 0 gives B51 = B52 = 0 while E44 stays 57309.55681 (F44 58845.45294 -> 0) and B55 is 1037838.167, which still holds that one year of regulation cost.",
+  "evidence": [
+    {
+      "cell": "CEA with counterfactuals!B44",
+      "formula": "=if(isnumber(B42), if(and(B42>=round($B$15,0), B42<=round(($B$15+$B$17), 0)), $B$12*$B$13*$B$26*$B$18*(1+$B$29)^B42, 0), 0)"
+    },
+    {
+      "cell": "CEA with counterfactuals!B15",
+      "value": 4
+    },
+    {
+      "cell": "CEA with counterfactuals!B17",
+      "value": 20
+    },
+    {
+      "cell": "CEA with counterfactuals!D44",
+      "value": 0
+    },
+    {
+      "cell": "CEA with counterfactuals!E44",
+      "value": 57309.55681
+    },
+    {
+      "cell": "CEA with counterfactuals!Y44",
+      "value": 97262.2361
+    },
+    {
+      "cell": "CEA with counterfactuals!Z44",
+      "value": 0
+    },
+    {
+      "cell": "CEA with counterfactuals!U47",
+      "value": 0
+    },
+    {
+      "cell": "CEA with counterfactuals!V47",
+      "value": 20459356.29
+    },
+    {
+      "cell": "CEA with counterfactuals!AO47",
+      "value": 33318989.38
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
