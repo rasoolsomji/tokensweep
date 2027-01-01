@@ -1,0 +1,49 @@
+{
+  "unit": "effect-on-malaria-mortality-r0001-r0045",
+  "snapshot": "d099fa4c0b32",
+  "completed": true,
+  "checked": "Read the README, the Key tab, every tab's size and the whole of this tab (rows 1 to 45 are all of it) before judging any cell. Every formula row was read and traced with trace.py --brief: rows 8 to 13, 16, 21, 22, 34, 40 and 42 to 44 (copies of Inputs rows, each column reading its own column), rows 12, 15, 17, 19, 20, 23, 24, 32, 33 and 35 (per-country calculations, one pattern per row apart from a stray space in row 20), and the column H calculations in rows 14, 18, 29 to 31, 38, 39, 41 and 45. Worked Burkina Faso by hand from the GBD figures to CEA!I19 and CEA!I29 and matched the stored values: under-five deaths 16,395 and rate 405.33 per 100k give a population of 4,044,957 (equal to the GBD 'Under 5' population in 'GBD estimates'!H285), 5-59 month population 3,707,878, deaths at 5-59 months 13,971, rate 0.377% x 1.75 = 0.659%, less SMC 0.95 x 2.7/1000 = 0.2565 points gives 0.403%; efficacy 0.6 x 0.363 + 0.4 x 0.283 = 0.331, x 0.95 = 0.31445; deaths averted 0.31445 x 0.403% x 132,966 x 4 = 673.8; untreated ratio 0.4333 x (1.8828 - 1) x (1 - 0.6913) = 0.1181. Behind the Inputs rows this tab copies, checked with a read-only script that the FILTER formulas in Inputs rows 24 and 27 to 30 return, for each of the five countries, the one row of the pasted GBD tables with that country's name, the stated age group, cause Malaria, both sexes, year 2019 and the right metric (number or rate), that the country names are spelled the same in the headers and in all four pasted tables ('DRC' in each), and that the lookup ranges end at the last filled row of each table. Ran whence.py on Inputs!H43:H53, H12 and I33:M34: H53 matches 'Relative effect size'!B13 of the cited workbook, H12 (0.6) is the cited 'Dose 34 dropoff'!F13 (0.596) rounded, H43, H44, H51 and H52 match the figures quoted in their notes. Followed the results into every reader: CEA rows 16, 17, 19, 29 and 44, and Income increases rows 16 to 20; each takes its own country's cell once. Compared the construction with GiveWell's SMC model and later malaria vaccine delivery model in this repository. Measured candidates with recalc.py. After my own examination: git pull, unit.py --leads (no handoffs, no findings), pick.py --existing on my cells (none filed), and a search of the target's coverage folder for handoffs naming this tab (the folder was empty). A second git pull just before filing brought in the CEA unit's records, so I ran those steps again. Its coverage record holds three handoffs that touch my work, all of which I had already examined: 'Effect on malaria mortality'!G21:G22 (the type tags; see leads dismissed), 'Effect on malaria mortality'!E38:E39 (the mortality labels over incidence figures; quoted in my second finding) and Income increases!H16, which is the subject of that finding: I tested it with recalc.py as the handoff suggests, and the SMC model and the later vaccine model both keep the incidence effect apart from the mortality ratio, which is why I filed it and did not leave it as a lead. The same pull showed finding cea-j44-adjustment-range-slides on CEA!J44:M44, a slip I had noted myself while following row 35 into CEA row 44; I wrote a review of it saying so and did not file it again. I also saw that CEA!F16 and H16 read row 20 of this tab where the numbers in I16:M16 read row 24; the CEA record already dismisses it (a unit tag and a dash only), and I agree.",
+  "not_checked": "The SMC deaths-averted figures in Inputs!I34:M34 cite an internal workbook that is not in sources/, and the SMC coverage shares in Inputs!I33:M33 are guesses; I could not check either. I did not audit the Inputs, CEA, Income increases or Children vaccinated tabs beyond the cells that feed or read this tab.",
+  "findings": [
+    "effect-on-malaria-mortality-i33-counts-infants-as-over-five",
+    "income-increases-h16-reads-mortality-effect"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Effect on malaria mortality!G21:G22",
+      "suspicion": "The type tags read Inputs!G45 and Inputs!G46 (the validity adjustment rows) while the rest of rows 21 and 22 read Inputs rows 33 and 34.",
+      "why_dismissed": "Both cells return the text 'input', which is also what Inputs!G33 and G34 hold. A row-type tag, no number involved; not reportable under TASK.md."
+    },
+    {
+      "cells": "Effect on malaria mortality!I15:M15",
+      "suspicion": "The 7/12 share (H14) is applied to deaths under 1 month plus deaths at 1-12 months, although no death in the first month can be at 5 months or older; 7/11 of the 28-364 day deaths alone would be the even-spread figure (Burkina Faso 3,268 against 3,394).",
+      "why_dismissed": "The label of row 14 says the share is of children under 12 months, and the formula applies it to all deaths under 12 months, so the formula does what the label says. A simplification, not a slip. The SMC model treats the same step differently (post-neonatal deaths only), which is a modelling difference."
+    },
+    {
+      "cells": "Effect on malaria mortality!I24:M24",
+      "suspicion": "The deaths averted among the untreated are scaled from the treated group's deaths after the SMC subtraction (CEA!I29 multiplies CEA!I19, built on row 24, by row 35), so the SMC adjustment also lowers deaths averted among people aged 5 and over, whom SMC does not treat. In Burkina Faso row 24 is 0.403% against 0.659% before SMC.",
+      "why_dismissed": "The workbook has no note either way and the later vaccine model builds this part differently. I cannot show it was not intended; left for a person."
+    },
+    {
+      "cells": "Effect on malaria mortality!E19",
+      "suspicion": "The note on E19 speaks of '6-59 month olds' while the label and the 7/12 share in H14 are for 5-59 months.",
+      "why_dismissed": "Wording of a note; the formulas are consistent with 5 months throughout."
+    },
+    {
+      "cells": "Effect on malaria mortality!E38:E41",
+      "suspicion": "Rows 38, 39 and 41 are labelled as reductions in malaria mortality but hold the reductions in incidence from Inputs!H43:H44, before the mortality-to-incidence ratio in row 44.",
+      "why_dismissed": "Not filed separately: it is part of the cause described in income-increases-h16-reads-mortality-effect and is quoted there."
+    },
+    {
+      "cells": "Effect on malaria mortality!I11:M11",
+      "suspicion": "Inputs row 27 is labelled 'under 1 month' but looks up the 7-27 day age group only, and row 29 ('aged 1-4') is the under-five total less rows 27 and 28.",
+      "why_dismissed": "The 0-6 day malaria deaths are 0 for all five countries in the pasted table, and rows 27 to 29 sum back to the under-five total by construction (row 12 equals 'GBD estimates' '<5 years' for each country)."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The instructions gave no rule for a point where the formula matches its own row label but the reader in another tab labels and values the result as something narrower (the first finding). I filed it at medium confidence against the cell that builds the figure, gave the other reading and its effect in the explanation, and left the reader's cells out of 'cells'. trace.py --brief printed the label of the first row of a range (I9:I10 shown as 'under 1 month') with no sign that the range covers two rows with different labels.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

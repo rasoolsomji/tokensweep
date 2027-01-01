@@ -1,0 +1,16 @@
+{
+  "finding": "cea-j44-adjustment-range-slides",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, by the same model that wrote the finding, so this is a repeat find and not a second confirmation. I was auditing the 'Effect on malaria mortality' tab and followed its row 35 into the cells that read it. CEA!I44 reads 'Effect on malaria mortality'!I35 correctly in every column, but its last term, sum(Inputs!H98:H101), has no $ on the column, and in J44 to M44 it has become Inputs!I98:I101, J98:J101, K98:K101 and L98:L101. I checked those cells in the snapshot: only column H of Inputs rows 98 to 101 holds numbers (-0.006, -0.04, 0.032, 0, sum -0.014); columns I to L hold the text '-'. So Burkina Faso's cost per life saved is divided by 0.986 and the other four are not. I wrote this down before the finding was visible to me (it was filed while I worked) and had not read it. Against it I looked for per-country values in those Inputs rows (there are none), for a note on row 44 (none), and at how the same model reads other shared column H values across countries (anchored: $H38 and $H39 in row 43, Inputs!$H70 in row 29). I agree with the category, the fix and the size as stated; the effect is on the second headline row only, and nothing reads row 44.",
+  "impact_check": "recalc.py with the finding's formula filled across CEA!I44:M44: I44 3675.103512 -> 3675.103512 (+0%), J44 4875.422961 -> 4944.648034 (+1.42%), K44 5174.88114 -> 5248.358154 (+1.42%), L44 4622.947437 -> 4688.587664 (+1.42%), M44 4678.060222 -> 4744.482984 (+1.42%); CEA!I43:M43 unchanged.",
+  "evidence": [
+    {"cell": "CEA!J44", "formula": "=J24*(J19/(sum(J19,J19*'Effect on malaria mortality'!J35)))/(1+sum(Inputs!I98:I101))"},
+    {"cell": "Inputs!I99", "value": "-"},
+    {"cell": "Inputs!H99", "value": -0.04}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
