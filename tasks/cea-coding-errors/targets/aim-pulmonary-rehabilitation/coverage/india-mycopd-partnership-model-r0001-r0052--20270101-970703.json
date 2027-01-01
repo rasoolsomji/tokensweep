@@ -1,0 +1,96 @@
+{
+  "unit": "india-mycopd-partnership-model-r0001-r0052",
+  "snapshot": "28e932ee6306",
+  "completed": true,
+  "checked": "Every row of the unit (rows 1 to 52 of the India tab: probability of success, discount rate, fixed costs in periods 1 and 2, app maintenance and new-jurisdiction costs, and the hospital and physiotherapist block). For each formula cell I stated what the label claims, read the formula and followed every reference with trace.py --brief (B10, B13, B23 to B30, B32, B34 to B36, B42, B44, B45, B48, B50 to B52); I re-derived the closed forms by hand: period 1 (B28) as the sum of (a+kb)*0.96^k for k = 0 to 2, the unsuccessful-case branches of B30 and B36 for B12 = 4, and period 2 (B35) year by year, which is how the double discount shows. For each typed input I found its readers (B9 -> B10, B13, B140; B11 -> B13, B81; B12 -> B30, B36; B16; B20 to B22; B33; B37 -> B23; B38 -> B82; B43 and B42 read by nothing; B46:B47 and B49 -> B50 -> B52 and B68, which reach no result). I compared rows 1 to 52 cell by cell, formulas and values, with the same rows of the Nepal and Thailand partnership tabs and the shifted rows of the self-develop tab: the three partnership tabs are identical in every cell of these rows except A4, a missing space in India's heading A41, a stray instruction text in Thailand's B31 and the last row of the array formulas in K4 and L4 (278 in the Nepal tab, 279 in the other two). I then compared the rest of the India tab (rows 53 to 215) cell by cell with the Thailand tab and with the Nepal tab shifted by one row from row 145, and read every difference; checked India's population (B144) against row 109 of the pasted table, its growth rate (B136) against the average of India's rows for 2024 to 2038, its DALY-rate change against its own description, and B129 against the wage table. whence.py on B9:B49 found nothing relevant (the two source workbooks are GiveWell models cited only from the standard-inputs tabs). Followed the unit's results downstream through B79:B82 to B194:B202 and measured each candidate with recalc.py. Checked the template rows 22 and 33 against the other Ambitious Impact targets in the repository. Nothing new to file: every slip I found is already on file with its India cells named, so I wrote six reviews instead: five confirming filed findings that name India cells (four repeat finds and one, the period 2 double discount, that I knew of beforehand), and one refuting the adherence finding on the strength of a note in the sister tabs.",
+  "not_checked": "The cited papers and web pages (none is in the repository), so the typed figures from them (beds, 124 patients in 46 days, the salaries, the exchange rate, the two figures from the interview with the app's maker) are unverified. The simulation software that reads columns C to E is outside the workbook; I checked only that each typed value in column B sits inside its own D:E range and that K and L are the mean and median the array formula in K4 gives (B33 is the one that does not sit inside its range). Rows 53 to 215 were compared with the sister tabs and read, not audited row by row: they belong to other units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "India myCOPD partnership model!B35:B36",
+      "suspicion": "Cost period 2 is discounted twice for the three years before it starts; in the India tab this makes B35 11.5% too low and cost per DALY (B201) 8.0% too low (7.27 against 7.90).",
+      "why_dismissed": "Real, and already filed for this target as nepal-self-develop-video-super-b37-period-2-discounted-twice, which names these cells and gives the India figure. I wrote a confirming review with my own recalculation and did not file it again."
+    },
+    {
+      "cells": "India myCOPD partnership model!D33:E33",
+      "suspicion": "The simulation range for the year cost period 2 ends is 1 to 4, against 10 in column B and a period that starts in year 4.",
+      "why_dismissed": "Found independently; already filed as nepal-self-develop-video-super-d35-period-end-range-1-to-4, which names these cells. Reviewed (confirmed, medium)."
+    },
+    {
+      "cells": "India myCOPD partnership model!B44",
+      "suspicion": "Patients per hospital per year is =124/2*(46/365)*100 = 781 where the description's count gives 62*365/46 = 492.",
+      "why_dismissed": "Found independently; already filed as thailand-mycopd-partnership-mod-b44-annualisation-inverted, which names this cell. Reviewed (confirmed, medium), with the India figures: B45 3,892 -> 6,182 hospitals, B52 132,375 -> 210,250, no result moves."
+    },
+    {
+      "cells": "India myCOPD partnership model!A4",
+      "suspicion": "The tab's heading cell reads 'Modelled for Nepal'; the Thailand tab's was changed to 'Modelled for Thailand'.",
+      "why_dismissed": "Found independently; already named in thailand-mycopd-partnership-mod-b136-growth-inputs-are-nepals, which I reviewed (confirmed, medium). A label no formula reads."
+    },
+    {
+      "cells": "India myCOPD partnership model!B22:E22",
+      "suspicion": "The description gives a 90% interval of $100k to $190k for the seed grant; E22 is 170,000.",
+      "why_dismissed": "Template text and defaults: the same description with 100,000 and 170,000 is in all five model tabs of this workbook and in at least 14 tabs of other Ambitious Impact targets in this repository. The typed 130,000 is the rounded median of the entered range (130,384), so the values agree with each other and only the shared description says 190k. An earlier audit of the Thailand tab dismissed the same row."
+    },
+    {
+      "cells": "India myCOPD partnership model!B29",
+      "suspicion": "The 'single line formula version' of the period 1 total ends in (1-B$91)^(B20-1), the discount rate for impacts, where B24 uses the cost rate B$16.",
+      "why_dismissed": "Nothing reads B29 and the exponent is zero while B20 is 1, which its label marks as fixed. With B20 set to 2, B24 becomes 401,464 and B29 412,337, so the two would part. Template-wide; already noted for the self-develop and Thailand tabs."
+    },
+    {
+      "cells": "India myCOPD partnership model!B46:B49",
+      "suspicion": "The India tab prices physiotherapists with Nepal's salaries in Nepalese rupees and the rupee exchange rate (and programme staff likewise in rows 54 to 59); the figures equal the Nepal and Thailand tabs' to every digit.",
+      "why_dismissed": "The labels and sources say Nepal, so nothing is mislabelled, and the block reaches no result in the partnership tabs: B50 feeds only B52 and B68, which nothing reads, and the variable cost per patient (B72) is the app's running cost alone. It would matter only if these rows were wired into the cost, as they are in the self-develop tab."
+    },
+    {
+      "cells": "India myCOPD partnership model!B22:B23",
+      "suspicion": "The India tab's charity-level costs (seed grant 130,000, fixed cost 280,000 plus maintenance, maintenance 20,199 in B37, new-jurisdiction cost 183,136 in B38) equal the Nepal and Thailand tabs' exactly, although India is modelled at 20% of a population 47 times Nepal's; the description of B23 still says 'program managers in Nepal'.",
+      "why_dismissed": "Organisation-level estimates with no country source, so identical values are a modelling choice, not a copying slip I can show. The word 'Nepal' in N23 is a remnant in a description."
+    },
+    {
+      "cells": "India myCOPD partnership model!B23",
+      "suspicion": "Column B is =280000+B37 (300,199) while the row's own distribution is 150,000 to 400,000 with mean 256,080, so the simulation's draws for this row would not include the maintenance cost the formula adds.",
+      "why_dismissed": "How the simulation treats a formula cell that also carries a range is outside the workbook; the point value lies inside the range. Left for a person."
+    },
+    {
+      "cells": "India myCOPD partnership model!B34",
+      "suspicion": "Mechanical lead: =B23 reads a row with a different label.",
+      "why_dismissed": "Period 2's yearly fixed cost is the cost reached at the end of period 1; the template's construction."
+    },
+    {
+      "cells": "India myCOPD partnership model!B52",
+      "suspicion": "The unit tag is '$/person' on a row that is a total cost per year.",
+      "why_dismissed": "An imprecise unit tag on a row nothing reads."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "India myCOPD partnership model!B133",
+      "note": "The filed finding nepal-self-develop-video-super-b138-adherence-not-applied proposes =B131+B123 here so that the 93% adherence rate reaches the result. The adherence description in the Nepal and Thailand tabs (N94 of each) ends '(not used because it's baked into effect sizes of RCT)'; the India tab's N94 lacks those words but its formulas are the same. I wrote a review refuting the finding on that ground. Whoever audits these rows should read N94 in all three tabs before agreeing or disagreeing."
+    },
+    {
+      "cells": "India myCOPD partnership model!B124:B125",
+      "note": "The two shares add to 107.5% in the India tab; already filed as nepal-self-develop-video-super-b129-shares-exceed-100-percent, which names these cells. Review it, do not file it again."
+    },
+    {
+      "cells": "India myCOPD partnership model!B129",
+      "note": "Holds Nepal's average salary (757.8396, labelled as Nepal's); India's row of the wage table, Other data tables!AH67, is 352.36398. No effect while B128 is 0. Already named in thailand-mycopd-partnership-mod-b136-growth-inputs-are-nepals."
+    },
+    {
+      "cells": "India myCOPD partnership model!B157",
+      "note": "The share of people with smartphones is 5%, the 2015 figure for Indians aged 55 and over; the same description goes on to give 10% for those aged 45 and over in 2019. A choice between two figures the row quotes, not a slip I can show; the result is proportional to it."
+    },
+    {
+      "cells": "India myCOPD partnership model!B148",
+      "note": "Labelled 'Number of severe COPD patients' but computed from the 73% of diagnosed cases that are moderate, severe or very severe, times the 20% of India reached (B145, which is wired in here, unlike the Thailand tab). Same construction as Thailand; noted for whoever audits the row."
+    },
+    {
+      "cells": "India myCOPD partnership model!B69:B72",
+      "note": "As in the Thailand tab, the variable cost per patient is the app's running cost alone; the manual (B70) and the $75 cost of rehabilitation (B71) are read by nothing, although A3 and the note on B128 say the charity pays for rehabilitation. An earlier audit left the same point for a person in the Thailand tab."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) Every slip I found in or from this unit was already on file with its India cells listed, because the earlier findings for this target were written for all tabs at once. I therefore filed nothing and wrote a review of each, saying which were repeat finds; for the period 2 double discount I say it is not independent, since I had been told the template slip exists. (2) One review is neither a repeat find nor from the picker: the comparison of sister tabs showed a note (N94 of the Nepal and Thailand tabs) that contradicts the filed adherence finding, which names an India cell. I judged that a review attached to the finding was the place a maintainer would see it, and wrote it with verdict 'refuted'; it is from the same model as the finding, so it will not count, and a maintainer may prefer to treat it as a note. Tool notes: unit.py --leads did show all four filed findings that name cells in my rows, including those with several cells on several tabs, so the gap with multi-cell records seems to affect handoffs only. new.py accepts extra arguments such as --model without complaint and leaves the agent fields empty; an error or a filled field would be clearer. Because rows 1 to 52 of the three partnership tabs are identical, a unit like this one adds little on its own rows once one of the three has been audited; the picker could say when a unit's rows are cell-for-cell copies of an audited unit in a sister tab.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

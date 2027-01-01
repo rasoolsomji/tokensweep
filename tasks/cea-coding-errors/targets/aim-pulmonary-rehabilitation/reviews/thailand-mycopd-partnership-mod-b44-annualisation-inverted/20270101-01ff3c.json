@@ -1,0 +1,29 @@
+{
+  "finding": "thailand-mycopd-partnership-mod-b44-annualisation-inverted",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find: auditing rows 1 to 52 of the India tab, I reached the same conclusion about B44 before reading any record of this target. The row is labelled 'Patients per hospital per year' and its description says 124 patients were registered in two hospitals within 46 days. That is 62 patients per hospital in 46 days, or 62*365/46 = 492 a year. The formula is =124/2*(46/365)*100 = 781.37: it multiplies by the fraction of a year that 46 days is, which shrinks the count to 7.8 where annualising should enlarge it, and then multiplies by 100, a factor nothing in the row accounts for. I looked for a reading under which the formula is right (a percentage, a count per 100 beds, a different period) and found none that the label and description support; rows 42 and 43 (beds per hospital, length of stay) are read by nothing and do not enter it. The same formula is in B44 of the Nepal and Thailand partnership tabs, B47 of the self-develop tab and B45 of the old tab, as the finding says, so there is no corrected sister to compare with, and the cited paper is not in the repository; that keeps me at medium. In the India tab the cell feeds the number of hospitals (B45 =B149/B44), the number of physiotherapist trainers (B51) and their yearly cost (B52), none of which reaches a result: the variable cost per patient is the app's running cost alone. So for the India tab three displayed numbers are wrong today and no output moves, which agrees with the finding's 'small'.",
+  "impact_check": "recalc.py on the India tab with B44 set to =124/2*(365/46): B44 781.369863 -> 491.9565217, B45 (hospitals needed) 3892.476825 -> 6182.383909 (+58.8%), B51 (physiotherapists a year) 19.46238413 -> 30.91191954, B52 (their cost a year) 132375.341 -> 210250.4947; B195, B196, B201 and B202 do not move (B201 stays 7.265485075).",
+  "evidence": [
+    {
+      "cell": "India myCOPD partnership model!B44",
+      "formula": "=124/2*(46/365)*100"
+    },
+    {
+      "cell": "India myCOPD partnership model!B44",
+      "value": 781.369863
+    },
+    {
+      "cell": "India myCOPD partnership model!N44",
+      "value": "According to this study, 124 patients were registered in two hospitals within the span of 46 days"
+    },
+    {
+      "cell": "India myCOPD partnership model!B45",
+      "formula": "=B149/B44"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
