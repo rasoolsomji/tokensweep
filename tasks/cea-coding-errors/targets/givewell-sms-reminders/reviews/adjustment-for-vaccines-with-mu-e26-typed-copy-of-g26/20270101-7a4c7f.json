@@ -1,0 +1,38 @@
+{
+  "finding": "adjustment-for-vaccines-with-mu-e26-typed-copy-of-g26",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding: I came to the same point independently while auditing rows 81 to 123 of 'Vaccination coverage at time of' (unit vaccination-coverage-at-time-of-r0081-r0123), before running unit.py --leads or pick.py --existing, and the finding was written by my own model, so this is a repeat find and not an independent confirmation by another model. How I reached it: C111 and C112 in my unit split the measles weight C106 between the two doses with 'Adjustment for vaccines with mu'!$D$18 and $E$18. Tracing those, D18 =D10, E18 =E10-D10 and D10 =D26/E26, where D26 (0.85) and E26 (0.9) are typed. G26 on the same row is ='Vaccine efficacy data'!B18, the two-dose measles efficacy the rest of the model uses (my C78 and C99 read the same input), and trace.py shows nothing reads G26. In the three rows above, the last-dose cell links to column G (F23 =$G$23, F24 =$G$24, E25 =$G$25). So the measles efficacy enters my rows twice: through C78 into the vaccine's weight, linked, and through E26 into the split between doses, typed. What I checked against the claim: D26 matches the cell its note cites (Inputs!H21 of sources/11WUg59i_k, 0.85) and is the one-dose figure, held nowhere else, so typing it is right; E26 has no note; the two agree today. The innocent reading is that the measles row was deliberately built the other way round from the rows above (two typed absolute efficacies, the relative share derived from them) and G26 left as a display of the model's figure. That explains the layout but not a typed copy of a figure the same row already links to, so I think the authors would agree. Latent is the right size.",
+  "impact_check": "My own recalc.py runs, each with the README's replacement formula for 'Aggregate coverage estimates'!D33. Proposed formula alone: E26 0.9 -> 0.9, D10 0.9444444444 unchanged, CEA - Main!B264 11.73348996 and B271 4689.330582 unchanged. With 'Vaccine efficacy data'!B18 set to 0.85 (the one-dose figure, a different test value from the finding's): as the workbook stands, D10 stays 0.9444444444, 'Vaccination coverage at time of'!C111 0.08445126907 -> 0.07709827797, C112 0.00496772171 -> 0.004535192822, C142 stays 0.4870777675, B264 -> 11.61388544, B271 -> 4735.308294; the second dose keeps 5.6% of the protection although the one-dose and two-dose efficacies are then equal. With E26 ==$G$26 as well: D10 -> 1, C111 -> 0.08360495774, C112 -> 0, C142 -> 0.50477937, B264 -> 11.60641744, B271 -> 4738.812449. With B18 set to 0.95 I reproduce the finding's figures exactly (B264 11.86319446 as it stands, 11.86463173 with the link). The headline moves by 0.01% to 0.06%; the dose weights in C111:C112 are what is wrong.",
+  "evidence": [
+    {
+      "cell": "Adjustment for vaccines with mu!E26",
+      "value": 0.9
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!G26",
+      "formula": "='Vaccine efficacy data'!B18"
+    },
+    {
+      "cell": "Adjustment for vaccines with mu!D10",
+      "formula": "=D26/E26"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C111",
+      "formula": "=C106*'Adjustment for vaccines with mu'!$D$18"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C112",
+      "formula": "=C106*'Adjustment for vaccines with mu'!$E$18"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Inputs!H21",
+      "value": 0.85
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

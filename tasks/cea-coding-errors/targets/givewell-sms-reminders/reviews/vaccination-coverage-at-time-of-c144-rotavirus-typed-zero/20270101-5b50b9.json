@@ -1,0 +1,34 @@
+{
+  "finding": "vaccination-coverage-at-time-of-c144-rotavirus-typed-zero",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding: I came to the same point independently while auditing rows 81 to 123 of this tab (unit vaccination-coverage-at-time-of-r0081-r0123), before running unit.py --leads or pick.py --existing, and the finding was written by my own model, so this is a repeat find and not an independent confirmation by another model. How I reached it: my rows end in the dose weights C110:C123, which rows 126 to 136 restate and C146 multiplies by the dose coverages C63:C73. Following that one step down, C147 ('Check') rebuilds the same figure from the vaccine-level coverages C139:C144 and the vaccine-level weights C103:C108. C139 to C142 are formulas over the dose rows and C143 is =C63, but C144 is a typed 0, so the rotavirus dose rows C72 and C73 (typed 0) reach C146 and not C144, and through C144 not 'Vaccine efficacy data'!B41 either, which sets rotavirus' share of deaths among the unvaccinated (B55) and so every weight in my rows. What I checked against the claim: (1) the cells are as the finding quotes them; (2) the note on A144 (shared with A72 and A73) explains why the value is zero but not why it is typed a third time; (3) the parent model computes the cell: I checked the July 2024 New Incentives model in sources/1OJo6ncFor as well as the April 2024 one the finding quotes, and both build the rotavirus aggregate with SUMPRODUCT over the two dose inputs and the dose shares; (4) the check row shows the authors meant the two blocks to agree. The innocent reading is that all three zeros are one assumption typed where it is needed and would be revised together; I cannot rule that out, which is why my confidence is medium and not high. The value is right today, so latent is the right size, and the proposed formula gives 0 as the workbook stands.",
+  "impact_check": "My own recalc.py runs, each with the README's replacement formula for 'Aggregate coverage estimates'!D33. Proposed formula alone: C144 0 -> 0, C146 and C147 0.3880029571 unchanged, CEA - Main!B264 11.73348996 and B271 4689.330582 unchanged. With different test values from the finding's (--set C72=0.5 --set C73=0.4): as the workbook stands, C146 0.3880029571 -> 0.5004379669 while C147 stays 0.3880029571, Vaccine efficacy data!B41 stays 0 and B55 stays 0.3059367392; B264 11.73348996 -> 12.7013815, B271 4689.330582 -> 4348.732069. With the proposed formula in C144 as well: C144 -> 0.485, B41 -> 0.485, B55 -> 0.3619891323, C146 and C147 both -> 0.499474373, D33 0.6465920114 -> 0.6488555192, B264 -> 12.27896491, B271 -> 4492.56121. So with those inputs the result as the workbook stands is about 3.4% above the result with the link, the same direction as the finding reports for its own test values.",
+  "evidence": [
+    {
+      "cell": "Vaccination coverage at time of!C144",
+      "value": 0
+    },
+    {
+      "cell": "Vaccination coverage at time of!C143",
+      "formula": "=C63"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C146",
+      "formula": "=SUMPRODUCT(C63:C73,C126:C136)"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C147",
+      "formula": "=SUMPRODUCT(C139:C144,C103:C108)"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Vaccine coverage!I159",
+      "formula": "=SUMPRODUCT($H139:$H140,$H150:$H151)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
