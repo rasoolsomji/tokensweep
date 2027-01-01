@@ -1,0 +1,46 @@
+{
+  "unit": "adult-mortality-scaling-factor-r0001-r0021",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "Every cell of the tab (rows 1 to 21, columns A to E), and the over-5 chain in Vouchers that reads it. Result: no finding. Labels and units: rows 3 to 6 and row 14 are percentages typed as percent numbers (21.48 means 21.48%), rows 8 to 11 are numbers of deaths, row 15 is a percentage, row 17 is a ratio of two percentages and so has no unit. Formulas: B12:E12 =sum(B8:B11) takes the four age bands and nothing else in each column; B15:E15 =AVERAGE.WEIGHTED(B3:B6,B8:B11) pairs each band's share with the same band's deaths in the same column (5-14, 15-49, 50-69, 70+ in the same order in both ranges), so it is the share of all over-5 deaths due to enteric infections, weighted by deaths as the label says; I recomputed column B by hand (38,437,513 / 5,076,222.66 = 7.572) and recalc.py reproduces all of B12:E17. B17:E17 =B15/B14 is the over-5 share over the under-5 share, each column reading its own cells (trace.py --brief); that is the right way up for the use made of it, since Vouchers!B24 and B25 multiply the under-5 reduction (1-B19) by it, and the note on Vouchers!A20 describes it so. Typed values against the workbook itself: row 14 equals the 'Under 5' rows of the GBD data pasted in 'Deaths linked to water quality' (H95 0.144913409 for low SDI, H665 0.1734761 Kenya, H681 0.051793404 Uganda, H669 0.102833419 Malawi, each rounded to two decimals). Rows 3 to 6 times rows 8 to 11 reproduce the numbers of enteric deaths by five-year age band pasted in 'Moral weights' from row 92 on, summed to the four bands, for all four columns (low SDI: 57,028 against 57,014; 84,427 against 84,390; 87,563 against 87,484; 155,357 against 155,418). Rows 8 to 11 equal rate times population in 'Baseline mortality'!D45:G53 (spot-checked B8; an earlier audit reports the full block). As a further check that the low-SDI column hangs together: under-5 deaths (Vouchers!B5 rate times the under-5 population in the Vouchers!B43 formula, 2,671,477) at 14.49% plus over-5 deaths at row 15 gives an all-ages share of 9.957%, against 9.955% in 'Deaths linked to water quality'!E5. Typed values against sources (whence.py on B3:E14): every value equals the same cell of 'Over-5 mortality scaling factor' in sources/1sppKf7uwB (the November 2022 water quality model), and columns C:E equal 'Adult mortality scaling factor' in sources/1dxRfhPnTB; B14 also equals 'Vouchers low SDI'!B8 (0.1449) in sources/16BHcu3Cdi. Sister targets: givewell-water-quality-2025 holds an identical tab (same values, same three formulas); givewell-chlorination-mali builds the same ratio from deaths (over-5 enteric deaths / over-5 deaths, divided by the under-5 share). Readers: the only formula anywhere in the workbook that names this tab is Vouchers!B20 ='Adult mortality scaling factor'!B17 (searched every tab's formulas for the tab name, as well as trace.py), which is the low-SDI column, as the Vouchers header 'Best guess (low SDI countries)' calls for; B20 is read by Vouchers!B24 and B25 only, once each. I followed the whole over-5 block Vouchers!B17:B27 and its readers B57, B128:B131 and B135: B18 takes 'Baseline mortality'!D57 (low SDI), B26 takes 'Moral weights'!B7 (low SDI, over 5), and the factor is applied once.",
+  "not_checked": "The GBD permalinks in B19:B21 could not be opened (no network use in an audit), so the typed shares and death counts were checked against the pasted GBD data in other tabs and against the source workbooks, not against GBD itself. The 'Internal validity adjustment' and 'External validity adjustment' cells that the over-5 chain reads were read, not audited. 'Vouchers locations' was only read far enough to see that it does not read this tab.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Adult mortality scaling factor!B14",
+      "suspicion": "Row 14 uses the under-5 share of deaths due to enteric infections, while the external validity adjustment that the same over-5 chain multiplies by (Vouchers!B22, from 'Deaths linked to water quality'!E6) is built from all-ages shares. Is the under-5 share the wrong denominator here?",
+      "why_dismissed": "Within this tab it is consistent and matches its label: the label says under-5, the value is the GBD 'Under 5' percentage (14.4913% in 'Deaths linked to water quality'!H95), the numerator in row 15 is the over-5 share, and the ratio converts a reduction measured in under-5s into one for over-5s, which is what Vouchers!B24 uses it for (note on Vouchers!A20). The factor would be the same whichever shares the external validity adjustment used, so the open question about that adjustment (all ages or under 5) is not a question about this tab. Both sister targets divide by the under-5 share as well."
+    },
+    {
+      "cells": "Adult mortality scaling factor!B15:E15",
+      "suspicion": "The average over age bands might be unweighted, or weighted by something other than deaths, or pair a band's share with another band's deaths.",
+      "why_dismissed": "AVERAGE.WEIGHTED(B3:B6,B8:B11) weights each band's share by that band's deaths in the same column, which gives enteric deaths over all deaths for ages 5 and over. Using the rounded two-decimal shares gives 7.5721% in B15; the unrounded enteric deaths in 'Moral weights' give 7.5707%, a difference of 0.02%."
+    },
+    {
+      "cells": "Adult mortality scaling factor!D4",
+      "suspicion": "Three typed shares in the Uganda and Malawi columns differ from the ratio of pasted enteric deaths ('Moral weights') to total deaths by more than rounding: D4 4.21 against 4.218, E3 14.54 against 14.561, E4 5.5 against 5.513 (0.15% to 0.24% low).",
+      "why_dismissed": "The values copy the two source workbooks exactly (whence.py), and GBD's own 'Percent' figures are not exactly the ratio of its mean death counts. Columns C:E are left from the ILC and DSW model; nothing reads C17:E17 here, so no number outside the tab depends on them. The low-SDI column, the one in use, agrees within 0.09% in every band."
+    },
+    {
+      "cells": "Adult mortality scaling factor!B20",
+      "suspicion": "The displayed link ends in 'e4133', one character longer than the link in B19 ('e413') and than every other GBD permalink in the workbook (all 32 hex characters).",
+      "why_dismissed": "Cosmetic: the cell's hyperlink target in the snapshot is the 32-character link, the same as B19, and the 2025 sister gives one link for both rows. A stray character in displayed text is spelling, which TASK.md excludes. Noted for a person in case the text is tidied."
+    },
+    {
+      "cells": "Vouchers!B21",
+      "suspicion": "From the Mali sister: the over-5 chain might omit the adjustment for bundled trial interventions that the under-5 chain carries.",
+      "why_dismissed": "Not so here. Vouchers!B21 reads 'Internal validity adjustment'!B7 =B3*B4, which is the bundled-interventions adjustment (B3, the same cell the under-5 row Vouchers!B7 gets through B6) times the adjustment for a smaller Mills-Reincke effect in over-5s. The over-5 chain also carries the same relative risk (B19 =B6), the same external validity adjustment (B22, same cell as B8) and the plausibility cap (B23 =B11/B9). The only factors it has and the under-5 chain lacks are the two its labels call over-5 specific: the scaling factor and the Mills-Reincke adjustment."
+    },
+    {
+      "cells": "Adult mortality scaling factor!C17:E17",
+      "suspicion": "Mechanical lead: the Kenya, Uganda and Malawi scaling factors and the totals in B12:E12 are read by nothing.",
+      "why_dismissed": "The country columns are left from the ILC and DSW model this workbook was built from (the README says many such rows remain); the vouchers model is for low-SDI countries and correctly reads column B only. Row 12 is an information row: AVERAGE.WEIGHTED divides by the sum of the weights itself."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "lookup.py did not find rows by year: `lookup.py $T 'Deaths linked to water quality' 'Low SDI' 'Under 5' '2019'` answered 'no row contains all of' although row 95 holds Low SDI, Under 5 and 2019 in column G; it seems to match text cells only, so a number cannot be used as a search term. I read the cells file with a short read-only script instead. Choice not covered by the instructions: a source-link cell whose displayed text has a stray character but whose hyperlink target is right (B20) I treated as spelling and left in this record.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
