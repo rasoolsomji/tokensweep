@@ -1,0 +1,60 @@
+{
+  "unit": "effect-size-mccts-r0001-r0040",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Every row of the unit, reference by reference, and the rest of the tab (rows 41 to 243) read in full to follow the unit's references down and its results out. Rows 1 to 3: the header and incentive read 'CEA Main'!A1:C1 and B6:C6 (B typed 0 on purpose, C =275/303.5), and B3:C3 read B39:C39; their only reader is 'CEA Main'!B25:C25, whose label (percentage points, weighted by vaccines' contribution to deaths) matches. Rows 6, 13, 20, 27: each reads the 'Weighted avg.' row of its own benchmark block (94, 118, 142, 159) in its own column; I checked in those blocks that the high incentive benchmark uses column B of the trial's per-dollar table (rows 220 to 224) and the low incentive benchmark column C, that benchmark 3 uses rows 184 to 188, that each per-visit effect is (1 - baseline) * relative decrease in unvaccinated per dollar * this programme's incentive (so a relative effect per dollar is turned into percentage points once, by multiplication, linearly), and that the death shares used as weights (C88:C93) sum to 1. Benchmark 4 is additional vaccines over eligible infants and is not scaled by the incentive, which fits its note (the programme studied is the programme modelled). Rows 7 to 10, 14 to 17, 21 to 24, 28 to 31: typed values against their notes (1.1*0.9 matches the +10% and -10% of note D10; 0.8 matches the -20% of D31; 1.1 in row 21 matches the note's 'slightly smaller' than 1.2 and the 2021 model's Consumption benefits!B9; 0.88 in row 24 is one minus the 12% internal validity adjustment of the New Incentives model its note links, Inputs!H223 = -0.12 in sources/11WUg59i_k; the 1s in C28:C30 match note A26); column C copies column B with $B references throughout; B23 reads Costs!B9 (the encashment rate, 100%). Rows 11, 18, 25, 32: products of their own block's rows; row 25 differs between columns (see leads). Rows 35 to 38 and the helper in rows 42 to 47: derived the weights by hand and recomputed them with recalc.py at incentives of 0.5, 0.906, 1.5, 2.45 and 3 dollars in column C, 1.5 and 2.45 in column B, and benchmark 4 weights of 0, 0.3, 0.5 and 1. The weights sum to exactly one in every case (benchmark 2 is defined as the remainder in both columns); benchmark 2's weight falls below zero above about 2.27 dollars, which is the filed finding effect-size-mccts-b43-helper-reads-rescaled-weight (reviewed, confirmed; I had been told of it beforehand). The helper's incentive sizes C43 and C44 average the right columns of rows 212 to 217. Rows 39 and 40: row 39 multiplies each adjusted benchmark by its own weight; row 40 renormalises the two trial weights and is labelled as not used (nothing reads it). Readers further down and in other tabs: rows 58 to 63 restate row 39 visit by visit and take the adjustment rows of the right blocks, except that the benchmark 3 term leaves out row 24; I found that independently (SUMPRODUCT(C58:C63,C88:C93) = 0.09818866415 against C39 = 0.09702022412) and it is the filed finding effect-size-mccts-c58-benchmark-3-omits-internal-validity, which I reviewed in place of filing. 'CEA Main'!B48:C48, LeverageFunging!B23:C23 and B26:C26 average rows 58 to 63 of their own column, Costs!B13:C13 averages rows 65 to 70, and Consumption benefits!B9:C9 read B21:C21: all take the rows and columns their labels name. whence.py was run on B7:C38; the round typed values match hundreds of unrelated cells, so I relied on the notes and on the labelled cells named above.",
+  "not_checked": "The typed trial figures in rows 198 to 210, the New Incentives figures in rows 163 to 182 and the UChicago counts in rows 235 to 243 are other units' rows and cite reports that are not in sources/: I read them only to follow my rows' references. The 'internal calculations' behind the spending power adjustments (B8, B15, B21) are not in the repository. I did not re-audit rows 41 to 86 beyond the cells my rows read or that read my rows, nor the check columns E to H of rows 58 to 63.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Effect size - mCCTs!B25",
+      "suspicion": "B25 is =B20*B21*B22*B23 while C25 is =C20*C21*C22*C23*C24; B24 (typed 0.88) is read by nothing.",
+      "why_dismissed": "Real, but it is the same cause as the filed finding effect-size-mccts-c58-benchmark-3-omits-internal-validity, which describes it in its explanation without listing the cell. Not filed again (one cause, one finding); my review of that finding gives the latent figures (with 'CEA Main'!B6 at 0.9060955519, B25 is 0.0564504718 as built and 0.04967641519 with B24 included). That finding's cells list should have B25 and B58:B63 added."
+    },
+    {
+      "cells": "Effect size - mCCTs!B38",
+      "suspicion": "A typed weight on benchmark 4 (0) that no formula reads; B36 and B39 have no benchmark 4 term.",
+      "why_dismissed": "Deliberate: column B has no benchmark 4 at all (B27:B32 are empty, since the study covered the districts that get transfers), so there is nothing for the weight to multiply. Setting it would change nothing, and the authors would have to add the block first."
+    },
+    {
+      "cells": "Effect size - mCCTs!B35:C35",
+      "suspicion": "Column C multiplies the helper's result by (1-C38) and column B does not; the lower branch of the IF returns 0, not the helper's low-arm weight B44.",
+      "why_dismissed": "The difference between columns is the benchmark 4 rescaling, which column B does not need. B44 is typed 0 and is the definition of the line's lower end, so the two are the same thing; the weights stay within 0 and 1 except through the B43 cap, which is the filed finding."
+    },
+    {
+      "cells": "Effect size - mCCTs!B6:C27",
+      "suspicion": "Mechanical leads: rows 6, 13, 20 and 27 are labelled 'pp effect from trial (before adjustments)' and read rows labelled 'Weighted avg.', skipping rows with their own label.",
+      "why_dismissed": "Each reads the weighted average of its own benchmark's block (rows 94, 118, 142, 159) in its own column, which is the quantity the label describes."
+    },
+    {
+      "cells": "Effect size - mCCTs!A5",
+      "suspicion": "The block headings say 'Effect per dollar' while the rows hold percentage-point effects at this programme's incentive, and A2 says 'current USD' where 'CEA Main'!A6 says 'USD, grant period'.",
+      "why_dismissed": "Imprecise labels only: the per-dollar figures are in rows 184 to 188 and 220 to 224 and are multiplied by the incentive once, in rows 81 to 86, 105 to 110 and 129 to 134."
+    },
+    {
+      "cells": "Effect size - mCCTs!B16",
+      "suspicion": "B16 links to $B9 while the other adjustments of benchmark 2 (B14, B15, B17) are typed again with the same values as benchmark 1's.",
+      "why_dismissed": "All four pairs are equal today and the rows are separate guesses with their own notes; nothing shows that they are meant to be one input."
+    },
+    {
+      "cells": "Effect size - mCCTs!C39",
+      "suspicion": "The benchmarks are scaled linearly in the incentive with no cap, so a large incentive could imply more than a 100% fall in the unvaccinated.",
+      "why_dismissed": "No label or note describes a cap on the effect, and at the current incentive the largest implied fall is about 35% (benchmark 3, Penta-1: 0.3913043478 per dollar times 0.906). A modelling choice, not a slip."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Effect size - mCCTs!B175",
+      "note": "For a person, not a slip I can show: the benchmark 3 effect is multiplied by the self-reporting factor 1.2 taken from the 2021 New Incentives model (its note links that model's A17, 1.204) and, in my row 24, by 0.88 from the April 2024 New Incentives model. In the 2024 model the self-report adjustment is -27.7% (Inputs!H205 in sources/11WUg59i_k) and is applied to the control group's coverage, which lowers the relative fall in the unvaccinated where the 2021 factor raises the effect; the 12% internal validity discount there comes after that. So the two factors come from different versions with opposite self-report corrections. Note D24 says the 0.88 is from the model at the time of the grant investigation; whether it was meant to sit on top of the 2021 factor is the authors' call."
+    },
+    {
+      "cells": "Consumption benefits!B10",
+      "note": "Seen, not audited: typed 0.7 under the same label as 'Effect size - mCCTs'!B22 (=0.7), between two rows (B9 and B11) that link to their counterparts and say 'See linked cells'. Equal today; if they are meant to be one guess it would drift, but column D calls it a guess of its own with its own note, so I did not treat it as a copy."
+    }
+  ],
+  "feedback": "unit.py --leads showed no handoffs for these rows, although an earlier coverage record has one for 'Effect size - mCCTs'!B25 and B58:B63 (two addresses in one cells field, the known gap); I found it by reading the handoffs of the target's coverage records after my own examination, and it agrees with what I had found. Both findings I reviewed were written by my own model, so the reviews are repeat reviews and do not count as confirmations: the first because I found the slip independently, the second because I was asked to review it if my tracing of the weights reached the same point, and the review says what I had been told. No new finding came out of this unit. A small wish for recalc.py: a way to print a formula's value without borrowing an empty cell (I used --set on H70:H72 of the tab to compute a SUM and two SUMPRODUCTs).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

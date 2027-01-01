@@ -1,0 +1,33 @@
+{
+  "finding": "effect-size-mccts-b43-helper-reads-rescaled-weight",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Review by the model that wrote the finding, and not an independent discovery: before I audited rows 1 to 40 of this tab (unit effect-size-mccts-r0001-r0040, which holds the weights B35:C38 the finding concerns) I was told that a finding was on file saying B43 is one minus the benchmark 3 weight after that weight has been scaled for benchmark 4, and that benchmark 2's weight turns negative at the high arm's incentive. I had not read the record. What I did myself was derive the weights from the formulas and recompute them with recalc.py under other inputs, and that reached the same point. The four weights in column C sum to one identically: C36 =1*(1-C38)-C35-C37 is the remainder, so C35+C36+C37+C38 = 1 whatever the inputs (recalc.py gives 1 at incentives of 0.5, 0.906, 1.5, 2.45 and 3 dollars and at benchmark 4 weights of 0, 0.3, 0.5 and 1), and in column B B36 =1-B35-B37 does the same for three. So the sum cannot show a slip; the range of each weight does. C35 is the helper's line clamped to [0, B43] and then multiplied by (1-C38); C37 is B37*(1-C38). For C36 to stay at or above zero the clamp must be at most 1-B37 = 0.8, the benchmark 3 weight before scaling. B43 =1-C37 gives 0.9 instead, so once the incentive passes about 2.27 dollars (where 0.5510204082*x-0.45 = 0.8) the weight on benchmark 2 is negative: at 2.45 dollars C35 = 0.45, C37 = 0.1, C38 = 0.5 and C36 = -0.05, and in column B B35 = 0.9 and B36 = -0.1. With benchmark 4's weight set to 0, C37 equals B37, B43 becomes 0.8 and C36 is zero at 2.45 dollars (-5.6e-17), which is the behaviour the layout describes and shows the formula was right before benchmark 4 was added. A second symptom the finding also names: column B's weights depend on C38, a weight that belongs to column C only (B38 is typed 0 and nothing reads it). I looked for a reading under which 0.9 is intended: D43 says only 'Calculation', D35 points to the helper, no note mentions a cap, and a weight below zero on a benchmark has no meaning in a weighted average of effect sizes. I agree with the category, the fix (=1-B37) and the impact size.",
+  "impact_check": "recalc.py with 'Effect size - mCCTs'!B43 set to =1-B37: B43 0.9 -> 0.8, B46 0.5510204082 -> 0.4897959184, B47 -0.45 -> -0.4, C35 0.02463857042 -> 0.02190095148, C36 0.3753614296 -> 0.3780990485, C39 0.09702022412 -> 0.09711377674 (+0.0964%), 'CEA Main'!C68 9.264793619 -> 9.270049749 (+0.0567%), C88 4461.8954 -> 4459.318226 (-0.0578%), C77 11.98477005 -> 11.99102323 (+0.0522%). With 'CEA Main'!C6 set to 2.45: as built C35 0.45, C36 -0.05, C39 0.1208222577, C68 7.453912145; with the fix C35 0.4, C36 0 (-2.8e-17), C39 0.1254422905, C68 7.616045911. With 'CEA Main'!B6 set to 2.45 as built: B35 0.9, B36 -0.1. With C38 set to 0 and C6 at 2.45, as built: B43 0.8, C35 0.8, C36 0 (-5.6e-17). These agree with the finding's figures.",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!B43",
+      "formula": "=1-C37"
+    },
+    {
+      "cell": "Effect size - mCCTs!C37",
+      "formula": "=B37*(1-C38)"
+    },
+    {
+      "cell": "Effect size - mCCTs!C36",
+      "formula": "=1*(1-C38)-C35-C37"
+    },
+    {
+      "cell": "Effect size - mCCTs!B36",
+      "formula": "=1-B35-B37"
+    },
+    {
+      "cell": "Effect size - mCCTs!B38",
+      "value": 0
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
