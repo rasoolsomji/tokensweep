@@ -1,0 +1,56 @@
+{
+  "unit": "deaths-at-older-age-groups-r0048-r0089",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Every row of the unit, before reading any record of this target. Row 48 (discounted deaths averted, all older groups): =SUM(B43,B31,B19) takes the three 'Discounted deaths averted in cohort' rows, one per age band, in both columns; its only reader is CEA Main!C88. Rows 52 to 63 (probability of death by disease and age band): traced each of the ten disease rows to 'Probability of death' and matched row labels one by one (H5, H7, H8, H9, H10, H11, H12, H13, H14, H17; column H under 5 adjusted, I 5-14, J 15-49, K 50-74 for columns B, C, E, G here); the adjusted columns D, F, H each take the raw column to their left times one plus their own cell of row 51 (D$51, F$51, H$51), one pattern down all ten rows; totals in row 63 cover rows 53 to 62 and equal 'Probability of death'!H19:K19. Rows 67 to 72 (by vaccine): each vaccine sums its own diseases (PCV 53+55, DTP 56+57+58, HiB 54+59, measles 60, BCG 61, rotavirus 62), column B from B and columns C, D, E from the adjusted columns D, F, H; shares F:I divide by the matching total (B$63, D$63, F$63, H$63) and each of the four share columns sums to 1. Rows 79 to 84 (efficacy by vaccine and age band): column B reads the right row of 'Vaccine efficacy and deaths amo' by label (B47 PCV, B48 DTP, B49 HiB, B51 measles, B46 BCG, B50 rotavirus); C:E apply row 75 or 76; the vaccine order is the same as in rows 67 to 72, so the SUMPRODUCTs of row 87 (C with G, D with H, E with I) are aligned. Each over-time adjustment enters once: row 51 through row 63 into rows 12, 24, 36; rows 75 and 76 through row 87 into rows 13, 25, 37. Readers: rows 12, 24, 36 take D63, F63, H63 and rows 13, 25, 37 take C87, D87, E87, the cells their labels name; CEA Main!B34:C34 takes row 46 and C88 takes row 48; grep of the cell files found no other tab reading this tab and no typed copy of its results. Typed values: whence.py on D51, F51, H51, C75:E76 and B87. Rows 51 and 75 (-0.2, -0.4, -0.7 and -0.3, -0.5, -0.8) are the 2021 model's multipliers (sources/1VGE6PqqxZ 'Deaths at older age groups' B10, B26, B42 = 0.8, 0.6, 0.3 and B11, B27, B43 = 0.7, 0.5, 0.2) written as changes, and are larger reductions than the April 2024 New Incentives inputs (sources/11WUg59i_k Inputs!H183:H190), as the notes on A51 and A75 say they should be. Comparison with the parent: read the 2021 model's rows 53 to 78 beside these rows, formulas only. The differences are the added adjusted columns, the move of the two over-time adjustments out of the per-age blocks into this table, the new BCG row 76, and B87 (formula in the parent, typed here); nothing else differs. The sister target givewell-sms-reminders and the New Incentives models lay this out differently and have no BCG adjustment of their own, so they offered no cell-by-cell comparison. Both slips I found (C83 reading C$75 while C76 is read by nothing; B87 typed) were already on file, written by this model from other units; I wrote a review of each instead, with my own recalc figures. Tested the one handoff left for these rows (B87, from vaccine-efficacy-and-deaths-amo-r0044-r0062): it is the filed finding. Searched every coverage record's handoffs for this tab's name: no other handoff names rows 48 to 89.",
+  "not_checked": "The typed BCG adjustments in row 76 (-0.3, -0.8, -0.9) cite no source and match nothing of the same meaning in sources/; they are judgement values and I did not assess them. The values behind 'Probability of death' and 'Vaccine efficacy and deaths amo' were checked only as to which cell is read, not the figures themselves. Rows 1 to 47 of this tab were read to follow the unit's results downstream, not audited. The hidden tab 'Vaccine efficacy in order age g' was not read.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Deaths at older age groups!C83",
+      "suspicion": "BCG efficacy for ages 5-14 reads the non-BCG adjustment C$75; the BCG adjustment C76 is read by nothing.",
+      "why_dismissed": "Not dismissed: already filed as deaths-at-older-age-groups-c83-bcg-reads-non-bcg-adjustment (unit given there is vaccine-efficacy-and-deaths-amo-r0044-r0062). Reviewed instead of refiled. The cell belongs to this unit's rows."
+    },
+    {
+      "cells": "Deaths at older age groups!B87",
+      "suspicion": "Typed 0.651362203 where the row's other cells are SUMPRODUCTs and the parent had a formula.",
+      "why_dismissed": "Not dismissed: already filed as deaths-at-older-age-groups-b87-typed-weighted-efficacy. Reviewed instead of refiled."
+    },
+    {
+      "cells": "Deaths at older age groups!B53:H62",
+      "suspicion": "Mechanical lead: four formula patterns per row.",
+      "why_dismissed": "Deliberate layout: B, C, E, G read the four age columns of 'Probability of death' and D, F, H are the adjusted copies of C, E, G. Each pattern is the same in all ten rows."
+    },
+    {
+      "cells": "Deaths at older age groups!B70:E72",
+      "suspicion": "Mechanical lead: 'Measles vaccine', 'BCG vaccine', 'Rotavirus vaccine' read rows 60 to 62 while rows 82 to 84 carry the same labels.",
+      "why_dismissed": "Rows 67 to 72 are probabilities of death by vaccine and should read the disease rows 53 to 62; rows 82 to 84 are efficacies. Correct as written."
+    },
+    {
+      "cells": "Deaths at older age groups!E51",
+      "suspicion": "Mechanical lead: E51 and G51 empty in a filled row.",
+      "why_dismissed": "The adjustment applies to the adjusted columns D, F, H only; E and G are the raw columns and need no entry."
+    },
+    {
+      "cells": "Deaths at older age groups!C63",
+      "suspicion": "Totals C63, E63, G63 and the under-5 shares F67:F72 are read by nothing.",
+      "why_dismissed": "C63, E63, G63 are the unadjusted totals, shown beside the adjusted ones that the model uses. F67:F72 are unread because B87 is typed (the filed finding)."
+    },
+    {
+      "cells": "Deaths at older age groups!C29",
+      "suspicion": "Outside the unit, seen while following results downstream: C29 and C41 read $B$9 where C17 reads $C$9, and C14, C26, C38 read $B$6/$B$7.",
+      "why_dismissed": "No input can separate the columns: C9, C6 and C7 read CEA Main!C20, C11 and C12, which are themselves =$B$20, =$B$11 and =$B12. Not a slip that can change a number."
+    },
+    {
+      "cells": "CEA Main!C88",
+      "suspicion": "The only reader of row 48 adds discounted deaths at older ages to undiscounted under-5 deaths, then applies the adjustments in C42, C43 and C69.",
+      "why_dismissed": "Row 48 is labelled as discounted and C88 is marked 'For reference only'; mixing the two is a choice. The adjustments it applies are the subject of the filed finding cea-main-c87-cost-per-life-applies-all-adjustments, which I did not re-examine."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The finding on C83 was filed from a unit of another tab, so this unit's audit could only add a repeat-find review by the same model; the picker's view that no claude model had audited the unit was right, but both of its slips were already on file. A line in pick.py's unit description saying how many findings are already filed on a unit's rows (a count only, no titles) would let a coordinator send the second audit of such a unit to a different model family first. I wrote the two reviews in place of duplicate findings, as TASK.md step 8 says, and did not use the review picker.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
