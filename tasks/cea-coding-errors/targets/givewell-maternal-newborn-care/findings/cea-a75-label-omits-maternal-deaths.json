@@ -1,0 +1,42 @@
+{
+  "id": "cea-a75-label-omits-maternal-deaths",
+  "snapshot": "72551f244028",
+  "unit": "cea-r0052-r0098",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA!A75"
+  ],
+  "claim": "The label in CEA!A75 says the cost per death averted counts 'stillbirths + neonatal deaths', but B75:K75 divide the cost by stillbirths, neonatal deaths and maternal deaths averted (rows 72, 73 and 74); the label should name all three.",
+  "evidence": [
+    {"cell": "CEA!A75", "value": "Initial cost per death averted (stillbirths + neonatal deaths)"},
+    {"cell": "CEA!B75", "formula": "=B23/(B72+B73+B74)"},
+    {"cell": "CEA!B75", "value": 2842.829959},
+    {"cell": "CEA!A72", "value": "Total stillbirths averted"},
+    {"cell": "CEA!B72", "formula": "=B50"},
+    {"cell": "CEA!A73", "value": "Total neonatal deaths averted"},
+    {"cell": "CEA!B73", "formula": "=B38"},
+    {"cell": "CEA!A74", "value": "Total maternal deaths averted"},
+    {"cell": "CEA!B74", "formula": "=B66"},
+    {"cell": "CEA!B74", "value": 62.16689149},
+    {"cell": "CEA!A86", "value": "Cost per death averted, after downside adjustments"},
+    {"cell": "CEA!B86", "formula": "=B23/((B72+B73+B74)*B84)"},
+    {"cell": "Summary!B30", "formula": "=SUM(B27:B29)"},
+    {"cell": "Backup of BOTEC!A71", "value": "Cost per death averted (stillbirths + neonatal deaths)"},
+    {"cell": "Backup of BOTEC!B71", "formula": "=B17/(B68+B69+B70)"},
+    {"cell": "Backup of BOTEC!A70", "value": "Total maternal deaths averted"}
+  ],
+  "expected": "A label that names what the row divides by, for example 'Initial cost per death averted (stillbirths + neonatal deaths + maternal deaths)'. No formula or value should change.",
+  "proposed_fix": [
+    {"cell": "CEA!A75", "value": "Initial cost per death averted (stillbirths + neonatal deaths + maternal deaths)"}
+  ],
+  "explanation": "Row 75 is the first result line of the 'Initial results' block. Its label says in brackets which deaths are counted: stillbirths and neonatal deaths. The formula in every column (one pattern, B to K) is total spending (row 23) divided by the sum of rows 72, 73 and 74, and row 74, 'Total maternal deaths averted', is =B66, the maternal deaths averted worked out in rows 56 to 66. So the number includes maternal deaths and the label says it does not. For Afghanistan the stored figure is 2842.829959; the quantity the label describes, =B23/(B72+B73), would be 3099.014414. Which side is out of date: the formula appears to be the intended one. Row 86, the same cost per death after downside adjustments, uses the same three-term sum under a label with no bracket, and Summary!B30 ('Total' deaths averted) also adds all three kinds. The bracket looks like a remnant from before maternal deaths were added: row 74 carries a different number format (#,##0) from rows 72 and 73 (0.0), and the hidden tab 'Backup of BOTEC', an earlier calculation for one country, has the same three rows with the same formats and the same label over the same three-term sum (A71, B71), so the label came across with the block and was never brought up to date. I looked for a reading under which the label is right: 'stillbirths + neonatal deaths' might be meant only to say that stillbirths are counted as deaths, but it still leaves out a term that is in the sum, and a reader comparing this figure with a cost per newborn death or stillbirth averted elsewhere would take it to be one. No note on the row explains it. The point was passed to this unit as a lead by the auditor of rows 1 to 50; the formulas, values and the recalculation here are my own.",
+  "impact": {
+    "size": "none",
+    "basis": "A label only. Nothing reads row 75 (trace.py; mechanical lead 8), so no number can change. For scale, recalc.py with CEA!B75:K75 set to =B23/(B72+B73), the quantity the label describes: B75 2842.829959 -> 3099.014414 (+9.01%), I75 2501.181198 -> 2542.756604 (+1.66%, the smallest), J75 2699.694797 -> 3173.107963 (+17.5%, the largest); CEA!B120:K120 and Summary!B45:K45 unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

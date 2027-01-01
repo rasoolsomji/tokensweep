@@ -1,0 +1,48 @@
+{
+  "unit": "cea-r0052-r0098",
+  "snapshot": "72551f244028",
+  "completed": true,
+  "checked": "Every row of the unit. Read all 25 formula rows against their labels and traced each with trace.py --brief: each row is one pattern across B to K and every reference stays in its own column or is $-fixed (rows 57, 84, 94). Row 56: looked up the maternal mortality ratio in Source_data for all ten countries by name; each country has exactly one such row (2017, 'Per 100000 live births') and the ten stored values equal them, with no divisor in row 56 and /100000 applied once in row 66. Row 59: derived the facility rate from overall = f*fac + (1-f)*fac/r and confirmed the formula; it is the same construction as rows 13 and 29. Compared the three chains step by step: neonatal (rows 26 to 41) applies the effect to live births (row 15) at the facility rate per 1000, times the share of deaths that are early; stillbirths (rows 44 to 53) to pregnancies (row 8) at the facility stillbirth rate times the fresh share; maternal (rows 56 to 69) to live births at the facility ratio per 100,000. Each has 1 - RR, one IV and one EV adjustment, applied once (rows 35, 49, 65). Row 77 adds the three values once each (rows 41, 53, 69), with weights 84, 84 and 125 on neonatal deaths, stillbirths and maternal deaths; rows 78 to 98 divide by total spending (row 23) and apply the downside factor and the excluded-effects factor once each; rows 84 and 94 read the two totals on Supplementary (B38 = 0.89, B47 = 1.25). Typed values: whence.py and the evidence review (sources/1zlHPdWDUP): B61 0.68 = 'Weighting of evidence'!C30 (three trials, weights 0.2, 0.5, 0.3 summing to 1: 0.222 + 0.425 + 0.033); B63 0.6 = 'Internal and external validity'!D5; B64 0.6 = D24 of the same tab; the note on A68 gives 110 + 15 = 125. Worked Sierra Leone (column J) by hand from the typed inputs and the Source_data figures through rows 53 to 98: every stored value reproduced (J59 1048.882792, J66 118.1467205, J77 71362.97915, J98 11.08529684). Downstream: Summary rows 14, 19, 24, 34, 35, 41 and 42 read the right rows of this unit, in the same order (neonatal, fresh stillbirth, maternal) wherever the three appear together; Summary rows 29, 37 and 39 reproduce rows 66, 77 and 80 exactly, and Summary!B45:K45 equal CEA!B120:K120; CEA rows 102 to 110 read the Supplementary cells whose labels match theirs; rows 112, 114 and 121 read rows 97, 96 and 98 of this unit in their own columns.",
+  "not_checked": "The moral weights 84 (rows 40 and 52) and 125 (row 68) cite a document and a derivation that are not in the repository; only their internal consistency was checked (row 52 equals row 40 as its note says; 110 + 15 = 125). The UNICEF figures in Source_data were taken as pasted. The leverage and funging block (rows 100 to 121, and Supplementary rows 49 to 94) was read only far enough to see that it takes this unit's rows correctly.",
+  "findings": [
+    "cea-a75-label-omits-maternal-deaths"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!B57:K57",
+      "suspicion": "Row 57 is the ratio of the maternal mortality ratio among facility births to that among home births. It is =$B$11 in all ten columns, fixed on Afghanistan's cell of row 11 (the same ratio for stillbirths), while row 11 holds ten typed values of 0.71 and row 13 reads each column's own (=B10/(B12+(1-B12)/B11)). The own-column form would be =B$11. Row 27 (the neonatal ratio, outside this unit) is built the same way, and the next row in both blocks is own-column (row 58 and row 28 are =B$12). Figures: nothing differs today. With B11 alone set to 0.8, all ten results move as built (CEA!B120 +5.21%, F120 +1.2%, K120 +8.3%); with rows 27 and 57 as =B$11 only B120 moves (+5.21%). With C11 alone set to 0.8, C120 moves +1.6% as built (stillbirths only) and +5.74% with =B$11.",
+      "why_dismissed": "Not settled by the workbook, and what I found leans towards a choice. The other rows of this unit that read rows 11 to 20 (row 58 =B$12, row 66 reading B15, rows 75, 78, 86, 89 and 97 reading B23) all use their own column, but those rows hold country figures or per-column formulas, so they could not be written any other way; they say nothing about a shared assumption. Where this workbook shares one assumption across places it fixes on column B: RFMF!F2:F57 are =CEA!$B$27 for 56 countries, RFMF column J reads CEA!$B$35 and column M reads CEA!$B$18, and Supplementary works leverage out once from CEA column B. Under that habit =$B$11 is the intended form and C11:K11 are typed copies that reach only row 13; under the other reading rows 27 and 57 should be =B$11. Either way the model is consistent as long as row 11 is changed in all ten columns together. Confidence that the authors would call row 57 a slip is low, so it stays here with the figures, as the auditor of rows 1 to 50 left row 27."
+    },
+    {
+      "cells": "CEA!B61:K61",
+      "suspicion": "Handoff from the audit of rows 1 to 50: the pooled maternal effect 0.68 gives 30% weight to a study estimate of 0.11 whose quoted interval is '0.11 to 1.00'.",
+      "why_dismissed": "Tested and agreed. 'Randomized studies'!M11 in sources/1zlHPdWDUP is typed 0.11 and its note quotes the paper with the same figures ('AOR for DiD = 0.11; 95% CI: 0.11 to 1.00; p = 0.050'), so the review copies its source; the pooled cell C30 sums the right three rows and the typed 0.68 equals it exactly. Which period's estimate to use is the reviewers' judgement."
+    },
+    {
+      "cells": "CEA!B80:K80",
+      "suspicion": "Rows 80, 90 and 98 divide by a typed 0.00335, where the cell their note cites (GiveDirectly!B87 in sources/1B1fODKVbn) is 0.00335453394; row 120 writes the same figure as 335/100000.",
+      "why_dismissed": "Rounding of an entered value to the figure the note itself states ('We divide by 0.00335'). With the unrounded figure row 98 falls by 0.135% in every column (B98 10.20851819 -> 10.1947205). The three rows and row 120 agree with each other."
+    },
+    {
+      "cells": "CEA!B52:K52",
+      "suspicion": "The weight for a fresh stillbirth is typed 84 in each column, not read from row 40, although its note says the neonatal weight is used; the two would drift if row 40 were revised.",
+      "why_dismissed": "The two rows are separate parameters with their own notes, every input in this tab is typed once per column, and the values agree (84). Summary rows 33 and 34 read the two rows separately. Not a slip I could show."
+    },
+    {
+      "cells": "CEA!B66:K66",
+      "suspicion": "The neonatal and stillbirth chains each restrict the effect to a share of deaths (row 36, early neonatal; row 46, fresh stillbirths); the maternal chain has no such step and applies the effect to the whole maternal mortality ratio among facility births.",
+      "why_dismissed": "A modelling choice, not a mechanical slip: no label or note promises a share for maternal deaths, and the Summary tab builds the maternal line the same way (Summary!B29)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA!B114:K114",
+      "note": "=(B96*B3)+B112 credits the NGO's share of the value (row 3) and row 119 divides by the NGO's cost (row 20) only, while the note on A100 says costs of other philanthropic actors 'are counted the same way as costs to our charities'. Row 4 is 0 in every column, so nothing differs today. Already measured: with B4 = 0.1, B120 goes 12.05357353 -> 10.35926386 as built and to 10.34042065 with =(B96*(B3+B4))+B112 and row 119 as =B118/(B20+B21), so the two readings are 0.2% apart. Supplementary rows 77 to 92 treat other philanthropic actors as an actor that is crowded out, which fits the formula as built; for the auditor of rows 100 to 121 to judge."
+    }
+  ],
+  "feedback": "The point filed as cea-a75-label-omits-maternal-deaths reached me as a lead before my own examination (from the session that assigned the unit, and again as a handoff in the coverage record of rows 1 to 50), so it is not an independent discovery; I checked it myself and filed it because no finding was on file for the cell. For row 57 I took the cautious choice and did not file. trace.py --brief prints 'every cell reads its own column (or a $-fixed one)' for row 57 without saying which of the two it is; a separate word for a $-fixed reference that lands under another column's header would have pointed at rows 27 and 57 directly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
