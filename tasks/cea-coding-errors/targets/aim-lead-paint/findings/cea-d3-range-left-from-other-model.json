@@ -1,0 +1,73 @@
+{
+  "id": "cea-d3-range-left-from-other-model",
+  "snapshot": "d8aba7130eaf",
+  "unit": "cea-r0001-r0034",
+  "category": "stale-value",
+  "cells": [
+    "CEA!C3:D3"
+  ],
+  "claim": "The minimum and maximum typed for the ongoing charity costs (CEA!C3 = 100,000, D3 = 400,000) are the range of a 250,000 best guess, which is what the publisher's alcohol-tax model on the same template has in this row; here the best guess B3 is 150,000, so this is the only drawn row whose range is not centred on its best guess, and the draw in E3, a normal centred on B3 with the range's width, falls below the stated minimum about a quarter of the time and below zero 2.5% of the time.",
+  "evidence": [
+    {
+      "cell": "CEA!A3",
+      "value": "Ongoing charity costs"
+    },
+    {
+      "cell": "CEA!B3",
+      "value": 150000
+    },
+    {
+      "cell": "CEA!C3",
+      "value": 100000
+    },
+    {
+      "cell": "CEA!D3",
+      "value": 400000
+    },
+    {
+      "cell": "CEA!E3",
+      "formula": "=NORMINV(rand(), $B3, (($D3-$C3)/(1.96*2)))"
+    },
+    {
+      "cell": "CEA!B4",
+      "formula": "=B3*0.5"
+    },
+    {
+      "cell": "CEA!C4",
+      "value": 50000
+    },
+    {
+      "cell": "CEA!D4",
+      "value": 100000
+    },
+    {
+      "cell": "CEA!B2",
+      "value": 100000
+    },
+    {
+      "cell": "CEA!C2",
+      "value": 50000
+    },
+    {
+      "cell": "CEA!D2",
+      "value": 150000
+    }
+  ],
+  "expected": "A minimum and maximum for row 3 that sit either side of the 150,000 best guess at equal distance, as in every other drawn row. Row 4, described as 50% of row 3, has 50,000 to 100,000, which is half of 100,000 to 200,000, so the maximum that fits the rest of the tab is 200,000.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!D3",
+      "value": 200000
+    }
+  ],
+  "explanation": "Column E of the CEA tab draws each input as NORMINV(rand(), best guess, (maximum - minimum)/(1.96*2)): a normal distribution centred on column B whose 95% interval has the width of the stated range. That only reproduces the stated range when the best guess is its midpoint, and in 24 of the 25 drawn rows it is: the typed ranges are 100,000 in 50,000 to 150,000 (row 2), 75,000 in 50,000 to 100,000 (row 4), 10 in 5 to 15, 5 in 3 to 7 (rows 6 and 10), 0.1 in 0.05 to 0.15, 0.5 in 0.25 to 0.75, 8 in 4 to 12, 0.5 in 0.3 to 0.7, 0.2 in 0.1 to 0.3, 20 in 15 to 25, 0.5 in 0.35 to 0.65, 2.8 in 1.8 to 3.8, and the other eleven are formulas of the form B minus and plus the same amount. Row 3 is the exception: best guess 150,000, minimum 100,000, maximum 400,000, whose midpoint is 250,000. The sister model shows where those two numbers come from. In the target aim-alcohol-tax, built by the same publisher in the same year on this template, row 3 of the CEA tab has B3 = 250000, C3 '=B3-150000' and D3 '=B3+150000', that is 100,000 and 400,000. In this workbook the best guess was lowered to 150,000 (the description says three staff members where the alcohol model says four plus a buffer) and the two ends of the range stayed as they were, typed. The next row was brought into line: the alcohol model's reduced cost is 125,000 in 75,000 to 175,000, and here it is 75,000 in 50,000 to 100,000, which is exactly half of 100,000 to 200,000. What E3 then draws: the standard deviation is (400,000 - 100,000)/3.92 = 76,531 around 150,000, so the 95% interval of the draws is 0 to 300,000, not 100,000 to 400,000. A draw is below the stated minimum of 100,000 with probability about 26% (0.65 standard deviations below the centre), negative with probability 2.5% (150,000 is exactly 1.96 standard deviations), and above 300,000 with probability 2.5%, so the upper quarter of the stated range is hardly ever reached. E3 is the full yearly cost the timeline charges in the first years (CEA!C38 onwards read $E$3), so a negative draw makes the charity's own cost negative in those years. Innocent explanations considered. (1) The range is meant to be lopsided, on the description's remark that the charity 'could likely be run on a lower budget': that remark points down, not up to 400,000, and a lopsided range cannot be carried by this draw formula in any case, which puts 26% of draws below the stated floor; on that reading E3, not D3, would be the cell to change, and the row still does not do what its columns say. (2) The maximum was kept at 400,000 'to be consistent with our other reports': the same sentence is about the best guess ('we've assumed higher amount'), and the other report's 400,000 is the top of a range around 250,000. (3) Rounding or a revised source: there is no source; rows 2 to 4 are the authors' own budget assumptions. The sister workbook is not under this target's sources/ folder, so its cells are described here and not quoted as evidence; they are in targets/aim-alcohol-tax/snapshot, tab CEA, row 3. If the authors meant 150,000 plus and minus 150,000, as the sister's formulas would give, the fix is C3 = 0 and D3 = 300,000 instead, which leaves the spread as it is now and only makes the columns say what is drawn; the row 4 range is the reason for proposing 200,000.",
+  "impact": {
+    "size": "unknown",
+    "basis": "The headline cells CEA!B53:B60 average 1,000 stored trials and column E cannot be redrawn by recalc.py, so the effect on them cannot be measured. What can be said: the mean of E3 does not change (it is B3 either way), so the mean discounted cost (CEA!B56) is about the same; the standard deviation of the ongoing cost falls from 76,531 to 25,510 with D3 = 200,000, which narrows the spread of the costs and so of the benefit-cost ratio (CEA!B59:B60), and lowers a little the mean of the trials' ratios (CEA!B58), since a ratio rises more when its cost falls than it drops when the cost rises. Measured on one trial with recalc.py, every other draw set to its best guess ('Uncertainty analysis'!E2 = 2604360.126, F2 = 69.21553656): with E3 at the two ends of the 95% interval it has now, 0 and 300,000, the discounted cost E2 is 2080817.545 and 3127902.706 and the benefit-cost ratio F2 is 86.63046114 and 57.63036783; at the ends of the proposed interval, 100,000 and 200,000, E2 is 2429845.932 and 2778874.319 and F2 is 74.18667213 and 64.86877879. On the stored draw (E3 = 262798.3667, which is 1.47 standard deviations above the centre), the same point of the narrower distribution is 187599.4556: E2 2571703.014 -> 2370308.087 (-7.83%), F2 42.9845544 -> 46.6367679 (+8.5%). 'CEA point estimate'!B59:B60 and 'CEA with counterfactuals'!B65:B66 read only the best guess and do not move."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
