@@ -1,0 +1,41 @@
+{
+  "finding": "ghg-botec-b12-success-chance-applied-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written as the auditor of toc-1-more-local-groups-r0001-r0055, the unit that holds the chance of success itself ('ToC #1 More local groups'!B45). It is by the author's model and it is not a blind repeat find: I had been told before I began that a double application of a chance of success on the greenhouse-gas side was on file, so this adds no independent confirmation. What I did myself, starting from the input and not from the finding. (1) I listed every reader of B45 in the workbook by searching the cell files of all tabs. Outside the unfilled uncertainty columns it has three: B46 in its own tab (=B44*B45), 'ToC #2 Stronger local teams '!B47 (a plain link), and GHG BOTEC!B12. There is no range or whole-column formula anywhere that takes it in. (2) On the DALY side the chance is used once in each pathway: in the first tab B46 feeds B47, B55, B59, B65, B83 and B104 and none of those rows reads B45 again; in the second tab B47 enters B48 (=B46*B47) once and the rows after it multiply by the 10% relative increase (B59), not by B47 again (B60, which does multiply B47 by B59, is a display row that nothing reads). (3) On the CO2 side it is used twice: GHG BOTEC!B3 reads the second tab's B48, which is 2.3205 x 20% = 0.4641, and B12 multiplies the count of cities by B45 in its first term and by B47 (the link to B45) in its second. B3 and B12 meet in B13 (=B11*B12/1000, with B11 built on B9 =B3*10^-9 * B8*10^9), so every ton carries 0.2 x 0.2. (4) A comparison the finding does not give: the two sides of the model can be put in the same unit, city-years of reduced concentration. The first pathway's DALYs are built on teams x years x expected reduction = 12.2525 x 2 x 0.4641 = 11.373 µg/m3 city-years (B93 x B61 x B46, times people per city and burden per person). The first term of the CO2 estimate is built on 0.4641 x (12.2525 x 0.2 x 1 x 2) = 0.4641 x 4.901 = 2.275, exactly a fifth of the same quantity. The second term is a fifth of the second pathway's in the same way (DALY side 15 x 7 x 0.4641 x 10% = 4.873; CO2 side 0.4641 x 15 x 0.2 x 0.1 x 7 = 0.975). (5) Innocent readings I tried. That B3 is meant as the reduction in a city where the team succeeds: its own label says '(expected value)' and it reads the row labelled 'Average expected treatment effect', two rows below the 2.3205. That the extra 20% is deliberate caution: the comment on B12 says what the cell includes (attribution and counterfactual duration) and is silent on the chance of success, and a deliberate discount would not be written as a second use of the same input, since the result then moves with the square of it (see the impact check). That 'Cities affected' means cities where the team succeeds: then B12 is right and B3 is the cell that should not carry the chance, which is the finding's own proposed fix. None holds. The category (double-count), the cells and the proposed fix (B3 reading B46 of the second tab) are right; the alternative fix in the finding gives the same number. The rows of my unit that B12 reads (B45) and the rows it names in the first tab (B93, B57, B61) are the cells its comment describes; the references themselves are not wrong.",
+  "impact_check": "recalc.py, run by me. With GHG BOTEC!B3 set to ='ToC #2 Stronger local teams '!B46: GHG BOTEC!B3 0.4641 -> 2.3205, B12 unchanged at 7.001, B16 and Summary!C6 31425.85155 -> 157129.2577 (+400%), Summary!D6 12.72837426 -> 2.545674853 (-80%); Summary!G2:G4 unchanged at 59.89255706, 144.7385186, 42.3628716. A test of my own, halving the input instead of doubling it: 'ToC #1 More local groups'!B45 = 0.1 with the workbook as it stands gives Summary!C2 7227.041733 -> 3613.520867, C3 2990.537789 -> 1495.268895, C4 10217.57952 -> 5108.789761 (each halved) but Summary!C6 31425.85155 -> 7856.462887 (a quarter) and D6 12.72837426 -> 50.91349705 (four times). The same input with the fix in place: C6 -> 78564.62887, half of the corrected 157129.2577, and D6 -> 5.091349705, twice the corrected 2.545674853. My figures for the fix agree with the finding's. The size is large for Summary!D6, which the README names as an output cell; the dollars-per-DALY outputs are untouched.",
+  "evidence": [
+    {
+      "cell": "ToC #1 More local groups!B45",
+      "value": 0.2
+    },
+    {
+      "cell": "ToC #1 More local groups!B46",
+      "formula": "=B44*B45"
+    },
+    {
+      "cell": "ToC #2 Stronger local teams !B47",
+      "formula": "='ToC #1 More local groups'!B45"
+    },
+    {
+      "cell": "ToC #2 Stronger local teams !B48",
+      "formula": "=B46*B47"
+    },
+    {
+      "cell": "GHG BOTEC!B3",
+      "formula": "='ToC #2 Stronger local teams '!B48"
+    },
+    {
+      "cell": "GHG BOTEC!B12",
+      "formula": "='ToC #1 More local groups'!B93*'ToC #1 More local groups'!B45*'ToC #1 More local groups'!B57*'ToC #1 More local groups'!B61 + 'ToC #2 Stronger local teams '!B95*'ToC #2 Stronger local teams '!B47*'ToC #2 Stronger local teams '!B59*'ToC #2 Stronger local teams '!B66"
+    },
+    {
+      "cell": "GHG BOTEC!B13",
+      "formula": "=B11*B12/1000"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
