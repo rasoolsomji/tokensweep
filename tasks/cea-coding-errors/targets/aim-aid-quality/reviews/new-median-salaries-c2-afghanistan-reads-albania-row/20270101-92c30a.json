@@ -1,0 +1,16 @@
+{
+  "finding": "new-median-salaries-c2-afghanistan-reads-albania-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A third review by the author's model, so it does not count as a confirmation, and not an independent discovery: the session that handed me unit new-median-salaries-r0092-r0181 gave me this finding's id beforehand, and the id says what it claims. I write it because it is the first check made from an audit of the salaries tab itself and not from a CEA tab. The unit's printout shows rows 2 to 4 as context, and there C2 is =B3*365*1.28 over a B2 of 'NA', and C3 is empty. I then read every formula of the tab from the cells file with a short script: column C has 196 formulas in rows 2 to 198, 195 of them =B<own row>*365*1.28 and C2 the only one reading another row; C3 is the only empty cell; column F is =C<row>/(D<row>*(1-E<row>)) in all 197 rows; columns B, D and E hold no formulas. In my own rows, 92 to 181, there is no exception of either kind, and the 11 countries in them whose income is 'NA' (New Zealand's C131 among them) keep the own-row formula and show #VALUE!, which is what Afghanistan's row would show if C2 read B2. The country names in column A are unique and in alphabetical order, so the exact-match lookup in BOTECs!I8 lands on row 2 and returns the 7,827 built from Albania's income. I also checked the sister comparison given in the review of 2027-01-01, from the cells files: in aim-differentiated-learning 'Data Median salaries' O3 (Afghanistan) is =N3*365*1.28 and shows #VALUE!, and O4 (Albania) is =N4*365*1.28 = 5636.63111, giving R4 = 12753.17105; in aim-battery-recycling and aim-brick-kilns 'Median salaries' O3 is =N4*365*1.28 and O4 is empty, as here. One sister with the pair put right is good evidence that this is a slip and not a stand-in for Afghanistan's missing figure. Category, cells and fix are right. On size I agree with the earlier reviews: three displayed numbers are wrong (F2, F3, BOTECs!I8) and no result reads them.",
+  "impact_check": "My own recalc.py with C3 set to =B3*365*1.28 and C2 set to =B2*365*1.28: 'NEW median salaries'!F3 0 -> 12753.17105; F2 7827.001811 -> #VALUE!; BOTECs!I8 7827.001811 -> #VALUE!; BOTECs!CM8 117.7758332, 'CEA 1 - Education best buys'!B137 314.7000365, 'CEA 2 - Health best buys'!B137 95.37016764 and 'CEA 3 - Cash'!B113 1610.656808 unchanged.",
+  "evidence": [
+    {"cell": "NEW median salaries!C2", "formula": "=B3*365*1.28"},
+    {"cell": "NEW median salaries!B2", "value": "NA"},
+    {"cell": "NEW median salaries!C92", "formula": "=B92*365*1.28"},
+    {"cell": "NEW median salaries!C131", "formula": "=B131*365*1.28"},
+    {"cell": "NEW median salaries!C181", "formula": "=B181*365*1.28"},
+    {"cell": "NEW median salaries!F3", "value": 0}
+  ],
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}

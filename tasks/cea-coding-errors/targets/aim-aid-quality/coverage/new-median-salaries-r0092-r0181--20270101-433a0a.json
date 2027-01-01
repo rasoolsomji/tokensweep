@@ -1,0 +1,48 @@
+{
+  "unit": "new-median-salaries-r0092-r0181",
+  "snapshot": "d2c8272ddb8f",
+  "completed": true,
+  "checked": "Rows 92 (Jordan) to 181 (Tunisia) of 'NEW median salaries', 90 countries, and for context the whole tab (rows 1 to 198; it has no rows below 198). Headings: A country; B 'Median income or consumption (2017 $)', dollars per day, typed, heading linked to an Our World in Data page on daily median income; C 'Annual income (2024 $)', =B*365*1.28, with a note on C1 linking an inflation calculator for 2017 dollars (the 1.28); D '% working age', typed, format 0%; E 'Unemployment', typed fraction; F 'Median salary of working people', =C/(D*(1-E)). Formulas: unit.py groups the 180 formulas into two patterns per row with no exception in the unit; I confirmed with a read-only script over the cells file that in rows 92 to 181 every C is =B<own row>*365*1.28 and every F is =C<own row>/(D<own row>*(1-E<own row>)), that B, D and E hold no formulas, and ran trace.py --brief on C92:C181 and F92:F181 (no reference lands under an unexpected header). First and last rows of the unit (92, 181) and of the tab (2, 198) read individually. Across the whole tab the only breaks are C2 (=B3*365*1.28) and the empty C3, both on file. Data gaps in the unit: 11 rows have 'NA' in B (Kuwait, Libya, Liechtenstein, Monaco, Montserrat, New Zealand, Oman, Qatar, Saudi Arabia, Singapore, Somalia) and 10 rows hold a pasted #VALUE! in E; the formulas handle these uniformly (18 of the unit's 90 salaries show #VALUE!). Typed values: names in column A are unique and alphabetical over the whole tab; B runs 1.12 (Madagascar) to 79.70 (Luxembourg), E 0.0013 (Qatar) to 0.2884 (South Africa), D 0.201 (Qatar) to 1.052 (Central African Republic); I read all 90 rows for a value out of line with its country and found none apart from what column D is (below). I compared columns A, B, D and E of all 197 rows with the same pasted block in the salaries tabs of aim-differentiated-learning, aim-battery-recycling and aim-brick-kilns (columns M, N, P, Q there, one row lower): identical in every cell, so nothing in this copy was retyped or shifted. Readers: six formula cells outside the tab read it. 'CEA 1 - Education best buys'!B15, 'CEA 2 - Health best buys'!B15 and 'CEA 3 - Cash'!B14 are =50000+(5*'NEW median salaries'!F189), the United States row, column F, matching the $59,979 quoted in their descriptions. BOTECs!I7:I9 look column F up by country name with an exact match on column A: Indonesia (row 84, 6152.372222), Afghanistan (row 2, 7827.001811) and Tonga (row 179, 6525.566857); each lands on the row of its own country. Of my unit's rows only Tonga's reaches a result: BOTECs!I9 -> N9 (=50000+(5*I9)) -> CM9 -> CEA 1!B128 -> B129 -> B140. After this examination I pulled, ran unit.py --leads, read the two findings filed on the tab and their reviews, searched the coverage records for handoffs naming the tab (one, on D2, which the filed finding answers), and checked the hyperlink reported for the heading of column D: the link column of snapshot/cells/13-new-median-salaries.tsv holds https://ourworldindata.org/grapher/age-dependency-ratio-of-working-age-population for D1, https://ourworldindata.org/grapher/daily-median-income for B1, https://ourworldindata.org/grapher/unemployment-rate for E1 and nothing for A1, C1 and F1. I wrote a review of each filed finding; I file nothing new.",
+  "not_checked": "The typed figures in B, D and E against the pages their headings link to: those pages are not in the repository (whence.py finds no match in sources/ for the rows I tried, 171 and 179, as expected), and the audit does not use the network. So I cannot say whether any single figure is the right year or the latest value, only that the block is identical to the three sister copies. Which year each pasted column refers to is not stated in the tab. I did not audit BOTECs or the CEA tabs beyond the cells that read this tab.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "NEW median salaries!D92:D181",
+      "suspicion": "The column headed '% working age' holds figures that cannot be working-age shares (in my rows Niger 0.98, Somalia 0.97, Mali 0.96 at the top and Qatar 0.20, Kuwait 0.27 at the bottom), and column F divides by them.",
+      "why_dismissed": "Real, and already filed for the whole column as new-median-salaries-d2-dependency-ratio-as-share; I wrote a review of it with the heading cell's link as new evidence and did not file again. The finding lists D2:D198 and F2:F198, so my rows are already among its cells."
+    },
+    {
+      "cells": "NEW median salaries!A198",
+      "suspicion": "In sister workbooks the template's 'global average' and 'global median' rows of the salaries tab stop one row short of the country list (median-salaries-d276-global-average-stops-short in aim-battery-recycling, data-median-salaries-d276-global-average-stops-at-row-199 in aim-differentiated-learning). Does this tab have the same slip?",
+      "why_dismissed": "No. This workbook's tab is only the pasted block of six columns, ending at row 198 (Zimbabwe). It has no summary rows and no AVERAGE, MEDIAN or SUM anywhere, and no other tab averages it. There is nothing to file here."
+    },
+    {
+      "cells": "NEW median salaries!F131",
+      "suspicion": "The three models are about New Zealand, Sweden and Australia, but the policy cost ('5 x median local salary') reads the United States row. New Zealand's row, in my unit, has 'NA' for income, so its salary is #VALUE!; Sweden's (F171) is 42,831 and Australia's (F11) 46,966.",
+      "why_dismissed": "Two earlier audits of the CEA tabs already set this aside as a choice of the authors, and the tab gives a reason they could not use New Zealand: it has no figure. The description quotes the $59,979 they used. For a person weighing it: with B15 of CEA 1 reading Sweden's row instead, B15 goes 349,896 -> 264,155 and the three education results fall by 11.7% (B134 100.26 -> 88.49, B137 314.70 -> 277.74, B140 81.20 -> 71.66). Not a mechanical slip that I can show."
+    },
+    {
+      "cells": "NEW median salaries!F179",
+      "suspicion": "The mechanical leads list 72 salaries in my rows, Tonga's among them, as calculated numbers that nothing reads, and trace.py shows F179 as read by no cell.",
+      "why_dismissed": "The tab is a lookup table, so unread rows are expected. Tonga's is in fact read: BOTECs!I9 finds it by name through INDEX and MATCH over whole columns, which the tools do not count as a reader (see feedback)."
+    },
+    {
+      "cells": "NEW median salaries!E125",
+      "suspicion": "Two pairs of countries share an unemployment figure to the last digit (Iceland and Mozambique 0.0379; Austria and Nicaragua 0.0499), which could mean a row pasted twice.",
+      "why_dismissed": "The figures have three or four significant digits, so two coincidences among 178 values are unremarkable; the rows are far apart and their other columns differ. The sister copies hold the same values."
+    },
+    {
+      "cells": "NEW median salaries!C92:C181",
+      "suspicion": "Column C multiplies a figure in 2017 international dollars by 1.28, a United States inflation factor typed into every formula, and calls the result 2024 dollars; column F treats everyone of working age who is not unemployed as a worker.",
+      "why_dismissed": "Both are the authors' method for a rough salary figure, the same in every row and in the sister workbooks, and the note on C1 gives the source of 1.28. Not mechanical."
+    },
+    {
+      "cells": "NEW median salaries!A195",
+      "suspicion": "A 'World' row sits in the country list between Vietnam and Yemen.",
+      "why_dismissed": "Harmless here: the tab is read only by a fixed reference to row 189 and by exact name lookups, and nothing averages the list."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "1. The link column of the cells files is evidence the validator cannot take: a review or finding can quote a cell's formula or value but not its hyperlink, so the link on D1 had to be given in the reasoning text only. Links on heading cells are not shown by unit.py, rows.py or trace.py either; an auditor sees them only by opening the .tsv. Showing a heading cell's link next to its text in unit.py would have let the first auditor of this column identify the series. 2. trace.py's 'read by' list and the mechanical lead 'calculated numbers that nothing else reads' do not count cells that read a whole column through INDEX and MATCH (BOTECs!I7:I9 read column F of this tab that way), so a lookup table's used rows look unread. 3. Choices made: the session that gave me this unit told me beforehand the ids and outline of the two findings on file for the tab and of the hyperlink reported in a sister target, so neither review is an independent find and each says so. I wrote the review of the C2 finding although my model has already reviewed it twice, because I was asked to review each finding my own tracing supports; it adds the whole-column check made from this tab and a re-check of the sister comparison. I kept my examination of the rows before running unit.py --leads, pick.py --existing or reading any record of this target. 4. I was asked to file the template's short summary range if this tab had it; it does not (see leads_dismissed), so there is no new finding in this cycle.",
+  "agent": {"model": "claude-fable-5-2", "harness": "Claude Code"}
+}
