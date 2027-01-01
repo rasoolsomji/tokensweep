@@ -1,0 +1,37 @@
+{
+  "finding": "cfrs-c38-note-quotes-case-figures",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding: I came to the same point on my own while auditing cfrs-r0067-r0122, before looking at what was filed, and write this in place of a second finding. Rows 74, 80, 100 and 120 of my unit read C38 and C39, so I read those cells and their notes. The note on C38 says 'World Malaria Report estimates 123.9m cases in the West Africa Region, while \"confirmed and presumed\" deaths only total 66.9m', and the formula is =17100*311500/25600. The two figures in the note are the ones inside C6 (=24700000*1239/669) and C7 (=(123900000-C6)), and the note on C6 has the same sentence with 'cases' throughout, so the C38 note is the C6 note with the word changed and the numbers left. Two further checks that the note, not the formula, is the stale side. First, the note's figures cannot be death counts: 66.9 million deaths would be more than half of the 123.9 million estimated cases, while the formula's own figures give an all-ages rate of 311,500 over 123.9 million, 0.25% (B120), next to 0.32% from the GBD figures for Nigeria (B119). Second, the formula is internally consistent with its neighbours: C39 takes the over-5 deaths as 311500-C38, and B74 (=C38/sum(C38:C39)) returns 0.66796875, which is exactly 17,100 over 25,600, the reported under-5 share the construction is meant to preserve. I could not check 17,100, 311,500 or 25,600 against the report, which is not in sources/ (whence.py finds nothing for them in the three source workbooks). Category and impact are right as filed: a note over a formula that needs no change.",
+  "impact_check": "No number can change: the correction is to the text of a note. recalc.py --watch gives CFRs!B80 0.004548540376 and CFRs!B100 0.00132336417 as stored, and they do not depend on the note.",
+  "evidence": [
+    {
+      "cell": "CFRs!C38",
+      "formula": "=17100*311500/25600"
+    },
+    {
+      "cell": "CFRs!C6",
+      "formula": "=24700000*1239/669"
+    },
+    {
+      "cell": "CFRs!C7",
+      "formula": "=(123900000-C6)"
+    },
+    {
+      "cell": "CFRs!B74",
+      "formula": "=C38/sum(C38:C39)"
+    },
+    {
+      "cell": "CFRs!B74",
+      "value": 0.66796875
+    },
+    {
+      "cell": "CFRs!B120",
+      "value": 0.002514124294
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
