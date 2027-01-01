@@ -1,0 +1,29 @@
+{
+  "finding": "cea-with-counterfactuals-c41-timeline-one-year-shorter",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding; I reached the count on my own while auditing CEA rows 36 to 61, before reading this finding or knowing it existed. From the CEA side: row 37 ends the timeline at round(E14+E24) with a <= test and rows 49 and 50 count benefits from the year that is at least E24, both ends included, so with every draw at its best guess (horizon 20, delay 20) the benefit years are 20 to 40, twenty-one of them, and the point estimate is built the same way. The notes on A49 and A50 say the benefits are counted 'from the point at which the benefits begin, over the assumed time horizon', and the horizon's description is 20 years, so the two tabs I was comparing count one year more than they describe. I had recorded that as a fence-post question for a person, since on those two tabs alone it could be a convention. The finding adds what I had not looked at: the third tab, holding the same inputs, ends a year earlier with a strict test and so counts exactly 20. I checked that in the snapshot ('CEA with counterfactuals'!C41 is =if(B41+1<$B$18+$B$28, B41+1, \"-\"), rows 55 and 56 there start with >=$B$28 like the other tabs) and reran both alignments. That the three tabs are meant to agree on the length of the benefit period I hold with high confidence: same inputs, same descriptions, and the counterfactuals tab's costs equal the point estimate's to the cent. On which side moves I lean the way the finding does, for the reason above and for its zero-horizon check, but the authors could equally keep 21 years and correct the third tab; the finding gives both effects, which is the right way to leave it. One addition for the CEA tab: there the count also depends on how the draw of E24 is cut to a whole year in rows 49 and 50, which I have filed separately as cea-b49-benefit-start-unrounded-draw; the two points are independent (this one is present with whole-number inputs, that one only with fractional draws).",
+  "impact_check": "My own recalc.py runs. 'CEA point estimate'!C37:BU37 with the strict test: B59 53.89851098 -> 51.66475268 (-4.14%), B60 203.5900399 -> 212.3923842 (+4.32%), as the finding says. The other way of dropping the extra year, starting benefits strictly after the delay ('CEA point estimate'!B49:BU50 with B37>$B$24), removes year 20 and not year 40: B59 -> 50.96926562 (-5.43%), B60 -> 215.2905259 (+5.75%). 'CEA with counterfactuals'!C41:BN41 with the <= test: B59 18784259.62 -> 19596408.98, B60 115769362.2 -> 120774723.9, B65 13.47196455 -> 15.70572286 (+16.6%), B66 814.5211455 -> 698.6752599 (-14.2%). In the CEA tab, on the stored draw, the strict test in CEA!C37:BU37 removes year 39: 'Uncertainty analysis'!D2 110543508.1 -> 104837231.9 and F2 42.9845544 -> 40.76568381 (-5.16%); the 1,000 stored trials cannot be recomputed.",
+  "evidence": [
+    {
+      "cell": "CEA!C37",
+      "formula": "=if(B37+1<=round($E$14+$E$24,0), B37+1, \"-\")"
+    },
+    {
+      "cell": "CEA!B49",
+      "formula": "=if(isnumber(B37), if(B37>=$E$24, B44, 0))"
+    },
+    {
+      "cell": "CEA with counterfactuals!C41",
+      "formula": "=if(B41+1<$B$18+$B$28, B41+1, \"-\")"
+    },
+    {
+      "cell": "CEA with counterfactuals!B55",
+      "formula": "=if(isnumber(B41), if(B41>=$B$28, B50, 0))"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

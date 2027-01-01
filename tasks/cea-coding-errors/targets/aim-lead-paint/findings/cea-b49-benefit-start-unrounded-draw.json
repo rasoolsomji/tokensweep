@@ -1,0 +1,93 @@
+{
+  "id": "cea-b49-benefit-start-unrounded-draw",
+  "snapshot": "d8aba7130eaf",
+  "unit": "cea-r0036-r0061",
+  "category": "inconsistent-formula",
+  "cells": [
+    "CEA!B49:BU50"
+  ],
+  "claim": "Rows 49 and 50 of the CEA tab start counting benefits when the year is at least the unrounded draw of 'Years until benefits will be felt' (E24), while the year row ends the timeline at the rounded sum round(E14+E24) and every other period test in the timeline rounds its draw; a draw of E24 with a fraction below one half therefore starts benefits a year late, so a trial never has more benefit years than the point estimate gives for the same whole-number inputs and has one fewer in about half of all draws.",
+  "evidence": [
+    {
+      "cell": "CEA!B49",
+      "formula": "=if(isnumber(B37), if(B37>=$E$24, B44, 0))"
+    },
+    {
+      "cell": "CEA!B50",
+      "formula": "=if(isnumber(B37), if(B37>=$E$24, B48, 0))"
+    },
+    {
+      "cell": "CEA!E24",
+      "formula": "=NORMINV(rand(), $B24, (($D24-$C24)/(1.96*2)))"
+    },
+    {
+      "cell": "CEA!E24",
+      "value": 21.90550919
+    },
+    {
+      "cell": "CEA!E14",
+      "value": 17.01880761
+    },
+    {
+      "cell": "CEA!C37",
+      "formula": "=if(B37+1<=round($E$14+$E$24,0), B37+1, \"-\")"
+    },
+    {
+      "cell": "CEA point estimate!C37",
+      "formula": "=if(B37+1<=$B$14+$B$24, B37+1, \"-\")"
+    },
+    {
+      "cell": "CEA!B39",
+      "formula": "=if(isnumber(B37), if(and(B37>=round($E$11,0),B37<=round($E$13+$E$11,0)), $E$8*$E$9*$E$18*$E$15*(1+$E$21)^B37, 0))"
+    },
+    {
+      "cell": "CEA!B41",
+      "formula": "=if(isnumber(B37), if(B37<=round($E$10, 0), ($E$26*$E$16)*((1+$E$33)^B37), A41))"
+    },
+    {
+      "cell": "CEA!B42",
+      "formula": "=if(isnumber(B37), if(B37<=round($E$10+$E$13, 0), ($E$26*$E$16)*((1+$E$33)^B37), A42))"
+    },
+    {
+      "cell": "CEA!V49",
+      "value": 0
+    },
+    {
+      "cell": "CEA!W49",
+      "value": 905048.3485
+    },
+    {
+      "cell": "CEA!AN37",
+      "value": 39
+    },
+    {
+      "cell": "Uncertainty analysis!B2",
+      "formula": "=npv(CEA!$E$12, CEA!$49:$49)"
+    },
+    {
+      "cell": "Uncertainty analysis!C2",
+      "formula": "=npv(CEA!$E$12, CEA!$50:$50)"
+    }
+  ],
+  "expected": "The start of the benefit period should be cut to a whole year the same way as the rest of the timeline, by rounding the draw: the year compared with round($E$24,0). With whole-number inputs (all draws at their best guesses) this changes nothing.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!B49:BU49",
+      "formula": "=if(isnumber(B37), if(B37>=round($E$24,0), B44, 0))"
+    },
+    {
+      "cell": "CEA!B50:BU50",
+      "formula": "=if(isnumber(B37), if(B37>=round($E$24,0), B48, 0))"
+    }
+  ],
+  "explanation": "In the CEA tab the period inputs are random draws and are not whole numbers, so every test of the year against one of them has to cut it to a whole year. The tab does this by rounding to the nearest year wherever the test is written out: the end of the timeline (row 37, round($E$14+$E$24,0)), the end of the full charity cost (row 38, round($E$10,0)), both ends of the government cost (row 39), and the years at which the with-policy and delayed-policy paths stop growing (rows 41, 42, 46 and 47). Row 37 shows the rounding was put in for this tab on purpose: the same cell of 'CEA point estimate' has no ROUND, and it is the only difference between the two year rows. Rows 49 and 50 are the exception. They are the point estimate's formulas with B replaced by E, and compare the year with the raw draw: B37>=$E$24. A year is at least 21.4 from year 22 on, so the test acts as rounding up, while the row that ends the same period rounds to nearest. The two ends of the benefit window are therefore cut by different rules, and the number of benefit years is round(E14+E24) - roundup(E24) + 1. Writing the fractions of the two draws as a and b, this works out to one year fewer than the point estimate's count for the rounded horizon (round(E14)+1: years 20 to 40 for a horizon of 20) whenever a+b is below 0.5, or a is at least 0.5 and a+b is below 1.5, and to exactly that count otherwise; it is never more. So the shortfall is one-sided and occurs for half of all combinations of fractions. With E24 rounded, the count is wrong by a year only in a quarter of combinations and equally often in each direction. The effect on one trial is visible with recalc.py on the stored draw (E14 = 17.02, all other draws as stored): a delay of 21 years gives a benefit-cost ratio of 43.35 (benefit years 21 to 38), a delay of 21.1 or 21.4 gives 40.77 (years 22 to 38, one year lost), and a delay of 21.49 to 22 gives 42.98 (years 22 to 39). A slightly longer delay than 21 years thus costs a whole year of benefits, and a still longer one gives it back: the result is not monotone in the delay, which no reading of the input calls for. The same happens with every draw set to its best guess: delay 20 gives 53.90 (equal to the point estimate), 20.1 and 20.4 give 50.97, 20.6 and 21 give 53.17. With the proposed formulas the ratio in that second case steps down once, at the half year (53.90 for a delay of 20 to 20.4, 53.17 for 20.6 to 21). What I checked to refute it. (1) An earlier audit of this tab's inputs (coverage record of cea-r0001-r0034) tested the same rows and dismissed the point because a continuous draw has to be cut to whole years somewhere and it could show no bias; the count above shows the cut as written is biased, always towards fewer benefit years, which is the new evidence for filing. (2) The stored draw is not affected: E24 = 21.91 rounds up under either rule (V49 = 0, W49 is the first benefit year). (3) The point estimate and the counterfactuals tab hold whole numbers, so their rows 49 and 50 (55 and 56) are unaffected and not listed. (4) Rounding E24 does not make the window exact: because row 37 rounds the sum E14+E24 and not each draw, a narrow band of draws gets a year too many (on the stored draw, E24 = 21.49 with the fix gives 45.57, years 21 to 39). Ending the timeline at round($E$14,0)+round($E$24,0) as well would make the count exact for every draw; that cell is the subject of the filed finding cea-with-counterfactuals-c41-timeline-one-year-shorter (whether the window should have horizon or horizon plus one years), which is a separate question from this one. (5) Row 38 compares the year with the unrounded E6 and E5 as well, but there a ROUND is present and misplaced around the comparison; that is part of the filed finding cea-point-estimate-c38-full-cost-ends-at-regulation-year and is not repeated here. The confidence is medium, not high, because rounding up at the start could have been accepted knowingly; against that, nothing in the tab says so and every written-out cut in the tab is to the nearest year.",
+  "impact": {
+    "size": "unknown",
+    "basis": "recalc.py, watching 'Uncertainty analysis'!F2 (benefit-cost ratio of the current draw) and D2 (its total discounted benefit). The stored draw is unaffected: with the proposed formulas in CEA!B49:BU50, B2:F2 do not change (F2 stays 42.9845544). With CEA!E24 set to 21.4 and the formulas as written: D2 110543508.1 -> 104837231.9, F2 42.9845544 -> 40.76568381; with E24 = 21.4 and the proposed formulas: D2 -> 111490307.8, F2 -> 43.35271497, so the formulas as written understate that trial's benefits and ratio by 6.0%. As written, E24 = 21 gives F2 43.35271497, E24 = 21.1 gives 40.76568381, E24 = 21.49, 21.5, 21.6 and 22 give 42.9845544. With all 25 random cells of column E set to column B and E31 corrected as in cea-e31-randomized-earnings-skip-uplift-and-discount (so that F2 equals 'CEA point estimate'!B59 = 53.89851098 at E24 = 20): E24 = 20.1 or 20.4 as written gives F2 50.96926562 (-5.43%), with the proposed formulas 53.89851098; E24 = 20.6 or 21 gives 53.17295411 either way. The headline cells CEA!B53:B61 average 1,000 stored trials that cannot be recomputed; if they were produced with these formulas, about half of them count one benefit year fewer than the rounded inputs imply, each lower by roughly 5 to 6%, so the mean benefit and ratio would be of the order of 3% too low. That figure is an inference and not a measurement, hence 'unknown'."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

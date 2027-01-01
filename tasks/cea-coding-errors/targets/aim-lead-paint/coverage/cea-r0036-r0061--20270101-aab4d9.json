@@ -1,0 +1,62 @@
+{
+  "unit": "cea-r0036-r0061",
+  "snapshot": "d8aba7130eaf",
+  "completed": true,
+  "checked": "Read the input rows 2 to 34 of the tab for orientation, then every row of the unit. Patterns: unit.py shows one formula pattern per timeline row except row 37 (typed 1, then one pattern) and row 38 (year 1 reads E2, years 2 on one pattern); no holes. For each timeline row I read the formula, checked that every input is taken from column E with $ anchors (row 38's B reads E2 unanchored in a single cell; nothing reads column B, C or D), and compared the first and last non-zero year with the stored draw: row 37 ends at 39 = round(17.02+21.91); row 38 full cost years 2 to 4, nothing in year 5, reduced cost years 6 and 7; row 39 years 2 to 9; rows 41 and 42 stop growing after years 4 and 11; rows 49 and 50 start in year 22. Rows 40 to 48: checked which of E15, E16, E17, E18 enter the health and the economic stream and that each enters once, that the growth exponents start at year 1 in all rows alike, and that the fall-back references to column A in rows 41, 42, 46 and 47 are not reached. Compared rows 37 to 50 formula by formula with the same rows of 'CEA point estimate' and accounted for the three differences: the ROUND in row 37; E17*E18 applied inside rows 45 to 47 here and in row 48 there (equivalent, see leads); the outputs (stored-trial summaries here, NPVs there). Discounting: the timeline rows are undiscounted and 'Uncertainty analysis'!B2, C2 and E2 apply NPV once at the drawn rate E12 to whole rows 49, 50, 38 and 39, so costs include the government row. With recalc.py I set the 25 random cells of column E to column B: 'Uncertainty analysis'!B2 = 19596408.98 and E2 = 2604360.126 equal 'CEA point estimate'!B54 and B57 exactly, C2 is 160665774.5 against B55 = 120774723.9, and with E31 set to =E29*(E20/E19)*E30 as the filed finding cea-e31-randomized-earnings-skip-uplift-and-discount proposes, C2, D2 and F2 equal B55, B56 and B59 (53.89851098) exactly. Rows 53 to 61: each of B53:B56 and B58:B60 reads the matching column and row of 'Uncertainty analysis' (mean in row 1003, 95th and 5th percentile in rows 1005 and 1006 of column F), B57 is B55-B56, B61 recomputes to 156.2564043. One step downstream: 'Uncertainty analysis' row 2 and rows 1003 to 1006 (ranges B3:B1002, all 1,000 trials), and with a read-only script the stored trials: 1,000 rows numbered 1 to 1000, all typed numbers, no two alike, D = B + C and F = D/E in every row, five rows with negative benefits. After my own examination: pulled, ran unit.py --leads (no handoffs for these rows, three filed findings listing CEA cells), pick.py --existing on the ranges, and searched the coverage records for handoffs naming this tab. Wrote reviews of the three filed findings that list cells of this unit (rows 37, 38 and 39) with figures for this tab.",
+  "not_checked": "The inputs in rows 2 to 34 (another unit), beyond reading them and the E31 check above; I did not review the E31 finding, which I did not reach myself. The 1,000 stored trials cannot be recomputed, so nothing here shows which formulas produced them; I checked only that each row is internally consistent. The Histogram tab has no cells. 'CEA with counterfactuals' was read only where the filed findings quote it.",
+  "findings": [
+    "cea-b49-benefit-start-unrounded-draw"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!B45:BU47",
+      "suspicion": "Rows 45 to 47 multiply the economic cost by compliance and probability of success (E17*E18) and row 48 is a plain difference, while in 'CEA point estimate' rows 45 to 47 leave the two factors out and row 48 applies them. One of the tabs might apply them twice or not at all.",
+      "why_dismissed": "Each tab applies them once and the results are equal: rows 46 and 47 are linear in the base amount, and with all draws at their best guesses and E31 corrected 'Uncertainty analysis'!C2 equals 'CEA point estimate'!B55 (120774723.9). A side effect only: row 45 here, labelled the total economic cost with no policy, is that cost times compliance times the probability of success (B45 = 28251201.97); nothing reads row 45 and the label is the point estimate's, so I did not file it."
+    },
+    {
+      "cells": "CEA!B38:BU39",
+      "suspicion": "Mechanical lead: nothing reads rows 38, 39, 49 and 50.",
+      "why_dismissed": "False: 'Uncertainty analysis'!B2, C2 and E2 read them as whole rows (CEA!$38:$38 and so on), which the script does not recognise. The label in column A and the FALSE cells after the last year fall inside those ranges and are ignored by NPV. Rows 40 and 45 really are read by nothing; they are shown for information."
+    },
+    {
+      "cells": "CEA!B61",
+      "suspicion": "From the sister model aim-alcohol-tax (a cost per DALY mixing best-guess and drawn inputs): B61 divides mean cost by mean benefit of the trials and converts with the best-guess B34*B22, and it is not the reciprocal view of B58, which is the mean of the trials' ratios (74.17 against 70.22 from the means; 10973.2/74.17 = 147.9 against B61 = 156.26).",
+      "why_dismissed": "Two earlier coverage records reached the same conclusion and I have nothing new: there is no cost per DALY for the current draw in this workbook, B61 is built like 'CEA point estimate'!B60, and mean of ratios against ratio of means is a choice of summary."
+    },
+    {
+      "cells": "CEA!B53:B56",
+      "suspicion": "From the sister model: totals labelled 'Discounted' that are plain sums and leave out government costs; stored trials that are all copies of one row; a year row left unrounded.",
+      "why_dismissed": "None is present. The four figures are means of NPVs, the cost column adds the NPV of row 39, the 1,000 stored rows are all different and each is internally consistent, and row 37 rounds the drawn sum. The one unrounded test in the timeline (rows 49 and 50) is filed."
+    },
+    {
+      "cells": "CEA!A41:A42",
+      "suspicion": "The labels say 'policy in year 5' and 'delayed by eight years' while the rows use the drawn E10 and E13 (3.65 and 6.91 on the stored draw).",
+      "why_dismissed": "Wording carried from the central values; the notes say 'in expectation' and a reader is not misled about what the rows are."
+    },
+    {
+      "cells": "Uncertainty analysis!F3:F1002",
+      "suspicion": "Five stored trials have negative benefits and ratios (lowest ratio -7.81), which might point to a sign slip in the timeline.",
+      "why_dismissed": "Consistent with the formulas as they stand: the draw of the yearly growth in exposure (E33, mean 2.03%, standard deviation 0.77%) is negative in about 0.4% of trials, which makes the delayed-policy path lower than the with-policy path in rows 42 and 47. A property of drawing from an unbounded normal, not a slip in these rows."
+    },
+    {
+      "cells": "CEA!B49:BU50",
+      "suspicion": "Benefits are counted from the year equal to the delay, with both ends of the window included, which gives horizon plus one years (21 at the central values).",
+      "why_dismissed": "Not filed because it is the subject of the filed finding cea-with-counterfactuals-c41-timeline-one-year-shorter, which lists CEA!C37:BU37; I reached it independently and wrote a review there with this tab's figures."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA!E4",
+      "note": "Read by row 38 of this unit, not audited. The reduced ongoing cost is described as 50% of the ongoing cost and B4 is =B3*0.5, but the draw E4 is taken around B4 on its own typed range (C4:D4, 50,000 to 100,000) and not computed from the drawn E3, unlike E8, E11, E20, E26 and E29, which are recomputed from the draws. On the stored draw E4 is 51,564 against half of E3 = 131,399. The typed range suggests a deliberate separate draw, so I did not pursue it; the effect on a trial's costs is small because row 38 multiplies it by the probability of success."
+    },
+    {
+      "cells": "Uncertainty analysis!B3:F1002",
+      "note": "If cea-b49-benefit-start-unrounded-draw is accepted, about half of the stored trials would gain one benefit year when redrawn. Nothing in the stored rows can confirm this, since the draws behind them are not kept."
+    }
+  ],
+  "feedback": "The message that assigned this unit summarised the findings already filed on this tab and on the sister model before I began, so my examination of rows 38 and 39 was not blind, and the two reviews on those rows say so; the 21-year benefit window (row 37 with rows 49 and 50) I reached without knowing of its finding. The three reviews in this cycle are repeat finds or repeat checks by the model that wrote the findings; AGENTS.md asks for them and they are not meant to count as confirmations. A choice the instructions did not settle: an earlier coverage record by the same model had dismissed the unrounded E24 in rows 49 and 50 as having no bias it could show; I filed it because the count of benefit years shows the cut is one-sided, and said so in the finding. I used impact 'unknown' there: the stored draw is unaffected, and the stored trials are probably affected but cannot be recomputed. Tools: the 'nothing reads' lead of unit.py does not see whole-row references such as CEA!$38:$38. recalc.py reports CEA!J39 as 298123.355 where the snapshot stores 298123.3552 (I did not find out why; the random cells feeding it keep stored values), so figures quoted from recalc.py for this tab can differ from the snapshot in the last digit.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
