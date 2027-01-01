@@ -1,0 +1,59 @@
+{
+  "unit": "data-population-and-land-area-d-r0001-r0044",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "The tab is one table split into two units, so I examined all of it (rows 1 to 96) and not only rows 1 to 44. What it holds: an area table (B2:D49, km2) for India's 36 states and territories, seven Pakistani provinces and territories, and Bangladesh, Nepal, India and Pakistan; a population table (B54:D96) for the same Indian and Pakistani units, with no country rows; and a side block (I2:M11) with the Pakistani, Bangladeshi and Nepali figures and their links. There are no growth rates and no density on the tab, and no header names a year. Formulas: all 78 are name keys, =\"IND-\"&C in B2:B37 (except B14) and B54:B89, and =\"PAK-\"&I in J2:J8; I read each pattern and its first and last cell. Readers: I searched the formulas of every tab for the tab's name. Only the hidden tab of kiln numbers by state reads it, in E2:E20, with =VLOOKUP(B, 'Data Population and land area d'!$B$2:$D$50, 3, FALSE). I checked all 19 lookups: the range covers every area row (2 to 49), the match is exact, column 3 is the area, the 47 keys in B2:B49 are all different (IND-Punjab and PAK-Punjab are separate keys and each returns its own area, 50,362 and 205,344), and each of the 19 returned values is the area on the row with that name. That hidden tab is read by nothing, and 'Country data' and the two CEA tabs read nothing from this tab, directly or as typed copies: I searched every other tab for each number on this tab above 500 and found only the 19 lookups. Population (D54:D96 and L2:L11) is read by nothing at all. Internal checks on the typed values: the side block K2:K11 and L2:L8 equals D38:D47 and D90:D96 cell for cell; the seven Pakistani areas add up to 881,888.5 against 881,913 in D49 (0.003% apart); the five Pakistani provinces other than Azad Kashmir and Gilgit-Baltistan add up to 241,499,431; the 36 Indian populations add up to 1,210,568,112; the 36 Indian areas add up to India's D48 exactly once Lakshadweep is 32 and not 3 (the finding). Whether the blank country growth rates on 'Country data' (H6:H9, already on file) could be filled from here: not directly, since the tab has one population figure per place and no rates. Its populations can weight the state rates typed in 'Country data'!H10:H24: that gives 1.0128% for India (nine states) and 2.5554% for Pakistan (six provinces). With recalc.py, India goes from 331.4392481 dollars per DALY and 2.274452294 dollars per ton (blank rate) to 314.347794 and 2.157164745 with H7=1.0128; Pakistan goes from 275.7867693 and 1.892545477 to 241.2604403 and 1.655613706 with H9=2.5554. The published location (Uttar Pradesh, 314.558381 and 2.158609867) does not move under any change on this tab.",
+  "not_checked": "The typed areas and populations against the pages they link to: those pages are not in the repository (sources/ is empty for this target), so beyond the internal sums above the values are unverified. The kiln counts on the hidden tab that reads this one are outside the unit and I did not audit them. This record is for the first unit only; I did not write one for data-population-and-land-area-d-r0046-r0096, though I read its rows as closely as these.",
+  "findings": ["data-population-and-land-area-d-d37-lakshadweep-area-3"],
+  "leads_dismissed": [
+    {
+      "cells": "Data Population and land area d!B14",
+      "suspicion": "B14 is typed (IND-West Bengal) where the 35 cells around it compute the key as =\"IND-\"&C.",
+      "why_dismissed": "The typed text equals what the formula would give (C14 is West Bengal, with no stray characters), and the lookup for IND-West Bengal returns the right area, 88,752. Untidy, nothing more."
+    },
+    {
+      "cells": "Data Population and land area d!B94",
+      "suspicion": "Three places are spelled differently in the area and population tables: PAK-Khyber-Pakhtunkhwa (B42) against PAK-Khyber Pakhtunkhwa (B94, and J6); IND-Manipur (B26) against IND-Manipur[d] (B78, a footnote mark carried in from the source); IND-National Capital Territory-Delhi (B33, with an en dash) against IND-NCT of Delhi (B72). The model's own key on 'Country data' is PAK-Khyber-Pakhtunkhwa, so a lookup of population by the model's location name would fail for that province.",
+      "why_dismissed": "No formula looks up population, and the area lookup uses B42, which matches the model's spelling. Nothing is wrong today and there is no formula to correct. Worth fixing if the population table is ever wired in."
+    },
+    {
+      "cells": "Data Population and land area d!D18",
+      "suspicion": "The areas of Ladakh (D18) and Jammu and Kashmir (D23) are text holding two figures each, so a lookup would return text and a density dividing by it would fail.",
+      "why_dismissed": "Neither is looked up: the hidden tab has no row for them. The two figures are the administered and claimed areas as the source presents them."
+    },
+    {
+      "cells": "Data Population and land area d!D54:D96",
+      "suspicion": "The populations mix years with no year in the header: the Indian figures are the 2011 census (they add up to about 1.21 billion), the Pakistani provinces add up to the 2023 census total, and Bangladesh and Nepal in L10:L11 (171,466,990 and 31,122,387) are recent estimates. The population table also has no rows for the four countries, although the area table does.",
+      "why_dismissed": "Nothing reads any population figure, so no number is affected, and the choice of year is the authors'. Left for a person in case the table is used later."
+    },
+    {
+      "cells": "Data Population and land area d!D49",
+      "suspicion": "Pakistan's area (881,913) is not the sum of its seven parts (881,888.5).",
+      "why_dismissed": "The difference is 24.5 km2, 0.003%, which is rounding between two pages of the same source."
+    },
+    {
+      "cells": "Data Population and land area d!A52",
+      "suspicion": "The header of the population table reads 'ank' and its 'Amended name' label sits one row lower than the other headers.",
+      "why_dismissed": "Spelling and layout only."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Calc Kiln numbers, proportion, !F19",
+      "note": "Not audited. The density for India divides the kilns of the nine listed states (D19 = 19,579, equal to SUM(D2:D10)) by the area of the whole of India (E19 = 3,287,263, looked up from the area tab), giving 0.00596 kilns per km2; over the nine states' own areas (1,015,541 km2) it would be 0.01928. The state rows divide like by like. The tab is hidden and read by nothing, so no result is affected; whether the mixed base was meant is for a person."
+    },
+    {
+      "cells": "Calc Kiln numbers, proportion, !F20",
+      "note": "Not audited. The same for Pakistan, on a smaller scale: D20 = 11,277 is the sum of six provinces (no Gilgit-Baltistan), while E20 = 881,913 is the area of the whole country including Gilgit-Baltistan (72,496 km2). 0.01279 as stored; 0.01393 over the six provinces' areas (809,392.5 km2)."
+    },
+    {
+      "cells": "Country data!H6:H9",
+      "note": "For the point already on file about the blank growth rates of the four country rows: the population tab has no rates, but its populations can weight the state rates in H10:H24, giving 1.0128% for India and 2.5554% for Pakistan. recalc.py: India 331.4392481 -> 314.347794 dollars per DALY and 2.274452294 -> 2.157164745 dollars per ton with H7=1.0128; Pakistan 275.7867693 -> 241.2604403 and 1.892545477 -> 1.655613706 with H9=2.5554. The tab holds nothing from which to fill Bangladesh or Nepal."
+    }
+  ],
+  "feedback": "The unit was assigned to me, and I was told to examine the whole tab because its two units are one table; the area table's last four rows (46 to 49, the countries) fall in the second unit although they belong with rows 2 to 44. For the finding I used impact 'small' with zero effect stated in the basis, following an earlier record of this target: the typed number is wrong today but nothing reads it, and neither 'none' nor 'latent' describes that. A defined size for this case would help. I did not write a review of the filed point on blank growth rates: I did not find it myself in this cycle, so I left the weighted figures as a handoff instead. The name of the hidden tab ends in a comma and a space, which is easy to get wrong when quoting cells.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
