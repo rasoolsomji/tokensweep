@@ -1,0 +1,33 @@
+{
+  "finding": "country-data-d6-engineer-factor-typed-copy",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "I found the first half of this independently while auditing the unit that holds 'Country data'!D6:D24 (country-data-r0001-r0030), before reading the finding, and write this review in place of a duplicate; it is from the same model as the finding, so it is a repeat find and not a second opinion. What I checked myself: the two CEA tabs read column D of 'Country data' ('CEA-Health'!B23 and 'CEA-GHG'!B22, both =INDEX('Country data'!D:D,MATCH(B4,'Country data'!A:A,0))) and nothing reads column E; D6:D24 are typed numbers and E6:E24 are lookups into 'Data Engineer costs'; a short script comparing all 19 typed factors with column D of 'Data Engineer costs' for the same location found every one equal to the stored digits (1, 2.557377049, 1.595355191, 0.8196721311), and E10 equals 'CEA-Health'!B28 today (570.452459). So the salary inputs in 'Data Engineer costs'!C4:C7 reach the displayed cost and not the model. The second half (486 typed inside the formulas of 'Data Engineer costs' columns E and F) I saw only while reading that tab and did not pursue; I confirm the formulas are as quoted, and that column G of that tab, which 'Country data'!E looks up, reads the efficiency discount from 'CEA-Health'!B27 by reference while taking the cost per kiln as a typed 486. The innocent explanation the author weighs is the right one to weigh: the template's note on E1 asks for no calculations in the columns of this tab, which would account for pasting. I agree it does not settle it, since column E beside it is already a lookup into the same range and the note on D5 presents the column as coming from the engineer costs tab. Two small things the finding does not mention, neither of which changes it: 'Data Engineer costs' lists 'PAK-Islamabad' twice (A18 and A21), which is harmless because the lookup is exact and both rows hold the same formulas; and the salary note on that tab (J10) says the author is not sure of the figures, which makes a later revision of the salaries a plausible change. Latent is the right size.",
+  "impact_check": "My own recalc.py runs. Linking alone ('Country data'!D6:D24 set to =VLOOKUP(A6, 'Data Engineer costs'!$A$4:$G$23, 4, FALSE)): CEA-Health!B313 314.558381 -> 314.558381, CEA-GHG!B321 2.158609867 -> 2.158609867. 'Data Engineer costs'!C5 set from 468 to 500 without the fix: 'Country data'!E10 570.452459 -> 590.8485246, 'Country data'!D10, CEA-Health!B23, B28, B313 and CEA-GHG!B321 unchanged. The same change with the fix: CEA-Health!B23 2.557377049 -> 2.732240437, B28 570.452459 -> 590.8485246, B313 314.558381 -> 319.8733985 (+1.69%), CEA-GHG!B321 2.158609867 -> 2.19508338 (+1.69%).",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!B22",
+      "formula": "=INDEX('Country data'!D:D,MATCH(B4,'Country data'!A:A,0))"
+    },
+    {
+      "cell": "Country data!D7",
+      "value": 2.557377049
+    },
+    {
+      "cell": "Country data!E7",
+      "formula": "=VLOOKUP(A7, 'Data Engineer costs'!$A$4:$G$23, 7, FALSE)"
+    },
+    {
+      "cell": "Data Engineer costs!A18",
+      "value": "PAK-Islamabad"
+    },
+    {
+      "cell": "Data Engineer costs!A21",
+      "value": "PAK-Islamabad"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

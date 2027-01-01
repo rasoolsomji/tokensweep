@@ -1,0 +1,141 @@
+{
+  "id": "country-data-l6-health-results-not-rerun",
+  "snapshot": "5aed9aae4cba",
+  "unit": "country-data-r0001-r0030",
+  "category": "stale-value",
+  "cells": [
+    "Country data!L6:L24",
+    "Country data!L28:L30"
+  ],
+  "claim": "The 19 dollars-per-DALY results pasted in 'Country data'!L6:L24 are not the health model's results for those locations: the model gives $315 per DALY for Uttar Pradesh ('CEA-Health'!B313, shown in J1 of the same tab) where L10 holds 165.90, and every one of the 19 is reproduced only when the charity's variable cost per kiln is set to zero, while the greenhouse-gas results beside them in K6:K24 are those of the model as it stands.",
+  "evidence": [
+    {
+      "cell": "Country data!J5",
+      "value": "Results - DALY"
+    },
+    {
+      "cell": "Country data!J1",
+      "formula": "='CEA-Health'!$B$313"
+    },
+    {
+      "cell": "Country data!J1",
+      "value": 314.558381
+    },
+    {
+      "cell": "Country data!L10",
+      "value": 165.9039859
+    },
+    {
+      "cell": "Country data!J3",
+      "formula": "='CEA-GHG'!$B$321"
+    },
+    {
+      "cell": "Country data!J3",
+      "value": 2.158609867
+    },
+    {
+      "cell": "Country data!K10",
+      "value": 2.158609867
+    },
+    {
+      "cell": "Country data!L6",
+      "value": 174.8072716
+    },
+    {
+      "cell": "Country data!L7",
+      "value": 174.8072716
+    },
+    {
+      "cell": "Country data!L8",
+      "value": 174.8072716
+    },
+    {
+      "cell": "Country data!L9",
+      "value": 174.8072716
+    },
+    {
+      "cell": "Country data!D6",
+      "value": 1
+    },
+    {
+      "cell": "Country data!D7",
+      "value": 2.557377049
+    },
+    {
+      "cell": "Country data!K6",
+      "value": 1.932177317
+    },
+    {
+      "cell": "Country data!K7",
+      "value": 2.274452294
+    },
+    {
+      "cell": "CEA-Health!B19",
+      "value": 486
+    },
+    {
+      "cell": "CEA-Health!B28",
+      "formula": "=B25*(1-B27)"
+    },
+    {
+      "cell": "CEA-Health!B28",
+      "value": 570.452459
+    },
+    {
+      "cell": "Country data!L28",
+      "formula": "=MIN(L6:L24)"
+    },
+    {
+      "cell": "Country data!L28",
+      "value": 147.837473
+    },
+    {
+      "cell": "Country data!L29",
+      "formula": "=MAX(L5:L24)"
+    },
+    {
+      "cell": "Country data!L29",
+      "value": 174.8072716
+    },
+    {
+      "cell": "Country data!L30",
+      "formula": "=AVERAGE(L6:L24)"
+    },
+    {
+      "cell": "Country data!L30",
+      "value": 163.6386711
+    }
+  ],
+  "expected": "L6:L24 should hold what 'CEA-Health'!B313 shows when each location is chosen in B4, as K6:K24 hold what 'CEA-GHG'!B321 shows: 314.56 for Uttar Pradesh, 331.44 for India, 233.24 for Balochistan, and so on (all 19 are in the proposed fix). If the column is meant to show the case in which kiln owners pay the variable cost, it should say so, since nothing in the workbook does and the column beside it is not on that basis.",
+  "proposed_fix": [
+    {"cell": "Country data!L6", "value": 281.5620265},
+    {"cell": "Country data!L7", "value": 331.4392481},
+    {"cell": "Country data!L8", "value": 300.6291258},
+    {"cell": "Country data!L9", "value": 275.7867693},
+    {"cell": "Country data!L10", "value": 314.558381},
+    {"cell": "Country data!L11", "value": 307.7193425},
+    {"cell": "Country data!L12", "value": 311.6095147},
+    {"cell": "Country data!L13", "value": 320.7050456},
+    {"cell": "Country data!L14", "value": 323.2299071},
+    {"cell": "Country data!L15", "value": 310.6325256},
+    {"cell": "Country data!L16", "value": 314.558381},
+    {"cell": "Country data!L17", "value": 311.7726355},
+    {"cell": "Country data!L18", "value": 323.0609867},
+    {"cell": "Country data!L19", "value": 243.1069443},
+    {"cell": "Country data!L20", "value": 238.1849076},
+    {"cell": "Country data!L21", "value": 233.2375461},
+    {"cell": "Country data!L22", "value": 243.4896365},
+    {"cell": "Country data!L23", "value": 241.5820201},
+    {"cell": "Country data!L24", "value": 241.0757839}
+  ],
+  "explanation": "The tab's instructions (note on G1) describe a script that runs the CEA for every location in column A and pastes the result; the headings in row 5 name two result columns, 'Results - GHG' and 'Results - DALY', and the pasted numbers sit in K and L in that order. I ran both models for each of the 19 locations with recalc.py, setting 'CEA-Health'!B4 and 'CEA-GHG'!B4 to the name in column A. All 19 greenhouse-gas results reproduce K6:K24 to every stored digit. None of the 19 health results reproduces L6:L24: the model gives 281.56 for Bangladesh against 174.81 pasted, 331.44 for India against 174.81, 314.56 for Uttar Pradesh against 165.90, 241.58 for Pakistani Punjab against 153.13. The pasted figures are between 53% and 63% of the model's. They are not random: with the cost per kiln 'CEA-Health'!B19 set to 0 (so that the total variable cost per kiln, B28, is 0) the model returns every one of the 19 pasted values exactly (165.9039859 for Uttar Pradesh, 174.8072716 for India, 147.837473 for Balochistan). So column L was pasted from a run in which the charity bears no variable cost, and the model was then left, or put back, with the $486 cost per kiln in it. The sign of this inside the tab is L6:L9: Bangladesh, India, Nepal and Pakistan have different cost factors (1, 2.56, 1.60 and 0.82 in column D) and different greenhouse-gas results (1.93, 2.27, 2.06, 1.89 in column K), but one and the same health result, 174.8072716, because with no variable cost the cost factor has nothing to act on and their growth cells are all empty. The two result columns therefore rest on different cost assumptions although they stand side by side under parallel headings, and the health column disagrees with the headline cell J1 three columns to its left (314.56 for the location currently chosen, against 165.90 in that location's row). The minimum, maximum and average in L28:L30 inherit this: 147.84, 174.81 and 163.64 where the model as it stands gives 233.24, 331.44 and 287.79. Innocent explanation considered: the column may deliberately show the case in which kiln owners pay the variable costs, which the target's README says is a scenario of the published report ($166 per DALY in Uttar Pradesh). That would make the numbers right for some scenario, but the workbook has no switch or note for such a scenario, the heading says only 'Results - DALY', and the results in column K include the variable cost (the greenhouse-gas tab holds its own typed copy of the $486 in 'CEA-GHG'!B18, so a run with 'CEA-Health'!B19 at 0 leaves them unchanged, which may be how one run produced both columns), so either way the column is not what its place and heading present it as; hence medium and not high confidence. Nothing reads L6:L24 except the three statistics below them, and nothing reads those.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell moves, because the pasted results feed only the statistics under them: recalc.py with L6:L24 set to the 19 rerun values leaves CEA-Health!B313 at 314.558381 and CEA-GHG!B321 at 2.158609867, and changes Country data!L28 147.837473 -> 233.2375461 (+57.8%), L29 174.8072716 -> 331.4392481 (+89.6%), L30 163.6386711 -> 287.7863541 (+75.9%). The rerun values come from recalc.py with CEA-Health!B4 set to each location in turn (for example B4=India: B313 314.558381 -> 331.4392481; B4=PAK-Balochistan: 233.2375461); the match to the pasted values from the same runs with CEA-Health!B19=0 (B4 unchanged: B313 314.558381 -> 165.9039859; B4=India: 174.8072716; B4=PAK-Balochistan: 147.837473). I use 'small' and not 'none' because stored numbers in the workbook are wrong today, by 37% to 47% of the model's figure, although they reach no output cell."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
