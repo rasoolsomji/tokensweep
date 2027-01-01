@@ -1,0 +1,105 @@
+{
+  "id": "country-data-h6-country-growth-empty",
+  "snapshot": "5aed9aae4cba",
+  "unit": "country-data-r0001-r0030",
+  "category": "other",
+  "cells": [
+    "Country data!H6:H9",
+    "Country data!K6:K9",
+    "Country data!K29"
+  ],
+  "claim": "The population growth rate is empty in the four country rows of 'Country data' (H6:H9: Bangladesh, India, Nepal, Pakistan) and filled in all fifteen state and province rows, so both models read a growth rate of 0 whenever a country is chosen; the results pasted for the countries (K6:K9) are on that basis, which puts India's result above every one of its states and Pakistan's above every one of its provinces although each shares its cost factor with them, and makes the India row the maximum in K29.",
+  "evidence": [
+    {
+      "cell": "CEA-Health!B187",
+      "formula": "=INDEX('Country data'!H:H,MATCH(B4,'Country data'!A:A,0))/100"
+    },
+    {
+      "cell": "CEA-GHG!B197",
+      "formula": "=INDEX('Country data'!H:H,MATCH(B4,'Country data'!A:A,0))/100"
+    },
+    {
+      "cell": "CEA-Health!B190",
+      "formula": "=B$39+B$144-(B187+B188)"
+    },
+    {
+      "cell": "Country data!H10",
+      "value": 1
+    },
+    {
+      "cell": "Country data!H14",
+      "value": 0.48
+    },
+    {
+      "cell": "Country data!H11",
+      "value": 1.42
+    },
+    {
+      "cell": "Country data!H22",
+      "value": 2.38
+    },
+    {
+      "cell": "Country data!H21",
+      "value": 3.2
+    },
+    {
+      "cell": "Country data!D7",
+      "value": 2.557377049
+    },
+    {
+      "cell": "Country data!D10",
+      "value": 2.557377049
+    },
+    {
+      "cell": "Country data!K7",
+      "value": 2.274452294
+    },
+    {
+      "cell": "Country data!K14",
+      "value": 2.218116919
+    },
+    {
+      "cell": "Country data!K11",
+      "value": 2.111677988
+    },
+    {
+      "cell": "Country data!D9",
+      "value": 0.8196721311
+    },
+    {
+      "cell": "Country data!D22",
+      "value": 0.8196721311
+    },
+    {
+      "cell": "Country data!K9",
+      "value": 1.892545477
+    },
+    {
+      "cell": "Country data!K22",
+      "value": 1.670911231
+    },
+    {
+      "cell": "Country data!K21",
+      "value": 1.600557794
+    },
+    {
+      "cell": "Country data!K29",
+      "formula": "=MAX(K5:K24)"
+    },
+    {
+      "cell": "Country data!K29",
+      "value": 2.274452294
+    }
+  ],
+  "expected": "H6:H9 should hold the four countries' population growth rates in percent, as H10:H24 hold those of the states and provinces, and the results in rows 6 to 9 should then be rerun. The national figures are not in the workbook, so no values are proposed; for India and Pakistan any figure within the range of their own states and provinces brings the country's result inside theirs.",
+  "explanation": "Only two things change with the location chosen in B4: the engineer cost factor (column D) and the population growth rate (column H, read by 'CEA-Health'!B187 and 'CEA-GHG'!B197 and subtracted from the discount rate for impacts in B190 and its counterpart). Column H is filled for the nine Indian states (0.48 to 1.42) and the six Pakistani provinces (2.38 to 3.2), for which the note on H5 gives two sources, and is blank for the four country rows. INDEX on a blank cell returns 0, so for a country the model silently uses zero growth; it does not show an error. The consequence can be seen inside the tab without any outside figure. India has the same cost factor as each of its states (2.557377049), so its result can differ from theirs only through the growth rate; a country's growth rate is an average of its parts' rates, and the note on F5 says the India row stands for the states listed here, so its result should lie within theirs (the rows do not cover every state and province, so this is a near bound, not a strict one; zero is far outside it either way). The states run from 2.111677988 (Bihar, growth 1.42) to 2.218116919 (West Bengal, growth 0.48); the India row shows 2.274452294, above all nine. Pakistan likewise shares its factor (0.8196721311) with its provinces, which run from 1.600557794 (Balochistan) to 1.670911231 (Khyber-Pakhtunkhwa); the Pakistan row shows 1.892545477, 13% above the highest of them. The health model behaves the same way (India 331.44 dollars per DALY against 307.72 to 323.23 for its states when each is run today). The statistics at the foot then report the India row as the maximum of all locations (K29 = 2.274452294), a figure that exists only because the cell is blank; with any growth figure in the states' range the maximum would be a state. Bangladesh and Nepal have no parts to compare with, but are treated the same way, and each point of growth is worth about 5% of the result (Bangladesh 1.932177317 at zero growth, 1.833767642 at 1%). Innocent explanations considered: that zero growth is meant for countries (no note says so, H5's note lists sources for states and provinces only, and zero is outside every state's figure); that the country rows are not meant to be run (but results were pasted for them, they reproduce exactly when the model is run for each, and they enter the minimum, maximum and average). I did not find the national rates anywhere in the workbook: the hidden template tab 'Other data tables' has a population growth table but it holds no rows for these countries. Whether population growth belongs in the greenhouse-gas discount rate at all is a separate open point that earlier audits left for a person; this finding is only about the blank inputs. Earlier audits of the two CEA tabs left this as a handoff without testing it; the figures here are my own runs.",
+  "impact": {
+    "size": "small",
+    "basis": "No output cell moves at the published setting (Uttar Pradesh). recalc.py with both B4 cells set to India: CEA-GHG!B321 2.158609867 -> 2.274452294 and CEA-Health!B313 314.558381 -> 331.4392481 with H7 blank; with 'Country data'!H7 set to 0.48 and to 1.42, the ends of its states' range, B321 is 2.218116919 and 2.111677988 (B313 323.2299071 and 307.7193425), so the stored India result is 2.5% to 7.7% too high. With both B4 cells set to Pakistan: B321 1.892545477 and B313 275.7867693 with H9 blank; with H9 set to 2.38 and to 3.2, B321 is 1.670911231 and 1.600557794 (B313 243.4896365 and 233.2375461), so the stored Pakistan result is 13% to 18% too high. Bangladesh with H6 set to 1: B321 1.932177317 -> 1.833767642. I use 'small' because no headline cell changes while the model stays on its published location, although four stored results and the maximum in K29 are affected today; the size for a reader who selects a country is moderate (India) to large (Pakistan)."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

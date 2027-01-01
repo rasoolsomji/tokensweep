@@ -1,0 +1,45 @@
+{
+  "finding": "country-data-f6-zigzag-kilns-counted-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "I found this independently while auditing the unit that holds column F (country-data-r0001-r0030), before reading the finding, and write this review in place of a duplicate; it is from the same model as the finding, so it is a repeat find and not a second opinion. I came to it from the other side: checking the typed counts in 'Country data'!F6:F24 against the rest of the workbook, I found no match for any of them, then saw that Uttar Pradesh's 11,684 is 4,174 + 7,510, the two counts in its row of the hidden kiln tabs. A script over all 19 rows (17 typed, and the two sums F7 and F9 against the hidden India and Pakistan rows) found F equal to the zigzag count plus the 'ZZ + FCBTK' count in every one, in both hidden tabs. On the one question that matters, whether the hidden tabs' second column is really zigzag plus FCBTK and not FCBTK alone, I add two pieces of evidence from the workbook that the finding does not use. (1) Bangladesh in 'Calc Kiln numbers, proportion, ': the column 'total kilns: all types (including clamp)' holds 6,978 (H18), the same as the 'ZZ + FCBTK' count (D18), and I18 gives the share as 100%. If D18 were FCBTK kilns alone and the 5,011 zigzag kilns came on top, the workbook would be saying that Bangladesh has 11,989 kilns of two types out of 6,978 of all types. 'Country data'!F6 says exactly that. (2) The note in 'CEA-GHG'!D41 quotes the paper the hidden tabs cite for India (Mondal et al., arxiv 2406.10723) as giving emissions 'from 19579 kilns', which is the hidden India figure in the second column (C19 of 'Calc DALY per kiln (not used)'), so the authors themselves treat 19,579 as that paper's whole count, not as its FCBTK kilns; 'Country data'!F7 shows 33,520. With these I see no reading under which column F is right, and I agree with high confidence. The proposed values are the second count column and match what I would propose. I agree with the size: nothing but F7 and F9 reads the column, and nothing reads those, so no result moves.",
+  "impact_check": "My own recalc.py run, with the 15 state and province cells F10:F24 set to the second count column of the hidden tabs: Country data!F7 33520 -> 19579 (-41.6%), F9 12590 -> 11277 (-10.4%), CEA-Health!B313 314.558381 -> 314.558381, CEA-GHG!B321 2.158609867 -> 2.158609867. trace.py shows 'Country data'!F10 read only by F7 (=SUM(F10:F18)) and F7 read by nothing, so no result can change.",
+  "evidence": [
+    {
+      "cell": "Calc Kiln numbers, proportion, !H1",
+      "value": "total kilns: all types (including clamp)"
+    },
+    {
+      "cell": "Calc Kiln numbers, proportion, !C18",
+      "value": 5011
+    },
+    {
+      "cell": "Calc Kiln numbers, proportion, !D18",
+      "value": 6978
+    },
+    {
+      "cell": "Calc Kiln numbers, proportion, !H18",
+      "value": 6978
+    },
+    {
+      "cell": "Calc Kiln numbers, proportion, !I18",
+      "formula": "=D18/H18"
+    },
+    {
+      "cell": "Country data!F6",
+      "value": 11989
+    },
+    {
+      "cell": "Calc DALY per kiln (not used)!C19",
+      "value": 19579
+    },
+    {
+      "cell": "Country data!F7",
+      "value": 33520
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

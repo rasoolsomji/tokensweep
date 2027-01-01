@@ -1,0 +1,63 @@
+{
+  "unit": "country-data-r0001-r0030",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "Every cell of the tab (rows 1 to 30; rows 25 to 27 hold nothing). Row 1 and 3: J1, K1 and J3 traced to 'CEA-Health'!B313, C313 and 'CEA-GHG'!B321, the two output cells and the unit text. Column D (engineer cost factor, typed): all 19 compared by script with column D of 'Data Engineer costs' for the same location; all equal; latent test of a salary change run with and without a lookup (see the review of country-data-d6-engineer-factor-typed-copy). Column E (19 lookups, one pattern): range $A$4:$G$23 covers every location row of 'Data Engineer costs', column 7 is that tab's cost with the efficiency discount, every name in column A is found; E equals the model's own cost per kiln ('CEA-Health'!B28 and 'CEA-GHG'!B27) for Uttar Pradesh, Nepal, Bangladesh and Sindh when each is selected. Columns F and G (typed counts and DALYs, with sums for India and Pakistan): all rows compared by script with the two hidden kiln tabs and the hidden DALY tab; G matches in every row, F does not (see the review of country-data-f6-zigzag-kilns-counted-twice); F7, G7, F9 and G9 ranges read and the totals re-added; G10:G14 agree after rounding with the typed 'CEA-Health'!B43:B47. Column H (growth rate, typed, percent): the two readers ('CEA-Health'!B187, 'CEA-GHG'!B197) divide by 100, so the unit is consistent; the blank country rows were run (finding). The lookups that read this tab ('CEA-Health'!B23 and B187, 'CEA-GHG'!B22 and B197): each is INDEX on the column its label names, with an exact MATCH of B4 on column A, in which every location name occurs once; checked by selecting a Pakistani province and reading back the factor and the growth rate. Columns K and L (pasted results): both models run with recalc.py for each of the 19 locations. All 19 greenhouse-gas results reproduce K6:K24 to the stored digits. None of the 19 health results reproduces L6:L24; all 19 do with 'CEA-Health'!B19 set to 0 (finding). Rows 28 to 30: the six ranges read; all cover rows 6 to 24, the two MAX formulas start at row 5. Steps downstream: the cost chain from B23 to B28 and the discount rate for impacts B190. After my own pass I read the leads: three handoffs for these rows (K28:K30, G9, H6:H9) and two findings already filed, both of which I had found myself and have reviewed as repeat finds.",
+  "not_checked": "The target has no source workbooks (sources/README.md lists none that could be downloaded), so whence.py had nothing to search and no typed figure was checked against an outside source: the growth rates in H10:H24 against the two web pages in the note on H5, the salaries behind column D, the kiln counts against the remote-sensing papers, the DALYs against GBD. I did not try to identify the unlabelled typed number in C2. I did not audit 'Data Engineer costs' or the hidden tabs beyond the cells column D to G of this tab correspond to.",
+  "findings": [
+    "country-data-l6-health-results-not-rerun",
+    "country-data-h6-country-growth-empty"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Country data!K29:L29",
+      "suspicion": "Handoff tested. The two MAX formulas run from row 5 (=MAX(K5:K24), =MAX(L5:L24)) while MIN and AVERAGE beside them run from row 6.",
+      "why_dismissed": "K5 and L5 are empty (the headings for the two result columns sit in I5 and J5, two columns to the left), and MAX ignores empty cells and text, so no number changes today or if a text heading is typed there. Untidy, not filed."
+    },
+    {
+      "cells": "Country data!K28:L30",
+      "suspicion": "Handoff tested. The minimum, maximum and average run over the four country rows and the fifteen state and province rows together, so India and Pakistan enter once as countries and again through their parts.",
+      "why_dismissed": "The labels say only 'min', 'max' and 'ave', so no range contradicts its label, and a rough range over everything listed may be what was wanted. For a person, the figures: greenhouse-gas results over all 19 rows, min 1.6006, max 2.2745, average 1.9749; over the 15 state and province rows only, min 1.6006, max 2.2181, average 1.9574; over the 4 country rows, average 2.0405. The part of this that is a slip, the maximum being the India row because its growth cell is blank, is in the finding country-data-h6-country-growth-empty; the health-side statistics are in country-data-l6-health-results-not-rerun."
+    },
+    {
+      "cells": "Country data!G9",
+      "suspicion": "Handoff tested. Pakistan's kiln total is =SUM(F19:F27) and its DALY total beside it =SUM(G19:G24).",
+      "why_dismissed": "Rows 25 to 27 hold nothing in any column, so the two sums cover the same six provinces; neither is read by anything. It would only matter if a seventh province were added in row 25, and then every other range on the tab (the statistics, the engineer cost lookup) would need extending too. Untidy, not filed."
+    },
+    {
+      "cells": "Country data!I5:J5",
+      "suspicion": "The headings 'Results - GHG' and 'Results - DALY' are in columns I and J, which are empty below them; the pasted results are in K and L, which have no heading; and column C, headed 'RESULTS', is empty.",
+      "why_dismissed": "Layout. The order of the two headings matches the order of the two columns, and the magnitudes (about 2 and about 165) leave no doubt which is which."
+    },
+    {
+      "cells": "Country data!C2",
+      "suspicion": "A typed 506.7095651 with no label, above the empty 'RESULTS' column; read by nothing.",
+      "why_dismissed": "Probably a leftover from a run of the template's script, which the note on G1 says writes to column C. I could not tell what it was a result of and did not try settings to reproduce it. It is not any current result (health 314.56, greenhouse gas 2.16)."
+    },
+    {
+      "cells": "Country data!H10:H24",
+      "suspicion": "Uttar Pradesh and Uttarakhand have the same growth rate (1), and all fifteen figures are typed from web pages that are not in the repository.",
+      "why_dismissed": "Not checkable here. Two neighbouring states with the same rounded rate is not implausible. The six Pakistani figures are mutually plausible (2.38 to 3.2). Coverage note only."
+    },
+    {
+      "cells": "Country data!D6:H24",
+      "suspicion": "Mechanical lead 7 lists columns D and H as entered numbers that no formula reads, and lead 8 lists column E as read by nothing.",
+      "why_dismissed": "D and H are read, through whole-column INDEX references in both CEA tabs, which the lead script does not follow. E really is read by nothing: it is a display of the cost per kiln, and equals the model's own figure for each location I selected. F and G are read only by the India and Pakistan sums."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Data Engineer costs!A21",
+      "note": "The label 'PAK-Islamabad' appears twice in the location list (A18 and A21); 'Country data' has six Pakistani rows and this tab seven. Harmless to the lookup in 'Country data' column E, which takes the first match and both rows hold the same formulas. Possibly a row meant for another province. Not audited."
+    },
+    {
+      "cells": "CEA-GHG!B4",
+      "note": "Each model has its own typed location cell, and 'Country data'!J1 and J3 show one result from each. Setting only 'CEA-Health'!B4 to another location leaves the greenhouse-gas result on the old one, and the reverse (checked with recalc.py: B4=PAK-Punjab in one tab moves only that tab's result). The two agree today. The README mentions the two selectors; noted here because a script or reader that changes one and reads both results would get a mixed pair. Not a finding."
+    }
+  ],
+  "feedback": "1. The target's README already says, under 'Things to know', that column L matches a scenario of the report and not the current setting. I filed it as a finding all the same, because nothing in the workbook says so, the column beside it is on the current setting, and the launch instructions for this cycle asked for stale pasted results to be filed; a maintainer who regards it as known can close it on that ground. 2. Impact size for stored numbers that are wrong today but reach no output cell: I used 'small' and said so in the basis, as earlier records in this target do; TASK.md does not cover the case. For the blank growth cells the size for someone who selects a country is larger (up to 18% for Pakistan), and I said that in the basis too. 3. Both findings I would otherwise have filed on columns D and F were already filed by my own model from other units; I wrote the two repeat-find reviews AGENTS.md asks for in that case. 4. unit.py --leads showed the three single-cell handoffs for these rows; the search of coverage records for handoffs with several addresses found nothing further for this tab beyond points already on file for a person. 5. Mechanical lead 7 reports cells as read by nothing when they are read through whole-column references such as INDEX('Country data'!D:D, ...); on an inputs tab that is most of the list.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
