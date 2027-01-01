@@ -1,0 +1,56 @@
+{
+  "unit": "supplemental-intervention-level-r0089-r0142",
+  "snapshot": "5fea61ebb33d",
+  "completed": true,
+  "checked": "Every row of the unit: the New Incentives block (rows 90 to 109, code NI), the Suvita block (rows 112 to 129, code SU) and the cross-cutting rows 138 to 142, which hold no formulas. Formulas: the 114 formula cells are three patterns repeated on each of the 38 rows, K =sum(F:H) of its own row, L =index($L$3:$L$11,MATCH(K,$K$3:$K$11,0)) and M =iferror(if(D=\"Not explicitly modeled\",L*E,0),\"Not specified\"); unit.py groups them exactly, no row departs from the pattern, the lookup table K3:L11 covers scores 1 to 9 and every score in the unit lies between 4 and 9; each M is its own row's guess times its own row's weight, and rows marked 'Explicitly modeled' return 0 without using the empty E. Typed values: compared the whole tab cell by cell (values and formulas) with 'Supplemental intervention-level' of the cited analysis (sources/1OnKTKE8x2). Rows 1 to 109 are identical to it and rows 137 to 142 are identical to its rows 111 to 116, with two exceptions, the labels C97 and C98 (below); so no New Incentives figure was overwritten here. Compared the Suvita block with the New Incentives block row by row: it drops four rows (consumption benefits, inflation, investment of income, clinic utilization), adds two (rows 116 and 117, SMS reminders for breastfeeding and for healthcare during pregnancy, each scored 3, 3, 3), and on the thirteen shared 'Not explicitly modeled' rows has the same scores and flags and the same guesses except herd immunity (E118 = 0 against E95 = 0.25, reason given in I118) and crowding out (E125 = -0.1 against E102 = -0.25, label renamed to 'Crowding out of Suvita'). Sums by hand: M115:M129 total 0.573, the Maharashtra SMS adjustment ('Suvita - SMS'!D201 = 1.573); the rows flagged Yes in column N total 0.061 in the New Incentives block and 0.446 in the Suvita block. Readers: listed every formula in the workbook that mentions this tab (78 in the two model tabs; AMF and GiveDirectly read their own blocks). The labels in A184:A198 of both model tabs equal C115:C129 here, row for row, and the values in rows 184 to 198 equal M115:M129 except the six typed zeros ('Suvita - SMS'!B186:C186, 'Suvita - Ambassadors '!B185:C186). With recalc.py I set each Suvita guess E115 to E129 to 0.5 in turn: fourteen reach their own row of both model tabs and no other; E129 reaches nothing. I did the same for the New Incentives guesses E94 to E109: E107 moves Overall summary!B3:B6, the ten rows flagged Yes move the cost per life saved rows, and the other six move nothing. The three places where a model tab reads the New Incentives block (A178, row 198, and the SUMIF in 'Suvita - SMS'!B296:D296 and 'Suvita - Ambassadors '!B295:C295) are already filed; I wrote a review of suvita-sms-b198-lookups-keyed-to-new-incentives in place of a finding. Followed the total adjustment factor one step further (row 201 and 200 into rows 205 and 204, Simple version row 18, Overall summary!B28). Tested both handoffs left for these rows (see leads_dismissed).",
+  "not_checked": "The typed guesses and scores themselves are rough judgement values with no cited source (whence.py finds only coincidental matches for round numbers such as 0.1 and 0.25), so beyond the comparison with the cited analysis and between the two blocks I did not assess them. I did not audit the model tabs' rows 178 to 201 or 294 to 298 beyond what reads this unit, nor the other blocks of this tab.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Supplemental intervention-level!N90:N109",
+      "suspicion": "The model tabs' cost per life saved rows sum the New Incentives flags and values (N90:N109, M90:M109) and nothing reads Suvita's flags in N112:N129.",
+      "why_dismissed": "Real, and already filed as suvita-ambassadors-b295-reads-new-incentives-block, which covers both tabs and already has a review by this model. I had been told of it beforehand, so I did not write another. From this unit's side I confirm its figures: the flagged rows sum to 0.061 (New Incentives) and 0.446 (Suvita), and rows 184 to 198 of both model tabs line up label for label with rows 115 to 129 here, which its proposed formula depends on."
+    },
+    {
+      "cells": "Supplemental intervention-level!C97:C98",
+      "suspicion": "Handoff: the labels of two New Incentives rows were edited in this workbook (the list of vaccines adds 'rubella, mumps, varicella', which the cited analysis does not have); check that every lookup still finds them.",
+      "why_dismissed": "Tested. Nothing looks these two rows up by label: the only readers of the New Incentives block are the FILTER in A178 (rows 90 to 93), the lookup in row 198 (row 107) and the SUMIF, which reads by position. Suvita's rows 120 and 121 carry the same edited text and are found by rows 189 and 190 of both model tabs (0.036 and 0.007). The edit to the New Incentives rows is a label on rows that describe another charity's programme and changes no number; it suggests the New Incentives rows were edited for Suvita before the Suvita block was copied from them."
+    },
+    {
+      "cells": "Supplemental intervention-level!E123:E124",
+      "suspicion": "Handoff: the two COVID-19 adjustments (labels and notes about cash incentives and conditional cash transfers, which Suvita does not give) may have been carried over from New Incentives with the text and not meant for Suvita.",
+      "why_dismissed": "Cannot be settled from the workbook, and it makes no difference to any number: the two guesses are 10% and -10% with the same scores (weight 0.4), so they contribute +4% and -4%, both are flagged Yes, and setting both to 0 with recalc.py leaves 'Suvita - SMS'!B201:D201, B296:D296 and Overall summary!B3:B6 unchanged. The wording is New Incentives' and a person may wish to remove or reword the two rows."
+    },
+    {
+      "cells": "Supplemental intervention-level!E125",
+      "suspicion": "Handoff: the crowding-out guess for Suvita (-10%) sits beside a note copied from New Incentives about the 'treatment effect of cash'; it may be a leftover.",
+      "why_dismissed": "The value was changed for Suvita (New Incentives' E102 is -25% here and in the cited analysis) and the label was renamed, so the row was revisited; only the note in I125 is New Incentives' text. A judgement value I cannot check. For scale, New Incentives' -25% in E125 would give 'Suvita - SMS'!D201 1.573 -> 1.468 and Overall summary!B3 26.40517863 -> 24.53949143 (-7.07%), B4 -7.73%, B5 -9.51%, B6 -7.69%."
+    },
+    {
+      "cells": "Supplemental intervention-level!F116:H117",
+      "suspicion": "The two adjustments added for Suvita (SMS reminders for breastfeeding, 25%, and for healthcare during pregnancy, 20%) are scored 3, 3, 3, the highest weight, although their notes say the effect has not been modelled; together they are 40.5 of the 57.3 percentage points of the Maharashtra SMS adjustment.",
+      "why_dismissed": "Scores are judgements, and a row marked 'Not explicitly modeled' with 3, 3, 3 has a precedent in the cited analysis (row 97). Not a mechanical slip; noted because of its size."
+    },
+    {
+      "cells": "Supplemental intervention-level!M112:M129",
+      "suspicion": "Mechanical lead: the weighted effects of the Suvita block are read by nothing.",
+      "why_dismissed": "False for M115:M128: rows 184 to 197 of both model tabs read them through whole-column lookups (index over $M:$M), which the lead and trace.py do not detect; confirmed by recalc. True for M112:M114 (rows marked 'Explicitly modeled', always 0, as in every block of the cited analysis) and for M129, which is the filed finding on row 198."
+    },
+    {
+      "cells": "Supplemental intervention-level!F138:H142",
+      "suspicion": "Mechanical lead: typed scores that no formula reads.",
+      "why_dismissed": "The cross-cutting rows have no score or weight formulas in the cited analysis either (its rows 112 to 116 are identical); they are a list of considerations, not inputs."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Suvita - Ambassadors !B185:C186",
+      "note": "Seen from the supplemental tab, not audited: four typed zeros replace the lookups of Suvita's two SMS-reminder adjustments (rows 116 and 117 of 'Supplemental intervention-level', 22.5% and 18%). The SMS tab explains its own two zeros with a note on A186; this tab has no note. Whoever audits these rows may want to confirm the zeros are meant (ambassadors send no SMS reminders) and to bear in mind that any formula summing Suvita's block directly, and not these rows, would miss them."
+    }
+  ],
+  "feedback": "trace.py and mechanical lead 8 do not follow whole-column references such as index('Supplemental intervention-level'!$M:$M, match(...)): trace.py reports M115 to M128 as 'read by 0 cell(s)' although 64 lookups in the model tabs read them. Searching the cells files for the tab's name was the way to find the readers. Choice the instructions left to me: for the finding I had been told of beforehand, which already has a non-blind review by this model, I recorded my agreement here and did not add a third record. pick.py --status, which I was asked to run first, prints the ids of the target's findings, and those ids say a good deal about where the slips are; an auditor who is meant to start blind should be given a listing without them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
