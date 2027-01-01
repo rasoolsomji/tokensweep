@@ -1,0 +1,51 @@
+{
+  "unit": "cost-conversions-r0001-r0010",
+  "snapshot": "4e8ac80051bb",
+  "completed": true,
+  "checked": "Every cell of the tab, and every cell elsewhere that names it. Row 1: B1:M1 copy Costs!G2:R2, so the eleven country names are the Costs headers themselves (India in B, then Pakistan, China, Nigeria, Bangladesh, Indonesia, Egypt, Brazil, Tajikistan, Ethiopia, Malaysia in C:L); M1 copies the empty Costs!R2 and nothing uses it. Rows 2, 5 and 9 (imports, stored results only): read the recovered formulas; row 2 filters the costing sheet's Labor tab on the country in row 1 and on $A$2 ('Medium Skill'), row 5 on $A$5 ('High Skill'), row 9 takes column L of 'Data: PPP' for the country in row 1; each cell reads its own column's name. The sister workbook's label says the salaries are monthly pay in 2023 US dollars; the row 9 values (India 0.24, China 0.49, Brazil 0.46) are price levels relative to the US, not PPP rates in local currency. Rows 4, 6, 10 (ratios): traced with trace.py --brief; every cell reads its own column over the $-fixed India cell; B4 = 1 and B10 = 1; direction worked by hand for Pakistan (C2/B2 = 149.631256/198.3516537 = 0.7544, so a Pakistani salary is 0.75 of the Indian one, and Costs!H48 = 0.7544 * G48 = 2075.13, as stored) and for China's price level (D9/B9 = 0.4908/0.2417 = 2.031, higher price level, higher dollar cost). Overrides: the three columns that carry =D10, =J10, =L10 in rows 4 and 6 are China, Tajikistan and Malaysia, exactly the three whose salary imports are #N/A in rows 2 and 5 and the three named in the note on A4; no country with salary data is overridden and none without is left on the salary formula, so no #N/A reaches Costs. (In the sister workbook aim-maternal-care-training the same overrides sit in D and J over a different country list; that slip does not exist here, this being the original layout.) The note on A9 says the factor compares other countries with India, and the formula divides by $B$9, India: they agree here. Readers: the only formulas that name the tab are 100 cells in Costs, rows 19, 26, 48, 66, 67, 69 (row 4, medium skill), row 57 (row 6, high skill) and rows 49, 50, 62 (row 10, price level), each in H:Q through INDEX(..., MATCH(H$2, 'Cost Conversions'!1:1, 0)) with an exact match on the country header; I19:Q19 write I2 without the $ but read the same cell. India's column G in those rows is typed 2025 dollars times 'Assumptions & Guidance'!B80 (0.9571323449, the 2025 row of the deflator table), and the other countries multiply that once by one factor, so inflation and the country adjustment are each applied once; row 68 (H67*(H57/H48)) works out as India's figure times the high-skill factor, not a double conversion. Rows 21, 28 and 31 to 34 are held at India's value for all countries (the totals read them through $F$21, $F$28 and $G$32, and most show dashes in H:Q), which the layout shows as intended. Empty inputs: an empty price level gives factor 0 (Ethiopia, filed already, reviewed here); an empty salary would do the same in rows 4 and 6 but none is empty today. Measured with recalc.py. After the examination: unit.py --leads (no handoffs), pick.py --existing on the tab and on the Costs cells I had marked, and a search of the target's coverage records for handoffs naming the tab (one, for the next Costs unit, pointing at the filed findings). No new finding. Three reviews written in place of duplicates, all repeat finds of findings by this model: cost-conversions-k9-ethiopia-price-level-missing (with new evidence from the sister workbook, below), costs-g62-overhead-applies-to-one-term and costs-g65-participant-cost-times-sessions.",
+  "not_checked": "What the three imports returned: the AIM costing sheet and the price-level workbook are not public and not in sources/, so no salary or price level could be compared with its source, nor the year of the price-level column (column L of 'Data: PPP'). whence.py has nothing to work on: the tab's only typed number is E3, which the README says is a second result spilled by the import in E2. I did not audit the Costs rows beyond the references into this tab and one step on from them, and did not look at Results, which another auditor had in hand.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Cost Conversions!E3",
+      "suspicion": "Nigeria has two medium-skill salaries in the costing sheet: the import in E2 returns 127.5747041 and spills a second result, 300, into E3 (the sister workbook shows the same 300 under its Nigeria column). E4 uses the first. If the second is the one meant, Nigeria's result doubles.",
+      "why_dismissed": "Not settleable: the costing sheet is not public, and nothing in the workbook says which row is current. Left for a person because the stake is large. Figures: with E4 as written (=E2/$B$2) the factor is 0.6431743911 and Results!J17 is 60.10116295; with =E3/$B$2 the factor is 1.512465333, Results!J17 becomes 124.5829695 (+107%) and the average Results!F17 goes from 97.25096175 to 103.1129442 (+6.03%). An earlier coverage record (costs-r0001-r0051) noted the duplicate without figures. High skill has a single result for Nigeria (E5 = 201.9318396; a second would have been blocked by the formula in E6), so 300 would put medium-skill pay above high-skill pay, which speaks for 127.57 being the intended row; I hold that weakly."
+    },
+    {
+      "cells": "Cost Conversions!K10",
+      "suspicion": "Ethiopia's empty price level gives a factor of 0 and zero phone and call costs.",
+      "why_dismissed": "Not dismissed: already filed as cost-conversions-k9-ethiopia-price-level-missing, found again independently and reviewed. The sister workbook's row is =IF(B10/$B$10=0,B4,B10/$B$10), which falls back on the salary factor; the filed finding has no proposed fix and could take this one: 'Cost Conversions'!B10:L10 =IF(B9/$B$9=0,B4,B9/$B$9), Results!P17 40.55651305 -> 41.0444081 (+1.2%)."
+    },
+    {
+      "cells": "Cost Conversions!A9",
+      "suspicion": "The sister workbook carries this note word for word over a formula whose base is another country; is the note wrong here too?",
+      "why_dismissed": "No. Here B is India and row 10 divides by $B$9, so the note describes the formula. The row label 'PPP' is loose (the values are price levels relative to the US) but the note and use are clear; not filed."
+    },
+    {
+      "cells": "Cost Conversions!D4:D6",
+      "suspicion": "Mechanical lead: rows 4 and 6 change formula in D, J and L.",
+      "why_dismissed": "Explained by the note on A4: China, Tajikistan and Malaysia are not in the costing sheet (D2, J2, L2, D5, J5, L5 are #N/A) and use the price-level factor. The overridden columns are exactly those three."
+    },
+    {
+      "cells": "Cost Conversions!B4:L10",
+      "suspicion": "Mechanical lead: the conversion factors are read by nothing.",
+      "why_dismissed": "False lead: Costs reads them through INDEX over whole rows ('Cost Conversions'!1:4 and 1:10), which the script does not count. What is truly unread: B4, B6 (empty) and B10, India's own factors, since Costs column G is typed; and M1."
+    },
+    {
+      "cells": "Cost Conversions!H5",
+      "suspicion": "Egypt's high-skill salary (135.834) is only 1.09 times its medium-skill salary (124.86), where the other seven countries with data range from 1.50 to 2.38, so its high-skill factor (0.336) is far below its medium one (0.629).",
+      "why_dismissed": "An imported figure from a sheet that is not public; it cannot be checked and may be what the source holds. It reaches only Costs!M57 (cost per supervisor) and M68."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Costs!H69:Q69",
+      "note": "Recruitment cost per participant (0.67 dollars in India, an advertising-type cost per person) is scaled to other countries by the medium-skill salary factor (row 4 of Cost Conversions), as are the two rows above it, while the other non-salary costs (phone, phone bill, cost per call: rows 49, 50, 62) use the price-level factor (row 10). The whole recruitment block does the same, so it reads as a choice and I did not file it. Figures if row 10 were used in H69:Q69 instead: Results!H17 +2.02%, J17 -1.31%, K17 58.07794644 -> 61.21082431 (+5.39%), L17 +2.54%, M17 +1.01%, N17 -0.904%, F17 97.25096175 -> 97.46032785 (+0.215%); China, Tajikistan and Malaysia unchanged."
+    }
+  ],
+  "feedback": "The filed finding cost-conversions-k9-ethiopia-price-level-missing has an empty proposed_fix; the sister workbook's own guard (see the review) supplies one. The mechanical lead 'calculated numbers that nothing else reads' misses readers that go through INDEX over whole-row ranges, as it does for whole-column ranges. I wrote repeat-find reviews for two Costs findings by this model (G62, G65) because AGENTS.md asks for a review whenever a filed finding was found again independently; neither had a review yet. Where the instructions left it open whether a helper told to stay on one tab should do that for findings on a neighbouring tab, I took the written rule.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
