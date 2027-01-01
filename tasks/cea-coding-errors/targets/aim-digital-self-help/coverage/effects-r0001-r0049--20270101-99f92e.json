@@ -1,0 +1,57 @@
+{
+  "unit": "effects-r0001-r0049",
+  "snapshot": "4e8ac80051bb",
+  "completed": true,
+  "checked": "Every formula row of the unit, reference by reference. Method 1 (rows 5 to 11): F7 reads 'Effects WHO Step-by-Step'!AJ3, and I listed the rows each of the four pooled figures AG3:AJ3 reads against trial, follow-up and specification; AJ3 takes the four trials' PHQ-9 rows at 3 months (12, 21, 33, 39) with weights AC that add up to exactly 1 (sample-size denominator AD over the same four trials, typed weights 0.15, 0.35, 0.35, 0.15). The disability-weight step goes the right way and once: W and X are (pre minus post) times the duration, Z is treatment less control. F9 reads 'Attrition Rates Discount from R'!AD4 and F11 reads 'Adjustments Based on Kaya Guide'!F3, both the totals their labels name; behind AD4 I checked all twenty count references against the follow-up month in the data table and that the five sample-size weights add up to 1; behind F3 that the five session weights (6.66% times 1, 2, 3, 4, and 33.4%) add up to 1. The four adjustments are each applied once, as (1 + a negative number), in F5 and in F14, and none of them is also inside the figure it multiplies. Method 2 (rows 14 to 20): F16 and F17 read effect size and weight from the same row for each trial, rows with follow-up 0 for F16 and 3 for F17; the weights are the filed finding effects-f16-weights-sum-below-one, reviewed. Duration: Effects!F51 enters Method 1 through column U and Method 2 through F19, once each, and not again in rows 54 to 59; with F51 = 2, F7 and F19 exactly double and Results!F15:F17 exactly halve (this tests the handoff on 'Effects WHO Step-by-Step'!W3:X45 left by the conversion-dw-phq-9 audit, which had not traced Method 2: the duration is not applied twice). Conversions: 3.82 multiplies in F6 and divides in F15, and appears nowhere else in the workbook with another value; 2 WELLBYs per SD-year in F20 as B20 says. Rows 24 to 29 copy or average the rows their labels name. Rows 36 to 41 multiply rows 24 to 29, in order, by F33 and by each column's own G34:Q34; rows 43 to 48 add the matching direct effect; the F averages in rows 34 to 48 all run G:Q. Downstream: rows 54 to 59 read rows 43 to 48 in order, rows 67 to 72 and 75 to 80 follow, and Results!G7:Q12 copy Effects!G75:Q80 from their own column and the row their label names; I listed every formula in the workbook that reads the Effects tab. whence.py on the typed inputs F8, F10, F33, F51, F52 found nothing in sources/ (the one source there is a table of years of life lost, unrelated to these rows). After my own examination I ran --leads and --existing, searched all coverage records of the target for handoffs naming this tab, and wrote five reviews in place of duplicate findings: effects-f16-weights-sum-below-one and effects-who-step-by-step-ag3-reads-3-month-row (both of which I had been told about in outline before starting), and attrition-rates-discount-from-r-t2-response-rates-headed-attrition, effects-who-step-by-step-x3-control-change-omits-duration and effects-f67-averages-stop-before-malaysia (which I reached on my own). All five were written by my own model, so the reviews are repeat finds. No new finding.",
+  "not_checked": "The typed effect sizes and confidence intervals in 'Effects in SDs WHO Step-by-Step'!H:J against the trial papers (not in the repository; I only checked that the group means in the data table are consistent in size with the four PHQ-9 effect sizes F16 and F17 use for the two Cuijpers trials). The household sizes in G34:Q34 against census data, the spillover share 0.1624 against the Happier Lives Institute report and 3.82 against Founders Pledge (none in sources/). The Kaya Guides completion shares behind F11 (unpublished). The inside of 'Conversion DW PHQ-9' and of the Li et al. rows 39 and 42 of 'Effects WHO Step-by-Step', which have their own units and filed findings. Rows 50 to 80 of this tab were followed, not audited.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Effects!G34:Q34",
+      "suspicion": "The household sizes typed inside these formulas (India 4.4, Pakistan 6.3, China 3.9, Nigeria 4.8, Bangladesh 4.9, Indonesia 4, Egypt 3.86, Brazil 4.47, Tajikistan 2.8, Ethiopia 4.8, Malaysia 4.5) cite only 'Recent census data for each country'. Three look out of line with the figures I know for those countries: China's 2020 census gives about 2.6 persons per household, Brazil's 2022 census about 2.8, and Tajikistan is usually put near 6. The 2.8 under Tajikistan is the figure I would expect under Brazil, in the column beside it, which is the pattern a value left in the wrong country column would leave. Nigeria and Ethiopia hold the same 4.8.",
+      "why_dismissed": "Not filed: the comparison figures are from my general knowledge, not from any file in the repository, and the workbook holds household sizes nowhere else, so it does not contradict itself and I cannot show which cell, if any, is misplaced. Left for a person with the census figures to hand. It matters to single countries: with China 2.62, Brazil 2.79 and Tajikistan 6 (each less 1), recalc.py gives Effects!I45 0.1429793123 -> 0.1227738712, N45 0.1519770478 -> 0.1254574064, O45 0.1256152614 -> 0.1761288641; Results!I17 187.6757853 -> 218.5624225 (+16.5%), N17 188.6491538 -> 228.5264958 (+21.1%), O17 114.0838547 -> 81.36470593 (-28.7%); the all-country averages Results!F17 and F20 rise 3.56%."
+    },
+    {
+      "cells": "Effects!F49",
+      "suspicion": "A stray formula, =F21, with no label in its row; F21 is empty. (Also left as a handoff by the audit of rows 50 to 80; tested here.)",
+      "why_dismissed": "It shows nothing, nothing reads it, and no row around it suggests what it was meant to hold. Untidy, not an error with a cell that can be named as what it should contain; it can simply be cleared."
+    },
+    {
+      "cells": "Effects!F16",
+      "suspicion": "Mechanical lead: F16 (effect immediately after treatment) feeds only F18, which nothing reads; Method 2 is built on the 3-month figure F17 alone.",
+      "why_dismissed": "Deliberate and labelled: row 20 is 'WELLBYS at 3 month follow up', and Method 1 likewise takes the 3-month pooled figure (AJ3). The post-treatment rows are shown for comparison."
+    },
+    {
+      "cells": "Effects!F5",
+      "suspicion": "The same four adjustments multiply both methods' effects; one of them could already be inside the figure it multiplies (the trial effects are intention-to-treat and the Method 1 rows are the multiple-imputation specification, and F9 is an attrition discount).",
+      "why_dismissed": "No adjustment is applied twice mechanically: AJ3 and F20 contain none of F8:F11, and F5 and F14 apply each once. Whether an attrition discount is still called for on multiply-imputed intention-to-treat estimates is a judgement. Likewise a judgement: AD4 weights the attrition gap over all five trials, while each method pools a different four of them."
+    },
+    {
+      "cells": "Effects!F7",
+      "suspicion": "The label and unit say DALY per year, but the figure already contains the years of effect (column U of the Method 1 tab multiplies by Effects!F51), so it is DALYs over the whole effect, not per year; the same holds for F5 (unit 'DALY/Year') and F15 ('DALYs/Person/Year').",
+      "why_dismissed": "An imprecise unit tag with the duration at 1 year, and the formulas downstream treat the figure correctly as a total (rows 54 to 59 do not multiply by the duration again). TASK.md excludes unit tags."
+    },
+    {
+      "cells": "Effects!B27",
+      "suspicion": "The description 'Average of WELLBys per direct recipient from two methods' sits on the Method 1 row; the average is row 29.",
+      "why_dismissed": "A description one or two rows out of place beside plainly labelled rows; the formulas of rows 27 to 29 do what column A says."
+    },
+    {
+      "cells": "Effects!G36:Q41",
+      "suspicion": "Mechanical lead (formula changes partway across) and the mixed anchoring of =$F24*$F$33*G$34.",
+      "why_dismissed": "Column F is the average of the country columns and G:Q one pattern. $F24 fixes the column and lets the row move, which is what takes rows 36 to 41 to rows 24 to 29 in order; G$34 takes each country's own household size. Checked for all six rows, and the same for rows 43 to 48."
+    },
+    {
+      "cells": "Effects!F9",
+      "suspicion": "Mechanical lead: the label of the cell F9 reads does not match; likewise F7, F24, F25 and F27.",
+      "why_dismissed": "The lead compares description text. AD4 is headed 'Total Attrition Discount Due to Attrition in RCTs' and AJ3 '3 months (Multiple imputation)', the cells the rows call for; rows 24, 25 and 27 copy rows 5, 15 and 6 as their labels say."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Choices I made where the instructions left room. (1) I wrote reviews for all five filed findings my tracing reached, including two that already carry a repeat-find review from my own model, because TASK.md says to do so even then; if that is more than is wanted, the two are effects-f16-weights-sum-below-one and effects-who-step-by-step-ag3-reads-3-month-row. (2) I did not file the household sizes, following the rule that a value which cannot be checked against a source in the repository is a coverage note. Tools: whence.py answered 'no entered numbers in the cells given' for Effects!G34:Q34, whose cells are formulas such as =4.4-1, although TASK.md says it also searches numbers typed inside a formula; perhaps it skips formulas made only of constants. unit.py --leads showed no handoff for this unit although the coverage record of effects-r0050-r0080 holds one naming Effects!F49 together with a cell on another tab (the known gap with two-address handoffs). The point about Effects!F52 (delay on impact, read by no formula) and the blank unit cells E54:E55 were already weighed and left unfiled by the audit of rows 50 to 80; I came to the same cells and agree with leaving them."
+  ,
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

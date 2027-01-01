@@ -1,0 +1,57 @@
+{
+  "finding": "effects-f16-weights-sum-below-one",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing the unit that holds the two cells (effects-r0001-r0049). Not an independent discovery: the session that gave me the unit told me beforehand that a set of weights around Effects!F16 was on file as summing to 0.84, and the finding's author is my own model, so this is a repeat find and should not count as a confirmation. What I did myself before reading the finding: I read F16 and F17 term by term against 'Effects in SDs WHO Step-by-Step'. F16 pairs H with Q in rows 3, 7, 15 and 19 (Cuijpers 2022a, Cuijpers 2022b, Li 2024, Buchert 2024; follow-up 0 in column D) and F17 in rows 4, 8, 16 and 20 (the same four trials, follow-up 3), so every effect size is multiplied by the weight of its own row and the rows match the labels 'immediately post treatment' and 'at 3 month follow up'. The weights are where it goes wrong: Q = 0.65*R + 0.35*S, R divides by $O$3+$O$8+$O$11+$O$15+$O$22 = 569+680+138+285+538 = 2,210, which includes Heim et al. 2021 (138), and the typed S values 0.1, 0.35, 0.35, 0.1, 0.1 add up to 1 only with Heim's 0.35. The four weights the two cells use add up to 0.2024 + 0.3225 + 0.1188 + 0.1932 = 0.8369. Heim's rows 11 to 14 have no effect size and K11 says the trial was skipped for now, and Effects!B16 and B17 describe an average of '4 RCTs'. Seen from the Effects tab, the point that settles it for me is the parallel row of Method 1: Effects!F7 reads 'Effects WHO Step-by-Step'!AJ3, which also pools four trials (rows 12, 21, 33, 39), and there the four weights AC12, AC21, AC33, AC39 add up to exactly 1 (0.2737 + 0.3869 + 0.1761 + 0.1633), because the sample-size denominator AD names only the four trials used and the typed weights are 0.15, 0.35, 0.35, 0.15. The same author built both, and only Method 2 was left with a fifth trial in the denominators. I also checked what the two cells feed: F16 goes only to F18, which nothing reads; F17 goes through F19 and F20 into F14, the Method 2 effect per person, so the shortfall carries one for one into Method 2 and half-weight into the average. Nothing else on rows 14 to 20 compensates (F19 multiplies by the duration once, F20 by 2, F14 by the four adjustments). The claim, cells and fix are right.",
+  "impact_check": "My own recalc.py with Effects!F16 and F17 each divided by the sum of the four Q weights they use: F16 0.4121367647 -> 0.4924494816, F17 0.3526588235 -> 0.4213811281, F14 0.4424620505 -> 0.5286842284 (all +19.5%); Results!F16 81.61191732 -> 68.30197375 and Results!F19 21.36437626 -> 17.88009784 (-16.3%); Results!F17 97.25096175 -> 87.13419134 and Results!F20 25.45836695 -> 22.80999773 (-10.4%); every country column of rows 17 and 20 falls by the same 10.4% (Results!H17 60.58484222 -> 54.28235505, Results!P20 10.61688823 -> 9.512440332). Large is right.",
+  "evidence": [
+    {
+      "cell": "Effects!F14",
+      "formula": "=F20*(1+F8)*(1+F9)*(1+F10)*(1+F11)"
+    },
+    {
+      "cell": "Effects!F7",
+      "formula": "='Effects WHO Step-by-Step'!AJ3"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AJ3",
+      "formula": "=Z12*AC12+Z21*AC21+Z33*AC33+Z39*AC39"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AC12",
+      "value": 0.2737021531
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AC21",
+      "value": 0.386854067
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AC33",
+      "value": 0.1761483254
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AC39",
+      "value": 0.1632954545
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q4",
+      "value": 0.2023529412
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q8",
+      "value": 0.3225
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q16",
+      "value": 0.1188235294
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!Q20",
+      "value": 0.1932352941
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

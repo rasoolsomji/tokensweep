@@ -1,0 +1,37 @@
+{
+  "finding": "effects-who-step-by-step-x3-control-change-omits-duration",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing effects-r0001-r0049. I reached this independently, before reading any record of this target and without having been told of it: Effects!F51 (years of effect) is an input on the tab I was auditing, and I followed it into column U of 'Effects WHO Step-by-Step' to see whether the duration enters each method once. The author is my own model, so this is a repeat find. What I checked: I listed the formula of every cell in column X. X4 to X46 are all =(R-S)*U of their own row; X3 alone is =(R3-S3). W3 beside it is =(P3-Q3)*U3, so in row 3 the treatment arm's change is scaled by the duration and the control arm's is not, and Z3 = W3 - X3 mixes the two. There is no note on X3 and nothing that sets row 3 apart: row 9 holds the same trial, follow-up and scores (the multiple-imputation copy of the same group means) and has the factor. Where it reaches: Z3 is read only by AG3 and by AG9, which repeats AG3's formula; Effects!F7, the Method 1 figure the results use, reads AJ3 (rows 12, 21, 33, 39), so no result cell depends on X3. For the question I was following, the duration is otherwise applied once in each method: in Method 1 through column U of the rows AJ3 reads, in Method 2 through Effects!F19 =F17*F51, and not again in Effects rows 54 to 59; with F51 = 2 both Effects!F7 and F19 exactly double and Results!F17 exactly halves. Latent is the right size: F51 is a typed input with a suggested range of 1 to 40.",
+  "impact_check": "My own recalc.py with Effects!F51 = 2, workbook as it stands: 'Effects WHO Step-by-Step'!W3 0.1506967769 -> 0.3013935538 (+100%), X3 0.05373364177 unchanged, Z3 0.09696313515 -> 0.2476599121 (+155%), while X9 doubles and Z9 0.09696313515 -> 0.1939262703 (+100%); AG3 0.1068400666 -> 0.2283871466 (+114%); AH3, AI3 and AJ3 exactly double. With F51 = 2 and X3 set to =(R3-S3)*U3: Z3 -> 0.1939262703, equal to Z9, and AG3 -> 0.2136801332 (+100%). Results!F15, F16 and F17 are 60.15228003, 40.80595866 and 48.62548087 with or without the correction.",
+  "evidence": [
+    {
+      "cell": "Effects WHO Step-by-Step!X3",
+      "formula": "=(R3-S3)"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!X9",
+      "formula": "=(R9-S9)*U9"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!X46",
+      "formula": "=(R46-S46)*U46"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!W3",
+      "formula": "=(P3-Q3)*U3"
+    },
+    {
+      "cell": "Effects!F19",
+      "formula": "=F17*F51"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AJ3",
+      "formula": "=Z12*AC12+Z21*AC21+Z33*AC33+Z39*AC39"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
