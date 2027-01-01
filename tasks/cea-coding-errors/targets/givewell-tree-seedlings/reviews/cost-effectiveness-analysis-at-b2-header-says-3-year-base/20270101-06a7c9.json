@@ -1,0 +1,37 @@
+{
+  "finding": "cost-effectiveness-analysis-at-b2-header-says-3-year-base",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding, by the same model as the finding, so it is a repeat find and not a confirmation by another model. I audited 'Program costs and room for more' (unit program-costs-and-room-for-more-r0001-r0028) and, before looking at anything filed for this target, followed every reader of its cost-per-adopter averages into the two analysis tabs. In the main tab the scenario headers in row 2 and the blocks read by row 7 agree: columns headed 'Costs: 3 year base' read column M (block 'Base Case: Cost Per Adopter', 2022 to 2024, called 'Base case 3 year average' in F2) and columns headed 'Costs: faster growth' read column S (block 'Blue Sky: Cost per Adopter', 2022 to 2024). In the at-scale tab all five columns are headed 'Costs: 3 year base, benefits: 15 years' and row 7 reads column Y for each country (Y3 Kenya, Y5 Burundi, Y4 Rwanda, Y8 Malawi, Y10 Ethiopia), the weighted average of the third block, 'Blue Sky: Cost per Adopter (at scale) - used for value of information (VOI)', for 2025 to 2027. The country rows are the right ones; only the header names a different cost scenario from the one read. Kenya's figure here is 4.12 dollars against 4.59 in the base case, Burundi's 6.57 against 9.08. I noted the mismatch myself at that point and then found it on file. Innocent readings tried: the figure used is also a three-year average, so '3 year' holds, but 'base' is the workbook's name for the 2022 to 2024 base-case block, and the tab's own row 7 label and the note on 'Program costs and room for more'!A1 call these blue sky costs at scale. The row 7 label ('Estimated cost per adopting farmer at scale') and the tab's name do tell a careful reader which costs are used, which is why I put confidence at medium and not high: the header is a leftover from the tab it was copied from, and whether it misleads depends on how much weight a reader gives row 2. Category label-mismatch and impact none are right.",
+  "impact_check": "No number is involved. trace.py on 'Cost-effectiveness analysis at '!B2 shows an entered text read by 0 cells, so changing B2:F2 cannot move any cell. Current values for reference, from recalc.py --watch: 'Cost-effectiveness analysis at '!B132:F132 = 9.089286182, 10.26022997, 10.31661784, 1.401796262, 2.487565669; Updated VOI!B44 17.83825255, B51 9.919126274.",
+  "evidence": [
+    {
+      "cell": "Cost-effectiveness analysis at !B2",
+      "value": "Costs: 3 year base, benefits: 15 years"
+    },
+    {
+      "cell": "Cost-effectiveness analysis at !C7",
+      "formula": "=-'Program costs and room for more'!Y5"
+    },
+    {
+      "cell": "Program costs and room for more!Y5",
+      "value": -6.572380952
+    },
+    {
+      "cell": "Cost-effectiveness analysis!E7",
+      "formula": "=-'Program costs and room for more'!M5"
+    },
+    {
+      "cell": "Program costs and room for more!M5",
+      "value": -9.084448057
+    },
+    {
+      "cell": "Program costs and room for more!U1",
+      "value": "Blue Sky: Cost per Adopter (at scale) - used for value of information (VOI)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
