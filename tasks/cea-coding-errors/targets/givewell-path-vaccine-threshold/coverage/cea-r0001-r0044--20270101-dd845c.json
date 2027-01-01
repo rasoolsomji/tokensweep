@@ -1,0 +1,96 @@
+{
+  "unit": "cea-r0001-r0044",
+  "snapshot": "d099fa4c0b32",
+  "completed": true,
+  "checked": "First audit of this workbook, so I read the README, the Key and every tab except the pasted GBD table top to bottom before judging anything. CEA rows 1 to 44: every formula row read, each reference followed into the tab it reads, and the exact formula of every cell in rows 26, 29, 30, 43 and 44 read from the cells file to check $ anchoring (this is how the sliding range in row 44 was found; unit.py shows a row as one pattern when the reference slides with the column). Burkina Faso worked by hand from inputs to result: row 19 = 0.31445 x 0.004028839 x 132,965.76 x 4 = 673.8; row 21 = x 116.25262; row 25 = 78,331 / (15% x 18.2m) = 0.028693; row 26 = / 0.0033545 = 8.553; row 29 = 0.1181 x 73.1914/116.25262 = 0.0744; row 33 = 1/(1+0.0744+0.3397); row 43 = 8.553/0.7072 x 1.416 x 0.91 x (1-0.3555) = 10.04; row 44 = 4051.64/1.1181/0.986 = 3675.1; all equal the stored values. H column: H14, H15, H19, H24 (total grant over total deaths, the shares in Inputs row 9 sum to 1), H33:H35, H40, and the sums H38 (Inputs!H94:H101 = 0.416) and H39 (Inputs!H81:H91 = -0.09, the subheading rows in the range are empty in H). Upstream, far enough to see each reference land on its own country and row: all formulas of Children vaccinated, Costs, LeverageFunging, Effect on malaria mortality and Income increases read, with anchoring; the FILTER lookups in Inputs rows 24, 27 to 30, 37, 38, 56 and 57 compared with the GBD estimates rows for each of the five countries (all match, 'DRC' is spelled the same in both, malaria deaths at 0-6 days are 0 so the 1-4 residual in row 29 is right). whence.py on Inputs H12, H13, H43, H44, H53, H60 to H64, H69 to H71, H76, H94 to H101, H111 to H113 and I34:M34: moral weights, GiveDirectly benchmark (0.0033545 against 0.003354557974), Cisse adjustment, income effect, Global Fund and Gavi counterfactual values and the supplemental adjustments (SMC tab of the cited workbook) all match their sources after rounding; Inputs rows 14 and 15 match the cited Gavi co-financing workbook. The template this model was adapted from (targets/givewell-smc, Simple CEA and Main CEA rows 160 to 214) read for comparison with rows 29 to 44. recalc.py used for each candidate. After my own examination: git pull, unit.py --leads (no leads, no findings), pick.py --existing on each finding's cells (none), no coverage records exist for this target.",
+  "not_checked": "Typed values whose source is not in the repository: annual births ('Children vaccinated' row 8), the grant shares (Inputs row 9), deaths averted by SMC (Inputs row 34), the share of children covered by SMC (row 33). The coverage rates in 'Children vaccinated' rows 11 to 13 and 19 to 24 are judgements or tuned values and were not assessed. The other tabs were followed for their references and patterns, not audited cell by cell as units of their own: in particular the GBD estimates tab beyond the five countries' rows, the Vaccine coverage tab (read only, nothing reads it), and the Key.",
+  "findings": [
+    "cea-j44-adjustment-range-slides",
+    "leveragefunging-h19-typed-scenario-probability",
+    "inputs-i15-reads-neighbour-price"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!I12:M12",
+      "suspicion": "Row 12, 'Average difference in coverage rates between intervention and counterfactual', reads 'Children vaccinated' row 35 ('Average difference over 6 years', three of them zero: 2.67%, 0.63%, 4.08%, 0.50%, 1.12%) and not row 34 ('Average difference over 3 years of grant period': 5.33%, 1.26%, 8.17%, 1.01%, 2.23%), which carries the note saying it is the threshold coverage gain. It sits under row 11 ('Number of years ... higher coverage' = 3), and 3 x row 12 x births (row 13) is half of row 14, while 3 x row 34 x births equals row 14 exactly.",
+      "why_dismissed": "Not filed, confidence low: the label does not say over which period, the six-year average is a true 'average difference' over the modelled years, and row 35 exists only to be read by this row, which suggests it was pointed there on purpose. Nothing reads CEA!I12:M12, so no number changes either way (recalc.py with ='Children vaccinated'!I34 doubles row 12 and leaves rows 43 and 44 unchanged). A person may want to decide whether the CEA tab should show the 3-year figure or say 'over 6 years'."
+    },
+    {
+      "cells": "CEA!I44",
+      "suspicion": "The range sum(Inputs!H98:H101) in 'Final cost per life saved' takes in H98, 'Serious adverse events due to side effects of treatment' (-0.006). The cited supplemental-adjustments workbook (sources/1YgMgML21R, SMC tab, column N 'Impacts cost per life saved estimates?') marks that line '-' and marks rebound effects, subnational adjustments and marginal funding 'Yes'; the SMC model this tab was adapted from lists it under 'Adjustments not affecting cost per life saved' (givewell-smc Main CEA row 171) and sums four rows under 'affecting' (rebound, drug resistance, subnational, marginal). With drug resistance dropped here, a four-row range reaches one row too high.",
+      "why_dismissed": "Not filed, confidence low: the author may have drawn the line between benefits and downsides on purpose, and adverse events of a vaccine can be read as affecting lives. Figures: with the range H99:H101 (anchored), recalc.py gives I44 3675.10 -> 3652.88 (-0.6%) and J44:M44 +0.81% against today (that is -0.6% against the anchored fix in finding cea-j44-adjustment-range-slides)."
+    },
+    {
+      "cells": "CEA!I44:M44",
+      "suspicion": "'Final cost per life saved' applies only the four intervention-level adjustments. The SMC template's equivalent (givewell-smc Simple CEA!I41, via Main CEA!I206) also applies the grantee-level adjustment and the leverage and funging adjustment. Applying CEA!H39 (-9%) and CEA!I40 here as well would raise Burkina Faso's figure from 3,675 to about 6,267.",
+      "why_dismissed": "The formula was written afresh for this model and the label does not say which adjustments it includes; I cannot show the omission is unintended. Left for a person."
+    },
+    {
+      "cells": "CEA!F16",
+      "suspicion": "F16 and H16 read row 20 of 'Effect on malaria mortality' (before SMC adjustments) while E16 and I16:M16 read row 24 (after).",
+      "why_dismissed": "F20 and F24 both hold '#', H20 and H24 both hold '-'; only the unit tag and a dash are read, so nothing can differ."
+    },
+    {
+      "cells": "CEA!I30:M30",
+      "suspicion": "The developmental adjustment divides income value by the under-5 mortality value only, where the SMC template divides by under-5 plus over-5 value and compounds the two adjustments.",
+      "why_dismissed": "Here the two adjustments are both relative to row 21 and are added (row 33 = 1/(1+SUM(I29:I30)), LeverageFunging!I26 = SUM(CEA!I29:I30)), which is consistent throughout; the shares in rows 33 to 35 sum to 1."
+    },
+    {
+      "cells": "CEA!H33:H40",
+      "suspicion": "The 'Overall' averages of the benefit shares and of the leverage and funging adjustment are weighted by children vaccinated, not by value or grant share.",
+      "why_dismissed": "A choice of weight; nothing reads these cells."
+    },
+    {
+      "cells": "Inputs!H111",
+      "suspicion": "0.0051 against 0.00505715056 in the cited workbook (sources/1zl2r2tHhz, F49).",
+      "why_dismissed": "Rounding of an entered value."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Income increases!H16",
+      "note": "The 'Malaria incidence reduction' block takes ='Effect on malaria mortality'!H45, the effect on mortality after the 'ratio of the reduction in malaria mortality to the reduction in malaria incidence' (Inputs!H47 = 1). If that ratio is changed the incidence reduction in row 17 scales with it (recalc.py with Inputs!H47 = 0.8: I17 0.1889 -> 0.1511), which the labels do not call for. The later GiveWell vaccine models read a separate incidence effect. Nothing changes while the ratio is 1."
+    },
+    {
+      "cells": "Children vaccinated!I14",
+      "note": "Typed 0.64 where J14:M14 are =J22 (the README mentions it). It equals I22 today; a change to I22 would leave a 2027 difference for Burkina Faso."
+    },
+    {
+      "cells": "Children vaccinated!H23:H24",
+      "note": "Stray formulas =H14 and =H16 in the 'Overall' column of two typed rows (both return '-'). H23 (2028) reads row 14 (2027), which matches the design described in the note on E23, not the present one."
+    },
+    {
+      "cells": "Children vaccinated!E23",
+      "note": "The note says the counterfactual catches up after 4 years, '2028 coverage is same as 2027 intervention coverage'. The values no longer do that (I23 = 0.67 against I14 = 0.64), and the note on E14 says the rates with the grant are set equal to the counterfactual from 2027. The E23 note looks left over from an earlier design."
+    },
+    {
+      "cells": "Inputs!H17:H18",
+      "note": "'Annual increase in coverage rates if a grant is made' (0.05) and '... is not made' (0.02) are read by nothing, and the typed coverage paths in 'Children vaccinated' do not follow them (Burkina Faso without the grant: 0.40, 0.56, 0.60, 0.64, 0.67, 0.70)."
+    },
+    {
+      "cells": "Inputs!H13",
+      "note": "=AVERAGE(7.5,9) = 8.25 for the government's delivery cost per child. The cited workbook (sources/1fS2wwpvNK, 'Government introductiondelivery') has E8 = 9.15 (nonrecurrent), E9 = 5.18 (recurrent) and E10 = 6.50 (six-year average). I could not tell whether 7.5 and 9 come from an earlier version of it."
+    },
+    {
+      "cells": "Inputs!H106:H108",
+      "note": "All three scenario probabilities are read by nothing. H107 is the subject of finding leveragefunging-h19-typed-scenario-probability; H106 and H108 (both 0) have no rows in LeverageFunging, and LeverageFunging!H20 =1-SUM(H19) would ignore them if they were set."
+    },
+    {
+      "cells": "Effect on malaria mortality!G21:G22",
+      "note": "The type tags read Inputs!G45 and Inputs!G46 while the rest of rows 21 and 22 read Inputs rows 33 and 34. Both return 'input'; no number is involved."
+    },
+    {
+      "cells": "Effect on malaria mortality!E38:E39",
+      "note": "Labelled 'Reduction in malaria mortality for children receiving four / three doses' but they read Inputs!H43 and H44, which are reductions in malaria incidence (the mortality-to-incidence ratio is applied later, in row 45). A label point only."
+    },
+    {
+      "cells": "Vaccine coverage!G13",
+      "note": "Ghana RTS,S-4 coverage for Jan-Sept 2023 is 0.83, above RTS,S-3 (0.81) in the same column and up from 0.53 the year before. The source is unpublished; the cited public workbook (sources/1fS2wwpvNK, 'Dose 34 dropoff' row 11) gives Ghana 0.55 for dose 4. Nothing reads this tab."
+    }
+  ],
+  "feedback": "1. unit.py groups a row as one pattern when a reference slides with the column, so CEA row 44 printed as a single pattern 'sum(Inputs!H98:H101)' and none of the mechanical leads flagged that columns J to M read cells holding '-'. trace.py --brief did not flag it either (it printed 'Inputs I98:I101' with the row label and no warning). A mechanical check for a numeric formula whose reference lands on text cells, or for a relative reference into another tab's 'Overall' column from a row where sister rows use $H, would have caught it. 2. Two of the three findings are outside the unit (LeverageFunging and Inputs); I filed them under this unit as TASK.md step 6 says, because I could demonstrate them and they lie on the path of CEA row 40; whoever audits those tabs may find them again. 3. For the typed probability I used impact 'unknown' with both readings, by analogy with the rule for a value and its note that contradict. 4. new.py had created a stub for a fourth finding (CEA!I12:M12) that I decided not to file; I deleted that empty stub of my own with rm, as there is no tool for withdrawing one. 5. The cycle was interrupted by a usage limit between creating the stubs and filling them in, and resumed.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

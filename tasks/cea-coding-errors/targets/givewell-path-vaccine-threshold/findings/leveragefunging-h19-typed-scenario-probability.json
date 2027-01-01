@@ -1,0 +1,33 @@
+{
+  "id": "leveragefunging-h19-typed-scenario-probability",
+  "snapshot": "d099fa4c0b32",
+  "unit": "cea-r0001-r0044",
+  "category": "hardcoded-value",
+  "cells": ["LeverageFunging!H19", "Inputs!H107"],
+  "claim": "LeverageFunging!H19, the probability of 'Scenario 2: Other actor(s) would replace the grantee's costs', is a typed 0.2, while the rest of its row reads Inputs row 107 and the input it restates, Inputs!H107, holds 0.3 and is read by nothing; the model runs on 20% while the Inputs tab says 30%.",
+  "evidence": [
+    {"cell": "LeverageFunging!H19", "value": 0.2},
+    {"cell": "LeverageFunging!F19", "formula": "=Inputs!F107"},
+    {"cell": "LeverageFunging!G19", "formula": "=Inputs!G107"},
+    {"cell": "LeverageFunging!I19", "formula": "=Inputs!I107"},
+    {"cell": "LeverageFunging!M19", "formula": "=Inputs!M107"},
+    {"cell": "Inputs!H107", "value": 0.3},
+    {"cell": "LeverageFunging!H20", "formula": "=1-SUM(H19)"},
+    {"cell": "LeverageFunging!I39", "formula": "=-($H8*I11)*(I29-$H34)*$H19"},
+    {"cell": "LeverageFunging!H33", "formula": "=Inputs!H113"}
+  ],
+  "expected": "LeverageFunging!H19 should read the input, =Inputs!H107, like the cells on either side of it, and Inputs!H107 should hold the probability the authors mean (0.2 or 0.3).",
+  "proposed_fix": [
+    {"cell": "LeverageFunging!H19", "formula": "=Inputs!H107"}
+  ],
+  "explanation": "I came to this by following CEA row 40 (the leverage and funging adjustment, =LeverageFunging!I42) back into the LeverageFunging tab. Row 19 of that tab is labelled 'Scenario 2: Other actor(s) would replace the grantee's costs' with type tag 'input' (G19, itself read from Inputs!G107). Its cells F19, G19 and I19:M19 are =Inputs!F107, =Inputs!G107, =Inputs!I107 ... =Inputs!M107, so the row was built to mirror Inputs row 107, which carries the same label and the note explaining the judgement. The one cell of the row that holds the number, H19, is not =Inputs!H107 but a typed 0.2. Inputs!H107 holds 0.3, and trace.py shows nothing reads it. Every other value the tab takes from Inputs is a reference (H8 =Inputs!H8, H32 =Inputs!H111, H33 =Inputs!H113, H34 =Inputs!H112). H19 feeds H20 (=1-SUM(H19), the probability that nobody would fund the work) and the funging term in I39:M39, so it moves the final result. There is no note on H19 and nothing in the README or Key about the probability being overridden. The workbook cannot show which of the two numbers is the intended one. The coverage rates in 'Children vaccinated' rows 11 to 13 were set so that each country comes out at 10 times cash (note on 'Children vaccinated'!E11), and the results are 9.98 to 10.04 with the typed 0.2, so 0.2 was in force when the model was last tuned; that points to Inputs!H107 being the stale side, but a 0.2 typed over the link as a trial and then tuned to would look the same. Under either reading the Inputs tab, which the Key describes as holding all of the manually entered input values informing the CEA, shows a probability the model does not use, and a change to it does nothing. Related, and not filed separately: Inputs!H106 (Scenario 1) and Inputs!H108 (Scenario 3), both 0, are also read by nothing, and LeverageFunging has no rows for them.",
+  "impact": {
+    "size": "unknown",
+    "basis": "Two readings. (a) If Inputs!H107 = 0.3 is the intended probability: recalc.py with LeverageFunging!H19 set to =Inputs!H107 gives CEA!I43 10.0437047 -> 9.363327322 (-6.77%), J43 9.981619047 -> 9.309002372 (-6.74%), K43 10.04361381 -> 9.363247787 (-6.77%), L43 10.02276912 -> 9.345008688 (-6.76%), M43 10.01910219 -> 9.341800125 (-6.76%); the leverage and funging adjustment in CEA!I40:M40 goes from -0.356, -0.207, -0.261, -0.221, -0.238 to -0.399, -0.260, -0.311, -0.274, -0.289, and all five countries fall below the 10x threshold at the stated coverage rates. (b) If the typed 0.2 is intended: no result changes, and only the displayed input Inputs!H107 is wrong (it should read 0.2)."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

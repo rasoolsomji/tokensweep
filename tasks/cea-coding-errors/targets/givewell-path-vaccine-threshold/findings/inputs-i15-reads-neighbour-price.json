@@ -1,0 +1,34 @@
+{
+  "id": "inputs-i15-reads-neighbour-price",
+  "snapshot": "d099fa4c0b32",
+  "unit": "cea-r0001-r0044",
+  "category": "wrong-reference",
+  "cells": ["Inputs!I15:K15", "Inputs!M15"],
+  "claim": "The co-financing cost per dose in Inputs row 15 is =MIN(0.2, price per dose), but each country's formula reads the price one column to its left: Burkina Faso (I15) and Uganda (M15) read H16, which is the text '-', DRC (J15) reads Burkina Faso's price I16, and Mozambique (K15) reads DRC's price J16.",
+  "evidence": [
+    {"cell": "Inputs!I15", "formula": "=MIN(0.2,H16)"},
+    {"cell": "Inputs!J15", "formula": "=MIN(0.2,I16)"},
+    {"cell": "Inputs!K15", "formula": "=MIN(0.2,J16)"},
+    {"cell": "Inputs!M15", "formula": "=MIN(0.2,H16)"},
+    {"cell": "Inputs!H16", "value": "-"},
+    {"cell": "Inputs!I16", "value": 9.81},
+    {"cell": "Inputs!J16", "value": 3.9},
+    {"cell": "Inputs!J15", "value": 0.2},
+    {"cell": "Costs!I24", "formula": "=(I23*$H$10)+(I22*I18*$H10)"}
+  ],
+  "expected": "Each country's cell should cap the $0.20 co-payment at that country's own price per dose in row 16: I15 =MIN(0.2,I16), J15 =MIN(0.2,J16), K15 =MIN(0.2,K16), M15 =MIN(0.2,M16).",
+  "proposed_fix": [
+    {"cell": "Inputs!I15:K15", "formula": "=MIN(0.2,I16)"},
+    {"cell": "Inputs!M15", "formula": "=MIN(0.2,M16)"}
+  ],
+  "explanation": "I came to this by following the leverage and funging adjustment in CEA row 40 back through LeverageFunging and Costs row 24 (vaccine costs borne by domestic governments) to its inputs. Inputs row 15 is 'Cost per dose paid by countries with Gavi initial self-financing status', in dollars; row 16 directly below is 'Cost per dose of vaccine', one price per country (I16 = 9.81 for Burkina Faso's RTS,S, 3.9 for the others). The formula MIN(0.2, price) says that a country pays $0.20 per dose or the whole price if the price is lower. The price it compares with should be the country's own, but I15 compares with H16 (the 'Overall' column, which holds the text '-'), J15 with I16 (Burkina Faso's price, for DRC) and K15 with J16 (DRC's price, for Mozambique); M15 is a copy of I15's formula and also reads H16. L15 (Nigeria) is a typed 0 because Nigeria pays 35% of the price instead (row 14). MIN ignores the text in H16, so I15 and M15 return 0.2 whatever their own price is, and all four cells return 0.2 today because every price is far above $0.20; no number is wrong now. I looked for a reading under which the offset is meant and found none: the five prices sit in I16:M16 under the same country headers as row 15, there is no note on row 15, and the cited co-financing workbook gives a flat $0.20 for these four countries. The cap can only bind if a price per dose falls below $0.20, which is far from today's values, so this is a slip of form with no present effect.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: recalc.py with the proposed formulas leaves Inputs!I15:M15 and CEA!I43:M43 unchanged. The slip shows only if a price per dose is set below $0.20, which the authors are unlikely to do. With Inputs!J16 (DRC's price) set to 0.1 as the test: as the workbook stands, DRC's own co-payment Inputs!J15 stays 0.2 and Mozambique's K15 falls 0.2 -> 0.1 (Costs!K24 0.72 -> 0.36, CEA!K43 10.04361381 -> 10.03503205, and CEA!J43 9.981619047 -> 10.67416442); with the proposed formulas, J15 falls 0.2 -> 0.1, K15 stays 0.2, CEA!K43 is unchanged and CEA!J43 goes 9.981619047 -> 10.66921766."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
