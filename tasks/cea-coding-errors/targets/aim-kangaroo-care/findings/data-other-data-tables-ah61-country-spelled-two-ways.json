@@ -1,0 +1,47 @@
+{
+  "id": "data-other-data-tables-ah61-country-spelled-two-ways",
+  "snapshot": "4e78984d8d78",
+  "unit": "data-other-data-tables-r0001-r0090",
+  "category": "logic-slip",
+  "cells": [
+    "Data Other data tables!AH61",
+    "Data Other data tables!AA138",
+    "Data Other data tables!AH147",
+    "Data Other data tables!Q57"
+  ],
+  "claim": "Two countries are spelled differently in the tables the market salary column looks them up in, so the exact-match lookups miss data that is there: AH61 looks for \"Guinea Bissau\" but the second income table has \"Guinea-Bissau\" (AA138), so its figure is left out and AH61 shows $389 where both sources give $620; AH147 looks for \"Timor Leste\" but the price-level table has \"East Timor\" (Q57), so AH147 shows #N/A where the data give $970.",
+  "evidence": [
+    {"cell": "Data Other data tables!AH61", "formula": "=$AH$4*(AVERAGE.WEIGHTED(IFERROR(INDEX(V:V,MATCH(AG61,U:U,0))/1,INDEX(AC:AC,MATCH(AG61,AA:AA,0))),$W$3,IFERROR(INDEX(AC:AC,MATCH(AG61,AA:AA,0))/1,INDEX(V:V,MATCH(AG61,U:U,0))),$AE$3))*INDEX(R:R,MATCH(AG61,Q:Q,0))"},
+    {"cell": "Data Other data tables!AH61", "value": 388.8},
+    {"cell": "Data Other data tables!AG61", "value": "Guinea Bissau"},
+    {"cell": "Data Other data tables!U161", "value": "Guinea Bissau"},
+    {"cell": "Data Other data tables!V161", "value": 486},
+    {"cell": "Data Other data tables!Q78", "value": "Guinea Bissau"},
+    {"cell": "Data Other data tables!R78", "value": 0.4},
+    {"cell": "Data Other data tables!AA138", "value": "Guinea-Bissau"},
+    {"cell": "Data Other data tables!AB138", "value": 3.31},
+    {"cell": "Data Other data tables!AC138", "formula": "=AB138*365.25"},
+    {"cell": "Data Other data tables!AC138", "value": 1208.9775},
+    {"cell": "Data Other data tables!AH147", "value": "#N/A"},
+    {"cell": "Data Other data tables!AG147", "value": "Timor Leste"},
+    {"cell": "Data Other data tables!U133", "value": "Timor Leste"},
+    {"cell": "Data Other data tables!V133", "value": 970},
+    {"cell": "Data Other data tables!Q57", "value": "East Timor"},
+    {"cell": "Data Other data tables!R57", "value": 0.5}
+  ],
+  "expected": "Each country should carry one spelling in every table the lookups use. With AA138 spelled \"Guinea Bissau\", AH61 is 2 x (0.6 x 486 + 0.4 x 1,208.9775) x 0.4 = 620.15. With Q57 spelled \"Timor Leste\", AH147 is 2 x 970 x 0.5 = 970 (the second income table has no row for the country, so the formula's fallback uses the first for both terms).",
+  "proposed_fix": [
+    {"cell": "Data Other data tables!AA138", "value": "Guinea Bissau"},
+    {"cell": "Data Other data tables!Q57", "value": "Timor Leste"}
+  ],
+  "explanation": "The results list in AG6:AG167 holds exactly the 162 country names of the first income table (U6:U167). Each AH cell finds its country by exact match in three places: U:U (first income source), AA:AA (second income source) and Q:Q (price-level ratio). I compared the four name lists. Seven names in AG have no match in AA, and five have none in Q. Most of these are countries a table really lacks (Congo, Kiribati, Samoa, Tonga and Tuvalu have no row in the second income table; Syria, Taiwan, Venezuela and Yemen have no row in the price-level table). Two are not missing, only spelled differently. (1) Guinea Bissau: AA138 reads \"Guinea-Bissau\", with a hyphen, and holds $3.31 a day (AC138 = $1,208.98 a year). MATCH(AG61,AA:AA,0) fails, the IFERROR fallback puts the first source's $486 in both terms, and AH61 = 2 x 486 x 0.4 = 388.8, which is the stored value. The price-level table spells it \"Guinea Bissau\" (Q78), the same as AG, so that lookup works. (2) Timor Leste: the price-level table has the country as \"East Timor\" (Q57, ratio 0.5). MATCH(AG147,Q:Q,0) fails and the whole cell is #N/A, although an income figure (V133 = 970) and a ratio both exist. That the other names in column Q agree with the income tables where the usual Our World in Data spelling differs (\"Guinea Bissau\", \"Democratic Republic of the Congo\", \"United States of America\", \"Czech Republic\") suggests the names in Q were brought into line by hand and this one was missed. Refutation attempts: no note covers these rows; there is no second row for either country under the other spelling; the lookups are exact-match with no wildcard, so nothing else can catch them. The formula itself is not at fault and is the same in all 162 rows; the fix is to the two name cells. AH147 and Q57 sit in or serve the next unit of this tab (rows 91 to 180); I include them because the cause is the same. The same tab with the same values is in the snapshots of aim-battery-recycling, aim-pulmonary-rehabilitation and aim-womens-groups, with no finding filed on these cells that I could see, so this is my own discovery and those workbooks carry the same slip. Six more countries have a row in the second income table but no row in the results list at all (Indonesia, Kosovo, Marshall Islands, Nauru, Palestine, Somalia); that is a gap in the list and not part of this finding.",
+  "impact": {
+    "size": "small",
+    "basis": "The stored numbers are wrong today but reach no result: column AH is read only by the wage calculator in 'Data Standard inputs  tools  re'!B13, whose country cell is empty, and that calculator feeds nothing. Because the column's formula uses a Google-only function, recalc.py keeps its stored values; I therefore filled AH6:AH167 with an equivalent written without that function (it reproduces all 162 stored values) and then set the two name cells. recalc.py: with AA138 set to Guinea Bissau, AH61 388.8 -> 620.1528 (+59.5%); with Q57 set to Timor Leste, AH147 #N/A -> 970; Main CEA!B280 50.19168458 and B281 19.92361899 unchanged. Size is small on the convention that a stored number wrong today which reaches no output cell is small."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
