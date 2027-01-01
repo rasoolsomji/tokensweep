@@ -1,0 +1,46 @@
+{
+  "unit": "gw-adjustments-r0001-r0036",
+  "snapshot": "12a05689a1e8",
+  "completed": true,
+  "checked": "Every row of the tab. What it holds: four blocks (nets, SMC, vitamin A, New Incentives), each with four adjustments (other benefits and downsides, grantee-level factors, leverage, funging) typed per location of the other model, an average in column B, then an 'Overall' block weighting the four averages by typed shares. Averages (B2:B5, B8, B10, B11, B14:B17, B22, B23): counted the filled cells of every row in the cells file and confirmed each range starts at C and ends at the last filled column of its own block (J, T, AD, AM), with nothing typed beyond it; B9, B20 and B21 are typed because the other model holds one figure for all locations. Overall block (B26:B29): each formula takes the same adjustment from each of the four blocks (rows 2/8/14/20, 3/9/15/21, 4/10/16/22, 5/11/17/23) and pairs it with the weight of that block's own programme (B33 nets, B34 SMC, B35 vitamin A, B36 New Incentives); the weights are anchored and add to 1.00. B30 multiplies the other-benefits and grantee factors and adds leverage to funging inside one factor, the same construction as Main!C155 and as the nets model the figures come from. Signs and units: all figures are fractions shown as percentages; benefits positive, the other three negative (a few New Incentives funging figures are positive in the model they come from too); Main applies each as (1+x), so each moves the result the way its sign says. Typed figures against the models they come from: the nets block with whence.py (C2:J5 equal 'Main CEA'!I189:P189, H172, I192:P192 and I193:P193 of sources/1VEtie59Tg, rounded to two decimals, in the same location order). The other three models are not in this target's sources, but April 2024 versions of all three are tracked in other targets' sources folders, and a short read-only script compared every typed cell with them: SMC C8:T8, C10:T10, C11:T11 and B9 against 'Main CEA'!I177:Z177, I180:Z180, I181:Z181 and H161 of givewell-contraception-value/sources/1fUZFe-pDv; vitamin A C14:AD17 against I135:AJ135, I121:AJ121, I138:AJ138, I139:AJ139 of givewell-contraception-value/sources/1NcR1RR3Wy; New Incentives B20, B21, C22:AM23 against H227, H207, I230:AS230, I231:AS231 of givewell-immunization-cash-transfers/sources/11WUg59i_k. All 275 typed figures (32 nets, 55 SMC, 112 vitamin A, 76 New Incentives) equal the model cell in the same position after rounding to two decimals; no column is shifted, skipped or repeated, and no model has a location beyond the last typed column. Readers (trace.py on B26:B30 and B33:B36): Main!C149, C151, C152 take B26, B28, B29, each under the same label; B27 is read only by the superseded column D of Sensitivity analyses, and Main!C150 has its own typed -40% with a reason in D150; B30 is read by nothing. No other tab reads this tab, so no adjustment from it is applied a second time inside another tab's figure. One step further: Main!C155 and Sensitivity analyses!F150:U150 combine the adjustments as B30 does; Simple BOTEC!C18 and C19 do not, and both are already on file (see the two reviews written this cycle); 'ACT stock savings'!C24 and C57, which Main!C153 averages, do not read any of these adjustments.",
+  "not_checked": "Whether the four other models are the right ones to average, whether their adjustments carry over to rapid tests, and the weights in B33:B36, which the tab calls subjective. The models behind the typed figures were checked only at the rows copied; their own arithmetic belongs to their targets. Sensitivity analyses!C145:E149 (the superseded columns) were read but not traced further.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "GW adjustments!B30",
+      "suspicion": "An 'Overall adjustment' of +2.9% that nothing reads, and that does not equal what Main applies from these rows (Main uses -40% for grantee factors where B27 is -7.8%, so the same three factors in Main come to -33%).",
+      "why_dismissed": "The label claims only the overall of this tab's four averages, and the formula is that. The README and the note on Main!D150 explain why Main does not use row 27. Main reads the three rows it needs one by one, so nothing is missing for want of a reader."
+    },
+    {
+      "cells": "GW adjustments!C2:AM23",
+      "suspicion": "The location figures are typed to two decimals, so small leverage figures become 0 or -0.01 (the nets leverage average is -0.25% typed against -0.42% in the model).",
+      "why_dismissed": "Rounding of entered values, which the task says not to file. Measured for the record: with the twelve block averages set to the unrounded averages of the model rows, recalc.py gives B26 0.3918541667 -> 0.3909541667, B28 -0.03002236165 -> -0.03062063648, B29 -0.1681534213 -> -0.1679901474, Main!C2 13.54545547 -> 13.52935287 (-0.119%), Simple BOTEC!C19 13.63073897 -> 13.61619522 (-0.107%)."
+    },
+    {
+      "cells": "GW adjustments!C8:AM23",
+      "suspicion": "The SMC, vitamin A and New Incentives figures do not match the current versions of those models in this repository (for example vitamin A other benefits 0.67 in all 28 columns against 0.565 and 0.385 over 33 columns now; vitamin A grantee factors -0.22 and -0.24 against -0.04 to -0.24 now; SMC 18 locations against 20 now).",
+      "why_dismissed": "They match the April 2024 versions cell for cell (see 'checked'), which is what a model built in mid-2025 could have copied. Later revisions of the other models are not an error in this one. A person may still want to know that the averaged figures are a vintage behind: the tab gives no date or link."
+    },
+    {
+      "cells": "GW adjustments!B2:B23",
+      "suspicion": "Each block's average weights every location column equally, so a model with many similar columns (28 for vitamin A, 37 Nigerian states for New Incentives) is averaged over states, and the nets block counts Nigeria twice (C:J are Chad, DRC, Guinea, Nigeria GF states, Nigeria PMI states, South Sudan, Togo, Uganda).",
+      "why_dismissed": "The column header says 'average' of 'individual countries', and a plain average of the other model's columns is what it is. How to weight the columns is the authors' choice."
+    },
+    {
+      "cells": "GW adjustments!B26",
+      "suspicion": "The other-benefits average takes in items specific to the other programmes (in the nets model, +20% for treatment costs averted, +9% each for morbidity, anaemia and stillbirths), while Main adds its own adjustments for income effects (C148) and ACT stocks preserved (C153), so some benefit could be counted twice.",
+      "why_dismissed": "The nets model's list does not contain income effects or drug stocks, so no item is literally applied twice, and the note on Main!D149 says the authors chose to average other models' adjustments in place of modelling them. A modelling choice, not a slip."
+    },
+    {
+      "cells": "GW adjustments!B35",
+      "suspicion": "The vitamin A weight is entered as the formula =0.1 where the other three weights are typed numbers.",
+      "why_dismissed": "Same value either way; the four weights add to 1."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "1. The README says this tab 'does not link to the versions used'. The versions can be identified: the typed figures equal, cell for cell after rounding, the 2024 nets model already in this target's sources and the April 2024 SMC, vitamin A and New Incentives models that are in the sources of givewell-contraception-value (1fUZFe-pDv, 1NcR1RR3Wy) and givewell-immunization-cash-transfers (11WUg59i_k). Adding those three to this target's sources would let whence.py confirm rows 8 to 23 for the next auditor. 2. whence.py searches only the target's own sources; I compared against the other targets' folders with a read-only script. 3. Both downstream slips I came to on my own (Simple BOTEC!C18 and C19) were already filed and already had a repeat-find review by this model. TASK.md says to write the review anyway, so I did; these two were blind finds (neither title was known to me), which the earlier repeat reviews say they were not. 4. Sensitivity analyses!C149 reading 'ACT stock savings'!C22 and C55 has now been noticed and left unfiled by three audits including this one, each time because columns C to E are the superseded setup; I agree with leaving it.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
