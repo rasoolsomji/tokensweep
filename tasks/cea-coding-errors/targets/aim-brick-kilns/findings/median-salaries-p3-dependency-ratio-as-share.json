@@ -1,0 +1,118 @@
+{
+  "id": "median-salaries-p3-dependency-ratio-as-share",
+  "snapshot": "5aed9aae4cba",
+  "unit": "data-engineer-costs-r0002-r0023",
+  "category": "unit-mismatch",
+  "cells": [
+    "Median salaries!P3:P199",
+    "Median salaries!R3:R199"
+  ],
+  "claim": "Column P of the hidden template tab 'Median salaries' is headed '% working age' and column R divides income per person by it as the share of people who are of working age, but the pasted figures are not shares of the population (the Central African Republic's is 105.2%, Qatar's 20.1%, Niger's 98.2%): they are the number of dependants per working-age person, so every 'Median salary of working people' is divided by the wrong quantity. No other tab of this workbook reads the tab, so no result is affected.",
+  "evidence": [
+    {
+      "cell": "Median salaries!P2",
+      "value": "% working age"
+    },
+    {
+      "cell": "Median salaries!R2",
+      "value": "Median salary of working people"
+    },
+    {
+      "cell": "Median salaries!K6",
+      "value": "Calculating median salary based on data on median per-capita income."
+    },
+    {
+      "cell": "Median salaries!M37",
+      "value": "Central African Republic"
+    },
+    {
+      "cell": "Median salaries!P37",
+      "value": 1.0517741
+    },
+    {
+      "cell": "Median salaries!O37",
+      "value": 731.9120627
+    },
+    {
+      "cell": "Median salaries!R37",
+      "formula": "=IFERROR(O37/(P37*(1-Q37)),\"\")"
+    },
+    {
+      "cell": "Median salaries!R37",
+      "value": 742.9967538
+    },
+    {
+      "cell": "Median salaries!M148",
+      "value": "Qatar"
+    },
+    {
+      "cell": "Median salaries!P148",
+      "value": 0.20095161
+    },
+    {
+      "cell": "Median salaries!M188",
+      "value": "United Arab Emirates"
+    },
+    {
+      "cell": "Median salaries!P188",
+      "value": 0.22002642
+    },
+    {
+      "cell": "Median salaries!O188",
+      "value": 30435.28147
+    },
+    {
+      "cell": "Median salaries!R188",
+      "value": 142561.0661
+    },
+    {
+      "cell": "Median salaries!M134",
+      "value": "Niger"
+    },
+    {
+      "cell": "Median salaries!P134",
+      "value": 0.9816409
+    },
+    {
+      "cell": "Median salaries!M190",
+      "value": "United States"
+    },
+    {
+      "cell": "Median salaries!O190",
+      "value": 31136.63277
+    },
+    {
+      "cell": "Median salaries!P190",
+      "value": 0.5387894
+    },
+    {
+      "cell": "Median salaries!Q190",
+      "value": 0.0365
+    },
+    {
+      "cell": "Median salaries!R190",
+      "formula": "=IFERROR(O190/(P190*(1-Q190)),\"\")"
+    },
+    {
+      "cell": "Median salaries!R190",
+      "value": 59979.22952
+    }
+  ],
+  "expected": "Column P should hold what its heading and column R's formula need, the share of the population that is of working age (a number below 1, highest where there are few children and old people), or column R should turn the pasted ratio into that share before dividing: working-age share = 1/(1 + dependants per working-age person).",
+  "proposed_fix": [
+    {
+      "cell": "Median salaries!R3:R199",
+      "formula": "=IFERROR(O3*(1+P3)/(1-Q3),\"\")"
+    }
+  ],
+  "explanation": "This is outside my unit ('Data Engineer costs'). I was told by the coordinating session that an audit of the sister workbook aim-aid-quality had filed this slip there (new-median-salaries-d2-dependency-ratio-as-share) and that this workbook might carry the same columns; it is also filed for aim-battery-recycling under the same id as this one. I tested it on this workbook's cells, so this is not an independent discovery. Column R, 'Median salary of working people', is =IFERROR(O/(P*(1-Q)),\"\") in all 197 rows of the pasted table (rows 3 to 199; a script over the cells file found one pattern): annual income per person (O) divided by the share of people of working age (P, headed '% working age') and by the share of those in work (1 minus unemployment, Q). That gives income per working person only if P is the fraction of the population that is of working age. The typed figures in P cannot be that. (1) P37, Central African Republic, is 1.0517741: 105.2% of a population cannot be of working age. (2) The ordering is the reverse of a working-age share. The eight lowest of the 197 values are Qatar 0.201, United Arab Emirates 0.220, Kuwait 0.275, Bahrain 0.292, Maldives 0.323, Singapore 0.331, Saudi Arabia 0.368 and Jamaica 0.370, mostly states with large migrant workforces, where nearly everyone is of working age; the highest, after the Central African Republic, are countries with very young populations (Niger 0.982, Somalia 0.970, DR Congo 0.967, Mali 0.956, Chad 0.954, Burundi 0.918) and Monaco (0.962), which has an unusually old one. The number of dependants (children and old people) per person of working age runs exactly this way and can exceed 1. (3) One piece of evidence the two sister findings do not cite: in this snapshot the heading cell P2 carries a hyperlink to https://ourworldindata.org/grapher/age-dependency-ratio-of-working-age-population (the link column of snapshot/cells/17-median-salaries.tsv; N2 and Q2 link to the daily-median-income and unemployment-rate series of the same site). So the workbook itself names the pasted series as the age dependency ratio, which is dependants as a percentage of the working-age population, under a heading that calls it the working-age percentage. The published series is not in the repository (sources/ is empty for this target), so I did not compare values with it; the claim rests on the impossible value, the ordering and the link. The consequence in column R: where there are many dependants the formula divides by a number near 1, so the 'salary of working people' is barely above income per person (Central African Republic: income 731.91, salary 743.00), and where there are few it divides by a small number and inflates the salary (United Arab Emirates: income 30,435, salary 142,561, 4.7 times income per person). With P read as dependants per working-age person, the working-age share is 1/(1+P): for the United States 1/1.539 = 0.650, and the salary is 49,728 and not 59,979. Innocent readings considered: that P is a labour-force participation or employment rate (it would not exceed 1, nor be lowest in the Gulf states); that the authors meant to divide by the dependency ratio (the heading says the opposite, and the result is then not a salary per working person). What it does here: nothing outside the tab. I searched the formulas of every tab for a reference to 'Median salaries' and found none (the README says the same), so in this workbook the wrong salaries sit in a hidden template tab and reach neither result. The engineer salaries this model does use ('Data Engineer costs'!C4:C7, my unit) are typed from another source and do not pass through this tab.",
+  "impact": {
+    "size": "small",
+    "basis": "Stored numbers are wrong today but reach no output cell and no cell outside the hidden tab, so this is filed as small and not as latent or none (the convention earlier audits used). In aim-aid-quality the same slip moves results by 7% to 10% because that model reads the United States row; nothing here reads any row. recalc.py with Median salaries!R3:R199 set to =IFERROR(O3*(1+P3)/(1-Q3),\"\"): R190 (United States) 59979.22952 -> 49727.78459 (-17.1%); R188 (United Arab Emirates) 142561.0661 -> 38268.81396 (-73.2%); R84 (India) 4115.970245 -> 2844.544742 (-30.9%); R17 (Bangladesh) 4395.304657 -> 3572.738912 (-18.7%); R139 (Pakistan) 2872.803972 -> 3430.176198 (+19.4%); R37 (Central African Republic) 742.9967538 -> 1603.389118 (+116%); D276 (global average) 16095.21756 -> 12951.772 (-19.5%); D289 (South Asia average) 8971.747999 -> 6287.497667 (-29.9%). CEA-Health!B313 314.558381 and CEA-GHG!B321 2.158609867 unchanged. The figures depend on reading P as dependants per working-age person; if the authors replace the column with true working-age shares the effect will be close to this but not identical."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

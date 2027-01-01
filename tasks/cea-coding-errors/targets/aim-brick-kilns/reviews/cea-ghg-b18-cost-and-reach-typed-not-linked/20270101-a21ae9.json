@@ -1,0 +1,41 @@
+{
+  "finding": "cea-ghg-b18-cost-and-reach-typed-not-linked",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding; it is from the same model as the finding, so it is a repeat find and not a second opinion. I came to two of the three cells (B18 and B26) on my own while auditing 'Data Engineer costs' (unit data-engineer-costs-r0002-r0023), before looking at any filed finding: I was measuring what a change to CEA-Health!B19 does to the cost that tab displays, and the health result moved by 11.1% while CEA-GHG!B321 did not move at all. Reading CEA-GHG rows 11 to 33 showed why. B12, B13 and B14 are ='CEA-Health'!B13, B14 and B15, B19 is ='CEA-Health'!B20, and B28 to B32 are links to CEA-Health rows 29 to 33 (four of them to empty cells, so the block was linked wholesale); inside that run B18 (486, 'Cost of intervention per Kiln - Bangladesh', with the same description and source link as CEA-Health!B19) and B26 (0.2, 'Discount for AIM efficiency') are typed. B133 I did not find myself; I checked it after reading the finding: it is a typed 500 with the same description as CEA-Health!B121, and B136 reads it. Each of the three equals its counterpart today. I agree with the author's two rejected explanations: the tab is not built to stand alone, and a kiln costs the same to train whichever benefit is counted. One more consequence, seen from my rows: the cost per kiln that 'Country data' column E displays for every location comes from 'Data Engineer costs' column G, which takes the efficiency discount from CEA-Health!B27; so after a change to that discount the displayed cost and the health model agree with each other and the greenhouse-gas model is the odd one out. Medium confidence, as the author has it, because the workbook cannot show that the copies were not typed on purpose; I think it unlikely given the links on either side of them. Latent is the right size.",
+  "impact_check": "My own recalc.py runs. The three links alone (CEA-GHG!B18 ='CEA-Health'!B19, B26 ='CEA-Health'!B27, B133 ='CEA-Health'!B121): CEA-Health!B313 314.558381 and CEA-GHG!B321 2.158609867 unchanged. CEA-Health!B19 = 600, workbook as it stands: CEA-Health!B313 -> 349.4279305 (+11.1%), CEA-GHG!B27 570.452459 and CEA-GHG!B321 unchanged; with B18 linked: CEA-GHG!B27 -> 704.2622951, CEA-GHG!B321 -> 2.397896937 (+11.1%). CEA-Health!B27 = 0.1, as it stands: CEA-Health!B313 -> 333.1401804 (+5.91%), 'Country data'!E10 570.452459 -> 641.7590164, CEA-GHG!B27 and CEA-GHG!B321 unchanged; with B26 linked: CEA-GHG!B321 -> 2.286124687 (+5.91%). CEA-Health!B121 = 600, as it stands: CEA-Health!B313 -> 286.9077167 (-8.79%), CEA-GHG!B321 unchanged; with B133 linked: CEA-GHG!B321 -> 1.968861316 (-8.79%).",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!B18",
+      "value": 486
+    },
+    {
+      "cell": "CEA-GHG!B19",
+      "formula": "='CEA-Health'!B20"
+    },
+    {
+      "cell": "CEA-GHG!B26",
+      "value": 0.2
+    },
+    {
+      "cell": "CEA-GHG!B13",
+      "formula": "='CEA-Health'!B14"
+    },
+    {
+      "cell": "CEA-GHG!B133",
+      "value": 500
+    },
+    {
+      "cell": "CEA-Health!B121",
+      "value": 500
+    },
+    {
+      "cell": "Data Engineer costs!G8",
+      "formula": "=F8*(1-'CEA-Health'!$B$27)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

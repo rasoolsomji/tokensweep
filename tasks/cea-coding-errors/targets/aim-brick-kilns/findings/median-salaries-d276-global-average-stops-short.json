@@ -1,0 +1,77 @@
+{
+  "id": "median-salaries-d276-global-average-stops-short",
+  "snapshot": "5aed9aae4cba",
+  "unit": "data-engineer-costs-r0002-r0023",
+  "category": "range-error",
+  "cells": [
+    "Median salaries!D276:F277"
+  ],
+  "claim": "The 'GLOBAL AVERAGE' and 'Global median' rows of the hidden template tab 'Median salaries' (D276:F277) take rows 3 to 199 of the matched table, but the country list runs to row 200 (Zimbabwe, $1,675), so the last country is left out of both; the regional averages directly below take rows 3 to 275. No other tab of this workbook reads the tab, so no result is affected.",
+  "evidence": [
+    {
+      "cell": "Median salaries!B276",
+      "value": "GLOBAL AVERAGE"
+    },
+    {
+      "cell": "Median salaries!D276",
+      "formula": "=IF(D$2=\"\",\"\",AVERAGE(D$3:D$199))"
+    },
+    {
+      "cell": "Median salaries!D276",
+      "value": 16095.21756
+    },
+    {
+      "cell": "Median salaries!B277",
+      "value": "Global median"
+    },
+    {
+      "cell": "Median salaries!D277",
+      "formula": "=IF(D$2=\"\",\"\",MEDIAN(D$3:D$199))"
+    },
+    {
+      "cell": "Median salaries!D277",
+      "value": 8573.151659
+    },
+    {
+      "cell": "Median salaries!A200",
+      "formula": "=Countries!B199"
+    },
+    {
+      "cell": "Median salaries!A200",
+      "value": "Zimbabwe"
+    },
+    {
+      "cell": "Median salaries!D200",
+      "value": 1674.565289
+    },
+    {
+      "cell": "Median salaries!D280",
+      "formula": "=IF(D$2=\"\",\"\",IFERROR(AVERAGEIF($B$3:$B$275, $B280, D$3:D$275),D$276))"
+    },
+    {
+      "cell": "Median salaries!K16",
+      "value": "Use regional average"
+    }
+  ],
+  "expected": "Both rows should cover every row of the country list, as the regional averages do: AVERAGE(D$3:D$275) and MEDIAN(D$3:D$275), filled across D to F.",
+  "proposed_fix": [
+    {
+      "cell": "Median salaries!D276:F276",
+      "formula": "=IF(D$2=\"\",\"\",AVERAGE(D$3:D$275))"
+    },
+    {
+      "cell": "Median salaries!D277:F277",
+      "formula": "=IF(D$2=\"\",\"\",MEDIAN(D$3:D$275))"
+    }
+  ],
+  "explanation": "This is outside my unit ('Data Engineer costs'); I came to the tab to test two slips reported from sister workbooks (filed here as median-salaries-o3-afghanistan-reads-albania-row and median-salaries-p3-dependency-ratio-as-share) and read its summary rows while measuring them. I noticed the short range from this workbook's cells before I read any finding about it, and then found it already filed under the same id for aim-battery-recycling, which carries the same template tab; I file it here with this workbook's cells. The matched table on the left of the tab lists one country per row from row 3: column A reads Countries!B2 downwards, and the last two names are Zimbabwe in row 200 and the European Union in row 201 (no data). D276 averages D3:D199 and D277 takes the median of the same range, so Zimbabwe's figure in D200, 1,674.57, is in neither; a script over the cells file found it to be the only number in D200:D272. The thirteen regional averages and two state averages immediately below are built on rows 3 to 275, which shows the table was meant to be read to its end, and nothing in the tab says the last country should be dropped. The pasted table on the right ends at row 199 (its last row, M199, is Zimbabwe), which is probably where the 199 came from; the average is taken over the matched table, whose rows are a different list one row longer. Nothing reads D276 or D277 under the current setting (K16 is 'Use regional average', and the regional rows fall back to D276 only for a region with no data), and no other tab reads 'Median salaries' at all: I searched the formulas of every tab for a reference to it and found none. So the two figures are displayed slightly wrongly in a hidden template tab and used nowhere.",
+  "impact": {
+    "size": "small",
+    "basis": "Stored numbers are wrong today but reach no output cell and no cell outside the hidden tab, so this is filed as small and not as latent or none (the convention earlier audits used). recalc.py with D276:F276 set to =IF(D$2=\"\",\"\",AVERAGE(D$3:D$275)) and D277:F277 to the same with MEDIAN: D276 16095.21756 -> 16005.08848 (-0.56%), D277 8573.151659 -> 8433.045816 (-1.63%). CEA-Health!B313 314.558381 and CEA-GHG!B321 2.158609867 unchanged."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
