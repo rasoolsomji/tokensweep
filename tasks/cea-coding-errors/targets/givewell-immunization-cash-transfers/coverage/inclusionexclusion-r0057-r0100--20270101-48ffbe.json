@@ -1,0 +1,63 @@
+{
+  "unit": "inclusionexclusion-r0057-r0100",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "All 44 rows of the unit: the deworming block (rows 58 to 70, total M71), the SMC block (73 to 86, total M87) and the HKI block (89 to 99, total M100). These blocks are other programmes' adjustments carried along with the template; no cell of the unit is read outside the tab (searched every tab's formulas for the tab name: only CEA Main!B42:C42 and the hidden CEA Summary!B13:E13 read the tab, and they read M39). For each row I read the label, inclusion status, best guess, the three scores, the note in column I and the flag in column N, and the three formulas: K sums its own row's F:H in all 38 item rows; L looks the score up in $K$5:$K$13 / $L$5:$L$13, which is this tab's weight table (every score in the unit is between 1 and 9, so no lookup fails); M is L times E when D is 'Excluded', 0 when 'Included', and 'Not specified' when E is '?' (rows 81 and 97). Re-added each total by hand: 1.213, 1.195 and 1.525 equal the stored values. Checked each total's range against its block: M71 and M100 cover their blocks, M87 starts one row late (filed). Signs against labels and notes for every excluded row (harms, resistance, rebound, unprogrammed deworming, lower-priority areas, adverse events negative; excluded benefits positive). Label-matched comparison, column by column (A, B, D to N, formulas and values), of rows 57 to 100 with three parents in sources/, using a short read-only script over the cells files: the 2021 model of this programme (1VGE6PqqxZ, identical in every cell), the older BOTEC (1__kYp-jvn, identical except the weight table sits two rows higher) and GiveWell's 2020 CEA version 2 (16XOOB1oWs, identical values and flags; it has one more SMC row, see dismissed leads). I ran the same comparison on rows 19 to 56 and 101 to 114 against the 2021 model: identical except that L109 and M109 are new in this version. Tested for the kind of slip on file in givewell-suvita (a subtotal, flag column, lookup key or block reference still pointing at the parent's or another programme's block): none in this tab. M109 =SUMIFS(M20:M38,N20:N38,\"Yes\") covers exactly the programme's own block, rows 20 to 38, and equals the hand sum of the eleven rows flagged Yes (0.046); no formula reads the codes in columns A or B; the weight lookups point at this tab's table. Followed the adjustment downstream: CEA Main!B42:C42 (=InclusionExclusion!$M39-1, the programme's own total, same cell for both district groups as D42 says), its readers CEA Main!B45:C45, C87, C88, LeverageFunging!B10:C10 and Simple CEA!F33 (then G33:H33, G38:H39): each reads row 42 of its own column. Agreement with filed findings, found or re-measured on my own before reading them: (1) cea-main-c87-cost-per-life-applies-all-adjustments: I had been told of it. My recalc with (1+InclusionExclusion!M109) in place of (1+C42) gives C87 5699.579809 -> 6664.040255 and C88 4461.8954 -> 5216.919765 (+16.9%), the finding's figures; my parent comparison shows M109 and rows 87:88 are absent from the 2021 model, which the finding already says. It carries a repeat-find review by this model and I have nothing new, so I wrote no review. (2) simple-cea-g39-under-5-cost-includes-older-deaths: I saw the (1+G24) term under the 'under 5' label on my own; it also carries a repeat-find review by this model, no review written. (3) simple-cea-g13-reads-total-and-spacer: reached on my own, no review on file, so I wrote one (repeat find, same model as the author).",
+  "not_checked": "The typed best guesses and scores could be compared only with the parent workbooks; whence.py is of no use for them (0.1, 0.05 and single-digit scores match thousands of cells), so the label-matched comparison stands in for it. The two Box links and the Google Docs cited in notes (I83, I84, I86, I94, I96) and the two workbooks the README lists as not public (cited in I95 and the AMF block) are not in the repository. I did not audit the Simple CEA, CEA Main or LeverageFunging beyond the cells that read the adjustment and their neighbours in the same block.",
+  "findings": [
+    "inclusionexclusion-m87-smc-total-skips-first-row"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "InclusionExclusion!E85",
+      "suspicion": "The note for 'Counterfactual mortality rates' says mortality in SMC areas 'might be even higher in absence of SMC', which reads as an understated benefit, yet the best guess is negative (-2%, weighted -1.6%).",
+      "why_dismissed": "Not settled by the workbook and not this workbook's figure: GiveWell's own 2020, 2021 and 2023 analyses carry the same -0.02 on this row (sources/16XOOB1oWs InclusionExclusion!E63, 11HsJLpq0S 'Adjustments for excluded effect'!E64, 1OnKTKE8x2 'Supplemental intervention-level'!E64), so it is a faithful copy of a judgement kept for three years. The block feeds nothing here. Flipping the sign would move only M87, 1.195 -> 1.227. For a person who maintains the GiveWell template, not for this model."
+    },
+    {
+      "cells": "InclusionExclusion!M87",
+      "suspicion": "The SMC factor here is 1.195 while the current copy of GiveWell's 2020 CEA has 1.16 (sources/16XOOB1oWs InclusionExclusion!M66): a stale block.",
+      "why_dismissed": "The source gained a row after this copy was taken: 'Failure to ingest first day of treatment of SMC' (its row 65, -5% at weight 0.7 = -3.5%), which accounts for the whole difference; the 2021 model and the BOTEC have the block without it. The note on E3 says these estimates are not updated with every release, and nothing reads the block."
+    },
+    {
+      "cells": "InclusionExclusion!N58:N99",
+      "suspicion": "The 'Impacts cost per life saved estimates?' flags of the deworming, SMC and HKI blocks are read by nothing, and no flagged subtotal exists for them.",
+      "why_dismissed": "By design here: M109, the only reader of column N, is built for the programme's own block (rows 20 to 38). The flags of rows 58 to 99 equal the parents' cell for cell."
+    },
+    {
+      "cells": "InclusionExclusion!B66",
+      "suspicion": "Row 66 ('Other NTD prevention') has no code in column B where the other twelve deworming rows have 'SCIDTWI'; a lookup keyed on the code would skip it.",
+      "why_dismissed": "No formula in the workbook reads column B, the blank is the same in all three parents, and the row's label says it concerns Sightsavers and END Fund, which the code does not name."
+    },
+    {
+      "cells": "InclusionExclusion!E78",
+      "suspicion": "'Investment of income increases' is 10% for SMC with the note 'Guess would double income effect', against 5% for AMF and HKI with the same note.",
+      "why_dismissed": "A judgement value identical in GiveWell's 2020 CEA and the 2021 model; nothing in the workbook says the three should agree."
+    },
+    {
+      "cells": "InclusionExclusion!E99",
+      "suspicion": "HKI's 'Marginal funding goes to lower priority areas' is 0 where AMF, deworming and SMC have negative guesses, and its note repeats the same two sentences twice.",
+      "why_dismissed": "The note argues that HKI funding enables a whole extra campaign, which is a reason for 0; value and doubled text are the same in the parents. Text only."
+    },
+    {
+      "cells": "InclusionExclusion!M58",
+      "suspicion": "Mechanical leads: M58, M73:M75, M89:M90 read an empty E; column J is empty in every item row; M71, M73, M87 and M100 are read by nothing.",
+      "why_dismissed": "The empty E cells belong to 'Included' rows, where the formula returns 0 without using E. Column J is a blank spacer column throughout the tab. The totals are unread because this model uses only the New Incentives block (README); M73 being unread is the subject of the finding."
+    },
+    {
+      "cells": "InclusionExclusion!M71",
+      "suspicion": "sum(iferror(range,0)) without ARRAYFORMULA might take only the first cell of the range.",
+      "why_dismissed": "The stored totals equal the hand sums of the whole ranges (1.213, 1.195, 1.525), with the 'Not specified' text cells in rows 81 and 97 counted as nothing, and recalc.py reproduces them."
+    },
+    {
+      "cells": "InclusionExclusion!M39",
+      "suspicion": "The reader of the tab (CEA Main!B42:C42) might still take a parent's or another programme's total, or the high coverage column might need a different cell.",
+      "why_dismissed": "M39 is the total of the programme's own block and both columns read it through one formula with the column anchored, as D42 describes. That the ZM-only column takes items that exist only where cash is paid (rows 33 and 38) was already weighed and dismissed as a stated simplification by the auditor of rows 1 to 56; I agree. My figure for its size: with B42 = 0.238 (without those two items), CEA Main!B67 5.375393934 -> 5.44895573 and C68 9.264793619 -> 9.280700152 (+0.17%)."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Choices the instructions left to me. (1) M87: the auditor of rows 1 to 56 (same model) left the short SMC range as a handoff and did not file it because it lay outside that unit and no number can change. As the auditor of the unit that holds M87 I filed it with impact 'none' and confidence 'medium': TASK.md asks for slips that change nothing today when the slip itself is sure, and the other four template totals show the intended range. If maintainers would rather not have inherited, zero-effect range slips in blocks that feed nothing, this is one to drop. Neither 'latent' nor 'none' fits exactly a slip that shows only under an input nobody would set (a main effect marked excluded); I used 'none' and gave the recalc under that input in the basis. (2) Reviews: I wrote one review in place of a duplicate finding (simple-cea-g13-reads-total-and-spacer, repeat find by the author's model) and none for the two findings that already carry such a review by this model. Tools: whence.py cannot help with a tab of round judgement values; a label-matched row comparison between a tab and the same tab in a source workbook (what I did with a read-only script) would be a useful tool for every tab adapted from a parent. unit.py --leads cuts a long handoff at about 600 characters without marking the cut (the M87 handoff ends mid-word at 'Not fil'); the full text had to be read from the coverage record.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

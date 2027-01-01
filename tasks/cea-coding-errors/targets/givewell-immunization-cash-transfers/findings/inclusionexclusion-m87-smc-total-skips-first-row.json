@@ -1,0 +1,108 @@
+{
+  "id": "inclusionexclusion-m87-smc-total-skips-first-row",
+  "snapshot": "2b1cfde27e35",
+  "unit": "inclusionexclusion-r0057-r0100",
+  "category": "range-error",
+  "cells": [
+    "InclusionExclusion!M87"
+  ],
+  "claim": "InclusionExclusion!M87, the 'SMC adjustment factor', sums M74:M86 although the SMC block is rows 73 to 86, so the block's first row (M73, 'Malaria child mortality') is outside its own total; the totals of the AMF, deworming, HKI and cash blocks each start at their block's first row.",
+  "evidence": [
+    {
+      "cell": "InclusionExclusion!K87",
+      "value": "SMC adjustment factor"
+    },
+    {
+      "cell": "InclusionExclusion!M87",
+      "formula": "=1+sum(iferror(M74:M86,0))"
+    },
+    {
+      "cell": "InclusionExclusion!M87",
+      "value": 1.195
+    },
+    {
+      "cell": "InclusionExclusion!C72",
+      "value": "SMC"
+    },
+    {
+      "cell": "InclusionExclusion!A73",
+      "value": "SMC"
+    },
+    {
+      "cell": "InclusionExclusion!C73",
+      "value": "Malaria child mortality"
+    },
+    {
+      "cell": "InclusionExclusion!D73",
+      "value": "Included"
+    },
+    {
+      "cell": "InclusionExclusion!M73",
+      "formula": "=iferror(if(D73=\"Excluded\",L73*E73,0),\"Not specified\")"
+    },
+    {
+      "cell": "InclusionExclusion!M73",
+      "value": 0
+    },
+    {
+      "cell": "InclusionExclusion!D74",
+      "value": "Included"
+    },
+    {
+      "cell": "InclusionExclusion!D75",
+      "value": "Included"
+    },
+    {
+      "cell": "InclusionExclusion!M71",
+      "formula": "=1+sum(iferror(M58:M70,0))"
+    },
+    {
+      "cell": "InclusionExclusion!D58",
+      "value": "Included"
+    },
+    {
+      "cell": "InclusionExclusion!M56",
+      "formula": "=1+sum(iferror(M41:M55,0))"
+    },
+    {
+      "cell": "InclusionExclusion!M100",
+      "formula": "=1+sum(iferror(M89:M99,0))"
+    },
+    {
+      "cell": "InclusionExclusion!M108",
+      "formula": "=1+sum(iferror(M102:M107,0))"
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "InclusionExclusion!M66",
+      "formula": "=1+sum(iferror(M52:M65,0))"
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "InclusionExclusion!C51",
+      "value": "Malaria child mortality"
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "InclusionExclusion!M87",
+      "formula": "=1+sum(iferror(M74:M86,0))"
+    }
+  ],
+  "expected": "M87 should sum the whole SMC block, rows 73 to 86, as the other totals copied from the same template sum theirs.",
+  "proposed_fix": [
+    {
+      "cell": "InclusionExclusion!M87",
+      "formula": "=1+sum(iferror(M73:M86,0))"
+    }
+  ],
+  "explanation": "Each block of this tab lists the effects considered for one programme, and the row under the block adds the weighted guesses in column M to 1 to give that programme's adjustment factor. The SMC block runs from row 73 ('Malaria child mortality', A73 = 'SMC') to row 86 ('Serious adverse events due to side effects of treatment'); row 72 is its heading and row 87 its total. M87 is =1+sum(iferror(M74:M86,0)): it starts one row below the block's first row. The other four totals that came with the same template start at the first row of their block, which in each case is an 'Included' effect just as row 73 is: AMF M56 sums M41:M55 (row 41 is AMF's 'Malaria child mortality'), deworming M71 sums M58:M70 (row 58 'Developmental effects', 'Included'), HKI M100 sums M89:M99 and cash M108 sums M102:M107. So the template's rule is 'sum the block', and the SMC total alone is a row short at the top. Innocent readings tried. (1) That the range is meant to start at the first excluded effect, as the programme's own total M39 does (it sums M24:M38 and leaves out the four 'Included' rows 20 to 23): that does not fit M87, because rows 74 and 75 are 'Included' too and are inside the range; the first excluded row of the SMC block is 76. A range starting at 74 is neither the block nor its excluded part. (2) A note: there is none on rows 72 to 87. (3) The source: the slip came with the template. GiveWell's 2020 cost-effectiveness analysis (sources/16XOOB1oWs), where this tab originates, has the SMC block on rows 51 to 65 and its total M66 =1+sum(iferror(M52:M65,0)), one row short in the same way, while its AMF, deworming, HKI and cash totals (M34, M49, M79, M87) each cover their whole block; the 2021 model of this programme (sources/1VGE6PqqxZ) has the formula exactly as here. The later GiveWell analyses in sources/ (11HsJLpq0S, 1OnKTKE8x2) no longer keep block totals in this tab, so they neither repeat nor correct it. Matching rows by label, every entered value and flag of rows 57 to 100 equals the 2021 model's, so nothing else in the block was altered. Why it has never shown: a row marked 'Included' has M = 0 by its own formula, so M73 is 0 and the missing row adds nothing. The earlier auditor of rows 1 to 56 of this tab (same model as mine) left this point as a handoff for the unit that holds M87 without filing it; I confirm it from my own reading of the unit and file it here as the owner of the row. It is a copy-through from GiveWell's own template, not an independent discovery of a new kind of slip.",
+  "impact": {
+    "size": "none",
+    "basis": "No number changes today and none can under any input the authors would expect to revise. M73 is 0 because D73 is 'Included', so recalc.py with M87 set to =1+sum(iferror(M73:M86,0)) leaves M87 at 1.195. M87 is read by no cell (the model reads only InclusionExclusion!M39), so CEA Main!C68 9.264793619, C88 4461.8954 and C77 11.98477005 cannot move. The range matters only if the block's main effect were itself marked excluded, which is not a plausible input: recalc.py with D73 = 'Excluded' and E73 = 0.1 gives M73 0 -> 0.09 and M87 1.195 -> 1.195 as built, and M87 1.195 -> 1.285 with the corrected range; the three output cells are unchanged in both runs."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

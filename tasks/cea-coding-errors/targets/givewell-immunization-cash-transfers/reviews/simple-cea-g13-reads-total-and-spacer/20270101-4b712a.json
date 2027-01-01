@@ -1,0 +1,41 @@
+{
+  "finding": "simple-cea-g13-reads-total-and-spacer",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Same model as the author, so this is a repeat find and not an independent confirmation by another model. I was auditing InclusionExclusion rows 57 to 100 and reached these cells on my own, before looking at any filed finding and without having been told of this one: following the adjustment (InclusionExclusion!M39 -> CEA Main!B42 -> Simple CEA!F33) I read the Simple CEA's first block against the main model and saw that rows 13 and 14 have one formula pattern per column, G13 ='CEA Main'!B26 and G14 ='CEA Main'!B27 against H13 ='CEA Main'!C24 and H14 ='CEA Main'!C25. From the snapshot: CEA Main row 24 is the increase from ZM excluding mCCTs, row 25 the increase due to mCCTs, row 26 their total (=B24+B25) and row 27 is empty (trace.py: 'CEA Main'!B27 = (empty), no row label). So G14, labelled as the increase due to mCCTs, reads a blank spacer row where B25 holds that figure (0), and G13, labelled as the increase due to SMS reminders, reads the total. What I had not worked out before opening the record is the role of G15: it is =G13*G8 where H15 is =(H13+H14)*H8, so with the total in G13 the column's count of children, and through it G38 and F38, still equals the main model; the finding is right that G15 has to change together with G13 and G14, and I checked that. Tried to refute: (1) that G13 is pointed at the total on purpose because this group gets ZM only: possible for G13, but then G14 has no reason to read the row under the total; two references each two rows below their counterparts in column H is one displacement, not two decisions. (2) A note on G13:G14 or on the column: none. (3) The sister Simple CEA in sources/11WUg59i_k has no such rows. The part beyond doubt is G14; G13 follows from its label and from column H. Category and 'latent' size are right: the two displayed inputs and the best guess G49 (=G13) are what go wrong if the high coverage incentive is ever non-zero, not the results.",
+  "impact_check": "recalc.py, my own runs. Proposed formulas only (G13 ='CEA Main'!B24, G14 ='CEA Main'!B25, G15 =(G13+G14)*G8): Simple CEA!G13 0.03109990004 -> 0.03109990004, G14 empty -> 0, G15 16.22394324 -> 16.22394324, G38 5.375393934 -> 5.375393934, F38 9.264793619 -> 9.264793619, CEA Main!C68 9.264793619 unchanged. With 'CEA Main'!B6 = 0.9060955519, as built: G13 and G49 0.03109990004 -> 0.07606650073 (the model's ZM-only figure, CEA Main!B24, stays 0.03109990004), G14 stays empty while CEA Main!B25 0 -> 0.04496660069, G15 16.22394324 -> 39.68175425, F38 9.264793619 -> 8.498813545, equal to CEA Main!C68. Same input with the proposed formulas: G13 and G49 stay 0.03109990004, G14 0.04496660069, G15 39.68175425, G38 5.958066983, F38 8.498813545, again equal to C68. These reproduce the finding's figures.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!G13",
+      "formula": "='CEA Main'!B26"
+    },
+    {
+      "cell": "Simple CEA!G14",
+      "formula": "='CEA Main'!B27"
+    },
+    {
+      "cell": "Simple CEA!H13",
+      "formula": "='CEA Main'!C24"
+    },
+    {
+      "cell": "Simple CEA!H14",
+      "formula": "='CEA Main'!C25"
+    },
+    {
+      "cell": "Simple CEA!G15",
+      "formula": "=G13*G8"
+    },
+    {
+      "cell": "Simple CEA!H15",
+      "formula": "=(H13+H14)*H8"
+    },
+    {
+      "cell": "CEA Main!B26",
+      "formula": "=B24+B25"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
