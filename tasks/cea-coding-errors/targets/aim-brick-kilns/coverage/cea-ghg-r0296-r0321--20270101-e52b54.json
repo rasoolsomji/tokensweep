@@ -1,0 +1,51 @@
+{
+  "unit": "cea-ghg-r0296-r0321",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "Every formula row of the unit, reference by reference, and every typed number. No finding. Failure-case costs (rows 296 to 300): row 296 takes the fixed-cost total (row 288) and row 297 takes B152 (40%) of the variable-cost total (row 291) up to and including year B151 (4), both zero after; first non-zero years 1 and 2, last year 4. Row 299 discounts the fixed part at B169 and the variable part at B199, once, with exponent year minus 1, the same construction as the success row 293; its year-31 cell AK299 divides each term by its own rate. By hand: D299 = (280000 + 0.4*142613.1148)*0.96 = 323563.44, E299 = (280000 + 114090.4918)*0.9216 = 363193.80, F299 = 394090.4918*0.884736 = 348666.05, and with C299 = 130000 the sum is 1165423.28 = B300 = the closed-form B229. Impact (rows 302 to 306), in tons of CO2e: row 302 ramps by B210 (250 kilns * 463.488902 = 115872.2255) from year B202 (1) to year B204 (3), row 303 holds B219 (500 kilns * 463.488902 = 231744.451) from year B215 (4) to B216 (10); first non-zero year 2, last year 10, matching the variable-cost rows 289 and 290. M302 reads H302 across the skipped columns I:L and AK302 reads AJ302. Row 305 discounts once at B200 (0.4%) with exponent year minus 1; AK305 is the perpetuity X*(1-d)^30/d, which is right for year 31 onward. By hand: D305 = 115872.2255*0.996 = 115408.74, E305 = 231744.451*0.996^2 = 229894.20, F305 = 231744.451*0.996^3 = 228974.63, P305 = 231744.451*0.996^9 = 223533.90; the ten years sum to 1929019.17 = B306 = the closed-form B234. All inputs the rows read are on this tab (B151, B152, B169, B199, B200, B202, B204, B206, B210, B215, B216, B219); I checked each label. Timeline against closed form under changed inputs with recalc.py (inputs set in CEA-Health, which this tab mirrors): probability of success 0.5; failure year 2 and 6; scaling end year 5; 100 kilns in the first year; impact start year 0 and year 2; a combined case (start 2, scaling end 6, failure year 3, probability 0.25, fixed-cost period 1 ending year 4); probability of change anyway 3%; end year 20, 30 and 'ongoing'. In every case B294 = B228, B300 = B229, B306 = B234 and the three check cells stayed clean. Comparison with CEA-Health rows 288 to 313: compare.py shows the cost rows equal in value; a read-only script over the snapshot's cell files showed that 265 of the unit's 273 formulas are the health tab's formulas after shifting row numbers (timeline rows by 8, input rows by 10, B33 for B34). The other 8 are the averages F317:G317 and I317:N317, which the health tab does not have; the health tab in turn has E301:E302 ('Total impact over 10 years', =sum(B296:P296)) with no counterpart here. Results block: B310 = B294 (discounted cost if successful), B312 and B319 = B306 (discounted tons), B313 and B320 = tons per $1,000, B314 and B321 = dollars per ton, B318 = B294 + (1-B150)/B150*B300, so the chance of success enters once and only on the cost side; B311 = variable costs / variable cost per kiln = 250 + 8*500 = 4250 kilns. Readers: B7 and 'Country data'!J3 both read B321. Typed values: all twenty of F311:N315 equal recalc.py's B321 with B4, B37 and B133 set to the row's location, the column's GWP setting and 500 or 1000 kilns; the five locations are the five states or provinces with the most kilns in 'Country data' column F; G311:G315 equal 'Country data' K10, K11, K23, K12, K13. One step downstream: all nineteen pasted values in 'Country data'!K6:K24 equal recalc.py's B321 for that location. The three handoffs left for these rows (B296:AG297, B311, F311:N315) were tested and hold as described.",
+  "not_checked": "The inputs above the timeline that these rows read (impact per kiln B127, cost per kiln B33, the period and discount inputs in rows 150 to 219) were read for their labels and values only; they belong to other units. The closed-form formulas (B211 to B222) were tested only through their agreement with the timeline. The uncertainty columns I:L hold nothing in these rows except the row-317 averages. Whether a simple average of five cost-per-ton figures is the right summary is a modelling question and was not examined.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA-GHG!B296:AG297",
+      "suspicion": "The two failure-case rows, and the reach total B311 (=SUM(B$291:AG$291)/B$33), stop at year 27 while the rows around them run to year 31 on.",
+      "why_dismissed": "The shared template's known short range, already noted for this target, and no number changes today (B151 = 4, all periods end in year 10). Measured for the record: with the failure year, the end years and the probability set to 30, 30 and 0.5 in CEA-Health, B300 = 6261062 against the closed-form B229 = 6638246 and C300 shows its ERROR text; with end years of 30, B311 shows 12750 kilns where the rows hold 14250. Nothing reads B311."
+    },
+    {
+      "cells": "CEA-GHG!I317:L317",
+      "suspicion": "The average row is filled across the empty uncertainty columns and shows #DIV/0! in four cells.",
+      "why_dismissed": "Nothing reads them and the four averages over filled columns (F, G, M, N) each take all five rows 311 to 315. Untidy only."
+    },
+    {
+      "cells": "CEA-GHG!F317:N317",
+      "suspicion": "The averages of the pasted table sit on the heading row '** Result 4 – cost effectiveness FINAL RESULT **', so 4.38, 2.05, 3.19 and 1.49 could be read as the final result, which is B321 = 2.16.",
+      "why_dismissed": "Layout. E308 labels the table 'Average of the top 5 locations', the column heads in rows 309 and 310 give the kiln number and GWP setting, and the formulas are right for that label."
+    },
+    {
+      "cells": "CEA-GHG!A313",
+      "suspicion": "Rows 313, 314, 320 and 321 are labelled 'Cost effectiveness per year' but divide totals over the whole ten years.",
+      "why_dismissed": "Template wording, the same in CEA-Health rows 305, 306, 312 and 313. An imprecise label only: the unit cells in column C say CO2e/$1000 and $/CO2e without 'per year', and the two readers of B321 label it as the headline estimate."
+    },
+    {
+      "cells": "CEA-GHG!AK305",
+      "suspicion": "The perpetuity cell divides by B200, which is negative for every Pakistani location (population growth above the 1.4% discount rate), so an 'ongoing' impact period would give a negative total.",
+      "why_dismissed": "Not reachable today (B216 = 10) and a consequence of the open point other audits have already left for a person (B200 subtracts population growth). Figures: with B4 = PAK-Punjab, B200 = -1.13%; with the end years also set to 'ongoing', B306 = -20857285 tons and B321 = -0.54 dollars per ton, and the check cell C306 stays clean because the closed form B222 divides by the same rate. For the current ten-year setting a negative rate only makes later years count slightly more (PAK-Punjab: B306 = 2089983 against 1929019 for Uttar Pradesh)."
+    },
+    {
+      "cells": "CEA-GHG!B299",
+      "suspicion": "The year-0 cell of the discounted failure-cost row uses exponent -1, which would inflate a year-0 cost, and the year-0 cells of rows 302, 303 and 305 are typed zeros instead of formulas.",
+      "why_dismissed": "Year 0 holds no cost or impact by construction: rows 285 to 290 have typed zeros in column B, and the note on A203 says the first-year number must be 0 when the start year is 0. With the impact start year set to 0 the timeline still equals the closed form (B306 = B234 = 2044736.9)."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Country data!K28:K30",
+      "note": "Not audited, seen while checking the pasted results in column K against this unit's B321: the minimum, maximum and average of the GHG results (=MIN(K6:K24), =MAX(K5:K24), =AVERAGE(K6:K24)) run over the four country rows and the fifteen state and province rows together, so India and Pakistan enter both as countries and through their parts, and the maximum (2.274452294) is the 'India' row, whose population growth cell is empty. The MAX range also starts one row higher than the other two (on the heading row, which is text, so no number changes). Possibly intended as a rough range; for whoever audits that tab."
+    }
+  ],
+  "feedback": "The unit was assigned by a coordinating session, so the picker was not run. compare.py compares values only; to compare this tab's formulas with the sister tab's, whose rows sit 8 and 10 lower, I used a short read-only script that shifts row numbers before comparing. An option in compare.py to compare formulas after a given row offset would make the sister-tab check exact for every pair of tabs on this template. Following the brief for this cycle, the template's known slips (short ranges in rows 296, 297 and B311) are recorded here and not filed, since none changes a number in this workbook today.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
