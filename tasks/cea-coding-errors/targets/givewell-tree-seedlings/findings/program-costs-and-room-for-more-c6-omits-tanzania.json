@@ -1,0 +1,89 @@
+{
+  "id": "program-costs-and-room-for-more-c6-omits-tanzania",
+  "snapshot": "a534d086679b",
+  "unit": "program-costs-and-room-for-more-r0001-r0028",
+  "category": "range-error",
+  "cells": [
+    "Program costs and room for more!C6"
+  ],
+  "claim": "C6, the annual room for more funding of 'Other countries of unknown CE', adds the average funding gaps of Uganda, Zambia and Nigeria (rows 20, 22, 24) and leaves out Tanzania (row 19), the fourth country in the funding block for which the workbook has no cost-effectiveness estimate; the total in C7 is short by the same amount.",
+  "evidence": [
+    {
+      "cell": "Program costs and room for more!A6",
+      "value": "Other countries of unknown CE"
+    },
+    {
+      "cell": "Program costs and room for more!C6",
+      "formula": "=sum(average(P20:U20),average(P22:U22),average(P24:U24))*-0.001"
+    },
+    {
+      "cell": "Program costs and room for more!C6",
+      "value": 6.229126181
+    },
+    {
+      "cell": "Program costs and room for more!O19",
+      "value": "Tanzania"
+    },
+    {
+      "cell": "Program costs and room for more!O20",
+      "value": "Uganda"
+    },
+    {
+      "cell": "Program costs and room for more!O21",
+      "value": "Malawi"
+    },
+    {
+      "cell": "Program costs and room for more!O22",
+      "value": "Zambia"
+    },
+    {
+      "cell": "Program costs and room for more!O23",
+      "value": "Ethiopia"
+    },
+    {
+      "cell": "Program costs and room for more!O24",
+      "value": "Nigeria"
+    },
+    {
+      "cell": "Program costs and room for more!V19",
+      "formula": "=-sum(P19:U19)"
+    },
+    {
+      "cell": "Program costs and room for more!V19",
+      "value": 17361.0693
+    },
+    {
+      "cell": "Program costs and room for more!C7",
+      "formula": "=SUM(C3:C6)"
+    },
+    {
+      "cell": "Program costs and room for more!C7",
+      "value": 16.93720333
+    },
+    {
+      "cell": "Cost-effectiveness analysis at !E1",
+      "value": "Malawi"
+    },
+    {
+      "cell": "Cost-effectiveness analysis at !F1",
+      "value": "Ethiopia"
+    }
+  ],
+  "expected": "C6 should add the average Blue Sky funding gap of every country in rows 16 to 24 that has no cost-effectiveness estimate in the workbook: Tanzania (row 19) as well as Uganda, Zambia and Nigeria. If Tanzania is left out on purpose, the label in A6 should say which countries the row covers.",
+  "proposed_fix": [
+    {
+      "cell": "Program costs and room for more!C6",
+      "formula": "=sum(average(P19:U19),average(P20:U20),average(P22:U22),average(P24:U24))*-0.001"
+    }
+  ],
+  "explanation": "The summary table in A1:C7 lists Kenya, Burundi and Rwanda, each with its at-scale cost-effectiveness (column B, from 'Cost-effectiveness analysis at '!B132:D132) and its annual room for more funding (column C, the six-year average of its row in the Blue Sky funding block P16:U24, turned from thousands into millions). Row 6 is 'Other countries of unknown CE', with a guessed cost-effectiveness of 2 in B6 (note: 'This is a subjective guess') and C6 for the funding. The funding block has nine countries: Kenya, Rwanda, Burundi, Tanzania, Uganda, Malawi, Zambia, Ethiopia, Nigeria (rows 16 to 24). Kenya, Rwanda and Burundi have their own rows in the summary. Malawi and Ethiopia have a cost-effectiveness estimate in the workbook (their own tabs, and columns E and F of the at-scale analysis tab, 1.4 and 2.5 times cash), so they are not of unknown cost-effectiveness, and C6 skips their rows 21 and 23. That leaves four countries with no tab, no column in either analysis tab and so no estimate: Tanzania, Uganda, Zambia and Nigeria. C6 takes rows 20, 22 and 24 and not row 19. The formula was plainly built by picking rows one at a time (it steps over 21 and 23), and the first of the four was not picked. Tanzania's row is filled like the others (P19:U19 from -1476.0585 to -4720.953865, six-year total V19 17361.0693), and its cost per adopter (row 6 of the three cost blocks, 15.6 to 20.2 dollars) is of the same order as Uganda's and Nigeria's, so nothing in the tab sets it apart. Checks for an innocent explanation: there is no note on A6, C6 or the Tanzania rows (the only notes in the tab are on A1, F1, I1, O1, U1, M2, S2, Y2, B6, J14 and O14); the word Tanzania appears nowhere else in the workbook; the 2023 version (sources/1GEQDO03Zt) has the same formula. What I cannot rule out is that the authors left Tanzania out for a reason they did not write down; in that case the label, not the formula, is what fails to say what the row holds. I came to this on my own reading of the row before seeing that an earlier audit of the at-scale analysis tab had left the same point as a handoff; that audit was by the same model, so this is not an independent confirmation by another model.",
+  "impact": {
+    "size": "small",
+    "basis": "C6 and C7 are wrong today, but neither reaches an output cell: only C7 reads C6 and nothing reads C7 or B6 (Updated VOI reads C3:C5 and B3:B5 only). I use 'small' for a stored number that is wrong today and reaches no result. recalc.py --set 'Program costs and room for more!C6==sum(average(P19:U19),average(P20:U20),average(P22:U22),average(P24:U24))*-0.001': C6 6.229126181 -> 9.122637732 (+46.5%), C7 16.93720333 -> 19.83071488 (+17.1%); Updated VOI!B44 17.83825255 and B51 9.919126274 unchanged, 'Cost-effectiveness analysis'!B132:P132 and 'Cost-effectiveness analysis at '!B132:F132 unchanged."
+  },
+  "confidence": "low",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
