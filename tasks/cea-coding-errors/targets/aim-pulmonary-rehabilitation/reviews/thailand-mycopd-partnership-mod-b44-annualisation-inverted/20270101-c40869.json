@@ -1,0 +1,37 @@
+{
+  "finding": "thailand-mycopd-partnership-mod-b44-annualisation-inverted",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding while auditing rows 1 to 54 of the old in-person tab, which contain one of the cells this finding names (B45). I was told before starting that a finding about an upside-down annualisation was on file for this target, though not which cells it names, so this is not a blind repeat; I did reach B45 in my own reading of the rows before opening any record. In the old tab the row is labelled 'Patients per hospital per year' and its description says 124 patients were registered in two hospitals within the span of 46 days. That is 62 per hospital in 46 days, and a year holds 365/46 = 7.93 such spans, so the yearly figure is about 492. B45 is =124/2*(46/365)*100 = 781.37: it multiplies by the share of a year that 46 days is, which shrinks 62 to 7.8 where annualising should enlarge it, and then by 100, which nothing in the row accounts for. I looked for a reading that makes it right. The two inputs above it (54.5 beds in B43, a 5-day stay in B44) are read by nothing and would give about 3,980 admissions a year, not 781. The 5 that B127 divides by is not B44's 5: the sister tabs' description of that row says it is a 20% yearly chance of hospitalisation. The formula is identical in all five tabs, the old tab being where the others were copied from, so no corrected sister exists, and the paper is not in the repository; that keeps me at medium. What is particular to the old tab, and the reason the finding's size of 'small' rests on it: here the figure does reach the result. B46 (hospitals needed) =B127/B45, B52 (physiotherapists a year) =(B46/4/50), B53 their yearly cost, B26 =B53, B27 =B25+B26 (fixed cost at scale), which sets the slope of period 1 (B29) and the yearly cost of period 2 (B38), and so B67 and B172. My recalc figures agree with the finding's.",
+  "impact_check": "recalc.py on the old in-person tab with B45 set to =124/2*(365/46): B45 781.369863 -> 491.9565217 (-37%), B46 338.2622071 -> 537.2586453 (+58.8%), B52 1.691311035 -> 2.686293226, B53 11503.62019 -> 18271.0905, B27 261503.6202 -> 268271.0905 (+2.59%), B67 26553037.17 -> 26597081.33, B165 78.79256101 -> 78.93821942, B172 73.87627518 -> 73.99881554 dollars per DALY (+0.166%), B173 13.53614537 -> 13.51372982.",
+  "evidence": [
+    {
+      "cell": "old in person PR CEA!B45",
+      "formula": "=124/2*(46/365)*100"
+    },
+    {
+      "cell": "old in person PR CEA!N45",
+      "value": "According to this study, 124 patients were registered in two hospitals within the span of 46 days"
+    },
+    {
+      "cell": "old in person PR CEA!B46",
+      "formula": "=B127/B45"
+    },
+    {
+      "cell": "old in person PR CEA!B52",
+      "formula": "=(B46/4/50)"
+    },
+    {
+      "cell": "old in person PR CEA!B26",
+      "formula": "=B53"
+    },
+    {
+      "cell": "old in person PR CEA!B27",
+      "formula": "=B25+B26"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

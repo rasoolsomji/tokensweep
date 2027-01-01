@@ -1,0 +1,58 @@
+{
+  "unit": "old-in-person-pr-cea-r0001-r0054",
+  "snapshot": "28e932ee6306",
+  "completed": true,
+  "checked": "Every row of the unit (the old in-person tab's inputs: tractability rows 9 to 13, fixed costs rows 18 to 40, programme-officer costs rows 43 to 53). For each formula I read the label and unit, traced every reference with trace.py --brief, and listed the readers of each input with trace.py (B9, B11, B12, B18, B22 to B25, B28, B33, B34, B37, B39, B40, B43 to B45, B53). I re-derived the period 1 series formula (B32, B33, B34) algebraically from the sum of (a+kb)r^k and the period 2 annuity (B39, B40) year by year. I checked the stored distribution means and medians in K and L of rows 9, 12, 23, 24, 25 and 37 by hand against columns D and E. I read rows 1 to 80 of the Nepal partnership tab and the self-develop tab side by side with this one by label: rows 9 to 13, the period 1 and period 2 blocks and the hospital and physiotherapist rows are the same formulas and typed values at shifted rows; the old tab differs in having 'Fixed cost at scale' typed (250,000) plus the trainers' cost where the current tabs have 280,000 plus software maintenance, and in charging 75 dollars of PR plus 0.10 for a manual per patient where the current tabs charge the app's running cost. I followed the unit's results downstream through rows 55 to 182 (variable cost, totals B65 to B67, effects per person, reach periods, results B159 to B182) reading each formula, and checked three typed inputs there against the pasted tables: population B123 = Other data tables!D163 (Nepal, 2021), salary B107 = AH105 (Nepal), growth B116 = the mean of Nepal's 2022 to 2036 rows of column O (0.9073%). The shares in B102 and B103 add to 100% in this tab (there is no adherence row here). The only reader outside the tab is Timeline!B1, which takes B18 (the cost discount rate) under the label 'discount rate'; nothing reads the result B172:B173. whence.py on the unit's typed values finds nothing relevant: the two source workbooks hold moral weights, not these inputs. Measured with recalc.py: the annualisation in B45 (reviewed), the period 2 double discount (filed), the period-end range (filed), the single-line row B33 (dismissed). After my own examination I read unit.py --leads, pick.py --existing for B45, B39:B40, D37:E37, B33 and the whole unit, the seven filed findings and the coverage handoffs naming this tab, and tested the one handoff, which unit.py --leads also shows (old in person PR CEA!B39:B40 with D37:E37): both points hold here and are filed.",
+  "not_checked": "The cited papers and salary websites are not in the repository, so the typed figures taken from them (124 patients, two hospitals, 46 days; 54 and 55 beds; the two physiotherapist salaries in B47 and B48, which differ by a factor of five; the exchange rate in B50; 50 hospitals per physiotherapist per year) were checked only against their descriptions and against the sister tabs, which hold the same values. Rows 55 to 182 were read and their formulas followed but not audited cell by cell; they belong to the tab's other units.",
+  "findings": [
+    "old-in-person-pr-cea-b39-period-2-discounted-twice",
+    "old-in-person-pr-cea-d37-period-end-range-1-to-4"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "old in person PR CEA!B33",
+      "suspicion": "The 'single line formula version' of period 1's fixed costs ends in (1-B$79)^(B22-1), the discount rate for impacts per person, where B28 and B34 use the cost rate B$18.",
+      "why_dismissed": "A wrong reference, but nothing reads B33 and the exponent is 0 while B22 is 1, which its label marks as fixed. With B22 set to 2, B28 becomes 365801.7364 and B33 375708.8667. It is template-wide (filed as latent in aim-salt-reduction, 1-a-main-indonesia-cea-b32-costs-use-impact-rate), and three earlier audits of this target recorded the same cell of the current tabs as too slight to file; I have kept to that for this tab."
+    },
+    {
+      "cells": "old in person PR CEA!E24",
+      "suspicion": "The description of the seed-grant row says the 90% interval is $100k to $190k, but E24 holds 170,000.",
+      "why_dismissed": "The same 170,000 beside the same description is in the 'old 2023 CEA' tab of every other workbook of this publisher I looked at (aim-aid-quality, aim-air-quality-monitoring, aim-battery-recycling, aim-brick-kilns, aim-differentiated-learning, aim-digital-self-help), so it is the template's own text, not something entered for this model; no formula reads E24."
+    },
+    {
+      "cells": "old in person PR CEA!B44",
+      "suspicion": "Median length of stay (5 days) is read by nothing, while B127 divides the number of severe patients by a typed 5: the formula might have been meant to read B44, or B44 might be the orphaned input of a capacity calculation.",
+      "why_dismissed": "The 5 in B127 is a different quantity: the description of the same row in the Nepal partnership tab (N148) says each patient has about a 20% chance of hospitalisation a year. B43 (beds) and B44 (stay) are an unused alternative route to patients per hospital (54.5*365/5, about 3,980); leaving them unread is not a slip I can show."
+    },
+    {
+      "cells": "old in person PR CEA!B26",
+      "suspicion": "'Cost of program officer' reads B53, 'Total cost for physiotherapist trainers per year'; and B38 carries that cost through years 4 to 10 although B52 spreads the trainers over 4 years.",
+      "why_dismissed": "The section holding rows 43 to 53 is headed 'Program officer costs', and the description in N52 says the programme officer takes over maintaining capacity after the four years, so the label and the continued cost are the authors' choice."
+    },
+    {
+      "cells": "old in person PR CEA!B12",
+      "suspicion": "Typed 4 where the stored mean of its distribution (1 to 6, Normal) is 3.5; B24 likewise has 130,000 against a stored mean of 132,091.",
+      "why_dismissed": "Both are the template's suggested expected values and lie inside their ranges; column B is the expected case and need not equal the distribution mean."
+    },
+    {
+      "cells": "old in person PR CEA!B13",
+      "suspicion": "'Total prob. change happens in timeframe' is =1-(1-B11)*(1-B9)^B12, which mixes the probability of success with the yearly probability that change happens anyway, and shows 90.5%.",
+      "why_dismissed": "Template formula, identical in every tab and in other workbooks of this publisher; it can be read as the chance that the change happens by either route, and nothing reads it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "old in person PR CEA!B89",
+      "note": "The DALYs per life saved are a typed 7 whose description points to the standard inputs tab, where a death at age 70 is 7.09 (Standard inputs!B10, in the 'Age of death' table). A rounding of 1.3%, so I did not file it; the current tabs use 6.1 years of life expectancy in the same place."
+    },
+    {
+      "cells": "old in person PR CEA!B143:B144",
+      "note": "Period 1 of the reach starts in year 0 (B138) and the formulas end in (1-rate)^(B138-1), so the first year is weighted by 1/(1-rate), above 1, while costs start in year 1 at a weight of 1. The label suggests 0 and the current tabs do the same, so I took it as the template's convention and did not pursue it."
+    }
+  ],
+  "feedback": "Two choices the instructions left to me. (1) The helper brief says a known slip of the publisher's timeline template should be filed only if it is not already filed for the target, and the period 2 double discount is filed for this target's four current tabs but not for the old tab's cells; the coordinator's message for this unit said to file a sister-tab slip for this tab with its own cells and figures, so I filed it (and the period-end range) as separate findings that name the sister findings and say they are not independent discoveries. If maintainers would sooner have one finding per cause, these two can be folded into the sister findings by adding the old tab's cells. (2) For the single-line row B33 I followed the three earlier audits of this target and left it in leads_dismissed, although the same slip is filed as latent in aim-salt-reduction; the two targets now treat it differently.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

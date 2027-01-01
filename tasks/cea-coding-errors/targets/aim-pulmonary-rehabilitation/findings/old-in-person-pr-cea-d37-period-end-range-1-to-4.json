@@ -1,0 +1,55 @@
+{
+  "id": "old-in-person-pr-cea-d37-period-end-range-1-to-4",
+  "snapshot": "28e932ee6306",
+  "unit": "old-in-person-pr-cea-r0001-r0054",
+  "category": "transcription-error",
+  "cells": [
+    "old in person PR CEA!D37:E37"
+  ],
+  "claim": "In the old in-person tab, the year in which cost period 2 ends is 10 in column B, but the distribution entered for it for the simulation is lognormal with a 5% point of year 1 and a 95% point of year 4 (mean 2.19): a range that does not contain the expected value and lies at or before the year the period begins (year 4).",
+  "evidence": [
+    {
+      "cell": "old in person PR CEA!A37",
+      "value": "Cost period 2 ends on year ___ OR \"ongoing\" [suggest: 16]"
+    },
+    {
+      "cell": "old in person PR CEA!B37",
+      "value": 10
+    },
+    {
+      "cell": "old in person PR CEA!C37",
+      "value": "LogNormal"
+    },
+    {
+      "cell": "old in person PR CEA!D37",
+      "value": 1
+    },
+    {
+      "cell": "old in person PR CEA!E37",
+      "value": 4
+    },
+    {
+      "cell": "old in person PR CEA!K37",
+      "value": 2.18566878511299
+    },
+    {
+      "cell": "old in person PR CEA!B36",
+      "formula": "=B23+1"
+    },
+    {
+      "cell": "old in person PR CEA!B36",
+      "value": 4
+    }
+  ],
+  "expected": "D37:E37 should hold a 5% and a 95% point for the end year that lie after the period's start in year 4 and around the expected value of 10 (the template's own row has 16 with 5 and 35); or, if 1 to 4 is what was meant, B37 should not be 10.",
+  "explanation": "This is not an independent discovery. The same contradiction is filed for the four current tabs as nepal-self-develop-video-super-d35-period-end-range-1-to-4, and I was told before starting that a finding of that kind was on file for the sister tabs. That finding does not list the old tab's cells; an earlier audit left them as a handoff. I am recording them separately because this tab is where the row comes from (the current tabs were built from it and carry the same 10, 1 and 4) and a correction to the others would leave it behind. What I checked here: row 37 gives the last year of cost period 2. Column B, which the formulas read, has 10. Columns C to E describe the same quantity for the publisher's simulation: LogNormal, 1 at the 5% point and 4 at the 95% point, and the spilled mean and median in K37 and L37 are 2.19 and 2. The period begins in year 4 (B36), so the whole entered range is at or before the period's first year and the expected value is far outside it. Other rows of this tab with a distribution have the expected value inside the range (row 12: 4 in 1 to 6; row 23: 3 in 2 to 4; row 24: 130,000 in 100,000 to 170,000). It is not a template default left alone: the 'old 2023 CEA' tab kept in another workbook of this publisher in this repository (aim-aid-quality, row 35; the one I opened) has 16 in column B with 5 and 35 in D and E. I could not find a row whose range 1 to 4 might have been meant for. Which side is out of date the workbook cannot show: the impact period also ends in year 10 (B147), which suggests the 10 is the intended value and the range was not updated, but that is an inference.",
+  "impact": {
+    "size": "unknown",
+    "basis": "No formula reads D37:E37, so recalc.py shows no change in column B when they are altered (D37 = 5 and E37 = 35 leave B39 at 1271930.221 and B172 at 73.87627518; K37 is a stored spill of the array formula in K4 and does not recalculate in the tool). The range matters only to a simulation run that draws row 37 from it. To show what such a draw does to the formulas: with B37 set to the distribution's mean 2.185668785, B39 goes from 1271930.221 to -172973.2542 (a negative period 2 cost), B40 from 204693.9957 to -153035.665, B67 from 26553037.17 to 25068385.95 and B172 from 73.87627518 to 69.74565535 (-5.59%). If instead the range is right and B37 is the stale side, the effect would be of that size on the expected-value result. Nothing outside this tab reads these cells."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

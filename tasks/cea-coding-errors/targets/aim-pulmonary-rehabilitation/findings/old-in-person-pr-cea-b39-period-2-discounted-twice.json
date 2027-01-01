@@ -1,0 +1,81 @@
+{
+  "id": "old-in-person-pr-cea-b39-period-2-discounted-twice",
+  "snapshot": "28e932ee6306",
+  "unit": "old-in-person-pr-cea-r0001-r0054",
+  "category": "double-count",
+  "cells": [
+    "old in person PR CEA!B39:B40"
+  ],
+  "claim": "In the old in-person tab, the net present value of fixed costs in cost period 2 (years 4 to 10) is discounted twice for the three years before the period: B39 subtracts the annuity for years 1 to 3 from the annuity for years 1 to 10, which already leaves years 4 to 10 at present value, and then multiplies by (1-4%)^3 again, so it shows 1,271,930 where the sum of the discounted years is 1,437,638; B40, the same cost if the charity fails, has the same extra factor.",
+  "evidence": [
+    {
+      "cell": "old in person PR CEA!B39",
+      "formula": "=(IF(B37=\"ongoing\", B38/B$18, B38*((1-(1-B$18)^B37))/(B$18)) - B38*((1-(1-B$18)^(B36-1)))/(B$18))     *(1-B$18)^(B36-1)"
+    },
+    {
+      "cell": "old in person PR CEA!B39",
+      "value": 1271930.221
+    },
+    {
+      "cell": "old in person PR CEA!B40",
+      "formula": "=IF(B$12<B36,0,IF(B$12>B37,B39, B38*((1-(1-B$18)^B$12))/(B$18) - B38*((1-(1-B$18)^(B36-1)))/(B$18) )) *(1-B$18)^(B36-1)"
+    },
+    {
+      "cell": "old in person PR CEA!B40",
+      "value": 204693.9957
+    },
+    {
+      "cell": "old in person PR CEA!B38",
+      "value": 261503.6202
+    },
+    {
+      "cell": "old in person PR CEA!B36",
+      "formula": "=B23+1"
+    },
+    {
+      "cell": "old in person PR CEA!B37",
+      "value": 10
+    },
+    {
+      "cell": "old in person PR CEA!B18",
+      "value": 0.04
+    },
+    {
+      "cell": "old in person PR CEA!B28",
+      "formula": "=B32*(1-B$18)^(B22-1)"
+    },
+    {
+      "cell": "old in person PR CEA!B149",
+      "formula": "=IF(B147=\"ongoing\", B148/B$118, B148*((1-(1-B$118)^B147))/(B$118)) - B148*((1-(1-B$118)^(B146-1)))/(B$118) "
+    },
+    {
+      "cell": "old in person PR CEA!B65",
+      "formula": "=B39+B28+B60"
+    },
+    {
+      "cell": "old in person PR CEA!B66",
+      "formula": "=B61+B40+B34"
+    }
+  ],
+  "expected": "B39 should be the annuity for years 1 to 10 less the annuity for years 1 to 3 with no further factor, as the reach formula for period 2 in B149 is; B40 likewise.",
+  "proposed_fix": [
+    {
+      "cell": "old in person PR CEA!B39",
+      "formula": "=IF(B37=\"ongoing\", B38/B$18, B38*((1-(1-B$18)^B37))/(B$18)) - B38*((1-(1-B$18)^(B36-1)))/(B$18)"
+    },
+    {
+      "cell": "old in person PR CEA!B40",
+      "formula": "=IF(B$12<B36,0,IF(B$12>B37,B39, B38*((1-(1-B$18)^B$12))/(B$18) - B38*((1-(1-B$18)^(B36-1)))/(B$18) ))"
+    }
+  ],
+  "explanation": "This is not an independent discovery. It is the slip already filed for the four current tabs of this workbook as nepal-self-develop-video-super-b37-period-2-discounted-twice (a known slip of the publisher's timeline template), and I was told before starting that a finding of that kind was on file for the sister tabs. That finding does not list the old tab's cells; an earlier audit left them as a handoff on the ground that nothing reads the old tab's result. I am filing them separately because the formulas are in this tab too and the tab's own result (B172, which the target's README names) moves. What I checked here: the tab gives year t the factor (1-rate)^(t-1). Period 1's total B28 is the period's cost at its starting year times (1-B$18)^(B22-1), so year 1 is undiscounted. In B39 the first term, B38*(1-0.96^10)/0.04, is the present value of the yearly cost over years 1 to 10 on that convention, and the second, B38*(1-0.96^3)/0.04, is the same for years 1 to 3; their difference is the cost of years 4 to 10 already at present value. Year by year: 261503.6202 times the sum of 0.96^(t-1) for t = 4 to 10, which is (0.96^3-0.96^10)/0.04 = 5.49758, gives 1,437,638. The formula then multiplies by (1-B$18)^(B36-1) = 0.96^3 = 0.884736 once more and stores 1,271,930. The reach formula for the same kind of period, B149, has the same two annuity terms and no trailing factor, so the tab shows the intended form. B40 applies the same trailing factor to every branch: with the charity's last year B12 = 4 it takes year 4 alone, 261503.6202*0.96^3 = 231,362, and multiplies by 0.96^3 again to give 204,694; in the branch that returns B39 it would apply the factor a third time. No note on rows 35 to 40 explains the factor.",
+  "impact": {
+    "size": "small",
+    "basis": "recalc.py with the trailing *(1-B$18)^(B36-1) removed from B39 and B40: B39 1271930.221 -> 1437638.145 (+13%), B40 204693.9957 -> 231361.6669 (+13%), B65 26468190.78 -> 26633898.7, B66 763617.4698 -> 790285.141, B67 26553037.17 -> 26721708.16, and the tab's result B172 73.87627518 -> 74.34555426 dollars per DALY (+0.635%), B173 13.53614537 -> 13.45070341. The effect is small here because the variable cost (B60, 24.6 million) dominates this tab's total. No other tab reads these cells, so the four current tabs' outputs do not move."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
