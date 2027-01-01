@@ -1,0 +1,66 @@
+{
+  "unit": "toc-1-more-local-groups-r0001-r0055",
+  "snapshot": "ed659b9c52fa",
+  "completed": true,
+  "checked": "Every row of the unit in column B, reference by reference, and the pattern lines of columns I to L. For each row I wrote down what the label claims and its unit, then read the formula: the three fixed-cost inputs (B11:B13, dollars a year and a one-off total), the training staff block (B16 x B17 = B18, 200,000 a year), the variable cost (B21, B22), the section totals (B26 =B11, B27 =B12+B18, B28 =B22), the two template constants (B33, B34), the pollution chain (B38 x (1+B39) = B40, 39.48 µg/m3; B41 x B42 x B43 = B44, 2.3205; x B45 = B46, 0.4641; / B40 = B47, 1.18%) and the burden chain (B49 / B50 = B51, 0.0151 DALYs a person a year; x (1+B52) = B53; B47 x B53 = B55). For every input I listed all readers in all seven tabs with a read-only search of the cell files (trace.py for the formulas themselves), and searched every formula of the workbook for ranges: the only ranges in the first tab are the placeholder weighted average and the timeline sums in rows 252 to 270, and no other tab takes a range or a whole column of this one, so no reader is hidden from trace.py. Every input of the unit is read: B11 by B26; B12 and B18 by B27; B13 by B151 and B154; B21 by B22; B22 by B28 and B167; B33 by B238 only; B34 by B65 and B162; B38, B39, B41, B42, B43 and B52 each by one formula here and by the same-label row of the second tab (its B40, B41, B43, B44, B45, B54: I checked each link lands on the row with the same label); B45 by B46, by the second tab's B47 and by GHG BOTEC!B12; B49 and B50 by B51 only. Cost rows: each enters once (B27 to B102, B136 and B147; B26 to B135; B13 to B154, charged in year 2 only; the timeline row 252 shows 130,000, 325,000, 400,000 and then 400,000 to year 8). Probabilities: the 20% chance that a funded team brings pollution down (B45) enters the DALY chain once, through B46; the two 65% shares in rows 91 and 92 build the number of teams and are not applied again; the template's chance of success (B112) is 100% and its description says the team-level chance is in the effects section. Burden: both B49 and B50 are described as 2021 and global, B47 is the reduction as a share of the target-city baseline (B40, which carries the +20%) and B53 carries the +30% for target cities once; B55 is per person per year and is multiplied downstream by two years (B61), a delay discount (B64) and people reached a year (B98 = teams x people per city), so per-person, per-team and whole-population figures are kept apart. Percentages are all stored as fractions and the two 'multiplier' inputs are applied as (1 + x). Followed downstream: B59, B65, B83, B93:B98, B102:B106, the rows of the timing block that read B26:B28, Summary!B2:G4 and C6:D6, and the whole GHG BOTEC tab (unit conversions in B9, B13, B14, B16 are right). whence.py on B11:B52: the one source workbook (a lead-exposure estimate cited only from the second tab's row 66) gives only chance matches of round numbers such as 0.2 and 0.7 in unrelated rows, and nothing for B38, B41, B49 or B50; it is not the origin of any input here. After my own examination: unit.py --leads, pick.py --existing on the whole tab and on the cells I followed into, and a direct read of the handoffs in the five coverage records on file. No new finding. One review written (see feedback).",
+  "not_checked": "The typed inputs against their outside sources, none of which is in the repository: B38 (32.9 µg/m3, WHO urban average 2019), B41 (3.9, Jha and La Nauze table S2; it does equal the '-3.9' quoted in its own description), B49 (120,004,672 DALYs, GBD 2021) and B50 (7.95 billion, Our World in Data 2021). The values in columns I to L beyond reading their patterns: the section is the template's optional uncertainty model, unfilled for most rows, with #REF! in column K, and no result reads it. Rows 56 onward only as far as following this unit's results; they have their own units. Whether 3.9 µg/m3 against a 39.48 baseline, a linear dose-response through zero, or the +20% and +30% adjustments are the right modelling is not a question for this task.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "ToC #1 More local groups!B22",
+      "suspicion": "Handoff from three earlier audits, and seen in my own reading before I opened them: the variable cost input B21 is tagged '$/local team/year' and B22 (=B21/B98) divides it by all people reached by all teams (19,767,051), so a per-team cost would be understated by the number of teams (12.25).",
+      "why_dismissed": "Tested again; the workbook still does not settle which side is stale, so by the rule on uncertain points it is not filed. Reading one: B21 is a yearly total, as its label 'Variable charity cost per year' says, and only the unit tag is wrong (the same tag is repeated on B22, where it cannot be right for a per-person figure, so the tags in this block are unreliable). Reading two: B21 is per team and B22 should be =B21/B94. B21 is 0 and the section note says variable costs were set to 0 on purpose, so no number is affected. Figures, recalc.py with B21 = 10000: as the workbook stands B22 = 0.000506, B102 400,000 -> 410,000, Summary!G2 59.89 -> 61.13, G4 42.36 -> 43.24; with B22 =B21/B94, B22 = 0.0062, B102 -> 522,525, G2 -> 75.04, G4 -> 53.07. No new evidence beyond what the earlier audits had."
+    },
+    {
+      "cells": "ToC #1 More local groups!B11:B18",
+      "suspicion": "Handoff from the audit of the second tab's first rows: that tab holds typed copies of these cost inputs (130,000; 200,000; 60,000; 4 staff at 50,000) and Summary's total row (B4, E4) takes the cost from this tab alone. If the two pathways are two programmes with their own staff, the total row halves the cost.",
+      "why_dismissed": "Not settled from this tab either. For one shared budget: the values are identical in every cell, the second tab's D13 still describes this tab's bootcamp, and Summary rows 2 and 3 each show the full 400,000 against one pathway's DALYs, which reads as the same charity looked at twice. For two budgets: the staff rows are labelled differently ('Bootcamp/training staff' here, 'Support staff' there) and the second tab's salary has a description of its own that this tab's B16 lacks (D16 is empty here), so the row there was edited after the copy; and the inputs are typed, so a change here does not follow there (B16 = 60000 moves Summary!B2 and B4 to 440,000 and leaves B3 at 400,000). Figures if the budgets were separate: Summary!E4 2,444,104 -> 4,888,208, G4 42.36 -> 84.73, D4 39.15 -> 78.30. Left for a person; the inputs of this tab are internally consistent (D13 says 50,000 plus 10,000, B13 is 60,000)."
+    },
+    {
+      "cells": "ToC #1 More local groups!D46",
+      "suspicion": "Handoff: the description of the expected treatment effect says 'in reality X% may achieve full 10ug/m3 reduction', while the full effect in the model is 3.9 µg/m3 (2.32 after the adjustments in B44).",
+      "why_dismissed": "Confirmed as described: the 10 appears nowhere else in the tab and was probably an earlier effect size or a round illustration. The sentence explains why the model uses an average over teams; it does not state what B46 holds, and no number depends on it. A stale figure inside an explanatory remark, not a label a reader would take for the value; not filed."
+    },
+    {
+      "cells": "ToC #1 More local groups!K27",
+      "suspicion": "The uncertainty column's total of fixed costs at scale is =K12, while column B's is =B12+B18: the 200,000 of training staff was added to column B only. The note on I6 says column K should repeat column B's formulas. K22 likewise does not mirror B22 (=K16+IF(#REF!=\"\",0,K17/#REF!), the salary plus the staff count over a lost reference).",
+      "why_dismissed": "Real differences, but in the template's optional uncertainty section, which is hidden, unfilled for most rows and broken before it reaches any total: K27 is read only by K102, which is #REF! through K28 and K103, and nothing outside columns I to L reads column K of these rows (I searched all tabs). No result can change. Recorded, not filed, in line with how this project treats the template's unused sections."
+    },
+    {
+      "cells": "ToC #1 More local groups!I11",
+      "suspicion": "The description of the first-year fixed cost gives a 90% interval of $100k to $190k, but the interval typed beside it is 60,000 (I11) to 200,000 (J11, computed as B11 + (B11 - I11)).",
+      "why_dismissed": "The label, the 130,000 and the description come with the template (Key row 38 has the same label and value, and the second tab has the same row with the same 60,000), and the interval is read only by the random draw in K11, which nothing reads. No result depends on it."
+    },
+    {
+      "cells": "ToC #1 More local groups!B33",
+      "suspicion": "Mechanical lead: a number typed into a formula (=1/2.5) and an entered number among formulas in the row; an earlier audit noted that most sister models have 1/2.3.",
+      "why_dismissed": "A template constant marked '[fixed]'. Its only reader is B238 in the optional government-cost section, which is unfilled here (#DIV/0!), so no number depends on it."
+    },
+    {
+      "cells": "ToC #1 More local groups!B45",
+      "suspicion": "Following the readers of the chance of success: GHG BOTEC!B12 multiplies the number of cities by B45 (and by the second tab's link to it), while GHG BOTEC!B3 reads the expected reduction that already contains it, so the climate estimate carries the 20% twice.",
+      "why_dismissed": "Real, and already filed as ghg-botec-b12-success-chance-applied-twice. Not filed again; I wrote a review of it from this unit with my own figures (it says plainly that I had been told of the point beforehand). Within this tab B45 is used once."
+    },
+    {
+      "cells": "ToC #1 More local groups!B49:B50",
+      "suspicion": "The second tab holds typed copies of these two burden inputs (its B51:B52) where every other shared input of the block is a link to this tab.",
+      "why_dismissed": "Already filed as toc-2-stronger-local-teams-b51-burden-inputs-typed, which already carries a repeat-find review by this model. I agree with it and have nothing to add: I confirmed that B49 and B50 here have one reader each (B51), that the six neighbouring inputs are each read by the same-label row of the second tab, and that with B49 = 130000000 Summary!G2 goes from 59.89 to 55.29 while G3 stays at 144.74 and the second tab's B53 stays at 0.0151. No second review written."
+    },
+    {
+      "cells": "ToC #1 More local groups!B26",
+      "suspicion": "Year-1 fixed costs are B11 alone (130,000), without the training staff that B27 adds at scale, and B13, a one-off total, is tagged '$/year'.",
+      "why_dismissed": "The ramp from 130,000 to 400,000 over the three scaling years is what the two labels describe (an earlier audit reached the same view); the tag on B13 is the template's and the formulas treat B13 as a total (B154 spreads it over the years in B152:B153)."
+    },
+    {
+      "cells": "ToC #1 More local groups!B50",
+      "suspicion": "World population typed as a round 7.95 billion for 2021.",
+      "why_dismissed": "A rounded entry from a source that is not in the repository; rounding of an entered value is not reportable, and the workbook holds no other population figure to contradict it (the second tab's B52 is the same number)."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "A choice the instructions left to me: the filed finding on GHG BOTEC!B12 concerns an input of this unit (B45), was written by my own model, and had no review. I had been told it was on file before I started, so I could not call my reading independent; I wrote a review all the same, because I re-derived it from the input's readers and added figures the finding does not have, and I said in the review that it is not a blind repeat find. For the other filed finding that touches this unit's cells (the typed burden inputs in the second tab) a repeat-find review by this model exists already, so I wrote none. Tools: trace.py --brief lists what a row reads but not what reads it, so for a unit made mostly of inputs the readers have to be found cell by cell or with one's own search of the cell files; a flag that prints readers per cell, across tabs, would have saved most of the time here. unit.py --leads showed all three handoffs for these rows, each of which names a single cell or range; the two-address handoff in the Summary audit's record did not show, as the brief for this cycle warned.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
