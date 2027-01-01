@@ -1,0 +1,61 @@
+{
+  "id": "effects-in-sds-who-step-by-step-b16-link-opens-another-trial",
+  "snapshot": "4e8ac80051bb",
+  "unit": "effects-in-sds-who-step-by-step-r0001-r0024",
+  "category": "label-mismatch",
+  "cells": [
+    "Effects in SDs WHO Step-by-Step!B16"
+  ],
+  "claim": "B16, the source link of the 3-month PHQ-9 row for Li et al. 2024, shows that trial's address (pubmed 38378687) but the hyperlink attached to the cell opens pubmed 33747798, which is the address the workbook gives for Heim et al. 2021.",
+  "evidence": [
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!A16",
+      "value": "Li et al. 2024"
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!B16",
+      "value": "https://pubmed.ncbi.nlm.nih.gov/38378687/"
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!B15",
+      "value": "https://pubmed.ncbi.nlm.nih.gov/38378687/"
+    },
+    {
+      "cell": "HLI data on Kaya Guides!A40",
+      "value": "Li et al. 2024"
+    },
+    {
+      "cell": "HLI data on Kaya Guides!H40",
+      "value": "https://pubmed.ncbi.nlm.nih.gov/38378687/"
+    },
+    {
+      "cell": "HLI data on Kaya Guides!A28",
+      "value": "Heim et al. 2021"
+    },
+    {
+      "cell": "HLI data on Kaya Guides!H28",
+      "value": "https://pubmed.ncbi.nlm.nih.gov/33747798/"
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!B13",
+      "formula": "='HLI data on Kaya Guides'!H28"
+    }
+  ],
+  "expected": "The hyperlink on B16 should open https://pubmed.ncbi.nlm.nih.gov/38378687/, the address the cell displays and the one on B15 for the same trial.",
+  "proposed_fix": [
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!B16",
+      "value": "https://pubmed.ncbi.nlm.nih.gov/38378687/"
+    }
+  ],
+  "explanation": "Column B of the tab holds each trial's address. Row 16 is the 3-month PHQ-9 row of Li et al. 2024 (A16 'Li et al. 2024', F16 China, G16 Students), and the text typed in B16 is that trial's address, the same as B15 above it and as 'HLI data on Kaya Guides'!H40. The snapshot also records the hyperlink attached to each cell (the last column of snapshot/cells/10-effects-in-sds-who-step-by-step.tsv), and for B16 it is https://pubmed.ncbi.nlm.nih.gov/33747798/, not the address shown. That address is the one the workbook uses for Heim et al. 2021 ('HLI data on Kaya Guides'!H28, which B11 and B13 of this tab copy), the trial in the block directly above. The other three typed addresses in the tab that carry a hyperlink (B15, B23, B24) link to the address they display. So the text of B16 was corrected or typed over a cell whose link still belongs to the neighbouring trial, and a reader who clicks the source of this row is taken to a different paper. I checked that the displayed text is the right one, not the link: row 16's figures (g = 0.16, p = 0.179, n = 285) belong with rows 15, 17 and 18, all Li et al., and the sample size 285 is BA40+BB40 of the data table. Nothing is calculated from the cell. The proposed fix is to re-enter the address so that the link matches the text.",
+  "impact": {
+    "size": "none",
+    "basis": "A hyperlink only; no formula reads B16 and no number can change. recalc.py is not applicable to a link target."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

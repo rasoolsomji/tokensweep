@@ -1,0 +1,33 @@
+{
+  "finding": "effects-who-step-by-step-l39-li-rows-built-for-other-follow-up",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding. I found this independently, before reading any record of this target, while auditing effects-in-sds-who-step-by-step-r0001-r0024 and following its effect sizes into the cells that read them; the finding's author is my own model, so this is a repeat find, not a second opinion. N39 and N42 are the only Method 1 cells that read my tab. In my tab D15 = 0 and H15 = 0.35 (post-treatment), D16 = 3 and H16 = 0.16 (3 months), and the data table agrees with that pairing without reference to the labels: its raw differences for Li et al. are -1.43 at 0 months (BX43) and -0.66 at 3 months (BX40), about 0.33 and 0.15 baseline standard deviations. Row 39 of the Method 1 tab copies data-table row 40 (D39 = 3) and is read by the two '3 months' summaries, AH3 and AJ3; row 42 copies row 43 (D42 = 0) and is read by the two '0 months' summaries. Yet N39 takes H15 and L39 averages M9, M24 and M36 (rows with D = 0), while N42 takes H16 and L42 averages M12, M21 and M35 (rows with D = 3, the last of them a GAD-7 row where the PHQ-9 row is 33). Method 2 shows what was meant for this trial at 3 months: Effects!F17 uses H16. So the two methods use different effect sizes of the same trial for the same follow-up. The note on N39 says 'the Hedges g at 0 months', which tells me the author believed row 39 to be the 0-month row (as it would be if this trial's rows ran in the order of the first trial's); that does not excuse it, because the label and the summaries treat the row as 3 months, as the finding says. I agree with latent: the headline takes AJ3, and the corrected row rounds to the same whole PHQ-9 scores. One addition: the proposed formulas keep the standard deviations of another trial (BF4, BD4), which I have filed separately as effects-who-step-by-step-n39-sds-from-another-trial.",
+  "impact_check": "My own recalc.py with N39 reading H16, N42 reading H15, L39 =K39-average(M12,M21,M33) and L42 =K42-average(M9,M24,M36): I39 4.928333333 -> 5.458666667, J39 5.191666667 -> 4.661333333, L39 7.043333333 -> 6.756666667, N39 1.505 -> 0.688, Z39 unchanged at 0.01394344205; Z42 0.03377766855 -> 0.01394344205, AG3 0.1068400666 -> 0.1036012275, AI3 0.131847122 -> 0.128608283; AH3, AJ3, Effects!F7, Results!F17 and Results!F20 unchanged. Latent tests of my own, with different values from the author's. 'Effects in SDs WHO Step-by-Step'!H16 (3 months) set to 0: as the workbook stands Z39, AJ3 and Results!F15 do not move (Results!F17 moves only through Method 2, 97.25096175 -> 100.4783445); with the correction Z39 -> -0.0091888015, AJ3 -> 0.1214769774, Results!F15 120.3045601 -> 124.0454934 (+3.11%) and Results!F17 -> 101.7598959 (+4.64%). H15 (0 months) set to 0.5: as it stands Z39 -> 0.03377766855, AJ3 -> 0.1284932067, Results!F15 -> 117.2721266 (-2.52%), Results!F17 -> 96.24505727 (-1.03%); with the correction nothing moves.",
+  "evidence": [
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!D15",
+      "value": 0
+    },
+    {
+      "cell": "Effects in SDs WHO Step-by-Step!D16",
+      "value": 3
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BX43",
+      "value": -1.43
+    },
+    {
+      "cell": "HLI data on Kaya Guides!BX40",
+      "value": -0.66
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!AH3",
+      "formula": "=Z6*AC6+Z15*AC15+Z27*AC27+Z39*AC39"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

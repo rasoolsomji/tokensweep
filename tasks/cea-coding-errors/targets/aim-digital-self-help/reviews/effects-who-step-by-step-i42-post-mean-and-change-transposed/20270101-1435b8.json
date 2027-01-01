@@ -1,0 +1,29 @@
+{
+  "finding": "effects-who-step-by-step-i42-post-mean-and-change-transposed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding. I found this independently, before reading any record of this target, while following 'Effects in SDs WHO Step-by-Step'!H16 into N42 and reading the row it feeds; the author is my own model, so this is a repeat find. Columns H, I and J are headed pre, post and Difference. In row 39 the estimated change is J39 =M39+N39 and the estimated post-treatment mean is I39 =H39-J39. In row 42 the same two formulas sit in each other's columns: I42 =M42+N42 = 4.00, which is the control group's change plus the treatment effect, a change and not a score, and J42 =H42-I42 = 6.12, which is the score. Q42 then looks up the disability weight of ROUND(I42) = 4. The test that it is not a matter of layout: a larger treatment effect in N42 raises I42, so a bigger benefit produces a higher 'post' score and a higher disability weight, the opposite of row 39. No note covers it (the notes on I39, L39 and N39 describe the method row 39 follows). Impact as stated: the row feeds only the two 0-month summaries, which no result reads.",
+  "impact_check": "My own recalc.py with I42 =H42-J42 and J42 =M42+N42: I42 4.001333333 -> 6.118666667, J42 6.118666667 -> 4.001333333, Z42 0.03377766855 -> -0.0091888015, AG3 0.1068400666 -> 0.09982383732 (-6.57%), AI3 0.131847122 -> 0.1248308928 (-5.32%); AH3, AJ3, Results!F17 and Results!F20 unchanged.",
+  "evidence": [
+    {
+      "cell": "Effects WHO Step-by-Step!I42",
+      "formula": "=M42+N42"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!J42",
+      "formula": "=H42-I42"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!I39",
+      "formula": "=H39-J39"
+    },
+    {
+      "cell": "Effects WHO Step-by-Step!J39",
+      "formula": "=M39+N39"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
