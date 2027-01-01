@@ -1,0 +1,64 @@
+{
+  "id": "external-validity-adjustment-a4-note-says-kenya",
+  "snapshot": "ef3019e47235",
+  "unit": "external-validity-adjustment-r0001-r0049",
+  "category": "label-mismatch",
+  "cells": [
+    "External validity adjustment!A4"
+  ],
+  "claim": "The note on A4, the vouchers adjustment for the share of deaths linked to water quality in low-SDI countries, is the note of the ILC Kenya row (A9) unchanged: it says the trial settings are compared with 'Kenya as a whole in 2019', while B4 reads the low-SDI column of 'Deaths linked to water quality' (1.51; Kenya's figure is 1.16).",
+  "evidence": [
+    {
+      "cell": "External validity adjustment!A3",
+      "value": "Vouchers"
+    },
+    {
+      "cell": "External validity adjustment!A4",
+      "value": "Adjustment for proportion of deaths linked to water quality in Kremer et al. vs low SDI countries"
+    },
+    {
+      "cell": "External validity adjustment!B4",
+      "formula": "='Deaths linked to water quality'!E6"
+    },
+    {
+      "cell": "Deaths linked to water quality!E3",
+      "value": "Low SDI countries"
+    },
+    {
+      "cell": "Deaths linked to water quality!E5",
+      "formula": "=SUMIFS($H$25:$H$696, $B$25:$B$696, \"Low SDI\", $G$25:$G$696, 2019, $A$25:$A$696, \"deaths\", $D$25:$D$696, \"All Ages\", $E$25:$E$696, \"Enteric infections\")"
+    },
+    {
+      "cell": "Deaths linked to water quality!E6",
+      "value": 1.508435079
+    },
+    {
+      "cell": "External validity adjustment!A9",
+      "value": "Adjustment for proportion of deaths linked to water quality in Kremer et al. vs Kenya"
+    },
+    {
+      "cell": "External validity adjustment!B9",
+      "formula": "='Deaths linked to water quality'!B$6"
+    },
+    {
+      "cell": "Deaths linked to water quality!B3",
+      "value": "Kenya"
+    },
+    {
+      "cell": "Deaths linked to water quality!B6",
+      "value": 1.159835444
+    }
+  ],
+  "expected": "The note on A4 should say that the trial settings are compared with low-SDI countries as a group in 2019, as the row's label and formula do. The notes of the rows for single countries follow their rows (A14 says Kenya, A19 Uganda, A24 Malawi).",
+  "proposed_fix": [],
+  "explanation": "Row 4 is the first factor of the external validity adjustment that Vouchers!B8, B22 and B49 apply. Its label says 'vs low SDI countries' and B4 reads 'Deaths linked to water quality'!E6, the column headed 'Low SDI countries', whose row 5 looks up the location 'Low SDI'. So the number is the one the label names. The note on the label says something else: 'I estimated this by determining the proportion of under-5 deaths that are attributed to enteric infections in the Global Burden of Diseases database, both at the time/location of the trials included in the Kremer et al. meta-analysis, and in Kenya as a whole in 2019.' The snapshot lists this note once for A4 and A9, word for word the same; A9 is the ILC Kenya row, which does read Kenya's column (B6). In the first public model (sources/1dxRfhPnTB) the note sits on A4 of the ILC Kenya block, where it fitted; in the November 2022 model (sources/1sppKf7uwB) the low-SDI vouchers row already carries it unchanged. The other rows of this tab show that the place named in the note is meant to follow the row: the note on A14 (DSW Kenya) says Kenya, A19 says Uganda, A24 says Malawi. A reader who takes the note on A4 at its word expects Kenya's ratio, 1.16, and finds 1.51. I looked for a reading under which the note is right: nothing in the vouchers block is specific to Kenya (Vouchers!B1 is 'Best guess (low SDI countries)', and the matching base in 'Vouchers locations'!P15 is the low-SDI share), so the label and the formula are the side that is right and the note is the side left behind. An earlier audit of Vouchers rows 1 to 37 left this as a handoff for this tab; I had noted it myself before reading that handoff. It is the same kind of carried-over wording as the finding external-validity-adjustments-a9-notes-say-mali in the target givewell-chlorination-mali, tested here on this workbook's cells. The same note also says 'under-5 deaths' while the lookups take the all-age rows of the table; I have not made that part of this claim, because the workbook does not settle which side was meant (see the coverage record of this unit for the figures). The note on 'Deaths linked to water quality'!A6 has the same 'in Kenya as a whole in 2019' over a row of four places.",
+  "impact": {
+    "size": "none",
+    "basis": "The note sits on a label cell that no formula reads, and B4 already reads the low-SDI cell its label names, so rewording the note changes no number. For scale only, if B4 read Kenya's ratio as the note describes, recalc.py gives External validity adjustment!B6 0.8801 -> 0.6767 and Vouchers!B125 14.516 -> 10.980 (-24.4%); I do not propose that."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
