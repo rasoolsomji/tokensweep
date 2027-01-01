@@ -1,0 +1,41 @@
+{
+  "finding": "main-cea-b158-counterfactual-share-added-to-yearly-discount-rate",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing main-cea-r0225-r0266 (the timeline), before looking at the findings, reviews or coverage records of this target. This is a repeat find by the model that wrote the finding, recorded as the task asks; it does not count as a confirmation. How I came to it: working the impact chain of the timeline by hand, row 265 multiplies each year's impact by (1-$B$158)^(year-1), and the factor it uses is 0.909, not the 0.986 the 1.4% health discount rate in B37 would give. B158 is =B$37+B$109+B$115-(B155+B156) = 0.014 + 0 + 0.077. B115 is labelled 'Percent reached who would receive treatment if no new charity' and is =B114*B88, baseline coverage of kangaroo care times adherence: a share of each year's babies, with nothing yearly about it. Put in the discount rate it compounds: the first year's impact is not reduced at all (C265 = C264), and the last year's is cut to 24% (R265/R264 = 7559.760338/31626.40144 = 0.239 = 0.909^15), where a 7.7% share and 1.4% discounting together would leave 0.923 x 0.986^15 = 75%. Checks against an innocent reading: (1) B109, which the template does add to the rate, is labelled 'per year' and its note says it is added to the discount rate for effects; B115 has no such wording and its unit is '%'. (2) The only other reader of B115 is the interim result B118, which takes it off once, inside (1-B$111-B115). So the workbook treats the same number as a level in R2 and as a yearly rate in the final result. (3) In Ambitious Impact's other models on this template the effective rate is the impact discount rate plus the yearly chance only (aim-smallholder-loans 'Main CEA'!B243 =B$68+B$195-(B240+B241), aim-differentiated-learning 'Main CEA'!B147 =B$45+B$102-(B144+B145)), and where the treated-anyway row exists it is read by the interim result alone (aim-smallholder-loans 'Main CEA'!B200, read only by B204), so the +B$115 is this workbook's own addition and the final result has no other place where the treated-anyway share is taken off. (4) The check cell C266 cannot catch it, because the closed form B171/B180 uses the same B158. What keeps me at medium and not high: the author asked in E115 whether this had been accounted for correctly below interim result 2 and the reply in F115 says it seems fine, pending a second check. That is not an explanation of why a share should compound, but it shows the treatment was looked at and left. I agree with the category and the size; the error makes the published result too pessimistic.",
+  "impact_check": "My own recalc.py runs. (a) B158 set to =B$37+B$109-(B155+B156) and B279 to =B$266*(1-B$115): B158 0.091 -> 0.014, B266 214274.4144 -> 393835.1661, B279 -> 363509.8583 (+69.6%), B278 unchanged at 10754793.82, B280 50.19168458 -> 29.58597566 (-41.1%), B281 19.92361899 -> 33.79979796. (b) The same rate with (1-B$115) multiplied into B164, B168 and B177 instead: R265 7559.760338 -> 23626.81629, B266 -> 363509.8583, C266 still '[DALY]', B280 -> 29.58597566. (c) Together with the correction of B167 and B176 from the other finding: B280 -> 38.14867938, B281 -> 26.2132272.",
+  "evidence": [
+    {
+      "cell": "Main CEA!B158",
+      "formula": "=B$37+B$109+B$115-(B155+B156)"
+    },
+    {
+      "cell": "Main CEA!B158",
+      "value": 0.091
+    },
+    {
+      "cell": "Main CEA!B115",
+      "formula": "=B114*B88"
+    },
+    {
+      "cell": "Main CEA!B118",
+      "formula": "=B$98*1/(B$105*(1-B$111-B115))"
+    },
+    {
+      "cell": "Main CEA!C265",
+      "formula": "=C264*(1-$B$158)^(C$243-1)"
+    },
+    {
+      "cell": "Main CEA!R264",
+      "value": 31626.40144
+    },
+    {
+      "cell": "Main CEA!R265",
+      "value": 7559.760338
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
