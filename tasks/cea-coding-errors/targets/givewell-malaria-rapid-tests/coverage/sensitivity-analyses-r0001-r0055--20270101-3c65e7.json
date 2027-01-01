@@ -1,0 +1,76 @@
+{
+  "unit": "sensitivity-analyses-r0001-r0055",
+  "snapshot": "12a05689a1e8",
+  "completed": true,
+  "checked": "All of rows 1 to 55, own examination first, then the records. (1) Base column against Main: for every cell of F5:F55 that is a link to Main I compared the row label here with the label of the Main row it reads (a read-only script over the cell lists, and trace.py --brief on F5:F55). All 25 links land on the row of the same label (rows 5, 6, 7, 12, 13, 14, 17, 18, 34, 35, 37, 38, 40, 41, 45, 46, 48, 49, 51, 52, 54, 55 and the three blank rows 47, 50, 53, which read blank rows of Main). The rows Main computes from other rows are computed here from the column's own cells with the same formula: row 8 (=F5/F6 against Main!C10 =C5/C8), row 19 (=1-sum(F17:F18)), rows 21 to 23, 26, 27, 30 and 31; $ anchoring (F$8, F$14) and the two SUM ranges (F22:F23) are right. Rows 5, 6, 12, 13, 45 and 46 link to formula cells of Main whose inputs this tab does not hold (grant size, unadjusted cost and wastage; the GBD lookups; the two averages of study results), so a link is the only way to hold them. Rows 40 and 54 are the exception and are discussed under leads_dismissed. (2) Scenarios: I listed every cell of G2:U150 that differs from column F after adjusting for position. Result, by column: G41, G55 = 0.03; H41, H55 = 0.2; I40 = 0.1, I54 = 0.2; J40 = 0.65, J54 = 0.9; K92 = 0.001; L92 = 0.02; M69, M70 times 0.4; N69, N70 times 2.1; O14 = 0; P14 = 0, P40 = 0.1, P41 = 0.03, P54 = 0.2, P55 = 0.03; Q nothing; R54 = 0.4; S nothing; T17 = 0.19, T69 = N69, T70 = N70, T91 = T92 = 0.005; U37 = U51 = 0.75. Apart from those and the stray blank-row links (row 36 in H:T, row 39 in T:U, U53 empty) every column is identical to F. Each override is what the column's header in row 2 names, both blocks (counterfactual and RDT) are changed together where the parameter appears twice (G, H, I, J, P, U), and no column changes anything its header does not name. Column P holds all three of its changes (P14; P41 and P55; P40 and P54), with the same values as columns O, G and I. Columns Q and S apply nothing and columns K and L change only the over-5 row: both already filed, see leads_dismissed. (3) Downstream: the readers of my rows (rows 79, 80, 83, 84, 95, 96, 99, 100, 126, 127) take the counterfactual and RDT cells of the right block and match Main!C82:C83, C86:C87, C99:C100, C103:C104 term for term. (4) Typed values: the scenario values are judgements under the row 1 statement (25/75% bounds); whence.py finds no source for them, as expected. T17 = 0.19 is the population share quoted in Main!D19 and U37 = U51 = 0.75 equals Main!C75 (real-world ACT efficacy). (5) recalc.py runs for each point below. (6) After the examination: git pull, unit.py --leads, pick.py --existing on R54, F40:U40, F54:U54, F12:U13, L92 and Main!C9, and the handoffs in the target's coverage records that name this tab; each is answered under leads_dismissed.",
+  "not_checked": "Columns C to E (the superseded Nigeria, Kaduna and Katsina setup the README describes, ending in #REF!) were read but not traced: their typed inputs and their links to the removed 'Supplementary calcs' tab reach no live result. The value of the multiplier 2.1 in column N cannot be checked: the note on N2 cites a workbook that is not public. I did not re-audit rows 57 to 150; I read them only to see where each scenario is applied and what reads my rows.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Sensitivity analyses!F40:U40",
+      "suspicion": "Handoff from sensitivity-analyses-r0057-r0119, and named in the message that started this audit: the rate of non-malaria treatment without tests is =Main!$C43 in the live columns, where Main!C43 is =C38 and the older columns have =C35, so the column's own row 35 (=Main!$C38) is read by nothing and may be the same cause as the filed sensitivity-analyses-f132-links-to-main-calc.",
+      "why_dismissed": "Tested and decided: not the same cause, not filed, and no review written. Figures reproduced: with F35 = 0.5 typed, F40 stays 0.4 and F3 13.24492409 does not move; with F40 = F35 as well, F3 -> 12.33373763 (-6.88%). The row 132 finding rests on a scenario typed in the tab's usual way not being carried to the result. Here it is carried: the scenarios that vary this quantity (columns I, J and P, headed 'non-malaria treatment rate', the label of row 40) type into row 40 itself, and I3, J3 and P3 move. Row 40 is tagged 'input' here and in Main, and Main's comment on C43 calls the antibiotic rate 'a stand-in' for it, so row 40 is the input proper and row 35 is the figure it was taken from, shown for reference. A change made in Main does reach both (Main!C38 = 0.5: F35 and F40 both 0.5, F3 -> 12.42823953). The only loss is that a value typed into a column's row 35 would do nothing, and no header or scenario suggests anyone would type there. So rows 35 and 49 are display rows in F to U, which the mechanical leads already show."
+    },
+    {
+      "cells": "Sensitivity analyses!F54:U54",
+      "suspicion": "The twin handoff in the RDT block: =Main!$C57 in the live columns, where Main!C57 is =C52 and the older columns have =C49; the column's own row 49 is read by nothing.",
+      "why_dismissed": "Same decision as row 40 and for the same reason: columns I, J, P and R type their scenario value into row 54 directly, so row 54 acts as the input and row 49 as display. Figures reproduced: with F49 = 0.8 typed, F54 stays 0.69 and F3 does not move; with F54 = F49 as well, F3 13.24492409 -> 14.24722919 (+7.57%). Not added to the row 132 finding."
+    },
+    {
+      "cells": "Sensitivity analyses!R54",
+      "suspicion": "Column R ('no non-malaria benefits, ie. no difference in non-malaria tx use from RDTs') is made by a typed 0.4 in R54 that equals R40 (=Main!$C43) only while Main!C38 is 0.4. I reached this in my own examination before reading the records, then found the auditor of main-r0001-r0052 had left it as a handoff for this unit.",
+      "why_dismissed": "The fact holds; whether it is a slip the workbook cannot settle, so it stays here. My recalc.py figures agree with the handoff's: =R40 in R54 changes nothing today (R3 10.60248336). With Main!C38 = 0.5, as the sheet is R40 -> 0.5, R54 stays 0.4, R103 and R104 go 0 -> -5.674689247 and -38.81832047, R123 0 -> -0.1104671382 and R3 -> 9.765552252; with R54 = R40, R103:R104 and R123 stay 0 and R3 -> 10.68372028. Reading one: the cell's meaning is 'equal to row 40', the live columns are built to follow Main, and the same tab does link a scenario cell to the cell it copies where it has one (T69 =N69, T70 =N70), so a link was called for. Reading two: every scenario value in the tab is typed, including the five cells of column P that repeat the values of columns O, G and I, and the filed sensitivity-analyses-q45-scenarios-not-applied proposes a typed 0.7 for the mirror cell Q45 on that ground; a typed 0.4 is then the tab's convention and a reader changing Main is expected to revisit the scenarios. I put my confidence that the authors would call this a slip below one half, and I have no evidence the earlier auditor lacked. For a person: if Q45 is corrected, =Q34 there and =R40 here would keep the pair of decomposition columns adding up to the base (2.642440726 + 10.60248336 = 13.24492409) when Main's rates are revised."
+    },
+    {
+      "cells": "Sensitivity analyses!Q45",
+      "suspicion": "Columns Q and S hold no change at all: my listing of cells that differ from column F shows nothing for either beyond the header, so Q3 and S3 equal F3 (13.24492409).",
+      "why_dismissed": "Not wrong: already filed as sensitivity-analyses-q45-scenarios-not-applied, which was named in the message that started this audit, so this is not an independent find. The finding already carries a repeat-find review by this model and I have no new evidence or figures, so I have not written another. I agree with it: by the construction of rows 79 and 83 the header of column Q calls for row 45 equal to row 34, which is the mirror of what R54 does for rows 40 and 54."
+    },
+    {
+      "cells": "Sensitivity analyses!A13",
+      "suspicion": "The label says 'people over the age of 14' over a figure that is the prevalence for ages 5 and over (F13 =Main!$C15) and that row 27 applies to SUM(F22:F23), patients aged 5 to 14 plus those over 14.",
+      "why_dismissed": "Not wrong: already filed as main-a15-label-says-over-14 with this cell listed, named in the message that started this audit, and already reviewed by this model. I agree and have nothing to add. The formulas in rows 13 and 27 are right under the 5-and-over reading."
+    },
+    {
+      "cells": "Sensitivity analyses!F12:U13",
+      "suspicion": "Column F is headed 'PMI average' and takes its IHME case-fatality rates from the eleven-state average (rows 60 and 61), but its malaria prevalence in rows 12 and 13 is Main's national figure (=Main!$C14, =Main!$C15), although the GBD 2021 tab holds prevalence rates for the same eleven states.",
+      "why_dismissed": "This is the prevalence side of a point earlier audits left for a person (whether the base column is meant to be Main with state rates, or an eleven-state column throughout); the workbook does not settle it, the README describes column F as following Main apart from the first fatality estimate, and no cell contradicts its own label. Figures, which the earlier records do not have: the plain average over the eleven states of CFRs!A83:A93 (Akwa Ibom, Bauchi, Benue, Cross River, Ebonyi, Kebbi, Nasarawa, Oyo, Plateau, Sokoto, Zamfara) of the GBD 2021 prevalence rate is 0.2597817245 for under 5s (national 0.25212744) and, with Main's weights 0.3, 0.1 and 0.6 on the three older age groups, 0.2131441116 for ages 5 and over (national 0.205041078). With those two values in F12 and F13, F3 13.24492409 -> 13.5765532 (+2.5%). Not a finding."
+    },
+    {
+      "cells": "Sensitivity analyses!P40",
+      "suspicion": "Handoff from main-r0110-r0155: confirm that column P holds all three of the changes its header names.",
+      "why_dismissed": "It does. P14 = 0 (no prevalence adjustment, as O14), P41 and P55 = 0.03 (lower non-malaria efficacy, as G41 and G55), P40 = 0.1 and P54 = 0.2 (lower non-malaria rate, as I40 and I54); nothing else in column P differs from column F. The five values are typed copies of the other columns' scenario values, which is how the tab enters scenarios."
+    },
+    {
+      "cells": "Sensitivity analyses!F7:U7",
+      "suspicion": "Handoff from main-r0001-r0052 and a mechanical lead: the row links to Main!C9 (cost per ACT treatment) and nothing reads it. The same holds for rows 38, 46, 48 and 52.",
+      "why_dismissed": "Agreed with the earlier audits: these are faithful links to Main rows that no result reads in Main either (Main!C9, C41, C51 and C55 have no reader but this tab; Main!C49 is read only by ACT stock savings!C6). The tab restates Main row for row, so display rows follow. Nothing in rows 57 to 150 looks as if it was meant to read them."
+    },
+    {
+      "cells": "Sensitivity analyses!H36:T36",
+      "suspicion": "Mechanical lead: formulas that read empty cells of Main in blank rows (row 36 in H:T, row 39 in T:U, rows 47, 50 and 53 across F:U, with U53 empty).",
+      "why_dismissed": "Leftovers of filling the link pattern down through Main's spacer rows. They show nothing and nothing reads them. Layout."
+    },
+    {
+      "cells": "Sensitivity analyses!C45:E46",
+      "suspicion": "Handoff from main-r0001-r0052: the superseded columns keep typed 0.8 and 0.22 for the two ACT rates Main now computes.",
+      "why_dismissed": "Read; nothing to file here, as that auditor said. Columns C to E are the older setup and reach no live result."
+    },
+    {
+      "cells": "Sensitivity analyses!B5:B6",
+      "suspicion": "Rows 5, 6 and 51 carry tags that differ from Main's ('input' over links to Main's calculated budget and adjusted cost; 'supp' where Main!B54 says 'input').",
+      "why_dismissed": "Imprecise tags, which the task says not to report. The links read the right cells."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Sensitivity analyses!L92",
+      "note": "A parameter-value point for a person, not a demonstrated slip. The 'higher' non-malaria CFR is a typed 0.02, eight times the base 0.0025, where the 'lower' bound K92 is 0.001 (0.4 times) and the malaria scenarios are 0.4 and 2.1 times. At 0.02 it is above the tab's own untreated malaria rate for over-5s even in the higher-malaria column (N76 0.01013541597; base F76 0.004826388556), while Main!D95 says non-malaria illnesses 'likely have a lower CFR than malaria', and column T ('skew less conservative') uses 0.005 for the same cell. L3 is 28.25644755 as it stands and 15.38942744 with L92 = 0.005. No note or source says which was meant, so I cannot call 0.02 mistyped."
+    }
+  ],
+  "feedback": "Nothing filed and no review written in this cycle: every point in these rows was either already on file with a repeat-find review by this model, or turns on intent the workbook cannot settle. Choice the instructions left to me: for R54 (a typed copy of a value the same column holds in R40, which fits the wording of 'hardcoded-value') I took the cautious course and left it in coverage, because the tab's scenarios are all typed and a filed finding proposes a typed value for the mirror cell. A maintainer who reads the category more strictly may want it filed; the figures are above. Tool note: unit.py --leads showed all the single-cell and single-range handoffs for these rows; the search of coverage records for handoffs naming this tab found no further ones.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
