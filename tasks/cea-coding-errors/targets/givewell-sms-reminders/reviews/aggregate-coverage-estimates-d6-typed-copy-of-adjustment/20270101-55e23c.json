@@ -1,0 +1,55 @@
+{
+  "finding": "aggregate-coverage-estimates-d6-typed-copy-of-adjustment",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the author's model, so it does not count as a confirmation. I reached the same pair of cells independently while auditing self-report-bias-for-mics-r0002-r0024, before seeing this finding: following F12 (the 2021 share of coverage resting on the mother's report) to its only reader, 'Vaccination coverage at time of'!B14, and then looking for where the same adjustment reaches present coverage, I found that it does so only through the typed D6. My first judgement was to leave it as a coverage note, because D6 is a faithful copy of the cell its note cites (sources/1a-RBH0SSb MICS!C6 = 0.992709167; 0.78+0.22*0.967 = 0.99274 exactly, so it was typed from that formula with the rapid-assessment ratio rounded). Having read the finding, I agree with it on the ground it gives, which is not that D6 is mistyped but that the workbook computes this quantity itself and the two are not linked: B15 (=B13*B14) is labelled 'Adjustment for self-report bias for MICS 2021', D6 is the 'Reporting bias adjustment' for the same survey's figures, both are the rapid-assessment ratio scaled by the self-reported share, and the two are applied to the same nine typed coverage figures (C17:C25 read D10:L10 through C3:C11; M10:U10 multiply D10:L10 by $D$6). That is what the hardcoded-value category describes. I checked that nothing in the workbook says the two uses are meant to differ: the notes on C6 and on A13 only point to the earlier workbook (range C6 of one of its tabs, and D64 of its rapid-assessment tab), and neither says that present coverage and coverage at the time of the mortality data call for different adjustments. In the April 2024 New Incentives model the one cell 'Vaccine coverage'!H43 feeds the adjusted 2021 row (I44), which is read both by baseline coverage (I91) and by the average at the time of the mortality data (I123). I also checked there is no double application: C3:C11 look up the unadjusted block D10:L10, not M10:U10, so each use applies the adjustment once. What my unit adds: the whole 2021 block of the 'Self-report bias for MICS' tab exists to produce F12, and as the workbook stands that result never reaches the model's present coverage (D33, CEA - Main!B14); it affects only coverage at the time of the mortality data. A change to any 2021 figure on that tab therefore moves the result in the opposite direction from the one it would take if the adjustment were held once (figures below). Medium, not high, because the authors may regard D6 as a deliberate quotation of the earlier workbook's published figure and the difference today is 0.006%; the case rests on the drift, and on the parent model holding the adjustment in one cell.",
+  "impact_check": "All with the README's replacement formula for 'Aggregate coverage estimates'!D33. Today, D6 set to =1+'Vaccination coverage at time of'!B15: D6 0.99274 -> 0.9928028032; D33 0.6465920114 -> 0.6466329164; CEA - Main!B264 11.73348996 -> 11.73214948 (-0.011%); B271 4689.330582 -> 4689.866373. Drift, first case (the finding's): B13 and B37 set to 0.006, D6 left typed: C146 0.3880029571 -> 0.3932685692, D33 -> 0.6465345233, B264 -> 11.78991327 (+0.48%); with D6 linked: D33 -> 0.6521113203, B264 -> 11.60629679 (-1.08%). Both as the finding reports. Drift, second case (mine, illustrative): 'Self-report bias for MICS'!D4 raised from 0.189 to 0.389, which takes F12 from 0.2171755235 to 0.2509137151: with D6 typed, 'Vaccination coverage at time of'!C17 0.7356668771 -> 0.7348383771 while 'Aggregate coverage estimates'!M10 stays at 0.73562034, and B264 -> 11.73020393 (-0.03%); with D6 linked, M10 -> 0.7348383771 and B264 -> 11.75272208 (+0.16%).",
+  "evidence": [
+    {
+      "cell": "Aggregate coverage estimates!D6",
+      "value": 0.99274
+    },
+    {
+      "cell": "Aggregate coverage estimates!M10",
+      "formula": "=D10*$D$6"
+    },
+    {
+      "cell": "Vaccination coverage at time of!B14",
+      "formula": "='Self-report bias for MICS'!F12"
+    },
+    {
+      "cell": "Vaccination coverage at time of!B15",
+      "formula": "=B13*B14"
+    },
+    {
+      "cell": "Vaccination coverage at time of!B15",
+      "value": -0.007197196849
+    },
+    {
+      "cell": "Vaccination coverage at time of!C17",
+      "formula": "=C3*(1+$B$15)"
+    },
+    {
+      "cell": "Self-report bias for MICS!F12",
+      "formula": "=AVERAGE(F4:F11)"
+    },
+    {
+      "cell": "Self-report bias for MICS!F12",
+      "value": 0.2171755235
+    },
+    {
+      "source": "1a-RBH0SSb",
+      "cell": "MICS!C6",
+      "formula": "=0.78+(0.22*'Rapid Assessments'!D64)"
+    },
+    {
+      "source": "1a-RBH0SSb",
+      "cell": "MICS!C6",
+      "value": 0.992709167
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "finding": "vaccination-coverage-at-time-of-c57-average-includes-measles2-zero",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the author's model, so it does not count as a confirmation; written because it adds figures that bear on the proposed fix. I came to C57 independently while auditing self-report-bias-for-mics-r0002-r0024, following that tab's two results (F12, F24) through B15 and B39 into the rows that use them, before I had seen this finding or its review. The slip is as described: C57 is =AVERAGE(C51:C56), one of its six terms is C53 = 0 (Measles2, a dose not in the 2017 schedule), and the July 2024 New Incentives model averages five ratios with no Measles2 row ('Vaccine coverage'!I80 =AVERAGE(I75:I79)). So the formula does not compute the average its authors took from the parent model. What I add concerns the size and direction of the correction. The 'Self-report bias for MICS' tab holds the MICS 2017 national PCV coverage that rows 59 to 61 extrapolate: E20:E22 = 0.396, 0.331, 0.272 (card or mother's report, 12-23 months, Table CH.1). With the 2017 self-report adjustment of row 39 applied, as for the other vaccines, these are 0.3902, 0.3262, 0.2680, and their ratios to the adjusted 2021 PCV figures in C23:C25 (0.6860, 0.6215, 0.5431) are 0.569, 0.525 and 0.494, mean 0.529. All three lie below every one of the five measured ratios in C51, C52, C54:C56 (0.584 to 0.717): by the workbook's own survey figures, PCV coverage rose more between the two surveys than coverage of the other vaccines did. So the average with the stray zero (0.548) happens to sit close to what the survey found for PCV (0.529), and the corrected average (0.657) does not: the proposed formula would put 2017 PCV coverage at 0.451, 0.409, 0.357, which is 16%, 25% and 33% above the survey figures on the other tab, where today's values (0.376, 0.341, 0.298) are 4% below, 4% above and 11% above. The range is still a slip and the proposed formula is the right repair of the average as such, but a maintainer applying it should know that it moves the PCV rows away from data the workbook already holds, and that the +1.12% on the result is the effect of restoring the intended extrapolation, not of moving the model closer to the survey. Reading the three PCV rows from the self-report tab instead (C59:C61 = E20:E22 of that tab times (1+$B$39)) makes C57 irrelevant and changes the result by -0.09%. Whether to extrapolate or to read the measured figures is the authors' choice (the parent model, which works state by state, extrapolates in the same way; an earlier coverage record for rows 1 to 39 of this tab notes the same data under C33:C35), so I do not propose it as the fix, only as the check on the size. Category and cells are right; I would keep the size as moderate for the formula as proposed and add this caveat.",
+  "impact_check": "All with the README's replacement formula for 'Aggregate coverage estimates'!D33. (1) The finding's fix, --set 'Vaccination coverage at time of!C57==AVERAGE(C51:C52,C54:C56)': C57 0.5479113648 -> 0.6574936377; C59:C61 0.3758818457, 0.3405239297, 0.2975504625 -> 0.4510582149, 0.4086287157, 0.3570605551; C146 0.3880029571 -> 0.4048891617; CEA - Main!B264 11.73348996 -> 11.86529401 (+1.12%); B271 4689.330582 -> 4639.741267 (-1.06%). The finding's figures. (2) C59:C61 set to 'Self-report bias for MICS'!E20:E22 times (1+$B$39), with or without the fix to C57 (nothing else reads C57): C59:C61 -> 0.3902059119, 0.3261569617, 0.2680202223; C146 -> 0.3866124609; B264 -> 11.72275487 (-0.09%); B271 -> 4693.416624 (+0.09%).",
+  "evidence": [
+    {
+      "cell": "Vaccination coverage at time of!C57",
+      "formula": "=AVERAGE(C51:C56)"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C53",
+      "value": 0
+    },
+    {
+      "cell": "Vaccination coverage at time of!C59",
+      "formula": "=C23*C$57"
+    },
+    {
+      "cell": "Vaccination coverage at time of!C59",
+      "value": 0.3758818457
+    },
+    {
+      "cell": "Vaccination coverage at time of!C60",
+      "value": 0.3405239297
+    },
+    {
+      "cell": "Vaccination coverage at time of!C61",
+      "value": 0.2975504625
+    },
+    {
+      "cell": "Vaccination coverage at time of!C23",
+      "value": 0.686026737
+    },
+    {
+      "cell": "Vaccination coverage at time of!C24",
+      "value": 0.6214945548
+    },
+    {
+      "cell": "Vaccination coverage at time of!C25",
+      "value": 0.5430631333
+    },
+    {
+      "cell": "Vaccination coverage at time of!B39",
+      "value": -0.01463153565
+    },
+    {
+      "cell": "Self-report bias for MICS!E20",
+      "value": 0.396
+    },
+    {
+      "cell": "Self-report bias for MICS!E21",
+      "value": 0.331
+    },
+    {
+      "cell": "Self-report bias for MICS!E22",
+      "value": 0.272
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Vaccine coverage!I80",
+      "formula": "=AVERAGE(I75:I79)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
