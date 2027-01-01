@@ -1,0 +1,33 @@
+{
+  "id": "inputs-h61-lag-carried-from-smc",
+  "snapshot": "d099fa4c0b32",
+  "unit": "income-increases-r0001-r0044",
+  "category": "stale-value",
+  "cells": ["Inputs!H61"],
+  "claim": "Inputs!H61 (12 years between getting vaccinated and the start of income benefits) and the note on Inputs!E61 are the seasonal malaria chemoprevention (SMC) model's: the note derives the figure from SMC averting about 70% of its cases in children under 5, but in this workbook about 90% of the cases averted are under 5 ('Income increases' rows 27 and 28), so by the note's own method the figure should be about 14 years.",
+  "evidence": [
+    {"cell": "Inputs!E61", "value": "Average number of years between getting vaccinated and the beginning of long-term benefits"},
+    {"cell": "Inputs!H61", "value": 12},
+    {"cell": "Inputs!O61", "value": "GW guesstimate"},
+    {"cell": "Income increases!H33", "formula": "=Inputs!H61"},
+    {"cell": "Income increases!H35", "formula": "=H32/(1+H34)^H33"},
+    {"cell": "Income increases!I27", "value": 100448.5917},
+    {"cell": "Income increases!I28", "value": 11100.92123},
+    {"cell": "Income increases!L27", "value": 198126.8144},
+    {"cell": "Income increases!L28", "value": 24234.45179}
+  ],
+  "expected": "The lag should be worked out for this programme. With the note's own figures (about 15 years for children under 5, about 7 for children aged 5 to 14) and this workbook's split of cases averted (89.7% under 5), it is 14.2 years. GiveWell's later model of the same vaccines uses 15. The note on Inputs!E61 should describe vaccination, not SMC.",
+  "proposed_fix": [
+    {"cell": "Inputs!H61", "value": 14.2}
+  ],
+  "explanation": "Inputs!H61 feeds 'Income increases'!H33, and H35 discounts the income gain per case averted by (1+4%) to the power of that number of years. The row's label was rewritten for this model ('between getting vaccinated and ...'), but the note on Inputs!E61 was not. It reads: 'Our best guess is that children are roughly 17 years of age when they begin substantive work (...) SMC averts more malaria cases in children under 5 (~70%) than in children ages 5-14. There are ~15 years between program implementation and starting work for children under-5, and ~7 years for children ages 5-14. Taking a weighted average implies an average gap of ~12.5 years before income benefits begin.' The same note, word for word, is on the matching row of GiveWell's SMC model (targets/givewell-smc, Inputs!E66, value 12.5), from which this workbook was adapted. So the 12 is a weighted average whose weights are SMC's. This workbook computes its own split of cases averted a few rows above where the figure is used: 'Income increases' row 27 (under 5) and row 28 (age 5 to 14). The under-5 share is 90.0% in Burkina Faso (100448.5917 of 111549.5129), 89.1% in Nigeria, and 89.7% over the five countries (717,521 of 799,821). Putting that share into the note's own sum gives 0.897*15 + 0.103*7 = 14.2 years, not 12. I tried to refute this as a judgement call: the source tag is 'GW guesstimate', and a rounded guess is not a slip. But the workbook does not present 12 as a fresh guess for vaccines; it gives a derivation, and the derivation's one programme-specific premise is about another programme and is contradicted by this workbook's own rows. GiveWell's later model of the same vaccines in the same five countries (targets/givewell-malaria-vaccine-delivery) replaced both the value and the note: its Inputs!H130 is 15 and its note says 'Almost all cases averted are in children under 5, since the target age for the primary series is 5-11 months. This means there are roughly 15 years between the final dose and the time when long-term benefits start to accumulate.' That later model counts no cases among 5 to 14 year olds, which is why it uses 15 and this workbook's own split gives slightly less. The other inputs of the block (Inputs!H60, H62, H63, H64) are not specific to SMC and the later model keeps them unchanged. The cell is outside my unit; I reached it by following 'Income increases'!H33.",
+  "impact": {
+    "size": "moderate",
+    "basis": "recalc.py --set 'Inputs!H61=14.2': 'Income increases'!H35 0.004015714169 -> 0.003683744042 and row 44 falls by 8.27% in every column; CEA!I43:M43 10.0437047 -> 9.796124789 (-2.47%), 9.981619047 -> 9.738238549 (-2.44%), 10.04361381 -> 9.671458411 (-3.71%), 10.02276912 -> 9.776007923 (-2.46%), 10.01910219 -> 9.76282106 (-2.56%). With the later model's 15 (--set 'Inputs!H61=15') CEA!I43:M43 go to 9.711262293 (-3.31%), 9.654815478 (-3.27%), 9.543895414 (-4.98%), 9.691426056 (-3.31%), 9.674976064 (-3.43%). Because this is a threshold analysis, a lower result here means the coverage gain needed to reach 10 times cash is somewhat understated."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
