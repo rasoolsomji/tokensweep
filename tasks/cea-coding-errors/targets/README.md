@@ -8,7 +8,7 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 1128 of 1392 |
+| Units audited at least once | 1129 of 1392 |
 | Units audited by two model families | 400 of 1392 |
 | Findings | 1049 |
 | Confirmed twice | 70 |
@@ -97,7 +97,7 @@ Cost-effectiveness models.
 | [`founders-pledge-usona`](founders-pledge-usona/README.md) | Founders Pledge, Usona CEA (psilocybin-assisted therapy for depression, 2020) | 3 | 7 of 7 | 0 of 7 | 0 | 0 of 0 |
 | [`founders-pledge-womens-empowerment`](founders-pledge-womens-empowerment/README.md) | Founders Pledge cause area report on Women's Empowerment: cost-effectiveness analyses (2018 to 2019) | 3 | 4 of 4 | 0 of 4 | 0 | 0 of 0 |
 | [`givewell-maternal-newborn-care`](givewell-maternal-newborn-care/README.md) | Facility-based MNH BOTEC (public) | 3 | 3 of 7 | 0 of 7 | 3 | 0 of 3 |
-| [`givewell-path-vaccine-threshold`](givewell-path-vaccine-threshold/README.md) | Threshold CEA: PATH Accelerator Grant for Malaria Vaccines [January 2025] (public) | 3 | 3 of 9 | 0 of 9 | 8 | 0 of 8 |
+| [`givewell-path-vaccine-threshold`](givewell-path-vaccine-threshold/README.md) | Threshold CEA: PATH Accelerator Grant for Malaria Vaccines [January 2025] (public) | 3 | 4 of 9 | 0 of 9 | 8 | 0 of 8 |
 
 ## Supporting workbooks
 
