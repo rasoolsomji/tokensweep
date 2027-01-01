@@ -1,0 +1,33 @@
+{
+  "finding": "cea-point-estimate-c38-full-cost-ends-at-regulation-year",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Not an independent discovery: I was given a one-line summary of this finding as a lead before auditing unit cea-with-counterfactuals-r0040-r0066, and this review is by the model that wrote the finding, so it does not count as a confirmation by another model. I write it because two coverage records left a handoff on 'CEA with counterfactuals'!B44:BN45 asking for the test in the third tab, which had not been run. In that tab the point can be shown inside one tab, without relying on the note. Row 42 (charity cost) charges the full ongoing cost B3 while the year is at most round(B14), the time taken to introduce regulation, and the reduced cost times the probability of success when the year is between B10 (the stopping point) and B9. Rows 44 and 45, which work out what the co-founders and the donors' money would otherwise have achieved over the same years of operation, switch at the stopping point in both branches: the full amount while the year is at most round(B10), the probability-weighted amount when it is above B10 and at most B9. Row 45 is by construction the charity's cost stream times the return on the donors' other giving (at today's inputs D45 = D42 x (B5 x B6 + (1 - B5) x B7) x 1.026^3 for every year), and its note describes the regimes as year 1, years 2 to 5 and years 6 to 10, the last 'incurred in expectation only'. So the cost row and the deduction computed on that cost are keyed to different inputs, and they agree only because B14 = B10 = 5. With the stopping point set to 3, rows 44 and 45 go to the probability-weighted regime from year 4, while row 42 goes on charging the full 150,000 with certainty in years 4 and 5: the tab then deducts the donors' forgone giving on 15,000 of expected spending in a year in which it charges 150,000 of cost. With the time to regulation set to 7, row 42 charges the full cost in years 6 and 7 and rows 44 and 45 stay probability-weighted. The finding's proposed formula for C42:BN42 returns today's values and brings row 42 into step with rows 44 and 45 in both tests. Rows 44 and 45 exist only in this tab, were written for the same years of operation as the shared cost row, and follow the note on row 42 (one switch, at the stopping point); I take that as the authors' own statement of what the cost row was meant to do, which is the finding's claim. The confidence stays medium for the reason the finding gives: the description of the reduced cost in B4 ('roughly aligned with point at which policy is introduced') leaves room for a deliberate use of B14 in the first test. The finding's cells already include this tab's C42:BN42; its impact statement could add the figures below.",
+  "impact_check": "recalc.py on 'CEA with counterfactuals', my own runs. The proposed formula in C42:BN42 at today's inputs: B63 2604360.126, B65 13.47196455 and B66 814.5211455 all unchanged. B10 = 3 as the workbook stands: E42 and F42 (years 4 and 5) stay 150000 while E45 9670946.552 -> 967094.6552 and F45 9922391.162 -> 992239.1162; B61 99467774.48 -> 69759415.67, B63 unchanged at 2604360.126, B65 -> 24.87912692, B66 -> 441.0604936. B10 = 3 with the proposed formula in C42:BN42: E42 and F42 -> 15000, B63 -> 2378001.4, B65 -> 27.24733724, B66 -> 402.7255913; so as written the tab overstates costs by 9.5% and understates the ratio by 8.7% under that input. B14 = 7 as the workbook stands: G42 and H42 (years 6 and 7) 15000 -> 150000 while G45 and H45 stay 1018037.333 and 1044506.304. B14 = 6 as the workbook stands: G42 15000 -> 150000, B65 -> 13.92962844, B66 -> 787.7597059.",
+  "evidence": [
+    {
+      "cell": "CEA with counterfactuals!C42",
+      "formula": "=if(isnumber(C41), if(C41<=round($B$14,0), $B$3, if(and(round(C41>=$B$10,0), round(C41<=$B$9,0)), $B$4*$B$19*$B$22, 0)))"
+    },
+    {
+      "cell": "CEA with counterfactuals!C45",
+      "formula": "=if(isnumber(C41), if(C41<=round($B$10,0), (($B$3*$B$5*$B$6)+($B$3*(1-$B$5)*$B$7))*((1+$B$27)^C41), if(and(C41>$B$10, C41<=$B$9), (($B$4*$B$5*$B$6)+($B$4*(1-$B$5)*$B$7))*$B$19*$B$22*((1+$B$27)^C41), 0)))"
+    },
+    {
+      "cell": "CEA with counterfactuals!B44",
+      "formula": "=if(isnumber(B41), if(B41<=round($B$10,0), $B$8*(1+$B$27)^B41, if(and(B41>$B$10, B41<=$B$9), $B$8*$B$19*$B$22*((1+$B$27)^B41), 0)))"
+    },
+    {
+      "cell": "CEA with counterfactuals!B10",
+      "value": 5
+    },
+    {
+      "cell": "CEA with counterfactuals!B14",
+      "value": 5
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

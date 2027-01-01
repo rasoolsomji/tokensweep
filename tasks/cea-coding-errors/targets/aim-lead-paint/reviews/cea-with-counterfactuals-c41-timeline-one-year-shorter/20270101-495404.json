@@ -1,0 +1,41 @@
+{
+  "finding": "cea-with-counterfactuals-c41-timeline-one-year-shorter",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing unit cea-with-counterfactuals-r0040-r0066, before reading any record of this target (this review is by the model that wrote the finding, so it is a repeat find and not a confirmation by another model). I compared rows 41 to 66 of 'CEA with counterfactuals' with rows 37 to 60 of 'CEA point estimate' formula by formula. Every timeline row is the point estimate's row with the references moved down four rows, apart from three things: the two added rows 44 and 45 with their output B61, which are the tab's purpose; the compliance and probability factors, which sit inside rows 51 to 53 here and in row 48 of the point estimate (the same product either way); and the year row, which tests B41+1<$B$18+$B$28 where the point estimate tests B37+1<=$B$14+$B$24. The year row is the only one of the three that changes a number. I checked that directly: with the co-founder and funding counterfactuals switched off (B6 = 0, so B7, B8 and rows 44 and 45 are all zero) the tab gives a benefit-cost ratio of 51.66475268 against the point estimate's 53.89851098; with the year row also given the <= test it gives 53.89851098 and 203.5900399, the point estimate's B59 and B60 to every digit. So the one-year difference in the timeline is the whole of the gap between the two tabs once the counterfactuals are set aside, and nothing in the overview's description of the tab ('using the central estimates of the input values, including input values for co-founder and fundraising counterfactuals') or in any note accounts for it. The tabs are not meant to differ here; I agree with the finding on that and with its category. Where I differ is the direction of the fix, which the finding itself calls unsure. The finding proposes changing the other two tabs to the strict test, on the ground that 20 benefit years (20 to 39) fit the 20-year time horizon; that count is right (U55:AN55 are 20 non-zero cells, and the point estimate has 21). But I think the authors would more probably align this tab to the others: the headline figures of the workbook and of the report come from the CEA tab, which uses <=; all three tabs of the sister model aim-alcohol-tax, including its counterfactuals tab (C42 there is =if(B42+1<=$B$17+$B$32, B42+1, \"-\")), use <=, so the template's counterfactuals tab is written with <= and the strict test is particular to this workbook; and this tab's timeline also stops at column BN where the other two run to BU, which suggests it was left behind when the others were revised, or edited separately, not that it carries a later correction. Neither reading can be proved from the workbook. Under the reading I think more likely the effect falls on this tab's result and is large, not moderate: B65 13.47 to 15.71. Whichever way it is resolved, a person should set the three year rows to the same test.",
+  "impact_check": "recalc.py, my own runs. 'CEA with counterfactuals'!C41:BN41 set to =if(B41+1<=$B$18+$B$28, B41+1, \"-\"): AO41 - -> 40, AO55 FALSE -> 3899145.841, AO56 FALSE -> 24030844.77, B59 18784259.62 -> 19596408.98, B60 115769362.2 -> 120774723.9, B61 unchanged at 99467774.48, B62 35085847.3 -> 40903358.36, B65 13.47196455 -> 15.70572286 (+16.6%), B66 814.5211455 -> 698.6752599 (-14.2%). The same with B6 = 0: B62 -> 140371132.8, B65 -> 53.89851098, B66 -> 203.5900399, equal to 'CEA point estimate'!B56, B59 and B60. B6 = 0 alone, year row as it stands: B62 -> 134553621.8, B65 -> 51.66475268, B66 -> 212.3923842. The opposite alignment, 'CEA point estimate'!C37:BU37 set to =if(B37+1<$B$14+$B$24, B37+1, \"-\"): B54 19596408.98 -> 18784259.62, B55 120774723.9 -> 115769362.2, B59 53.89851098 -> 51.66475268 (-4.14%), B60 203.5900399 -> 212.3923842 (+4.32%). Zero-horizon check repeated: 'CEA point estimate'!B14 = 0 leaves B56 at 7628809.817; 'CEA with counterfactuals'!B18 = 0 gives B59 = B60 = 0.",
+  "evidence": [
+    {
+      "cell": "CEA with counterfactuals!C41",
+      "formula": "=if(B41+1<$B$18+$B$28, B41+1, \"-\")"
+    },
+    {
+      "cell": "CEA point estimate!C37",
+      "formula": "=if(B37+1<=$B$14+$B$24, B37+1, \"-\")"
+    },
+    {
+      "cell": "CEA!C37",
+      "formula": "=if(B37+1<=round($E$14+$E$24,0), B37+1, \"-\")"
+    },
+    {
+      "cell": "CEA with counterfactuals!AN41",
+      "value": 39
+    },
+    {
+      "cell": "CEA with counterfactuals!B59",
+      "formula": "=npv($B$16, $55:$55)"
+    },
+    {
+      "cell": "CEA with counterfactuals!B65",
+      "value": 13.47196455
+    },
+    {
+      "cell": "CEA point estimate!B59",
+      "value": 53.89851098
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

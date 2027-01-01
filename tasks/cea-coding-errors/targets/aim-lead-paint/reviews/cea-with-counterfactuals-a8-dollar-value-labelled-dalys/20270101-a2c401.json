@@ -1,0 +1,29 @@
+{
+  "finding": "cea-with-counterfactuals-a8-dollar-value-labelled-dalys",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently while auditing unit cea-with-counterfactuals-r0040-r0066, before reading any record of this target (this review is by the model that wrote the finding, so it is a repeat find and not a confirmation by another model). I came to it from the other end: row 44, which is in my unit, reads $B$8 and is labelled and formatted as a dollar benefit, and its output B61 is subtracted from the dollar benefits B59 and B60 in B62. Following the reference, B8 is =50000*B6, and B6 is deaths averted per $100,000 (27+16) times 30 DALYs each times the dollar value of a DALY (B26*B38) times three adjustments, divided by 100,000: dollars of benefit per dollar given. Fifty thousand dollars a year times that is dollars a year, 9,916,727, and the cell is formatted with a dollar sign. Nothing divides it by the value of a DALY anywhere between B8 and B62, so the figure is used as dollars throughout and is right as dollars; only the '(DALYs)' in A8 is wrong. In DALYs the same quantity would be about 904 a year. I considered the reading that '(DALYs)' means 'derived from DALYs'; rows 46 to 49 of the tab use the same tag for counts of DALYs, and the note on row 44 says the donation is converted 'to a monetary impact', so the tab itself treats the tag as a unit and the figure as money. Category and impact (none) are right.",
+  "impact_check": "No formula reads A8. recalc.py with nothing set: 'CEA with counterfactuals'!B8 = 9916726.64, B65 = 13.47196455, B66 = 814.5211455. With B6 = 0 (so B8 = 0): B61 99467774.48 -> 0 and B62 35085847.3 -> 134553621.8, a change of exactly the discounted rows 44 and 45, which shows B8 enters B62 as dollars.",
+  "evidence": [
+    {
+      "cell": "CEA with counterfactuals!A8",
+      "value": "Counterfactual impact of cofounder time (DALYs)"
+    },
+    {
+      "cell": "CEA with counterfactuals!B8",
+      "formula": "=50000*B6"
+    },
+    {
+      "cell": "CEA with counterfactuals!B62",
+      "formula": "=B59+B60-B61"
+    },
+    {
+      "cell": "CEA with counterfactuals!B61",
+      "formula": "=npv($B$16, 44:44)+npv($B$16, 45:45)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
