@@ -1,0 +1,68 @@
+{
+  "finding": "vouchers-b117-funging-mixes-cost-bases",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, so this does not count as a confirmation; a review by another model family is still needed. I came to it independently: auditing vouchers-r0039-r0086 I followed B54 (cost per person served) and B89 (which reads B58 of my unit) one step down into the cells that read them, before reading any record of this target and before running pick.py --existing, and my instructions for the cycle did not mention this finding. My derivation: B57 is value per person per year (rows 14, 27, 37 and 50 over 100,000) divided by B54, dollars per person per year, so it is units of value per dollar; B58 multiplies by 10,000 and B89 by the two adjustment factors, so B89 is units of value per $10,000 donated, and A123 says so ('Units of value attributed to 10K of NGO's spending'). Rows 113 and 114 are headed 'units of value per dollar'. In B117 and B118 the deduction is (units per dollar) x B54 x 10,000, the counterfactual value of $12,066, although only $10,000 is being replaced; in B120 the credit is B113 x B92 x 10,000, the government's cost for 10,000 people, although $10,000 of NGO spending serves 10,000/1.206627835 = 8,288 people. The terms are right only if B54 is $1. I wrote the corrected formulas myself before seeing the record and got the same result (below). Evidence the finding does not have: the construction can be compared with the GiveWell template it descends from, which is in sources/16XOOB1oWs (the 2020 analysis cited on A40). There the funging block is in dollars of an actual donation on both sides: 'Malaria Consortium'!D212 =D197 takes the philanthropic dollars themselves as what a government would have to replace, and D225 =-D212*D$202 multiplies those dollars by the value per dollar; the government's own cost that goes with the donation is D198 =D192/D191*D197, that is the government cost per treatment over the philanthropic cost per treatment, times the philanthropic dollars, and D215 =-D198, D228 =-D215*D$202 value it. That is exactly the form of the proposed fix (10,000 in place of B54*10,000 in rows 117 and 118; B92/B54*10,000 in row 120). The water models replaced the dollar totals with a cost per person times 10,000 and kept the per-$10,000 value, which is where the two bases parted. Attempts to refute: (1) a note: none on rows 91 to 123 mentions a basis. (2) Intent shown by repetition: the same four formulas are in the 2022 model (sources/1sppKf7uwB 'ILC_long term'!B117 =(B89*B106)-B113*B53*B106*10000, with B53 'Annual cost per person served' 1.459794116), in sources/1dxRfhPnTB DSW rows 137 to 140 and in the DSW tab of givewell-water-quality-2025 rows 120 to 123, so it was inherited, not introduced here; repetition of an inherited block does not show it was examined, and no version is written on a consistent basis. (3) A reading in which 10,000 is a number of people throughout: then B89 would have to be value per 10,000 people served, which is B89 x B54, and B123 would not be per $10,000 as its label and B125's division by the per-$10,000 benchmark in B124 require. Category unit-mismatch and size moderate (just over 1% of the headline result) are right. The fix for B119 only changes its basis and is 0 today; I did not examine the separate finding on that row.",
+  "impact_check": "My own run, three formulas written before reading the record: recalc.py --set 'Vouchers!B117==(B89*B106)-B113*B106*10000' --set 'Vouchers!B118==(B89*B107)-B114*B107*10000' --set 'Vouchers!B120==(B89*B109)+B113*(B92/B54)*10000': B117 458.6293971 -> 470.7141043, B118 444.51538 -> 459.0170286, B120 34.7268293 -> 28.78006648, B121 42.92260032 -> 37.38480573, B123 486.2768826 -> 491.8146772, B125 14.51572784 -> 14.68103514 (+1.14%); B60 14.86776423 and B136 2867.994075 unchanged. Then with the record's four formulas (adding B119 =(B89*B108)+((B97/B54*B113*10000)*(1-B108)), which stays 0): the same figures, and Vouchers locations!K4 47.82338317 -> 48.36800309, K5 36.47816943 -> 36.89358833, K6 34.31064102 -> 34.70137578 (+1.14% each).",
+  "evidence": [
+    {
+      "cell": "Vouchers!B117",
+      "formula": "=(B89*B106)-B113*B54*B106*10000"
+    },
+    {
+      "cell": "Vouchers!B118",
+      "formula": "=(B89*B107)-B114*B54*B107*10000"
+    },
+    {
+      "cell": "Vouchers!B120",
+      "formula": "=(B89*B109)+B113*B92*10000"
+    },
+    {
+      "cell": "Vouchers!B54",
+      "value": 1.206627835
+    },
+    {
+      "cell": "Vouchers!B89",
+      "formula": "=B58*B81*B88"
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Malaria Consortium!D212",
+      "formula": "=D197"
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Malaria Consortium!D225",
+      "formula": "=-D212*D$202"
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Malaria Consortium!D198",
+      "formula": "=D192/D191*D197"
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Malaria Consortium!D215",
+      "formula": "=-D198"
+    },
+    {
+      "source": "16XOOB1oWs",
+      "cell": "Malaria Consortium!D228",
+      "formula": "=-D215*D$202"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "ILC_long term!B117",
+      "formula": "=(B89*B106)-B113*B53*B106*10000"
+    },
+    {
+      "source": "1sppKf7uwB",
+      "cell": "ILC_long term!B53",
+      "value": 1.459794116
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

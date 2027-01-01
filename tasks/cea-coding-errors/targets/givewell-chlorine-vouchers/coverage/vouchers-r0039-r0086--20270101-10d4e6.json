@@ -1,0 +1,65 @@
+{
+  "unit": "vouchers-r0039-r0086",
+  "snapshot": "ef3019e47235",
+  "completed": true,
+  "checked": "Every row of the unit, in order, before reading any record of this target (I read the whole Vouchers tab first for the units of what the unit reads and feeds). No new finding; one repeat-find review. Development effects, rows 40 to 50: B40 (0.126, units of value per child treated with SMC for a year) against its cited cells, sources/16XOOB1oWs 'Malaria Consortium'!B121 / B17 = 2035.687967 / 16098.07001 = 0.12646; B41 (0.44) against sources/14RwW-PLBx 'In-line chlorination'!D10 = 0.4418604651; B42 =B4, the under-5 share of people in target households, the same cell the under-5 mortality stream uses; B43, the three populations typed inside the formula: 302020370.9 equals 'Baseline mortality'!D50, and 170855355.3 plus 'Baseline mortality'!D54 (957821281.9) gives the typed total 1128676637.3, and the formula is the calculation written out in the note on A43; B44, B45 and B46 (typed GBD rates, their ratio); B47, which gives a benefit per under-5 child to the under-5 share and the same benefit scaled by relative burden to the 5-14 share, each share entering once, with no moral weight or discount applied a second time (B40 is already a present value in units of value); B48 and B49 traced to 'Internal validity adjustment'!B6 and 'External validity adjustment'!B6, the same two cells rows 7 and 8 read, as the notes on A48 and A49 say; B50. Costs and results, rows 54 to 60: B54 traced to 'Vouchers costs'!B20 and that tab read through row 24 for the per-person basis; B57 sums the four streams (rows 14, 27, 37, 50) once each, all per 100,000 people covered per year, over a cost per person per year; B58, B59 (33.5 against the cited sources/1OnKTKE8x2 GiveDirectly!B87, 0.00335453394 per dollar), B60. Rows 65 to 89: the three subtotals each cover exactly their block (B65:B67, B71:B72, B76:B78), B81 takes the three subtotals, B88 the two excluded-effect rows, B89 applies each factor once; typed percentages read against their notes (5% in A67, 10% in A71). Label-matched comparison, formulas side by side with rows.py --no-values, with sources/1sppKf7uwB 'ILC_long term' and 'DSW_long term' (2022), sources/1dxRfhPnTB DSW (the earlier ILC and DSW model) and the DSW tab of givewell-water-quality-2025: every formula in rows 46 to 89 has the same form; the differences are B42 and B43 (typed national shares there, target-household shares here, explained by the notes on A4 and A43), the typed adjustment values in rows 67 and 72, and that the earlier model had a separate medical-costs-averted stream with 0% in 'Treatment costs averted' where this model and the 2022 one have no such stream and 20% in B85, so the benefit is not counted twice. Readers: every cell that reads rows 39 to 89 (B57, B89, B96, B117, B118, B128:B131, B134, and through them 'Vouchers locations'!P3 and P6:P9) lands on the row its label names; following B54 and B89 into rows 117 to 120 I found the mixed cost basis that is already filed (see below). Then git pull, unit.py --leads (one handoff, on B48:B50, tested below; no finding filed on these rows), pick.py --existing on Vouchers!B39:B89 (nothing filed), Vouchers!B92:B125 and Vouchers costs!B1:B35, and a search of all coverage records for handoffs naming the Vouchers tab (no other for my rows). Found independently and already on file: (1) vouchers-b117-funging-mixes-cost-bases, which had no review: I wrote one, a repeat find by the author's model, adding the comparison with the 2020 GiveWell template in sources/16XOOB1oWs, whose funging block is on one basis. (2) vouchers-costs-b17-household-size-typed-again: I saw that 'Vouchers costs'!B17 is a second typed 4.7 while B9 on the same tab reads Vouchers!B3 (recalc.py --set 'Vouchers!B3=5': B4 -6%, Vouchers costs!B18 unchanged, B125 14.51572784 -> 13.69313941; with B17 reading B3 as well, B125 -> 14.62573566). That finding already carries a repeat-find review by this model and I have no new evidence, so I wrote no second one; I agree with it.",
+  "not_checked": "The typed GBD rates B44 (369.83) and B45 (178.12): the GBD results tool is not in the repository and whence.py finds no source cell (only unrelated cells within 0.02% of 369.83). They are plausible beside B30 (222.96 for all ages: with the population shares typed in B43, 15.1% under 5 and 26.8% aged 5 to 14, the three figures imply about 205 for ages 15 and over) and beside the three countries in the sister model (317 to 461 under 5, 116 to 140 for 5 to 14). The documents linked from the notes on A41 and A85 are not in the repository. The judgement values in rows 65 to 86 beyond their notes. Rows of the supporting tabs beyond the cells this unit reads. No review-picker step, as instructed by the coordinating session.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Vouchers!B48:B50",
+      "suspicion": "Handoff from the audit of vouchers-r0001-r0037: the development stream takes the mortality internal and external validity adjustments but has no plausibility-cap factor like B23 in the over-5 stream, so if the cap binds, deaths averted are held down and development effects are not.",
+      "why_dismissed": "Low confidence, left for a person. Nothing changes today (B23 = 1; recalc.py with B50 set to =B47*B48*B49*B23 leaves B50 1770.507759 and B125 14.51572784). With the cap forced to bind (--set 'Internal validity adjustment!B11=0.06'): B14 and B27 fall 21.3% (B23 0.7873810263), B37 and B50 stay, B125 -> 12.23262359; with B50 carrying B23 as well, B50 -> 1394.064216 and B125 -> 11.2629251. Reading 1: an omission, since the note on A48 says the development stream borrows the mortality adjustments as an approximation and the over-5 stream was given the cap explicitly. Reading 2: intended, since the cap is labelled as a limit on mortality reduction and the morbidity stream is not capped either. The sister models cannot settle it: the 2022 ILC and DSW tabs and the 2025 DSW tab are built the same way, and in the columns I looked at (ILC_long term and DSW_long term B:D of sources/1sppKf7uwB, DSW B:D of givewell-water-quality-2025) the cap does not bind, so the case never arose there either."
+    },
+    {
+      "cells": "Vouchers!B43",
+      "suspicion": "The share of the target population aged 5 to 14 comes out at 46%, which with 26% under 5 leaves 28% (1.3 people in a household of 4.7) aged 15 and over; and the populations are typed inside the formula.",
+      "why_dismissed": "The formula is exactly the calculation the note on A43 describes (the national 5-14 share, 26.8%, multiplied by the ratio of the target-household under-5 share to the national one, 26.1% / 15.1%), and the note calls it a rough upward adjustment: a stated choice. The typed populations agree with 'Baseline mortality'!D50 and D54. For a person, the size of the choice: with the national 5-14 share unscaled, B43 0.4613517205 -> 0.2675880415, B50 1770.507759 -> 1428.557372, B60 -> 14.02181372, B125 14.51572784 -> 13.63488188 (-6.07%)."
+    },
+    {
+      "cells": "Vouchers!B40",
+      "suspicion": "The SMC figure might already contain adjustments or age groups that rows 43 to 49 then apply again: the cited numerator ('Malaria Consortium'!B121) is after SMC's own internal validity adjustment of 0.95, and it includes SMC's benefit to children aged 5 to 14 (244.2 of the 1,485.3 units of ln(income) in rows 113 and 114).",
+      "why_dismissed": "The note on A40 names the cells divided (B121 by B17) and the value matches them, so the input is what the authors say it is; B41 then scales it by a rubric score for chlorination against SMC as whole programmes. Whether a figure that includes SMC's 5-14 benefit should have a 5-14 term added to it is a question about the method, the same in every sister model, not a slip in a formula."
+    },
+    {
+      "cells": "Vouchers!B40:B41",
+      "suspicion": "Both typed inputs are rounded: 0.126 for 0.12646 and 0.44 for 0.4418604651.",
+      "why_dismissed": "Rounding of entered values, which the task excludes, and the sister models hold the same two rounded figures. With both unrounded, B50 1770.507759 -> 1784.420302, B60 -> 14.90218245, B125 14.51572784 -> 14.55156581 (+0.25%)."
+    },
+    {
+      "cells": "Vouchers!B59",
+      "suspicion": "The benchmark is typed here and again in B124, and 33.5 is not the cited 33.545.",
+      "why_dismissed": "Already weighed by the audit of vouchers-r0088-r0136 for B124, and I agree: 33.5 is the cited figure rounded (0.13%), both cells are labelled inputs with the same note, and the README records it. B59 feeds only B60, which nothing reads; a change to B59 alone moves B60 and not B125 (recalc.py --set 'Vouchers!B59=40': B60 -> 12.45175254, B125 unchanged)."
+    },
+    {
+      "cells": "Vouchers!A71",
+      "suspicion": "The note on 'Unrepresentative monitoring results' describes fabricated reports and then a reason specific to Dispensers for Safe Water (three-year averages of people per household), which is not about vouchers.",
+      "why_dismissed": "The note ends 'We use the same estimate for vouchers as an initial rough best guess', so the carry-over is stated; the value 10% matches it. The corresponding rows of the two earlier models carry the same scenario text and the same reasoning about Dispensers for Safe Water (sources/1dxRfhPnTB DSW!A91, sources/1sppKf7uwB 'ILC_long term'!A71)."
+    },
+    {
+      "cells": "Vouchers!B88",
+      "suspicion": "=sum(1,B85:B86) would miss an excluded effect added in row 87, and 'Treatment costs averted' might duplicate a benefit stream.",
+      "why_dismissed": "Rows 85 and 86 are the only excluded effects and row 87 is blank; the sister models have the same range. The model has no medical-costs stream (the earlier model, sources/1dxRfhPnTB DSW rows 51 to 70, had one and 0% in its 'Treatment costs averted' row), so the 20% is counted once."
+    },
+    {
+      "cells": "Vouchers!B60",
+      "suspicion": "Mechanical lead: calculated number that nothing reads.",
+      "why_dismissed": "It is an output the README names. The other mechanical leads on these rows are the constants 100000 and 10000 (per-100,000 and per-$10,000 conversions, each used once and consistently in B47, B57 and B58) and the populations in B43, checked above."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Vouchers!B18",
+      "note": "Not a slip I can show; a consistency point for a person. Rows 42 and 43 describe target households as 26% under 5 and 46% aged 5 to 14, so about 62% of the people over 5 in them are aged 5 to 14. The over-5 stream (B18, 'Baseline mortality'!D57, and the moral weight in B26) uses the death rate and age mix of all people over 5 in low-SDI countries, of whom 31.5% are aged 5 to 14 ('Baseline mortality'!D50 / D54) and whose death rate (530 per 100,000) is six times that of the 5-14 group (87.9, D45). On the age mix rows 42 and 43 imply, the over-5 death rate would be roughly 330 per 100,000 (my arithmetic from 'Baseline mortality'!D45:D53, not a recalc), with the value per death moving the other way. The over-5 stream is 10.8% of the benefits. The model nowhere says the two streams should share an age mix."
+    },
+    {
+      "cells": "Vouchers!B30",
+      "note": "Not a slip I can show. The morbidity stream uses the all-age rate for the general population (222.96), while rows 42 and 43 give target households a younger age mix with higher rates (B44 369.83 under 5, B45 178.12 for 5 to 14). Weighted by the target shares, with about 205 implied for ages 15 and over, the rate would be about 236, 6% more on a stream that is 1.2% of the benefits. Mentioned only because the development stream in the same model does adjust for the age mix."
+    }
+  ],
+  "feedback": "1. The finding vouchers-b117-funging-mixes-cost-bases and my review of it are by the same model; it still needs a review from another family. 2. Choice the instructions left to me: the point about the uncapped development stream had already been left in coverage once; I tested it with figures but found nothing in the workbook or its sisters that settles intent, so I left it in coverage again and did not file it. 3. whence.py on B43 reports the total population constant twice (it occurs twice in the formula); harmless.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
