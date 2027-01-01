@@ -1,0 +1,75 @@
+{
+  "id": "cea-point-estimate-c39-round-wraps-comparisons",
+  "snapshot": "5e8d24a32543",
+  "unit": "cea-point-estimate-r0037-r0052",
+  "category": "logic-slip",
+  "cells": [
+    "CEA point estimate!C39:BN39",
+    "CEA with counterfactuals!C43:BN43",
+    "CEA!C39"
+  ],
+  "claim": "In the charity cost row, the test for the reduced-cost years is and(round(C38>=$B$6,0), round(C38<=$B$5,0)): the two ROUND calls are wrapped round the comparisons, where they do nothing, and not round the inputs as in the first test of the same formula (C38<=round($B$6,0)), so the last year of operation is compared unrounded and a value such as 10.6 ends the reduced cost after year 10, not year 11.",
+  "evidence": [
+    {
+      "cell": "CEA point estimate!C39",
+      "formula": "=if(isnumber(C38), if(C38<=round($B$6,0), $B$3, if(and(round(C38>=$B$6,0), round(C38<=$B$5,0)), $B$4*$B$14*$B$22, 0)))"
+    },
+    {
+      "cell": "CEA point estimate!B5",
+      "value": 10
+    },
+    {
+      "cell": "CEA point estimate!B6",
+      "value": 5
+    },
+    {
+      "cell": "CEA point estimate!K39",
+      "value": 5500
+    },
+    {
+      "cell": "CEA point estimate!L39",
+      "value": 0
+    },
+    {
+      "cell": "CEA with counterfactuals!C43",
+      "formula": "=if(isnumber(C42), if(C42<=round($B$10,0), $B$3, if(and(round(C42>=$B$10,0), round(C42<=$B$9,0)), $B$4*$B$18*$B$26, 0)))"
+    },
+    {
+      "cell": "CEA!C39",
+      "formula": "=if(isnumber(C38), if(C38<=round($E$6,0), $E$3, if(and(round(C38>=$E$6,0), round(C38<=$E$5,0)), $E$4*$E$14*$E$22, 0)))"
+    },
+    {
+      "cell": "CEA!E5",
+      "value": 10.74274582
+    },
+    {
+      "cell": "CEA!E6",
+      "value": 4.349386046
+    }
+  ],
+  "expected": "The second test should round the two inputs, as the first test does: the year is at least the rounded stopping point and at most the rounded number of years the charity operates.",
+  "proposed_fix": [
+    {
+      "cell": "CEA point estimate!C39:BN39",
+      "formula": "=if(isnumber(C38), if(C38<=round($B$6,0), $B$3, if(and(C38>=round($B$6,0), C38<=round($B$5,0)), $B$4*$B$14*$B$22, 0)))"
+    },
+    {
+      "cell": "CEA with counterfactuals!C43:BN43",
+      "formula": "=if(isnumber(C42), if(C42<=round($B$10,0), $B$3, if(and(C42>=round($B$10,0), C42<=round($B$9,0)), $B$4*$B$18*$B$26, 0)))"
+    },
+    {
+      "cell": "CEA!C39",
+      "formula": "=if(isnumber(C38), if(C38<=round($E$6,0), $E$3, if(and(C38>=round($E$6,0), C38<=round($E$5,0)), $E$4*$E$14*$E$22, 0)))"
+    }
+  ],
+  "explanation": "Row 39 of the point estimate is one formula from C to BN. Its first test, C38<=round($B$6,0), charges the full ongoing cost up to the stopping point rounded to a whole year. Its second test decides the years of the reduced, probability-weighted cost, and there the ROUND calls enclose the comparisons: round(C38>=$B$6,0) and round(C38<=$B$5,0). A comparison is TRUE or FALSE, which ROUND leaves as 1 or 0, so AND sees the same thing with or without it: the year is compared with the raw B6 and the raw B5. The only sensible purpose of a ROUND with 0 decimals in this place is the one the first test shows, to turn an input that may not be a whole number into a year; the closing bracket was put after the 0 of the comparison instead of after the input. The lower test makes no difference (any year up to round(B6) is taken by the first branch before the second is reached), but the upper one does: with years of operation of 10.6 the written form stops the reduced cost after year 10 (11<=10.6 is false), where round(10.6) = 11 would charge year 11. I confirmed this with recalc.py (figures under impact). With the whole numbers this tab and the counterfactuals tab hold (10 and 5) the row is right: C39:F39 (years 2 to 5) are 250000, G39:K39 (years 6 to 10) are 5500, L39 onward 0, which is what the note on A39 describes, and the proposed formula returns the same values. So nothing is wrong today; the ROUNDs are simply inert. Where it would matter is the CEA tab, whose years of operation and stopping point are drawn as fractions (E5 = 10.74, E6 = 4.35 in the stored draw). There the form survives only in C39 (year 2, always inside the first branch); D39:BN39 hold an older formula with no rounding in the second test at all, which is the subject of the filed finding cea-d39-full-cost-after-stopping-point. That finding proposes filling C39 across, which would carry the misplaced ROUND into every column: for the stored draw the reduced cost would then end at year 10 where the rounded input gives year 11. I checked the innocent readings. ROUND of a comparison is not an idiom for anything; the first test of the same formula rounds the input; and the benefit and government cost rows of all three tabs round their inputs inside the comparison (B38<=round($B$28,0), B38>=round($B$11,0)). Against intent one could say the cofounder and fundraising rows of the counterfactuals tab (B45, C46) test B42<=$B$9 with no ROUND at all, so the authors were content with an unrounded end there; but those rows have no ROUND to misplace, and in row 39 someone plainly typed one. This is not an independent discovery: two earlier audits of this target left it as a handoff for these rows without filing it, I was told of the handoff before I started, and the same construction is described as a second flaw inside the finding cea-point-estimate-c38-full-cost-ends-at-regulation-year of the sister model aim-lead-paint. I file it here because these are the rows it sits in and it had been passed on three times without a decision.",
+  "impact": {
+    "size": "latent",
+    "basis": "recalc.py. The proposed formulas change nothing today: 'CEA point estimate'!B49 stays 1896955.691, B51 111.8522373, B52 98.10443017; 'CEA with counterfactuals'!B55 1896955.691, B57 49.69088688, B58 220.8292242; CEA!C39 290909.928 and CEA!B49 1037423.247 unchanged. With 'CEA point estimate'!B5 = 10.6 as the workbook stands: K39 5500, L39 (year 11) stays 0, B49, B51 and B52 do not move at all. With B5 = 10.6 and the proposed formula: L39 0 -> 5500, B49 1896955.691 -> 1900528.386 (+0.188%), B51 111.8522373 -> 111.6419726, B52 98.10443017 -> 98.28919844. A non-whole number of years is an unlikely entry in this tab, which is why the effect is latent and small; it is the ordinary case in the CEA tab. There, filling C39 across D39:BN39 as written (the fix proposed in cea-d39-full-cost-after-stopping-point) gives L39 = 0 and B49 (the sum of row 39) 1037423.247 -> 1014491.11, while the same fill with ROUND on the inputs gives L39 = 3417.738893 and B49 -> 1017908.849, a difference of 0.34% of that draw's charity costs."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
