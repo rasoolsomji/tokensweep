@@ -1,0 +1,29 @@
+{
+  "finding": "seat-belts-improved-law-b66-income-over-total-benefit",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I came to it independently while auditing seat-belts-improved-law-r0001-r0036, following the unit's timeline rows into the outputs below them and before reading any record of this target. B66 =B56*1/(1+B$45/B$46) and B67 =B57*1/(1+B$45/B$46) repeat the labels of rows 56 and 57 and scale those results down by a factor built from the discounted income benefit (B45), so they can only be the cost per DALY with the economic benefit counted in. The tab states that benefit in DALYs twelve rows up: D54 =B45/B44*B52, income benefit over health benefit times the health DALYs, 17,699. Cost over health DALYs plus those is B39/(B52+D54) = 974,737.60/75,451.46 = 12.92, which equals B56/(1+B45/B44). B66 has B46 (the total of B44 and B45, one row below B45) where that expression has B44, and shows 13.67. I tried to find a quantity that 1/(1+income/total) could stand for and could not: it is neither health over total nor any ratio the tab uses elsewhere. The sister tabs and both country workbooks in sources/ end at the benefit-cost ratios and have no such rows, so there is no second copy to compare, and no note sits on rows 63 to 67. I keep 'medium' for that reason: the intent of the two rows is inferred from their formula and from row 54, not stated. Two remarks on the finding. Its category could as well be wrong-reference (B46 for B44). And the cells also inherit the doubled probability of success in row 36 (seat-belts-improved-law-e36-probability-applied-twice): with both corrected they come to 10.27 and 54.57.",
+  "impact_check": "recalc.py with B66 set to =B56*1/(1+B$45/B$44) and B67 to =B57*1/(1+B$45/B$44): B66 13.67100323 -> 12.91873728, B67 72.65307212 -> 68.65523587 (-5.5% each); Summary!C2:D2 unchanged (trace.py: nothing reads B66 or B67). With the second probability factor also removed from row 36 in the same run (B45 -> 844681077.3): B66 13.67100323 -> 10.26906329 and B67 72.65307212 -> 54.57382924 (-24.9% each).",
+  "evidence": [
+    {
+      "cell": "Seat belts - Improved law!B66",
+      "formula": "=B56*1/(1+B$45/B$46)"
+    },
+    {
+      "cell": "Seat belts - Improved law!D54",
+      "formula": "=B45/B44*B52"
+    },
+    {
+      "cell": "Seat belts - Improved law!B46",
+      "formula": "=SUM(B44:B45)"
+    },
+    {
+      "cell": "Seat belts - Improved law!B52",
+      "formula": "=B43"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

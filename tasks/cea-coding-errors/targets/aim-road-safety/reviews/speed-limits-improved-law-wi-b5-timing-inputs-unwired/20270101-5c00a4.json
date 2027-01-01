@@ -1,0 +1,45 @@
+{
+  "finding": "speed-limits-improved-law-wi-b5-timing-inputs-unwired",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the author's model, so it does not count as a confirmation. I found the same thing independently on the Egypt tab, whose B5:B6 the finding lists, while auditing seat-belts-improved-law-r0001-r0036 and before reading any record of this target. There: B5 ('Charity years operating', 7) and B6 ('Stopping point if charity is unsuccessful', 4) are read by nothing; B8 ('Time taken for campaign to be a success on average', 3) is read only by row 36. Row 32 is laid out by position (B32 =$B$3, C32:E32 =$B$4, F32:H32 =$B$4*$B$15, I32:AY32 typed 0), rows 33 to 35 have typed zeros in B:D and a formula from E on, and the note on A32 describes a rule in terms of the stopping point and the years operating that no formula carries out. Row 36 tests the year in two ways: B36:D36 against round($B$8,0) and E36:AY36 against round($B$8-1,0). At B8 = 3 both give a first benefit in year 4, in step with the hand-laid rows; at B8 = 4 nothing in the tab changes at all, and at B8 = 5 only the economic benefit moves, starting in year 5 while DALYs and government costs still start in year 4. I checked the tobacco tax model (aim-tobacco-tax, Mongolia tabs) and the Egypt country workbook in sources/: the same hand layout, so this came with the template. That makes it widespread, not intended: the three cells are presented as inputs with descriptions of what they control. The finding's cells list B5:B6 for the five sister tabs; on the Egypt tab the time-to-success input is B8, and it is unwired in the same way. I tested the finding's proposed formulas translated to the Egypt tab's rows (32 to 36, inputs B3:B8, probability B15): they reproduce today's values exactly and make the three inputs live. 'latent' is the right size.",
+  "impact_check": "recalc.py on 'Seat belts - Improved law'. As the workbook stands: B8 = 5 changes only E36 (35198013.19 -> 0) and B45 (402237129 -> 379464211.1); B39, B40, B43, B44 and Summary!C2:D2 do not move. B8 = 4: nothing moves. B5 = 10 with B6 = 2: row 32, B39 and Summary!C2:D2 do not move. With rows 32 to 36 rewritten on the finding's pattern (B32:AY32 =IF(B$31=1,$B$3,IF(B$31<=$B$6,$B$4,IF(B$31<=$B$5,$B$4*$B$15,0))), B33:AY33 =IF(B$31<=ROUND($B$8,0),0,$B$7*$B$15), B34:AY34 =IF(B$31<=ROUND($B$8,0),0,$B$18), rows 35 and 36 filled from column B): B39, B40, B41, B43, B44, B45, B56 and B57 are unchanged to every printed digit. Then B8 = 5: B43 57752.28036 -> 46385.4126, B56 16.87790676 -> 21.01388235 (+24.5%), B57 89.69581502 -> 93.83179061 (+4.61%). B6 = 2: B39 974737.6031 -> 769221.9893, B56 -> 13.31933535 (-21.1%). B5 = 10: B39 -> 1200689.384, B56 -> 20.79033722 (+23.2%). B56 and B57 are Summary!C2 and D2.",
+  "evidence": [
+    {
+      "cell": "Seat belts - Improved law!B5",
+      "value": 7
+    },
+    {
+      "cell": "Seat belts - Improved law!B6",
+      "value": 4
+    },
+    {
+      "cell": "Seat belts - Improved law!B8",
+      "value": 3
+    },
+    {
+      "cell": "Seat belts - Improved law!C32",
+      "formula": "=$B$4"
+    },
+    {
+      "cell": "Seat belts - Improved law!F32",
+      "formula": "=$B$4*$B$15"
+    },
+    {
+      "cell": "Seat belts - Improved law!I32",
+      "value": 0
+    },
+    {
+      "cell": "Seat belts - Improved law!E33",
+      "formula": "=$B$7*$B$15"
+    },
+    {
+      "cell": "Seat belts - Improved law!E36",
+      "formula": "=if(isnumber(E31), if(E31<=round($B$8-1,0), 0, $B$27*((1+$B$22)^E31)*$B$15), 0)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
