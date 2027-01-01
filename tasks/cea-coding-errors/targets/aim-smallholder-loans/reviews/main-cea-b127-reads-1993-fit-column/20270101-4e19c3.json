@@ -1,0 +1,49 @@
+{
+  "finding": "main-cea-b127-reads-1993-fit-column",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the model that wrote the finding: I came to the same point independently while auditing the whole of 'Household size extrapolation' (unit household-size-extrapolation-r0001-r0097), before reading the finding, by searching every tab for what reads the tab. Two things read it: the 360 lookups in 'Per-month farm economics'!AA3:AA362, all =vlookup((A+2024), $C$26:$H$97, 6), which return column H, and Main CEA!B127, which reads G79. What I can add from the tab's side. (1) Columns G and H are built in exactly the same way and differ only in the fit behind them: G is exp(J)+1 with J = B$5*A+C$5, and B5:C5 come from LINEST over all six survey values (H14:H19 on E14:E19); H is exp(K)+1 with K = G$5*A+H$5, and G5:H5 come from LINEST over the last three (H17:H19 on E17:E19). I recomputed both regressions by hand from the six typed values and they reproduce the stored coefficients (slope -0.016854 and intercept 1.802215; slope -0.032378 and intercept 2.167999), and every one of the 71 G cells and 56 H cells follows its column's one pattern. So B127 and the monthly tab are not reading two presentations of one projection; they read two different projections of the same quantity, 3.52 against 2.62 people for 2045, and row 79 is indeed 2045 (C79). (2) The size of the difference between the two curves, measured on the part of the model that is switched on: summing the monthly discounted doublings (column Y) times column G in place of column H gives 16.84 household-adjusted doublings where the model has 11.13, and B366 of 8.03 where it has 12.14. The authors chose the steeper curve for the income effect, where it takes a third off the benefit; the education block then takes the shallower one, where it gives more girls per household. That makes a deliberate preference for column G in B127 hard to believe. What keeps my confidence at medium and not high is the author's own reply in G127, which calls the choice of forecast arbitrary and says nothing about the curve: the workbook cannot show whether G was clicked by mistake, or wired before column H existed and never moved. The stale description in D127 ('from latest census (2022)'; the 2022 survey value is 4.27 in D56) is explained by the same reply and is rightly not filed separately. Category and fix are right; the size 'latent' is right, since B122 is FALSE.",
+  "impact_check": "recalc.py. As published: Main CEA!B366 12.13999039, B127 3.523932373, B128 0.7619661866. With B122=1 only: B366 -> 10.7634556. With B122=1 and B127 set to ='Household size extrapolation'!H79: B127 -> 2.623080173, B128 -> 0.3115400867, B129 -> 0.006230801733, B366 -> 11.53674106 (7.2% above 10.7634556). These match the finding's figures. For scale, by hand because recalc.py cannot follow the lookup in column AA: sum over the 360 months of Y times column G for the month's year = 16.84324112 (with column H it reproduces the stored AC364, 11.13449287); recalc.py with Main CEA!B104=16.843241118597863 gives B366 12.13999039 -> 8.025334052.",
+  "evidence": [
+    {
+      "cell": "Household size extrapolation!G79",
+      "formula": "=exp(J79)+1"
+    },
+    {
+      "cell": "Household size extrapolation!H79",
+      "formula": "=exp(K79)+1"
+    },
+    {
+      "cell": "Household size extrapolation!J79",
+      "formula": "=B$5*A79+C$5"
+    },
+    {
+      "cell": "Household size extrapolation!K79",
+      "formula": "=G$5*A79+H$5"
+    },
+    {
+      "cell": "Household size extrapolation!B5",
+      "formula": "=LINEST(H14:H19, E14:E19, TRUE, TRUE)"
+    },
+    {
+      "cell": "Household size extrapolation!G5",
+      "formula": "=LINEST(H17:H19, E17:E19, TRUE, TRUE)"
+    },
+    {
+      "cell": "Main CEA!G127",
+      "value": "Improved by arbitrarily using the 1945 forecast. Can be improved by using a similar per-year approach as the income effect."
+    },
+    {
+      "cell": "Per-month farm economics!AC364",
+      "formula": "=SUM(AC3:AC362)"
+    },
+    {
+      "cell": "Per-month farm economics!AC364",
+      "value": 11.13449288
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

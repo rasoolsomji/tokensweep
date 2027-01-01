@@ -1,0 +1,85 @@
+{
+  "id": "household-size-extrapolation-i27-log-omits-minus-one",
+  "snapshot": "dcd9e9381c93",
+  "unit": "household-size-extrapolation-r0001-r0097",
+  "category": "label-mismatch",
+  "cells": [
+    "Household size extrapolation!I27:I56"
+  ],
+  "claim": "Household size extrapolation!I27:I56 are headed 'ln(rural-1)' and stand beside the two fitted columns of ln(household size minus 1) in J and K, but each cell is =ln(F) with no subtraction, so the column holds ln(rural household size), not what its heading says and not on the scale of the fitted values next to it.",
+  "evidence": [
+    {
+      "cell": "Household size extrapolation!I26",
+      "value": "ln(rural-1)"
+    },
+    {
+      "cell": "Household size extrapolation!I27",
+      "formula": "=ln(F27)"
+    },
+    {
+      "cell": "Household size extrapolation!I27",
+      "value": 1.947337701
+    },
+    {
+      "cell": "Household size extrapolation!I56",
+      "formula": "=ln(F56)"
+    },
+    {
+      "cell": "Household size extrapolation!F27",
+      "value": 7.01
+    },
+    {
+      "cell": "Household size extrapolation!J26",
+      "value": "Expected ln(rural-1), ED"
+    },
+    {
+      "cell": "Household size extrapolation!J27",
+      "formula": "=B$5*A27+C$5"
+    },
+    {
+      "cell": "Household size extrapolation!J27",
+      "value": 1.802215241
+    },
+    {
+      "cell": "Household size extrapolation!H13",
+      "value": "ln(datapoints-1)"
+    },
+    {
+      "cell": "Household size extrapolation!H14",
+      "formula": "=ln(G14-1)"
+    },
+    {
+      "cell": "Household size extrapolation!H14",
+      "value": 1.793424749
+    },
+    {
+      "cell": "Household size extrapolation!E26",
+      "value": "ln(datapoints)"
+    },
+    {
+      "cell": "Household size extrapolation!E27",
+      "formula": "=ln(D27)"
+    },
+    {
+      "cell": "Household size extrapolation!E27",
+      "value": 1.947337701
+    }
+  ],
+  "expected": "I27:I56 should hold ln(F-1), the observed counterpart of the fitted values in J and K (I27 would be 1.793424749, the same as H14). If the plain logarithm was wanted, the heading I26 should read 'ln(rural)' instead; the column would then repeat column E at the six survey years.",
+  "proposed_fix": [
+    {
+      "cell": "Household size extrapolation!I27:I56",
+      "formula": "=ln(F27-1)"
+    }
+  ],
+  "explanation": "The tab models the number of co-livers (household size minus 1) as an exponential decay: the fit table in rows 14 to 19 takes ln(G-1) under the heading 'ln(datapoints-1)', the fitted lines in J and K are in that unit, and G and H turn them back with exp(...)+1. In the year-by-year table, column F holds the rural household size for 1993 to 2022 and column I is headed 'ln(rural-1)', immediately to the left of J, 'Expected ln(rural-1), ED'. All thirty cells of column I follow one pattern, =ln(F), with nothing subtracted. So for 1993 the column shows 1.947 (ln 7.01) next to a fitted 1.802, where the observed value in the fit's own unit is 1.793 (ln 6.01, as in H14); for 2022 it shows 1.452 next to fitted values of 1.313 and 1.229, where the observed value is 1.185. Anyone setting column I against J or K, which is what the headings invite, sees a gap of 0.15 to 0.27 that is an artefact of the missing subtraction and not a property of the fit. Which side is out of date cannot be proved from the workbook. I think the formula is the likelier one: the heading was written with the '-1' in it, the neighbouring columns are in that unit, and column E ('ln(datapoints)', =ln(D)) already gives the plain logarithm at the six survey years, where it equals column I exactly, so a second plain-log column adds nothing. Against that, two other headings in this tab are loose about the same subtraction the other way round (K26 says 'Expected ln(rural)' over values that are ln(rural-1), and row 10 gives the functional form as 'ln(size)='), so a stale heading is possible. Either way the heading and the contents disagree. I checked what depends on the column: no formula in any tab reads I27:I56 (the household sizes that the monthly tab looks up come from column H, which is exp(K)+1 with K built from the LINEST coefficients in G5:H5, and those are fitted to H17:H19, which do subtract 1), so this answers the handoff left for this cell: the missing subtraction does not reach the model.",
+  "impact": {
+    "size": "small",
+    "basis": "No result changes. recalc.py with I27:I56 set to =ln(F27-1): Main CEA!B365 82.3723881 -> 82.3723881, B366 12.13999039 -> 12.13999039, B367 30.34997598 -> 30.34997598; only the column itself moves (I27 1.947337701 -> 1.793424749, I42 1.803358605 -> 1.623340818, I56 1.451613827 -> 1.184789985). trace.py shows I27 read by 0 cells. The size is 'small' only because, if the formula is the stale side, thirty stored numbers are wrong today without reaching any output; if the heading is the stale side the size is 'none'."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
