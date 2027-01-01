@@ -1,0 +1,29 @@
+{
+  "finding": "cea-ghg-b62-co2-reduction-reads-pm25-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding: I came to the CEA-GHG part independently while auditing CEA-GHG rows 237 to 294, before I had seen any record of this target. Following the timeline's impact back through B127 to B72, I read B62, 'reduction in CO2 emissions after intervention', which is =B48. Row 48 is 'Reduction in PM2.5 emissions' (source 'Brooks RCT p. 38 Table S13'); the row above it, B47, is 'Reduction in CO2 emissions' (source 'Brooks RCT p. 37 Table S12', with a range typed in I47:J47). trace.py shows B47 is read by 0 cells. B79, the black carbon reduction, also reads B48, and that one is right because black carbon is a share of PM2.5. Two separately sourced inputs, one of them wired to nothing, and a formula whose label names the unwired one: I see no reading under which =B48 was meant. I did not find the 'Calc Short-term warming'!B32 part myself; I checked it after reading the finding and it is as stated (B32 is =B14, 'Reduction in PM2.5 emissions', and B13 is 'Reduction in CO2 emissions'). Both values are 0.09, so latent is the right size.",
+  "impact_check": "recalc.py. CEA-GHG!B62 set to =B47 alone: CEA-GHG!B321 unchanged at 2.158609867. CEA-GHG!B47 set to 0.11 with the workbook as written: B62 stays 0.09, B72 stays 506.3168974, B321 stays 2.158609867. Same input with B62 set to =B47: B62 -> 0.11, B72 -> 618.8317635, B321 -> 1.736953424 (-19.5%). These agree with the finding's figures.",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!B62",
+      "formula": "=B48"
+    },
+    {
+      "cell": "CEA-GHG!A47",
+      "value": "Reduction in CO2 emissions"
+    },
+    {
+      "cell": "CEA-GHG!A48",
+      "value": "Reduction in PM2.5 emissions"
+    },
+    {
+      "cell": "Calc Short-term warming!B32",
+      "formula": "=B14"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

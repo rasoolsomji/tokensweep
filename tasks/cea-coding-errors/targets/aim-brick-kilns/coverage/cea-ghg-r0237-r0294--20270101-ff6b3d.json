@@ -1,0 +1,77 @@
+{
+  "unit": "cea-ghg-r0237-r0294",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "All of rows 237 to 294 of CEA-GHG: the optional section on costs to governments (rows 237 to 277, unfilled) and the cost half of the year-by-year timeline (rows 283 to 294). Timeline: for each row I read the label and unit (dollars per year, years 0 to 30 and a '31 +' column), checked the first and last non-zero year against the period inputs (fixed costs period 1 in years 1 and 2 from B171:B172, period 2 in years 3 to 10 from B183:B184, one-off costs in year 2 with a value of 0, variable costs period 1 in years 1 to 3 from B202 and B204, period 2 in years 4 to 10 from B215:B216), and ran trace.py --brief on the first and last cell of every formula pattern in rows 285 to 294. Every reference lands on this tab's own inputs; those inputs (B169, B171:B175, B183:B185, B190:B191, B202:B204, B216, B150:B152) are links to CEA-Health, and I checked each against the label of the CEA-Health row it reads (rows 159 to 206, 140 to 142): all match. Worked by hand against stored values: C293 = 130000; D293 = 280000*0.96 + 142613.1148*0.96 = 405708.59; E293 = (280000 + 285226.2295)*0.9216 = 520912.49. B294 sums B293:AK293 and equals the closed-form total B228 (4163999.816); with CEA-Health!B174 set to 'ongoing' recalc.py still gives B294 = B228 = 13558520.92. compare.py of CEA-GHG!B283:AK294 against CEA-Health!B275:AK286 shows no difference in any cell, and of B296:AK300 against CEA-Health!B288:AK292 none either; the formulas are the same with rows shifted. Government-cost section: compared cell by cell with CEA-Health!B231:B267; the only value that differs is B276 (typed 0 here, a formula there). Downstream: followed B294 into B310 and B318, and B306 into B312 and B319, and B318/B319 into B320, B321 and B7; each reads the total its label names. Chance of success: B318 adds ((1-B150)/B150) times the failure-case cost and B319 is the impact undivided, so it enters once; with CEA-Health!B140 set to 0.5, B318 goes 4163999.816 -> 5329423.094 and B319 stays 1929019.171. Pasted table F311:N315: reproduced all twenty values exactly with recalc.py by setting CEA-GHG!B4 (five locations), B37 (GWP-20, GWP-100) and B133 (500, 1000), so the table and its column headings are current. Upstream of the timeline's impact rows I read rows 59 to 127, which led to the two findings reviewed in this cycle.",
+  "not_checked": "Columns I to L of the timeline are empty by design and were not examined further. Rows 295 to 321 were read and their totals and results followed, but not audited cell by cell (another unit). Rows 59 to 236 were read only as far as needed to follow the timeline's inputs. I did not check typed values of the unfilled government-cost section (0.33, 0.57, timing defaults) against anything: they are the template's defaults and equal the CEA-Health copies.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA-GHG!AK293",
+      "suspicion": "The '31 +' column divides the variable-cost term by the fixed-cost discount rate $B$169 where the matching failure-case cell AK299 divides by $B$199.",
+      "why_dismissed": "A known slip of the shared template, the same in CEA-Health!AK285 and on file in several sister models. It changes nothing here: the column is 0 (all periods end in year 10) and B199 is =B$169. It would matter only with an 'ongoing' period and a different variable-cost rate: with CEA-Health!B174 set to 'ongoing' and CEA-GHG!B199 set to 0.03, B294 is 14980832.25 against the closed form's 15933980.03 and C294 shows ERROR; with /$B$199 in AK293 the two agree. Not filed, under this session's rule for template slips that change no number today."
+    },
+    {
+      "cells": "CEA-GHG!AK285",
+      "suspicion": "The '31 +' cell of the two scaling rows (AK285 and AK289) adds the yearly step to the cell two columns back (AI, year 29), where every other cell reads the previous year and the impact row's AK302 reads AJ302.",
+      "why_dismissed": "Real but template-wide (the same in CEA-Health!AK277 and AK281 and in every sister tab I searched: nine tabs read AI, none AJ) and it can change a number only if a scaling period ends in year 31 or later, against a suggested range of 2 to 8. Not a plausible input, so not filed."
+    },
+    {
+      "cells": "CEA-GHG!B275",
+      "suspicion": "'DALY equivalent total cost/benefits' multiplies consumption doublings by B$48, which on this tab is the reduction in PM2.5 emissions (0.09); CEA-Health!B266 has #REF! in the same place, and sister models read a DALY conversion row there.",
+      "why_dismissed": "An earlier audit recorded the same and I agree with leaving it: the section is unfilled (B241 and B242 empty, B271:B275 all #DIV/0!), nothing reads B275, and the conversion cell the template expects no longer exists in this workbook, so I cannot say what the cell should contain."
+    },
+    {
+      "cells": "CEA-GHG!B264",
+      "suspicion": "A typed 100000 formatted as a percentage under 'Total spending NPV', read by nothing; and B276 is a typed 0 where CEA-Health!B267 is a formula.",
+      "why_dismissed": "Leftovers of the unfilled optional section; CEA-Health!B255 holds the same 100000. Nothing reads B262, B264, B268, B275 or B276, so the section cannot reach a result on either tab."
+    },
+    {
+      "cells": "CEA-GHG!B254",
+      "suspicion": "Mechanical lead: the end year of government costs reads the end year of the impact period (B216).",
+      "why_dismissed": "The template's default, the same in CEA-Health!B245 (=B206); a reasonable link for an unfilled section."
+    },
+    {
+      "cells": "CEA-GHG!B318",
+      "suspicion": "Chance of success applied twice on the greenhouse-gas side, as was found in a sister workbook.",
+      "why_dismissed": "Tested and not present: the result divides cost per successful charity (B318) by the impact of a successful charity (B319 = B306), so the probability enters once. The interim result B161 applies it once to a different figure (B144) and feeds only its own reciprocal in B160. B150 is 100% today."
+    },
+    {
+      "cells": "CEA-GHG!B294",
+      "suspicion": "The greenhouse-gas model charges the whole cost of the charity (4163999.816, identical to CEA-Health!B286) against tons of CO2e, and the health model charges the same whole cost against DALYs.",
+      "why_dismissed": "A choice about how to present two results for one programme, not a slip; each tab's label says total cost. Recorded so a reader knows the two results should not be added."
+    },
+    {
+      "cells": "CEA-GHG!B292:AK292",
+      "suspicion": "Mechanical lead: 'Total costs' is read by nothing.",
+      "why_dismissed": "A display row; row 293 discounts fixed and variable costs separately because they have separate rates."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA-GHG!B200",
+      "note": "An earlier audit left this and it is still open: the effective discount rate for impacts subtracts the location's population growth (B197, 1% for Uttar Pradesh), a step carried over from the health model, although tons of CO2e per kiln do not grow with population. Measured: with CEA-GHG!B197 set to 0, B321 goes 2.158609867 -> 2.274452294 (+5.37%), which is the figure pasted for the 'India' row in 'Country data'!K7, whose growth rate is empty. Possibly deliberate; for a person to judge."
+    },
+    {
+      "cells": "CEA-GHG!B296:AG297",
+      "note": "The two failure-case rows stop at column AG (year 27) while the rows around them run to AK. The shared template's known short range; no effect unless the charity is assumed to run past year 27 when unsuccessful (B151 is 4)."
+    },
+    {
+      "cells": "CEA-GHG!B311",
+      "note": "Total reach sums the variable-cost row only to column AG (year 27). The shared template's known short range; no effect today because all periods end in year 10, and nothing reads B311."
+    },
+    {
+      "cells": "CEA-GHG!F311:N315",
+      "note": "Checked while following my unit's totals: all twenty pasted values equal what recalc.py gives for B321 with B4 set to the location in column E, B37 to the column's GWP setting and B133 to 500 (columns F and G) or 1000 (columns M and N). The averages in row 317 also fill I317:L317, which show #DIV/0! over empty cells; harmless."
+    },
+    {
+      "cells": "CEA-GHG!B194",
+      "note": "The failure-case formula for one-off costs has #REF! in its last branch (the shared template's known leftover, as in CEA-Health!B184). The branch is not reached today (B151 = 4, B190 = B191 = 2) and B192 is 0."
+    }
+  ],
+  "feedback": "Two findings I reached independently (B127 and B62) were already filed by my own model. Following the table in AGENTS.md I wrote a repeat-find review of each, although this session otherwise skipped the review step. unit.py --leads shows only findings on the unit's own rows, so a finding one step upstream of a timeline is seen only through pick.py --existing; that worked. The scaling rows' '31 +' cell reading two columns back (AK285, AK289) is a slip of the shared template that is not in this session's list of known template slips; I treated it under the same rule and did not file it, since it is identical in every sister model and needs an implausible input to matter. compare.py prints every cell of a range; a flag to print only the differing cells would help with whole-timeline comparisons.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

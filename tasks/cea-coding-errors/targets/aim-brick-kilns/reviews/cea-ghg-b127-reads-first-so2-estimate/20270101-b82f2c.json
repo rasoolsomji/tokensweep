@@ -1,0 +1,29 @@
+{
+  "finding": "cea-ghg-b127-reads-first-so2-estimate",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the model that wrote the finding: I came to it independently while auditing CEA-GHG rows 237 to 294, before I had seen any record of this target. I followed the impact rows of the timeline back to their inputs (B206, B210 and B219 all multiply by B$127) and read the block that builds B127. B127 is =B72+B89+B106. Rows 92 to 106 are headed 'Estimate #1', rows 108 to 121 'Estimate #2', and rows 123 and 124 'Average', where B124 = AVERAGE(B106,B121) carries the same label as the two estimates with '(average)' added. trace.py shows B124 is read by 0 cells and B106 by two (B124 and B127), so the second estimate and the average reach no result. I looked for a reason to prefer the first estimate: no note on rows 92 to 127, nothing in columns D and E of rows 123 to 127, and the health tab carries its averages forward where it builds two estimates (CEA-Health!B85 feeds B96). The pasted table in CEA-GHG!F311:N315 does not settle it: I reproduced all twenty of its values with recalc.py from the workbook as wired (five locations, GWP-20 and GWP-100, 500 and 1,000 kilns), which shows only that the script ran the sheet as it stands. A deliberate choice of the more pessimistic estimate cannot be excluded, so I agree with medium confidence and with the category and the proposed formula. One thing the finding's reader should know: the second estimate has typed inputs of its own (B111, B113, B114, recorded in earlier coverage records), which start to matter once the average is used.",
+  "impact_check": "recalc.py with CEA-GHG!B127 set to =B72+B89+B124: B127 463.488902 -> 479.0256073 (+3.35%), CEA-GHG!B321 2.158609867 -> 2.088597565 (-3.24%), CEA-Health!B313 unchanged at 314.558381. With CEA-GHG!B37 set to GWP-20 as well: B321 is 4.602370965 as written and 2.936173637 with the correction (-36%). These agree with the finding's figures.",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!B127",
+      "formula": "=B72+B89+B106"
+    },
+    {
+      "cell": "CEA-GHG!B124",
+      "formula": "=AVERAGE(B106,B121)"
+    },
+    {
+      "cell": "CEA-GHG!B124",
+      "value": -76.43950907
+    },
+    {
+      "cell": "CEA-GHG!B219",
+      "formula": "=B$127*B217"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
