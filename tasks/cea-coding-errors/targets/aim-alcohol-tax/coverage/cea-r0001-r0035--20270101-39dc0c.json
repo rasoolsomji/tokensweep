@@ -1,0 +1,76 @@
+{
+  "unit": "cea-r0001-r0035",
+  "snapshot": "5e8d24a32543",
+  "completed": true,
+  "checked": "All 34 input rows (2 to 35) of the CEA tab, four columns each. Column B ('Expected'): compared cell by cell with 'CEA point estimate'!B2:B35 (compare.py: all agree except B29:B31, where the point estimate holds a typed total, already filed) and formula by formula (the eleven calculated rows 4, 8, 11, 20, 21, 24, 28, 30, 31, 32, 34 and the three links in rows 18, 29, 33 are built the same way in both tabs); also compared with 'CEA with counterfactuals'!B2:B4 and B9:B39 (differences only in the cells already filed: B14/B15, B32, B33:B35). Traced B18, B28, E28, B29 and B33 into 'Africa excise taxes'!E20, DALYs!D50:D51 and I48, and 'Economic impacts'!B52:B54, and checked the units (percent divided by 100 in B18, B52 already a fraction, the four shares are fractions that sum to 1 in pairs). Columns C and D ('Minimum', 'Maximum'): read every formula and typed value; each pair brackets its central value, is symmetric about it, and is in the same unit (rows 2, 4, 6, 9, 10, 13, 14, 16, 19 typed; the rest B minus and plus a constant or a fraction of B). Column E ('Randomized'): all 24 draws are =NORMINV(rand(), $Bn, (($Dn-$Cn)/(1.96*2))) reading their own row; the ten calculated cells in column E are the same formula as column B moved three columns (unit.py groups B and E as one pattern; row 28 differs only by $ signs). Tested that with recalc.py by setting the 24 draws to their column B values: E8, E11, E20, E21, E24, E28, E30, E31, E32 and E34 then equal column B exactly, and the timeline cells T40:T43 equal 'CEA point estimate'!T40:T43 (T41 and T42 to seven figures, the difference being the point estimate's typed DALY total). No factor is dropped or added between the central column and the draw column. Followed every row of column E one step down: rows 38 to 43 read only column E ($E$2 to $E$35), and each reads the row its label calls for; then rows 46 to 54, where B54 reads B26 and B35 (filed). Typed values: B35 (2.8) against the cited 'Moral weights' tab (2.8445, rounded, as the description says); B9 (0.5) against the cited pesticide workbook's Scenarios!B9 (0.5). The other typed inputs cite web pages or the report, which are not in the repository, so they were checked only for plausibility and against the other two tabs. Tested the three suspicions passed on from the sister model aim-lead-paint: (a) a draw-column cell that skips factors its central counterpart applies: not present here; (b) a full-cost period ending at a different input from where the reduced cost starts: row 39 ends the full cost at round($E$6,0) and starts the reduced period at years above $E$6, which leaves no gap and no overlap for any draw; (c) a note saying the minimum and maximum columns were not checked: there is no such note in this workbook (the CEA tab's notes are on A39 to A43, A45, A54 and A65 only).",
+  "not_checked": "The values of the typed inputs against their web sources (World Bank, Our World in Data, WHO), which are not in the repository. Whether a normal distribution is the right choice for each input (several can go negative or above 1 in rare draws, for example the probability of success, 0.055 with a standard deviation of 0.02): a modelling choice. The contents of DALYs, Economic impacts and Africa excise taxes beyond the cells my rows read: other units. Rows 37 to 65 were read and followed only as readers of my rows, not audited line by line; four findings are already on file there (cea-b46, cea-c38, cea-d39 and the government-cost extra year) and I did not re-derive them. I did not write a review of economic-impacts-b53-shares-include-excluded-mortality, which a handoff for CEA!B28 asked the auditor of these rows to look at: my instructions for this cycle left reviews out, and the finding is by my own model.",
+  "findings": [
+    "cea-b54-cost-per-daly-reads-expected-inputs"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!E9",
+      "suspicion": "Row 9 is called 'Discount to government costs' (50%, range 25% to 75%) and row 40 multiplies the cost by it. If it were a discount in the usual sense, a 25% discount should leave 75% of the cost, and the formula would need 1 minus the share.",
+      "why_dismissed": "The description cites GiveWell's pesticide model, and that workbook (sources/1bVbJGuzpS) labels its own row 'Discount of government costs (0% = no government costs are counted; 100% = government costs are 'full' costs)'. The input is the share counted, by the cited convention, and the formula is right. Scenarios!B9 there is 0.5, which B9 copies."
+    },
+    {
+      "cells": "CEA!E12",
+      "suspicion": "The drawn discount rate is read by nothing (mechanical lead 8).",
+      "why_dismissed": "True, and already filed as part of cea-b46-outputs-not-discounted, whose fix reads $E$12. Not a separate point."
+    },
+    {
+      "cells": "CEA!E4",
+      "suspicion": "The drawn reduced cost is read by one cell only (C39), and it is drawn independently of the drawn full cost E3 although B4 is B3/2, so a draw can have a 'reduced' cost above half the full cost.",
+      "why_dismissed": "The first half is the filed finding cea-d39-full-cost-after-stopping-point. The second is a choice about how to draw a derived input, with its own typed range (75,000 to 175,000); not a slip."
+    },
+    {
+      "cells": "CEA!C4:D4",
+      "suspicion": "B4 is a formula (=B3/2) but its minimum and maximum are typed, so they would not follow a change in B3.",
+      "why_dismissed": "They bracket the current value symmetrically (125,000 plus and minus 50,000). Untidy, not wrong; the same is true of the other typed ranges."
+    },
+    {
+      "cells": "CEA!D33",
+      "suspicion": "D33 is =B33+C33 where every other maximum is B plus a constant or a fraction of B; it adds the minimum to the central value.",
+      "why_dismissed": "C33 is =B33-B33/2, which is half of B33, so D33 equals B33 plus half of B33 and the range is symmetric. It would only go wrong if the fraction in C33 were changed. Mentioned for a person; not filed."
+    },
+    {
+      "cells": "CEA!B8, CEA!B11, CEA!B28, CEA!B31, CEA!B34",
+      "suspicion": "Calculated central values that nothing reads (mechanical lead 8).",
+      "why_dismissed": "Deliberate: column B is the display of the central case and the timeline of this tab reads column E. Each has an identical formula in column E that is read."
+    },
+    {
+      "cells": "CEA!B28",
+      "suspicion": "Handoff from the Economic impacts audit: the delay averages the health and economic shares without weights, and the filed finding on 'Economic impacts'!B53 changes this row.",
+      "why_dismissed": "The formula reads the right four cells, in the right pairs (immediate shares with B10, delayed shares with B10+15), and column E does the same with the drawn B10. The unweighted average is what the description says ('Average based on estimates of proportion of immediate vs. delayed health and economic benefits'). The slip, if any, is in B53 and is filed there."
+    },
+    {
+      "cells": "CEA!A42",
+      "suspicion": "Handoff: the note says a DALY is 'equivalent to three times per capita income' while row 35 is 2.8.",
+      "why_dismissed": "Rounding in the wording of a note; the formula reads row 35. Agree with the earlier auditor that it is not worth filing."
+    },
+    {
+      "cells": "CEA!B20",
+      "suspicion": "Price increase is the tax rate times the tax increase, which is only right if the tax rate is a share of the retail price.",
+      "why_dismissed": "The header of 'Africa excise taxes' says the rates are 'percent of total price', so the product is the rise in price if the tax is passed on in full. The rates above 100% in that tab are the subject of a filed finding."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA!C39",
+      "note": "The second test is written and(round(C38>=$E$6,0), round(C38<=$E$5,0)): ROUND is wrapped round the comparisons, not round the inputs, so it does nothing, while the first test of the same formula has it in the right place (C38<=round($E$6,0)). The proposed fix of the filed finding cea-d39-full-cost-after-stopping-point fills this formula across D39:BN39 and so carries the misplaced ROUND with it: the reduced-cost years would then end at the drawn years of operation rounded down (year 10 for E5 = 10.74), where the intended form would presumably round to the nearest year (11). The same construction is in 'CEA point estimate'!C39:BN39 and 'CEA with counterfactuals'!C43:BN43, where the whole-number inputs hide it, and in the sister model aim-lead-paint, where it is noted inside a filed finding. Not filed here: an earlier audit of the point estimate looked at it and found no effect with that tab's inputs, and row 39 of this tab is not in my unit."
+    },
+    {
+      "cells": "CEA!A45",
+      "note": "The note on the 'Outputs' heading says 'Outputs for the CEA calculated as averages of all trials in 'Uncertainty analysis' sheet', but the block directly under it (rows 46 to 54) is calculated from the current draw; the averages of the trials are the second block (rows 57 to 65), which has no heading. In the sister model aim-lead-paint the tab has only the trial-average block under this heading. The current-draw block may be a later addition placed between the heading and its block."
+    },
+    {
+      "cells": "CEA!B65",
+      "note": "B65 divides the trial means by B26*B35 typed in this tab, so it moves when those two inputs are changed although B59 and B60 (stored results) do not. Not a slip in the formula, but the figure is only right for the income and moral weight that the stored trials were run with. My finding cea-b54-cost-per-daly-reads-expected-inputs is about the same formula in B54, where it is applied to a single draw."
+    }
+  ],
+  "feedback": "Two departures from the procedure, for the record. (1) While comparing my typed inputs with 'CEA with counterfactuals' I searched the target's FINDINGS.md for one cell address before I had finished my own examination, and so saw the heading of one filed finding (the typed delay in that tab) early. It concerned cells outside my unit and did not bear on what I filed. FINDINGS.md sits beside README.md in the target folder and is easy to open by accident; TASK.md does not mention it. (2) This cycle was interrupted by a usage limit after the examination and resumed later; I pulled again and re-ran the leads and --existing checks before writing. A choice the instructions left open: where a stored number is wrong today but reaches no headline cell I used 'small' and said so in the basis, as earlier records in this target do. On the tools: recalc.py prints 'formula(s) that depend on what you changed could not be recomputed and kept their stored values' naming the very cells that were set (for example CEA!E35 after --set 'CEA!E35=3.8'); the set value is in fact used, so the message reads as a warning that the change was ignored when it was not.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
