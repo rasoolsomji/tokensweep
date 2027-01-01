@@ -1,0 +1,20 @@
+{
+  "finding": "adherence-adjustments-a86-describes-two-estimate-average",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding; the finding is by my own model. I noticed the same contradiction independently, before reading anything filed, when I followed B120 (row 120 is in my unit, rows 89 to 120) to the cells that read it: trace.py lists B60:D60 and B86:D86 and nothing else. Row 120 is one ratio from one study, =0.58/(0.87), the share of Humphrey 2019 WASH-arm samples with free chlorine over the share reporting that they ever treat water. B86:D86 are =$B$120 and nothing else. The note on A86 says 'We therefore average our estimates for two, related estimates: (i) self-report bias, when respondents answer a question about chlorinating a specific water sample; we estimate this from EvAc data ... (ii) ... on the basis of Humphrey 2019'. No Evidence Action figure is in the row and nothing is averaged, so the note and the formula disagree. The note on A60, the same row of the ILC block, describes what both rows do ('We therefore use data from Humphrey 2019 (see below)'). Two further things in my unit bear on which side is stale, and both point to the note. First, the notes on C102 and C105 say the trials' adjustment uses 'DHS data as a proxy' and those cells read row 60, so the tab treats row 60/86 as one DHS adjustment, while the notes on C103 and C104 call the Evidence Action ratio a separate proxy 'since question refers to a specific water sample' and read rows 53 and 79: the two estimates the A86 note would average are kept apart everywhere else. Second, D105 is =average(0.58, 0.87*C105), which only does anything if C105 differs from 0.58/0.87; with row 60 equal to B120 alone it returns 0.58 exactly. Together with the AVERAGE wrapped around a single cell in C60:D60, that suggests the DHS adjustment once held more than B120 and was cut down to it in both blocks. The November 2022 workbook (sources/1sppKf7uwB) has the same formulas in B86:D86, and givewell-water-quality-2025 still has =$B$125 alone in its row 89. Like the finding, I cannot rule out that the DSW block was meant to keep the average, so medium; filing the note with no change to the numbers is the cautious course and I agree with it.",
+  "impact_check": "No number changes when a note is corrected. recalc.py --watch shows B86:D86 = 0.6666666667 = B120 and B60:D60 the same. I did not re-run the finding's illustration with AVERAGE(B79,$B$120); it is an illustration only, as the finding says.",
+  "evidence": [
+    {"cell": "Adherence adjustments!B86", "formula": "=$B$120"},
+    {"cell": "Adherence adjustments!B60", "formula": "=$B$120"},
+    {"cell": "Adherence adjustments!C60", "formula": "=average($B$120)"},
+    {"cell": "Adherence adjustments!B120", "formula": "=0.58/(0.87)"},
+    {"cell": "Adherence adjustments!C105", "formula": "=average($B$60:$D$60)"},
+    {"cell": "Adherence adjustments!D105", "formula": "=average(0.58, 0.87*C105)"},
+    {"cell": "Adherence adjustments!C104", "formula": "=average($B$53, B$79:$D$79)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

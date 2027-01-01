@@ -1,0 +1,22 @@
+{
+  "finding": "adherence-adjustments-b6-best-guess-baseline-malawi-only",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding; the finding is by my own model. I noticed the same thing independently, before reading anything filed, when I followed B97 (in my unit, rows 89 to 120) forward into the vouchers block: D6 is =average(B71,B97), so the Kenya column has a baseline of its own (9.3%), yet the 'Best guess' baseline B6 is =C6, Malawi's 3.8% alone, while the rows around it in column B are means of the two studies (B7 =average(C7:D7), B9, B11 and B12 likewise). B8 is =B7-B6 = 0.316 - 0.038 = 0.278, above both study columns in the same row (C8 0.265, D8 0.236), and B8 + B11 = 0.300 where B12 = 0.273. I checked the readers: B6 is read only by B8 and B8 by nothing, so the result (B13 = B12/$B$3, B12 the mean of C12 and D12) is not touched, as the finding says. I also checked the history in sources/1sppKf7uwB: there D6 was =C6 and the note in E6 said the Malawi figure was assumed 'across all scenarios', so B6 = C6 was also the mean; the Kenya formula =average(B71,B97) sat in a side column (H6). When it was moved into D6 here, B6 was left as it was. The one reading under which =C6 could be meant is that the best guess should rest on the only direct chlorine test (the note in E6 begins 'Direct chlorine test data only available for Dupas et al 2021'); but then B8 would still disagree with B12, which is built from the Kenya column's own baseline, so the column contradicts itself either way. Medium is right, and so is the category. On size: two stored numbers are wrong and no output cell moves; the finding uses 'small' and says so in its basis, which is the convention earlier records on this project have used for that case.",
+  "impact_check": "My own recalc.py with --set 'Adherence adjustments!B6==average(C6:D6)': B6 0.038 -> 0.06532183592; B8 0.278 -> 0.2506781641; B11 0.02244826182, B12 0.2731264259 and B13 0.5834809172 unchanged; Vouchers!B60 14.86776423, Vouchers!B125 14.51572784 and Vouchers!B136 2867.994075 unchanged. After the change B8 + B11 = 0.2731264259 = B12.",
+  "evidence": [
+    {"cell": "Adherence adjustments!B6", "formula": "=C6"},
+    {"cell": "Adherence adjustments!D6", "formula": "=average(B71,B97)"},
+    {"cell": "Adherence adjustments!B7", "formula": "=average(C7:D7)"},
+    {"cell": "Adherence adjustments!B8", "formula": "=B7-B6"},
+    {"cell": "Adherence adjustments!B8", "value": 0.278},
+    {"cell": "Adherence adjustments!B12", "formula": "=average(C12:D12)"},
+    {"cell": "Adherence adjustments!B12", "value": 0.2731264259},
+    {"source": "1sppKf7uwB", "cell": "Adherence adjustments!D6", "formula": "=C6"},
+    {"source": "1sppKf7uwB", "cell": "Adherence adjustments!H6", "formula": "=average(B71,B97)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

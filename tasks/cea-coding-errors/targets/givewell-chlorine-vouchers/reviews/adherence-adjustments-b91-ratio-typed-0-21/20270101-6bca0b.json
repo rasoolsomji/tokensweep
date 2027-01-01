@@ -1,0 +1,19 @@
+{
+  "finding": "adherence-adjustments-b91-ratio-typed-0-21",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, written in place of a duplicate finding: the finding was filed by my own model from another unit, and I found the same slip independently while auditing rows 89 to 120, before I had looked at anything filed on this target. Row 91 is in my unit. Its label is '[Kenya only] Adjustment for self-report bias' and its note ends 'Calc: 0.219/0.85' and quotes the source as '21.9percent had detectable (>= 0.1 mg/L) free chlorine residual'; the formula is =0.21/0.85. The same estimate in the ILC block, B65, has the same label and note and is =0.219/0.85. Nothing in the block gives a reason for the two to differ: rows 64 and 90 above them are identical (=0.173*(1-0.1)), and the only thing that is meant to differ between the blocks is the weight given to the estimate (2 in B70, 10 in B96). I checked the other versions of the tab myself: the November 2022 workbook this one was built from (sources/1sppKf7uwB) has =0.21/0.85 in B91 and =0.219/0.85 in B65, so the slip was inherited; givewell-water-quality-2025 has =0.219/0.85 in both cells (B67 and B94 there), so it was corrected later. The cited document is confidential and not in sources/, so whence.py cannot settle it, but the note's own quotation and calculation, the twin cell and the later correction all agree that 0.21 is the stale side. Category, fix and size are right. I also confirmed the path to the result: B92 = B90*B91 enters B97 with weight 10 of 13, and B97 is read by D6 (the Kenya baseline of the vouchers block) and by B24, which feeds B110 and so the trial benchmark B3 very slightly.",
+  "impact_check": "My own recalc.py with --set 'Adherence adjustments!B91==0.219/0.85': B92 0.03846705882 -> 0.04011564706; B97 0.09841419916 -> 0.09968234396 (+1.29%); D6 0.09264367184 -> 0.0932790991; B12 0.2731264259 -> 0.2727761466; B3 0.4680983008 -> 0.4680498124 (-0.010%); B13 0.5834809172 -> 0.5827929836 (-0.118%); Vouchers!B60 14.86776423 -> 14.85023489 (-0.118%); Vouchers!B125 14.51572784 -> 14.49747542 (-0.126%); Vouchers!B136 2867.994075 -> 2871.379479 (+0.118%); Vouchers locations!K4 47.82338317 -> 47.7632489 (-0.126%). These match the finding's figures; small is right.",
+  "evidence": [
+    {"cell": "Adherence adjustments!B91", "formula": "=0.21/0.85"},
+    {"cell": "Adherence adjustments!B65", "formula": "=0.219/0.85"},
+    {"cell": "Adherence adjustments!B90", "formula": "=0.173*(1-0.1)"},
+    {"cell": "Adherence adjustments!B64", "formula": "=0.173*(1-0.1)"},
+    {"source": "1sppKf7uwB", "cell": "Adherence adjustments!B91", "formula": "=0.21/0.85"},
+    {"source": "1sppKf7uwB", "cell": "Adherence adjustments!B65", "formula": "=0.219/0.85"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
