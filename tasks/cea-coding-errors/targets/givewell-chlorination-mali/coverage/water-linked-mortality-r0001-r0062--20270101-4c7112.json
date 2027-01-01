@@ -1,0 +1,62 @@
+{
+  "unit": "water-linked-mortality-r0001-r0062",
+  "snapshot": "7bc238f20dda",
+  "completed": true,
+  "checked": "All 50 formula cells, reference by reference, and every typed cell of rows 4 to 62. WHICH AGE GROUP EACH CELL USES (recorded in full because the sister vouchers model is reported to differ). Programme side, columns B (Mali), C (Burkina Faso), D (Cote d'Ivoire): row 6 = under-5 enteric deaths / under-5 all-cause deaths, GBD 2019, year 2019 (I72/I71, I68/I67, I70/I69; each pair is the right country, 'Under 5', 2019). Row 7 = the same under-5 ratio from the GBD 2021 table for year 2022 (H60/H59, H56/H55, H58/H57). Row 8 = the IGME under-5 diarrhoea fraction for 2021 (I208, I120, I164; each is the country's 'Fraction, Diarrhea, Under 5 years' row with TIME_PERIOD 2021). Row 9 = all-ages enteric / all-ages all-cause, year 2022 (H44/H43, H40/H39, H42/H41); its label says 'included for reference' and nothing reads it. Row 13 = SUMPRODUCT of rows 6 to 8 with the weights in rows 10 to 12 (0.17, 0.33, 0.5, in the same order as the rows; sum 1), so it is an under-5 figure; row 9 is not in it. Row 14 = row 13 / $H$27. Trial side, rows 20 to 24: column D = GBD 2019 'All Ages' percent of deaths from enteric infections; E = GBD 2019 'Under 5' percent; F = GBD 2021 under-5 enteric deaths / under-5 all-cause deaths (that table holds only 'Under 5' rows); G = IGME under-5 diarrhoea fraction; H = SUMPRODUCT(E:G, E$25:G$25) with weights 0.17, 0.33, 0.5, so H is under-5 only and column D is not in it. D26, labelled 'Weighted average of all sources (old)', = SUMPRODUCT(D20:D24, I20:I24), the all-ages GBD 2019 average (0.0660); nothing reads it. H27, labelled '(updated)', = SUMPRODUCT(H20:H24, I20:I24), the under-5 three-source average (0.0969); B14:D14 read it and nothing else does. So in this model numerator and denominator of the adjustment are both under-5 shares built from the same three sources with the same weights, and both all-ages figures (row 9 and D26) are kept but unused. The workbook never forms the all-ages ratio; for scale, recalc.py with B14:D14 set to =B9/$D$26 gives B14 0.9845 -> 1.0152, C14 1.1040 -> 1.2729, D14 0.8844 -> 0.6969 and Uduma CEA!C2 8.056 -> 7.627 (-5.3%), G2 13.356 -> 13.787 (+3.2%), H2 9.545 -> 10.872 (+13.9%), I2 4.809 -> 3.188 (-33.7%). That is a what-if, not a proposed correction: the labels '(old)', '(updated)' and 'included for reference' say the under-5 version is the intended one, and the note on External validity adjustments!A4 speaks of under-5 deaths. READERS, found with trace.py and by searching every tab's formulas for this tab's name: External validity adjustments!B4, B9, B14 read B14, C14, D14 (Mali, Burkina Faso, Cote d'Ivoire, each its own column); Over-5 mortality scaling!B16:D16 read H60/H59, H56/H55, H58/H57 directly (the same under-5 2022 ratios as row 7, right country in each column). Followed one step further: Uduma CEA!F9:I9 and G66:I66 and Uduma simple CEA!I16:K16 take the right country's block of External validity adjustments. TRIAL ROWS: each row's lookups use its own country in all four columns, and the years in column C (Guatemala 2001 and 2002, India 2010 and 2011, Bangladesh 2013 and 2014, Kenya 2015, Zimbabwe 2013 and 2016), with one exception, G20 (see leads). Trial weights I20:I24 read 'Mortality effect'!Q5:Q9, the '% weight' column, in the same trial order (Reller, Boisson, Luby, Null, Humphrey); Q is P/SUM(P$5:P$9) so they sum to 1; every trial has data in all three sources for its years, so none is counted as zero. PASTED TABLES, with a read-only script over the cells file: the GBD 2019 trial table (rows 212 to 883) has exactly one row per measure, location, age, cause and year, all 'Both' and 'Percent', for 12 years only (1996, 2001 to 2003, 2005, 2010, 2011, 2013 to 2016, 2019): every year a formula asks for is present, so no SUMIFS returns zero. The IGME table (887 to 1062) has one 'Fraction, Diarrhea, Under 5 years' row per country and year, 2000 to 2021. The GBD 2021 trial table (1067 to 1226) has one 'All causes' and one 'Enteric infections' row per country and year, 2001 to 2016, all 'Under 5', 'Deaths', 'Number'. So the criteria the SUMIFS leave out (metric and sex in D and E; age and measure in F; cause and indicator in G) cannot pick up a second row, and the lower-case \"deaths\" criterion matches 'Deaths' because SUMIFS ignores case. Rows 31 to 62 have one row per location, age, cause and year. The IGME fractions the programme side reads (first IGME table, rows 77 to 208) equal those in the second IGME table for the three countries. Consistency of the pasted totals: for each country H39:H44 (all ages, 2022) equals the under-5 figures in H55:H60 plus the over-5 sums on Over-5 mortality scaling (rows 8 and 14). whence.py: I67 and I69 (under-5 all-cause deaths 2019, Burkina Faso and Cote d'Ivoire) match the vitamin A model's GBD 2019 inputs exactly; the other pasted figures are not in sources/ (they come from IHME's and UNICEF's sites). Sister models (givewell-water-quality-2025, givewell-chlorine-vouchers, and the Nov 2022 water quality model in sources/) were searched for the IGME lookup: none has an IGME column, so they cannot settle G20; the two sister targets' D13 (Guatemala, all ages, 2001 and 2002) has the same value as this tab's D20 and the same formula apart from where the table sits.",
+  "not_checked": "The pasted figures against IHME's and UNICEF's own sites (not in sources/, no network). Whether the trial years typed in column C are the right years for each trial beyond reading the notes on C22:C24. The weights in rows 10 to 12 and 25 are judgement values (note on A25). Rows 63 to 1226 were read only as far as the unit's formulas reach into them and by script for duplicates and missing keys. The Mortality effect tab beyond confirming that Q5:Q9 are the normalised trial weights in the same order.",
+  "findings": [
+    "water-linked-mortality-i30-bound-headers-swapped"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Water-linked mortality!G20",
+      "suspicion": "The IGME lookup for Reller 2003 (Guatemala, 2001-2002) averages 2001 and 2000; D20, E20 and F20 average 2001 and 2002, and the IGME table has Guatemala 2002 (I955 = 0.10698).",
+      "why_dismissed": "Not dismissed: already filed as water-linked-mortality-g20-igme-reads-2000. I found it independently before looking at the filed records, and agree with it and with its figures: my recalc.py run with 2002 in place of 2000 gives G20 0.11398 -> 0.108685, H27 0.09686722185 -> 0.09681284714, B14 0.9844949632 -> 0.9850479025, Uduma CEA!C2 8.056379485 -> 8.061685005 (+0.0659%), I2 4.808782695 -> 4.813076863 (+0.0893%). The finding already carries a repeat-find review by this model with the same figures, so I did not write another."
+    },
+    {
+      "cells": "Water-linked mortality!B10:D12",
+      "suspicion": "The three source weights are typed twice, in rows 10 to 12 for the countries and in E25:G25 for the trials; changing one set alone would blend numerator and denominator differently.",
+      "why_dismissed": "Both are labelled inputs and agree today (0.17, 0.33, 0.5); rows 10 to 12 allow a different weight per country, which a single link would not. Nothing in the workbook shows a link was intended. Same conclusion as the earlier auditor who saw it from the External validity tab."
+    },
+    {
+      "cells": "Water-linked mortality!D23:G24",
+      "suspicion": "Null 2018 (2014-2016) uses the single year 2015, and Humphrey 2019 (2013-2016) averages only the end years 2013 and 2016, while the two-year trials average both their years.",
+      "why_dismissed": "All four columns of each row do the same thing, and all years concerned are in the pasted tables, so this is a consistent choice of midpoint and of end years, not a cell out of line. For scale, Kenya's GBD 2019 under-5 share is 0.2038, 0.1919, 0.1793 for 2014 to 2016 (mean 0.1916 against the 0.1919 used)."
+    },
+    {
+      "cells": "Water-linked mortality!D26",
+      "suspicion": "The '(old)' average and row 9 are read by nothing, and they are not built alike: D26 is GBD 2019 at trial years, row 9 is the GBD 2021 table for 2022, and 'all sources' in the label of row 26 covers one source.",
+      "why_dismissed": "Both are labelled as kept for reference ('(old)', 'included for reference') and neither reaches a result, so nothing is computed from the mismatch. Figures for a reader are in 'checked'."
+    },
+    {
+      "cells": "Water-linked mortality!B6:D8",
+      "suspicion": "The programme-side shares are for three different years (2019, 2022, 2021), and the GBD 2021 table is read for 2022.",
+      "why_dismissed": "Each label states its source and year and the lookups match the labels; the pasted rows carry year 2022 and add up with the 2022 rows on the Over-5 mortality scaling tab."
+    },
+    {
+      "cells": "Water-linked mortality!B13:D13",
+      "suspicion": "The label says 'attributable to water quality' while the figure is the share of under-5 deaths from enteric infections or diarrhoea.",
+      "why_dismissed": "Shorthand used throughout the tab (title in A1, row 14); rows 6 to 8 say exactly what is measured."
+    },
+    {
+      "cells": "Water-linked mortality!G31:J62",
+      "suspicion": "Mechanical lead: entered numbers that no formula reads (all 2021 rows, the Low SDI rows, the bounds).",
+      "why_dismissed": "Pasted export; the model uses only the 2022 value column for the three countries. The swapped bound headers are filed separately."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Water-linked mortality!M68",
+      "note": "A stray formula =I68/I67 (0.1320, Burkina Faso's GBD 2019 under-5 enteric share) sits beside the pasted GBD 2019 table. It equals C6 and nothing reads it. Harmless; noted so that the auditor of these rows need not trace it."
+    },
+    {
+      "cells": "Water-linked mortality!A64",
+      "note": "The note on A64 (GBD 2019 figures for the Uduma countries) is the same results-tool permalink as the note on A210 (GBD 2019 figures for the trial countries), although the two tables are in different export layouts (rows 66 on have 'Forecast Scenario' and 'Data Suite' columns, rows 211 on do not). Whether one link can be the source of both cannot be checked without the network; the values in I67 and I69 do match GBD 2019 under-5 deaths as used in the vitamin A model."
+    }
+  ],
+  "feedback": "The unit had not been audited, but its one substantive slip (G20) had already been filed and given a repeat-find review by this model from the External validity unit; following the coordinating session's instruction for that case I recorded my independent find and figures here and did not add a third record saying the same thing. unit.py --leads did show the single-cell handoff for G20. On the comparison with the vouchers model requested by the coordinating session: in this workbook every cell that reaches the result uses under-5 shares on both sides, and the all-ages versions are labelled old or for reference and are unread; details and figures are in 'checked'. whence.py on small typed weights (0.17) lists over a hundred coincidental matches; a way to restrict it to the workbooks a tab cites would help.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
