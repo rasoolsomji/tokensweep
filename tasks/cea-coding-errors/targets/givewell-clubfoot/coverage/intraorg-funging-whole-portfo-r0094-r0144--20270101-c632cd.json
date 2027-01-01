@@ -1,0 +1,53 @@
+{
+  "unit": "intraorg-funging-whole-portfo-r0094-r0144",
+  "snapshot": "789a52b44bda",
+  "completed": true,
+  "checked": "All of rows 94 to 144. The tab is 88 model columns wide (D:AM for 36 countries in FY2023, AQ:CM for 49 countries in the projection, CO:CQ for three threshold columns), so I worked from the cells file with a short read-only script that rewrites every formula as row and column offsets and prints one pattern per row, and checked it against unit.py's grouping. Result: every formula row of the unit (98, 100, 104, 105, 106, 114, 116, 120, 121, 122, 127, 128, 129, 132, 133, 136, 140, 143) holds exactly one pattern across all 88 columns, every reference stays in its own column (row 114 reads the fixed cell 'Treatment of neglected cases'!$B$8), and every typed row (96, 97, 115, 139, 144) holds one value in all 88 columns; no column breaks a pattern. trace.py --brief on the same rows flags no reference under another column header. Labels in column A and in AO are identical in rows 94 to 191. Row-by-row comparison with the main model, matched by label: rows 95 to 136 here are the main model's rows 88 to 129 (offset 7) with the same formulas after the shift (for example D100 =1-sum(D88,D93,D98) against B93 =1-sum(B81,B86,B91); D105 =D104/D21 against B98 =B97/B14; D127 =D19 against B120 =B12) and the same typed constants (0 and 0 in rows 96 and 97, -0.03 in row 115, =0.0056 in row 136). The offset then shrinks because this tab drops the main model's row 130 (value of an NGO dollar on the whole portfolio, which is what this tab exists to compute) and its Scenario 2 rows 134 and 139: rows 138 and 139 here are main rows 132 and 133, row 140 is main row 135, rows 142 and 143 are main rows 137 and 138, row 144 is main row 140. The note on A138 explains the removal of Scenario 2. D140 is =1-sum(D139) against the main model's =1-sum(B133:B134), so the two scenario probabilities sum to one in every column (0.1 and 0.9). Followed downstream into rows 146 to 189: each remaining scenario reads its own rows (D148 =sum(D127), D150 =-D128, D154 =D148*D121, D156 =D150*D121, D160 =-D148*D136, D162 =-D150*D136, D165 =sum(D154,D160), D166 =sum(D156,D162), D169 and D170 =D127*D121 less D165 and D166), D171 =SUMPRODUCT(D169:D170,D139:D140) pairs Scenario 1 and Scenario 3 with their own probabilities in the right order, D176 =D175/sum(D127), and D178 =D176/D80 divides by the benchmark once; one pattern in all 88 columns for each of these rows. Summary cells: row 5 is =D178 in all 88 columns; C5 is AVERAGE.WEIGHTED(D5:AM5,D$6:AM$6) (the 36 FY2023 countries), B5 =AVERAGE(D5:AM5), AP5 is AVERAGE.WEIGHTED(AQ5:CM5,AQ6:CM6) (the 49 projection countries), row 6 is =D186 in the country columns only, and D189 and AQ189 repeat the two weighted averages over the same ranges; none takes in a threshold column or a blank. The result rows of this unit itself (106 and 122) are intermediate: 106 is read by nothing, as in the main model (row 99), and 122 only by row 179. Typed values: 0.0056 in row 136 is the cited 'Value of counterfactual spendin'!B16 of the 2022 top charities workbook (0.005639073842) rounded, as in the main model; -0.03, 0.1 and the zeros are subjective guesses with no source to check. Pasted budget table, rows 94 to 107 of CS:CY (Egypt, Turkey, Tunisia, Algeria, Jordan, Uzbekistan, Lebanon): CY is =SUM(CT:CX) on budget rows and AVERAGE.WEIGHTED(cost per child, budget) on cost rows, each over its own two rows and all five years; budget divided by cost per child gives a whole number of children in every filled year; the typed transposed copies the model actually reads (ES9:EY11 for the totals, GQ9:GW11 for FY2023) equal the table for these seven countries and, checked by script, for all 49.",
+  "not_checked": "The pasted figures in CT94:CX107 against MiracleFeet's 'Country Budgets FY23-FY27': that document is not in sources/. Rows 146 to 189 were read only as far as needed to follow this unit's rows downstream; they are the next unit. Rows 1 to 93 were not re-audited; I read rows 9 to 26 and 76 to 93 only to identify what this unit's formulas point at. The main model's own rows 88 to 140 were used as the comparison and not audited.",
+  "findings": [
+    "intraorg-funging-whole-portfo-a95-note-cites-removed-scenario"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Intraorg funging - Whole portfo!D139:CM139",
+      "suspicion": "Handoff from the audit of rows 1 to 93. The probability that government would replace the programme is a typed 0.1 in all 88 columns, while the main model's row 133 holds 0.1 for the Philippines (B, F, J, M) and 0.05 for Chad and Cote d'Ivoire (C:D, G:H, K:L, N:O), with the note in Q133 'We think it is unlikely in any of these countries that government costs would replace philanthropic costs [...] (though we think it is slightly more likely in the Philippines where are a MiracleFeet program currently exists)'. Row 24 of this tab does give the three grant countries the main model's own values (AB and BT 0.15, AJ, BG and CE 0) and its note says so, so the authors knew which columns were the grant countries; row 139 has no note.",
+      "why_dismissed": "Not filed: the workbook cannot settle whether 0.1 in the Chad and Cote d'Ivoire columns is an oversight or a simplification, and my confidence that it is a slip is low. For a simplification: the main model's reason for 0.05 is that no programme exists yet, and almost every country in the portfolio (Chad in FY2023 included, with a budget of 74,454.99) has one, which is the Philippines case; and the tab does not mirror the main model's probabilities anyway, since with Scenario 2 removed the Philippines column has 0.9 for 'untreated' where the main model has 0. Figures if the three columns took the main model's value (recalc.py, AJ139, BG139 and CE139 set to 0.05): AJ5 3.6352 -> 3.7443 (+3.0%), BG5 7.5933 -> 7.9223 (+4.3%), CE5 5.7845 -> 6.0130 (+4.0%); C5 7.255416 -> 7.256979 (+0.02%, through AJ alone, Cote d'Ivoire having no FY2023 column); AP5 5.771077 -> 5.784696 (+0.24%); main model B191 9.096766 -> 9.097521, C191 6.766412 -> 6.766600, D191 7.723708 -> 7.723895, E191 8.104561 -> 8.105004 (+0.005%); Simple CEA B22 8.402047 -> 8.402526. Left for a person."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!D143:CQ144",
+      "suspicion": "Rows 143 (=1) and 144 (typed 0), 'What fraction of the clubfoot treatment program would still happen', are read by nothing; nor are rows 129, 132 and 133 (total, upstream and downstream expenditure).",
+      "why_dismissed": "The scenario formulas build the fractions in: D148 =sum(D127) is the whole NGO cost (fraction 1) and D150 =-D128 the whole government cost (fraction 0). The main model is the same: its rows 138 and 140 (1 and 0) and rows 122 and 125 are read by nothing. Its row 126 is read only by the Scenario 2 line, which this tab removed. Structural constants of the template, not inputs that were meant to be wired."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!D136:CQ136",
+      "suspicion": "=0.0056 is typed into 88 formulas where the cited cell ('Value of counterfactual spendin'!B16 of the 2022 top charities workbook) is 0.005639073842.",
+      "why_dismissed": "Rounding of an entered value, identical to the main model's row 129. With the unrounded value in every column C5 moves 7.255416 -> 7.254483 (-0.013%) and the main model's E191 8.104561 -> 8.104296 (-0.003%)."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!D114:CQ114",
+      "suspicion": "All 88 columns, the five-year projection columns included, read the grant-period walking-age adjustment 'Treatment of neglected cases'!$B$8, where the main model's at-scale columns read $B$17.",
+      "why_dismissed": "Already known for this target and not refiled, as instructed. Recorded only so that the comparison with the main model is complete: this is the one formula row of the unit whose construction differs from a column of the main model."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!D116:CQ116",
+      "suspicion": "=1+sum(D113:D115) starts at the heading row 113.",
+      "why_dismissed": "Row 113 is empty in the model columns and the main model has the same construction (=1+sum(B106:B108)). Harmless."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!CY95:CY107",
+      "suspicion": "The 'weighted cost per child average' weights each year's cost per child by that year's budget, which is higher than total budget divided by total children: Egypt 375.73 against 355.60, Turkey 521.39 against 482.02, Tunisia 646.79 against 605.58, Algeria 432.23 against 425.10, Jordan 771.47 against 751.89, Uzbekistan 563.73 against 560.44 (Lebanon has one year).",
+      "why_dismissed": "The audit of rows 1 to 93 already left this point for a person with figures for the rows above; I agree with its reasons (the heading says weighted average, the cells compute one, and only the projection columns, which nothing outside the tab reads, use it) and add only the figures for the seven countries in my rows. No new evidence of intent either way."
+    },
+    {
+      "cells": "Intraorg funging - Whole portfo!A114",
+      "suspicion": "Like the note on A95, the note on A114 is carried over from the main model (A107) and speaks of children MiracleFeet expects to treat 'during the grant period'; neither note is repeated on the AO side.",
+      "why_dismissed": "The value the row reads is the grant-period one, so this note does not contradict its cells; the question of which value the row should read is the known point above."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "unit.py's output for this unit is 50 KB, almost all of it value lists for 88 columns; a flag to suppress values when a row holds one pattern would make wide tabs readable. For wide rows whose formulas contain a range (=sum(D96:D97)), trace.py --brief prints one block per cell instead of one per pattern. whence.py reports 'no entered numbers' for a cell whose whole formula is a constant (=0.0056), although TASK.md says it handles a number typed inside a formula; I compared that one with the cited cell by hand. Choice made: I filed the stale note on A95 as a finding of impact none rather than leaving it in coverage, because the fact is certain (the tab has no Scenario 2 and says so itself) even though the consequence is only a misleading reason.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

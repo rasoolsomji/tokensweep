@@ -1,0 +1,35 @@
+{
+  "id": "intraorg-funging-whole-portfo-a95-note-cites-removed-scenario",
+  "snapshot": "789a52b44bda",
+  "unit": "intraorg-funging-whole-portfo-r0094-r0144",
+  "category": "label-mismatch",
+  "cells": [
+    "Intraorg funging - Whole portfo!A95"
+  ],
+  "claim": "The note on A95 justifies the 0% entries in rows 96 and 97 by saying the risk is captured in 'Scenario 2: NGO would fund country program from unrestricted funds' in the funging section below, but this tab has no Scenario 2 (the note on A138 says it was removed); the note was carried over unchanged from the main model's A88 and should be reworded or dropped here.",
+  "evidence": [
+    {"cell": "Intraorg funging - Whole portfo!A95", "value": "Confidence in funds being used for intended purpose"},
+    {"cell": "Intraorg funging - Whole portfo!D96", "value": 0},
+    {"cell": "Intraorg funging - Whole portfo!D97", "value": 0},
+    {"cell": "Intraorg funging - Whole portfo!A138", "value": "Probability of scenarios in absence of philanthropic spending"},
+    {"cell": "Intraorg funging - Whole portfo!A139", "value": "Scenario 1: Government costs would replace philanthropic costs"},
+    {"cell": "Intraorg funging - Whole portfo!A140", "value": "Scenario 3: Clubfoot cases would go untreated"},
+    {"cell": "Intraorg funging - Whole portfo!D140", "formula": "=1-sum(D139)"},
+    {"cell": "Intraorg funging - Whole portfo!D171", "formula": "=SUMPRODUCT(D169:D170,D139:D140)"},
+    {"cell": "Cost-effectiveness analysis (CE!A88", "value": "Confidence in funds being used for intended purpose"},
+    {"cell": "Cost-effectiveness analysis (CE!A134", "value": "Scenario 2: NGO would fund country program from unrestricted funds"},
+    {"cell": "Cost-effectiveness analysis (CE!A139", "value": "Scenario 2: NGO would fund country program from unrestricted funds"}
+  ],
+  "expected": "The note on A95 should give a reason that holds in this tab (for example, that moving funds between countries is not a risk here because the tab values MiracleFeet's spending over its whole portfolio), or be removed; it should not send the reader to a Scenario 2 that the tab does not have.",
+  "proposed_fix": [],
+  "explanation": "Rows 96 and 97 ('Change of priorities', 'Non-funding bottlenecks') hold a typed 0 in all 88 model columns, as the main model's rows 89 and 90 do. The note on A95 (quoted from the snapshot's notes file for this tab) gives the reason: 'We've used a probability of 0% for the likelihood of funds not being used for the right purpose in these rows because our concerns related to this are captured elsewhere in our CEA. We think the highest risk here is that the funding suppots clubfoot treatment in other countries, which we've capture in the \"funging\" section below. See \"Scenario 2: NGO would fund country program from unrestricted funds.\" In Scenario 2, we make an adjustment for the fact that we guess that some portion of this program would have happened without our support [...]'. It is word for word the note on A88 of the main model, where it is true: the main model's funging section has Scenario 2 in rows 134 and 139 and carries it through to the result. In this tab the funging section below has only two scenarios. Rows 139 and 140 are Scenario 1 and Scenario 3, D140 is =1-sum(D139), and D171 weights two rows only. The note on A138 says why: 'To avoid circular logic, we've removed scenario 2 (NGO would replace philanthropic spending) from this tab. The purpose of this tab is to calculate cost-effectiveness over MiracleFeet's current portfolio, thus we are equating \"philanthropic spending\" with MiracleFeet spending on this tab.' I searched every cell of the tab for the words 'Scenario 2' and 'unrestricted' and found none. So the note on A95 tells the reader that the risk behind the zeros is adjusted for further down this tab, and it is not: nothing in the tab makes that adjustment. The zeros themselves are not in question. By the A138 note's own reasoning the risk the A95 note names (funds moving to another country's programme) does not arise when the whole portfolio is what is being valued, so 0 can stand; only the stated reason is wrong for this tab. I looked for a reading under which the note is right here: 'elsewhere in our CEA' could be read as the workbook as a whole, but the sentence that follows says 'the \"funging\" section below' and names a scenario by the label it has in the main model. The second half of the tab has no note on AO95 at all, although most notes in this part of the tab are repeated there. The validator can check only the cell values and formulas given in evidence, not the note texts.",
+  "impact": {
+    "size": "none",
+    "basis": "A note only; no formula reads it and no number can change. The values it is attached to (0 in D96:CQ97) are the same as the main model's and are not affected."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
