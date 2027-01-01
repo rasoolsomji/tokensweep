@@ -1,0 +1,61 @@
+{
+  "unit": "cea-health-r0268-r0313",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "Every formula row of the unit, reference by reference, and every typed number (the year row 275 and the typed zeros in column B). No finding. Timeline, row by row. Row 277 (fixed costs, scaling period, $): B163 (130000) in year B161 (1), then the previous year plus B165 (150000) up to year B162 (2); non-zero in years 1 and 2 only. Row 278 (fixed costs, ongoing, $): B175 (280000) from year B173 (3) to year B174 (10). Row 279 (one-off costs): B182 (0) between years B180 and B181. Row 281 (variable costs, scaling, $): B195 (0) in year B192 (1), then plus B199 (142613.1148) up to year B194 (3); non-zero in years 2 and 3. Row 282 (variable costs at scale): B208 (285226.2295) from year B205 (4) to B206 (10). Row 294 and 295 (impact, DALYs): the same periods with B196, B200 (795.155826) and B209 (1590.311652); first non-zero year 2, last year 10, matching the variable-cost rows. In rows 277, 281 and 294 the year-7 cell in column M reads column H across the empty columns I:L, which is right. Rows 280, 283, 284, 290 and 296 sum or add the rows their labels name in every column. Rows 285 and 291 discount the fixed part at B159 and the variable part at B189, once, with exponent year minus 1; row 297 discounts the impact once at B190 (0.4%). The totals B286, B292 and B298 each sum their whole row, B to AK. All the inputs the rows read are on this tab and I checked the label of each (B141, B142, B159, B161 to B165, B173 to B175, B180 to B182, B189, B190, B192 to B196, B199, B200, B205, B206, B208, B209). By hand, costs: year 1, 130000 + 0 = 130000; year 2, (280000 + 142613.1148) * 0.96 = 405708.59; year 3, (280000 + 285226.2295) * 0.9216 = 520912.49; these are C285, D285 and E285. By hand, impact: year 2, 795.155826 * 0.996 = 791.98; year 3, 1590.311652 * 0.996^2 = 1577.61; year 4, 1590.311652 * 0.996^3 = 1571.30; these are D297, E297 and F297. Failure case, year 2: (280000 + 0.4 * 142613.1148) * 0.96 = 323563.44 = D291, and the row is zero after year B141 (4). Timeline against the closed forms with recalc.py, each change alone unless stated: probability of success 0.25; failure year 1, 2, 3, 7, 10 (with probability 0.5), and 12 with 100% of variable costs; end of the fixed-cost scaling period 4; end of the impact scaling period 6; impact start year 0 and 2; 100 kilns in the first year; end year 20, 30 and 'ongoing'; fixed-cost discount rate 6%; chance the change happens anyway 3%; DALY rate change -2.5%; location Nepal, PAK-Punjab, and PAK-Balochistan with 'ongoing'; one-off costs of 50000 over years 2 to 3; and a combined case (scaling ends 5 and 3, end year 16, probability 0.25, 50 kilns in the first year). In every case B286 = B218, B292 = B219 and B298 = B224 and the three check cells in C286, C292 and C298 stayed clean, except the template cases listed under leads_dismissed. Chance of success: it enters once, in B310 = B286 + (1-B140)/B140 * B292, on the cost side only; at 0.25 the result goes from 314.56 to 578.67, which is (4163999.816 + 3 * 1165423.279) / 13237.60569. Results block: B302 = B286 (discounted dollars if successful); B304 and B311 = B298 (discounted DALYs); B305 and B312 = DALYs per $1,000 (3.179); B306 and B313 = dollars per DALY (314.56); the two pairs are reciprocals times 1,000 and each ratio is the right way up for its unit cell in column C. B303 = variable costs / variable cost per kiln = 250 + 8 * 500 = 4250 kilns. E302 ('Total impact over 10 years', =sum(B296:P296), which the greenhouse-gas tab does not have): it adds the undiscounted impact row over years 0 to 10, 795.155826 + 8 * 1590.311652 = 13517.65, which is also 4250 kilns * B115 (3.180623304 DALYs per kiln); the range ends at year 10 as the label says and does not follow the end year B174 (unchanged at 13517.65 with B174 = 20). Readers: B8 ('Estimate: $/DALY in: ...') and 'Country data'!J1 ('Headline result:') read B313 and 'Country data'!K1 reads its unit cell C313; a search of every tab's formulas found no other reader of rows 268 to 313. Comparison with CEA-GHG rows 283 to 321: the timeline and result formulas are the same after shifting the timeline rows by 8 and the input rows by 10. One step downstream, for the filed finding country-data-l6-health-results-not-rerun (written by this model; I did not find it independently, the target's README describes it): with CEA-Health!B19 = 0 recalc.py gives B313 = 165.9039859, which is 'Country data'!L10, and with B4 = PAK-Punjab as well 153.1266127, which is L23; I agree with it and have nothing to add. The two handoffs left for these rows (B303 and AK285) were tested and hold as described; figures are under leads_dismissed.",
+  "not_checked": "The inputs above the timeline that these rows read (cost per kiln B28 and B34, DALYs per kiln B115, kilns per year B124, the period, discount and failure inputs in rows 140 to 209) were read for their labels and values only; they belong to other units. The closed-form formulas in rows 168 to 224 were tested only through their agreement with the timeline. Whether B115, which is already a discounted five-year stream per kiln starting ten years after training, should be discounted again along the timeline from the year of training is how the template works and was not questioned. The published report was not available to compare E302 or B313 with.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA-Health!B288:AG289",
+      "suspicion": "The two failure-case rows stop at year 27 (column AG) while rows 290 and 291 below them run to year 31 on and read the empty cells AH:AK.",
+      "why_dismissed": "The shared template's known short range; not filed for this target because no number changes today (the failure year B141 is 4). Measured: with B174 = 30, B141 = 29 and B140 = 0.5, B292 = 6261062 against the closed-form B219 = 6517614, C292 shows its ERROR text and B313 = 367.25; with the two rows filled across to AK, B292 = 6517614 and B313 = 373.27."
+    },
+    {
+      "cells": "CEA-Health!B303",
+      "suspicion": "The reach total =SUM(B$283:AG$283)/B$34 stops at year 27.",
+      "why_dismissed": "The same template range, left as a handoff by an earlier audit. No number changes today (all periods end in year 10) and nothing reads B303. Measured: with B174 = 30 it shows 12750 kilns; with the range extended to AK it shows 14250 (250 + 28 * 500)."
+    },
+    {
+      "cells": "CEA-Health!AK285",
+      "suspicion": "The year-31 cell divides the variable-cost term by the fixed-cost rate $B$159, where AK291 divides its variable-cost term by $B$189.",
+      "why_dismissed": "Template slip, left as a handoff by an earlier audit; B189 is =B$159 and AK283 is 0, so nothing changes today. Measured: with B174 = 'ongoing' and B189 = 0.03, B286 = 14980832 against the closed-form B218 = 15933980 and C286 shows its ERROR text; with AK283/$B$189 in the cell the two agree at 15933980 (B313 40.32 instead of 37.91)."
+    },
+    {
+      "cells": "CEA-Health!AK277",
+      "suspicion": "The year-31 cells of the two cost scaling rows (AK277 and AK281) add the yearly step to column AI, two columns back; the impact row's AK294 reads AJ294.",
+      "why_dismissed": "Template slip that is reached only if a scaling period runs past year 30; today both cells are 0. Measured: with B162 = 31 and B174 = 'ongoing', B286 = 12040216 against B218 = 12076948, and with AK277 reading AJ277 they agree; with B194 = 31 and B174 = 'ongoing', B286 = 10808360 against B218 = 10878206, and with AK281 reading AJ281 they agree."
+    },
+    {
+      "cells": "CEA-Health!B184",
+      "suspicion": "Outside the unit but seen through the check cell C292: the closed-form failure-case cost of the one-off period holds #REF! in its last branch.",
+      "why_dismissed": "Template slip in a branch reached only when the failure year falls inside a one-off cost period of more than one year; one-off costs are 0 here. Measured: with B15 = 50000, B181 = 6 and B140 = 0.5, B219 and C292 show #REF! while the timeline's B292 (1193087) and the result B313 (408.03) still compute, because the result uses the timeline."
+    },
+    {
+      "cells": "CEA-Health!AK278",
+      "suspicion": "An end year typed as 31 or more is treated as 'ongoing' by the year-31 column, so the timeline and closed form part (B174 = 31: B286 = 13558521 against B218 = 9572216).",
+      "why_dismissed": "The note on A275 says the timeline goes up to 30 years and must be extended for a longer fixed horizon, and the check cells show their ERROR text in that case. Acknowledged."
+    },
+    {
+      "cells": "CEA-Health!B285",
+      "suspicion": "The year-0 cell of the success row adds costs without discounting, while the year-0 cell of the failure row B291 uses the general formula with exponent -1.",
+      "why_dismissed": "Year 0 can never hold a cost or an impact: column B of rows 277 to 279, 281, 282, 294 and 295 is a typed 0, so both cells are always 0."
+    },
+    {
+      "cells": "CEA-Health!A305",
+      "suspicion": "Rows 305, 306, 312 and 313 are labelled 'Cost effectiveness per year' but divide totals over the whole ten years.",
+      "why_dismissed": "Template wording, the same in the greenhouse-gas tab; the unit cells in column C are right. An imprecise label only."
+    },
+    {
+      "cells": "CEA-Health!B298",
+      "suspicion": "For locations whose population growth exceeds the 1.4% impact discount rate, B190 is negative and the impact row grows over time (PAK-Punjab: B190 = -0.0113, B298 = 14342 against 13238; PAK-Balochistan with 'ongoing': B298 = -90750 and B313 = -123.14).",
+      "why_dismissed": "The rows of this unit apply B190 as written; the point is about the input formula in B190 and is already recorded for a person in earlier coverage of this target. Not refiled; the figures are added here because the 'ongoing' case shows the result changing sign."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The unit is the shared template's timeline with no workbook-specific formula apart from E302. Four template slips are present in these rows and none is on file for this target (rows 288 and 289 and B303 stopping at year 27; AK285; AK277 and AK281; and B184 just above the unit). Under the session's rule for template slips I filed none, because none changes a number today; a maintainer who wants them on file for this target has the cells and the recalc figures with and without each fix under leads_dismissed. I wrote no review of country-data-l6-health-results-not-rerun: it is by this model, I did not find it independently, and I have no new figures beyond two reproduced values.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
