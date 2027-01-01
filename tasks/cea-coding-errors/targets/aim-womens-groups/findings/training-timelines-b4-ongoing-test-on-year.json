@@ -1,0 +1,41 @@
+{
+  "id": "training-timelines-b4-ongoing-test-on-year",
+  "snapshot": "a5f8e8b0c53e",
+  "unit": "training-timelines-r0001-r0017",
+  "category": "logic-slip",
+  "cells": [
+    "Training timelines!B4:DU4",
+    "Training timelines!B10:DU10",
+    "Training timelines!B16:DU16"
+  ],
+  "claim": "The attrition rows open with a test for \"ongoing\" on the year cell (B$2=\"ongoing\"), which is always a number, so the branch written for a programme with no end year is never taken; the test should be on the period-end cell of the country's CEA tab (row 38 in Sierra Leone, row 36 in Nigeria and Guinea), the only cell that can hold \"ongoing\".",
+  "evidence": [
+    {"cell": "Training timelines!B4", "formula": "=if(B$2=\"ongoing\", if(B$2<'Sierra Leone CEA'!$B$28+2,0,SUM($B3:B3)*'Sierra Leone CEA'!$B135), if(B$2<'Sierra Leone CEA'!$B$28+2,0, if(and(B$2>='Sierra Leone CEA'!$B$28+2,B$2<='Sierra Leone CEA'!$B$38),SUM($B3:B3)*'Sierra Leone CEA'!$B135, if(B$2>'Sierra Leone CEA'!$B$38,0,))))"},
+    {"cell": "Training timelines!C10", "formula": "=if(C$2=\"ongoing\", if(C$2<'Nigeria CEA'!$B$26+2,0,SUM($B9:C9)*'Nigeria CEA'!$B134), if(C$2<'Nigeria CEA'!$B$26+2,0, if(and(C$2>='Nigeria CEA'!$B$26+2,C$2<='Nigeria CEA'!$B$36),SUM($B9:C9)*'Nigeria CEA'!$B134, if(C$2>'Nigeria CEA'!$B$36,0,))))"},
+    {"cell": "Training timelines!B16", "formula": "=if(B$2=\"ongoing\", if(B$2<'Guinea CEA'!$B$26+2,0,SUM($B15:B15)*'Guinea CEA'!$B134), if(B$2<'Guinea CEA'!$B$26+2,0, if(and(B$2>='Guinea CEA'!$B$26+2,B$2<='Guinea CEA'!$B$36),SUM($B15:B15)*'Guinea CEA'!$B134, if(B$2>'Guinea CEA'!$B$36,0,))))"},
+    {"cell": "Training timelines!A2", "value": "Year"},
+    {"cell": "Training timelines!B2", "value": 1},
+    {"cell": "Training timelines!C2", "formula": "=B2+1"},
+    {"cell": "Sierra Leone CEA!A38", "value": "Impact period 2 ends on year ___ OR \"ongoing\" [suggest: 15]"},
+    {"cell": "Sierra Leone CEA!B38", "value": 16},
+    {"cell": "Sierra Leone CEA!B40", "formula": "=IF(B38=\"ongoing\", B39/B$23, B39*((1-(1-B$23)^B38))/(B$23)) - B39*((1-(1-B$23)^(B37-1)))/(B$23)"},
+    {"cell": "Nigeria CEA!A36", "value": "Impact period 2 ends on year ___ OR \"ongoing\" [suggest: 15]"},
+    {"cell": "Guinea CEA!A36", "value": "Impact period 2 ends on year ___ OR \"ongoing\" [suggest: 15]"}
+  ],
+  "expected": "The first test of each attrition formula should ask whether the country's 'Impact period 2 ends on year ___ OR \"ongoing\"' cell holds \"ongoing\", as the template's own formulas do (B40 tests B38=\"ongoing\").",
+  "proposed_fix": [
+    {"cell": "Training timelines!B4:DU4", "formula": "=if('Sierra Leone CEA'!$B$38=\"ongoing\", if(B$2<'Sierra Leone CEA'!$B$28+2,0,SUM($B3:B3)*'Sierra Leone CEA'!$B135), if(B$2<'Sierra Leone CEA'!$B$28+2,0, if(and(B$2>='Sierra Leone CEA'!$B$28+2,B$2<='Sierra Leone CEA'!$B$38),SUM($B3:B3)*'Sierra Leone CEA'!$B135, if(B$2>'Sierra Leone CEA'!$B$38,0,))))"},
+    {"cell": "Training timelines!C10:DU10", "formula": "=if('Nigeria CEA'!$B$36=\"ongoing\", if(C$2<'Nigeria CEA'!$B$26+2,0,SUM($B9:C9)*'Nigeria CEA'!$B134), if(C$2<'Nigeria CEA'!$B$26+2,0, if(and(C$2>='Nigeria CEA'!$B$26+2,C$2<='Nigeria CEA'!$B$36),SUM($B9:C9)*'Nigeria CEA'!$B134, if(C$2>'Nigeria CEA'!$B$36,0,))))"},
+    {"cell": "Training timelines!B16:DU16", "formula": "=if('Guinea CEA'!$B$36=\"ongoing\", if(B$2<'Guinea CEA'!$B$26+2,0,SUM($B15:B15)*'Guinea CEA'!$B134), if(B$2<'Guinea CEA'!$B$26+2,0, if(and(B$2>='Guinea CEA'!$B$26+2,B$2<='Guinea CEA'!$B$36),SUM($B15:B15)*'Guinea CEA'!$B134, if(B$2>'Guinea CEA'!$B$36,0,))))"}
+  ],
+  "explanation": "Row 4 (and rows 10 and 16 for the other countries) gives the facilitators trained each year to replace those who leave. Its formula has two halves. The first, for an 'ongoing' programme, has no end year: nothing before the second year of the impact period, then the turnover rate times the facilitators trained so far, for ever. The second half stops at the year in 'Sierra Leone CEA'!B38. The cell that decides between them should be B38, whose label reads 'Impact period 2 ends on year ___ OR \"ongoing\"' and which the template's reach formula tests in just that way (B40: IF(B38=\"ongoing\", ...)). The timeline formula instead asks whether the year itself, row 2, equals \"ongoing\". Row 2 is 1 in column B and the previous cell plus 1 after that, so the test is false in all 124 columns of all three rows and the first half is dead. B10 has the same test as C10:DU10; it is left out of the proposed fix only because its sum range is the subject of the filed finding training-timelines-b10-reads-sierra-leone-row. The slip does no harm: when B38 is set to \"ongoing\" the second half is used, and its condition B$2<='Sierra Leone CEA'!$B$38 compares a number with a text, which a spreadsheet counts as true (numbers sort below text), so attrition continues to the end of the timeline as the dead branch would have had it. An earlier audit of another unit noted the dead test in its coverage record as harmless and did not file it; as the auditor of this tab I file it with impact none, because the cell that should be tested can be named. Separately, and not part of this finding: with \"ongoing\" the reach formulas use a perpetuity while the timeline stops at year 124, which is noted in the coverage record.",
+  "impact": {
+    "size": "none",
+    "basis": "recalc.py. As the workbook stands, replacing the test in B4:DU4 changes nothing (Training timelines!B4:C4, Q4:R4, Sierra Leone CEA!B138 160.4441919 and Update change log!B20:C20 unchanged). With 'Sierra Leone CEA'!B38 set to \"ongoing\": without the fix Training timelines!R4 0 -> 11.22752267, DU4 0 -> 11.22752267 and Sierra Leone CEA!B138 160.4441919 -> 401.3567241; with the fix the same three results, B138 401.3567241. The dead branch and the live one give the same numbers, so no value can change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
