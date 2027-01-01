@@ -1,0 +1,53 @@
+{
+  "finding": "country-data-d6-engineer-factor-typed-copy",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding after auditing the unit that holds 'Data Engineer costs' (data-engineer-costs-r0002-r0023); it is from the same model as the finding, so it is a repeat find and not a second opinion. How independent it is: the half about 486 typed into that tab's formulas I found from my own rows before looking at any filed finding; the half about the typed factors in 'Country data'!D6:D24 was given to me as a lead by the coordinating session, and I tested it and did not discover it. What I checked on the tab itself, cell by cell. Column C holds four typed monthly salaries (C4:C7) and is empty for the sixteen state and province rows. Column D is =C/$C$4 for the four countries (D4 is =C4/C4, the same thing), =D5 for each of the nine Indian states and =D7 for each of the seven Pakistani rows, so every location reads its own country's factor. Column F is =(486*$I$2)*D+486*(1-$I$2) in all twenty rows, which is the model's own build (CEA-Health!B21:B25: engineer share of the Bangladesh cost times the factor, plus the rest), and column G is F*(1-'CEA-Health'!$B$27). I2 and column G are links into CEA-Health (B20 and B27); the Bangladesh cost per kiln is the one input of the chain that is not linked: it is a typed 486 in E4, twice in each of F4:F23, and once in each of E8:E23, while E5:E7 read $E$4. Readers: the only formulas anywhere that read this tab are the nineteen lookups 'Country data'!E6:E24 (column 7, that is G), and nothing reads 'Country data' column E; the two models read 'Country data' column D (CEA-Health!B23, CEA-GHG!B22) and rebuild the cost themselves. So, as the finding says, a salary changed here reaches the displayed cost and not the model, and the cost per kiln changed in the model does not reach the displayed cost. I compared the typed factors with this tab's column D by setting D6:D24 to the lookup in recalc.py: all nineteen are unchanged to the stored digits. I agree with the author's weighing of the template note on 'Country data'!E1 (no calculations in that tab's columns), and with medium confidence for the factor half; for the 486 half I would say high, since the same formulas already link two other CEA-Health inputs. Two additions. (1) The proposed fix names F4:F23 only; E4 should be ='CEA-Health'!$B$19 and E8:E23 should read $E$4 as E5:E7 do, or column E keeps the typed 486. (2) The salary note in J10 of the tab gives a second set of figures from another source (India 422, Pakistan 274, Bangladesh 200, Nepal 246) and says the author is not sure of the ones used, so a revision of C4:C7 is a plausible change, and it is not small: see the last line of the impact check. Other points from my rows that do not change the finding: the duplicated 'PAK-Islamabad' label (A18, A21) is harmless to the exact-match lookup, and the cost shown by column G follows the health tab's efficiency discount (CEA-Health!B27), not the typed copy in CEA-GHG!B26 that cea-ghg-b18-cost-and-reach-typed-not-linked describes. Latent is the right size: nothing differs today.",
+  "impact_check": "My own recalc.py runs. Lookup fix alone ('Country data'!D6:D24 set to =VLOOKUP(A6, 'Data Engineer costs'!$A$4:$G$23, 4, FALSE)): CEA-Health!B313 314.558381 and CEA-GHG!B321 2.158609867 unchanged, D6:D24 all unchanged. 'Data Engineer costs'!C5 (India) set from 468 to 422, workbook as it stands: 'Data Engineer costs'!D8 2.557377049 -> 2.306010929, G8 and 'Country data'!E10 570.452459 -> 541.1331148, while 'Country data'!D10, CEA-Health!B23, B28, B313 and CEA-GHG!B27, B321 do not move. Same change with the lookup fix: CEA-Health!B23 -> 2.306010929, B28 and CEA-GHG!B27 -> 541.1331148, CEA-Health!B313 314.558381 -> 306.9180434 (-2.43%), CEA-GHG!B321 2.158609867 -> 2.106179192 (-2.43%). CEA-Health!B19 set from 486 to 600, as it stands: CEA-Health!B28 570.452459 -> 704.2622951, B313 -> 349.4279305 (+11.1%), while 'Data Engineer costs'!E4 (486), E8, F8, G8 and 'Country data'!E6 (388.8), E10 (570.452459) stay; with F4:F23 reading 'CEA-Health'!$B$19, E4 linked and E8:E23 reading $E$4: 'Country data'!E6 -> 480, E10 -> 704.2622951 (equal to B28 again), E24 367.7665574 -> 454.0327869. All four salaries replaced by the figures in the tab's own note (C4 = 200, C5 = 422, C6 = 246, C7 = 274) with the lookup fix: CEA-Health!B23 -> 2.11 and B313 -> 300.960241 (-4.32%), CEA-GHG!B321 -> 2.065294664 (-4.32%) for Uttar Pradesh; with both models set to PAK-Punjab, B313 is 241.5820201 as the workbook stands and 257.0210913 with the note's figures and the fix (+6.4%), and without the fix the note's figures change nothing.",
+  "evidence": [
+    {
+      "cell": "Data Engineer costs!E4",
+      "value": 486
+    },
+    {
+      "cell": "Data Engineer costs!E5",
+      "formula": "=$E$4*D5"
+    },
+    {
+      "cell": "Data Engineer costs!E8",
+      "formula": "=486*D8"
+    },
+    {
+      "cell": "Data Engineer costs!F4",
+      "formula": "=(486*$I$2)*D4+486*(1-$I$2)"
+    },
+    {
+      "cell": "Data Engineer costs!F23",
+      "formula": "=(486*$I$2)*D23+486*(1-$I$2)"
+    },
+    {
+      "cell": "Data Engineer costs!I2",
+      "formula": "='CEA-Health'!B20"
+    },
+    {
+      "cell": "Data Engineer costs!G8",
+      "formula": "=F8*(1-'CEA-Health'!$B$27)"
+    },
+    {
+      "cell": "Data Engineer costs!D17",
+      "formula": "=D7"
+    },
+    {
+      "cell": "Country data!E24",
+      "formula": "=VLOOKUP(A24, 'Data Engineer costs'!$A$4:$G$23, 7, FALSE)"
+    },
+    {
+      "cell": "Country data!D24",
+      "value": 0.8196721311
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

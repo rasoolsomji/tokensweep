@@ -1,0 +1,60 @@
+{
+  "unit": "data-engineer-costs-r0002-r0023",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "Every cell of 'Data Engineer costs' rows 2 to 23, before looking at any filed record. Headers: C 'Median engineer salary (monthly)', D 'Multiplication factor', E 'Cost estimate (naive)', F 'cost estimate - adjust only engineer portion', G 'Adjust only engineer, adjust for AIM discount'; I2 is the engineer share, a link to CEA-Health!B20. Column by column: C has four typed salaries (C4:C7, each with a source link in column I) and is empty for the sixteen state and province rows; D is =C/$C$4 for the four countries (D4 is =C4/C4), =D5 in each of the nine Indian state rows 8 to 16 and =D7 in each of the seven Pakistani rows 17 to 23, so each location reads its own country and the first and last rows keep the pattern; E is a typed 486 in E4, =$E$4*D in E5:E7 and =486*D in E8:E23; F is =(486*$I$2)*D+486*(1-$I$2) in all twenty rows; G is =F*(1-'CEA-Health'!$B$27) in all twenty. I compared the build with the model's own (CEA-Health!B19:B28 and CEA-GHG!B18:B27): the factor is the location's salary over Bangladesh's, applied to the engineer share of the Bangladesh cost only, the rest added unscaled, and the efficiency discount applied once; it is the same arithmetic and gives the same 570.452459 for Uttar Pradesh. Readers, by trace.py and by searching the formulas of every tab for the tab's name: only 'Country data'!E6:E24 (nineteen exact-match lookups of column G over $A$4:$G$23, which covers every row), and nothing reads 'Country data' column E; the models read the typed factors in 'Country data'!D6:D24 through whole-column INDEX/MATCH in CEA-Health!B23 and CEA-GHG!B22. Measured with recalc.py what a salary change and a cost-per-kiln change do, as the workbook stands and with the lookup fix of the filed finding country-data-d6-engineer-factor-typed-copy (figures in my review of it); all nineteen typed factors equal this tab's column D to the stored digits. Then, as asked by the coordinating session, I tested two slips filed for the sister workbook aim-aid-quality. This tab has no share column and no derived salary, so neither can occur in it; the columns concerned are in the hidden template tab 'Median salaries' (no units in this target), where I grouped the formulas of columns O and R by position with a script over the cells file, listed the extremes of column P, read the summary rows 276 to 296, confirmed that no formula in any tab refers to 'Median salaries', and measured each correction with recalc.py. After my own examination I ran unit.py --leads and pick.py --existing, searched the coverage records for handoffs naming either tab, and tested the one handoff on my rows (A21).",
+  "not_checked": "The four typed salaries against their source: the payscale pages linked in I4:I7 are not in the repository (sources/ is empty for this target), so C4:C7 are unverified; I only checked that they are mutually plausible as US dollars a month. The 486 against Brooks et al. 2025. In 'Median salaries' I examined only columns N to R, the matched table's use of them and the summary rows; the long MATCH formulas of column C, columns H and I, and the tabs 'Countries', 'Other data tables' and 'GBD weights' were not examined. Whether the values of 'Median salaries' column P equal the published dependency-ratio series was not checked (not in the repository).",
+  "findings": [
+    "median-salaries-o3-afghanistan-reads-albania-row",
+    "median-salaries-p3-dependency-ratio-as-share",
+    "median-salaries-d276-global-average-stops-short"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Data Engineer costs!F4:F23",
+      "suspicion": "486, the Bangladesh cost per kiln, is typed twice into every formula of column F (and into E4 and E8:E23) while the same formulas link the engineer share and the efficiency discount to CEA-Health; a change to CEA-Health!B19 leaves this tab and 'Country data' column E behind.",
+      "why_dismissed": "Real, and found from my own rows, but already filed: it is the second half of country-data-d6-engineer-factor-typed-copy, which lists F4:F23 and E8:E23. I wrote a review of that finding with this tab's cells and my recalc figures in place of a second finding. The filed finding's cells do not include E4 (a typed 486 that E5:E7 read); it should be added."
+    },
+    {
+      "cells": "Data Engineer costs!A21",
+      "suspicion": "Handoff from the 'Country data' audit: 'PAK-Islamabad' appears twice (A18 and A21), and this tab has seven Pakistani rows where 'Country data' has six.",
+      "why_dismissed": "Confirmed as described and harmless: D18 and D21 are both =D7, columns E to G hold the same formulas in both rows, and the lookups in 'Country data' are exact-match and take the first. The workbook does not show which province, if any, row 21 was meant for, and no number can change, so I leave it as untidy and do not file it."
+    },
+    {
+      "cells": "Data Engineer costs!C4:C7",
+      "suspicion": "The salaries might be in different currencies or periods from one another (the header says monthly and names no currency; C6 is 291.95 where the others are whole numbers), which would distort the factor.",
+      "why_dismissed": "Cannot be settled from the repository. Read as US dollars a month all four are of a plausible size for an engineer in each country, and the factor is a ratio, so a shared unit cancels. The decimals in C6 suggest a converted figure, which is not a slip. The note in J10 records the author's own doubt and a second set of figures (India 422, Pakistan 274, Bangladesh 200, Nepal 246), under which Pakistan is dearer than Bangladesh and not cheaper; that is a choice of source, not a mechanical error. For a person: with those figures and the lookup fix, CEA-Health!B313 for Uttar Pradesh is 300.960241 against 314.558381 (-4.32%), and for PAK-Punjab 257.0210913 against 241.5820201 (+6.4%)."
+    },
+    {
+      "cells": "Data Engineer costs!D4",
+      "suspicion": "D4 is =C4/C4 where D5:D7 are =C/$C$4: a different pattern in the first row.",
+      "why_dismissed": "The same quantity, Bangladesh's salary over itself, which is 1 by construction."
+    },
+    {
+      "cells": "Data Engineer costs!E4:E23",
+      "suspicion": "Column E scales the whole cost by the salary factor and mixes three forms (typed 486, =$E$4*D, =486*D).",
+      "why_dismissed": "The header calls it the naive estimate, nothing reads it, and all three forms give the same values today. The typed 486 is covered by the filed finding."
+    },
+    {
+      "cells": "Data Engineer costs!G4:G23",
+      "suspicion": "The efficiency discount might be applied twice: once here and once more when the model uses the cost.",
+      "why_dismissed": "Nothing reads 'Country data' column E, which is the only reader of column G; the models build the cost themselves and apply the discount once (CEA-Health!B28, CEA-GHG!B27). G8 equals CEA-Health!B28 exactly."
+    },
+    {
+      "cells": "Data Engineer costs!C4",
+      "suspicion": "From the sister workbook aim-aid-quality: a salary derived by dividing income by a mislabelled dependency ratio, and a first country row reading the next country's figures.",
+      "why_dismissed": "Neither can occur in this tab: the salaries are typed directly, there is no share column, and each row reads its own country (checked row by row). Both slips are present in the hidden tab 'Median salaries' and are filed there; nothing connects that tab to the engineer salaries or to any result."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Median salaries!C3:C272",
+      "note": "Not examined: the country-matching formulas of the hidden template tab (column C), its columns H and I, and the 'Countries' tab they read. Nothing outside the tab reads 'Median salaries' in this workbook, so anything found there reaches no result."
+    }
+  ],
+  "feedback": "1. The unit's tab turned out not to hold the columns the sister-workbook leads were about; they are in the hidden template tab 'Median salaries', which has no units in this target. I filed three findings there under my own unit id, each sized small because its numbers are wrong today but no cell outside the tab reads them, and each naming the sister findings it matches (two are repeats I was pointed to; the third, the average range, I noticed here before finding it filed for aim-battery-recycling). The instructions ask for a sister workbook's slip to be filed again with this workbook's cells; for a template tab that nothing reads, a maintainer may prefer one record for the template across the aim- targets. 2. For the dependency-ratio finding, this snapshot's cells file shows a hyperlink on the heading cell P2 to the 'age-dependency-ratio-of-working-age-population' series; the cells files of the sister snapshots show the same link on the same heading ('NEW median salaries'!D1 in aim-aid-quality, 'Median salaries'!P2 in aim-battery-recycling, 'Data Median salaries'!P2 in aim-differentiated-learning). A finding cannot quote a cell's link as evidence (only a formula or a value), so it is cited in the explanation. The two sister findings were filed at medium confidence without it, because the published series is not in the repository; the link is why this one is filed at high, and it would support raising theirs. 3. trace.py reports 'Country data'!D10 as read by 0 cells, although CEA-Health!B23 and CEA-GHG!B22 read it through =INDEX('Country data'!D:D,MATCH(...)); whole-column references are not counted as readers, which would make an input look unused. 4. Two reviews in this cycle are written in place of duplicate findings (both findings are by my own model, so they are repeat finds).",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
