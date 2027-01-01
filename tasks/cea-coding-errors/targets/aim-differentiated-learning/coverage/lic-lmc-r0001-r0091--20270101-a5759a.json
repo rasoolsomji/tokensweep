@@ -1,0 +1,46 @@
+{
+  "unit": "lic-lmc-r0001-r0091",
+  "snapshot": "9fdab1602390",
+  "completed": true,
+  "checked": "The whole 'LIC, LMC' tab, rows 1 to 199, not only rows 1 to 91: the three units of this tab (this one and the two that follow it) are one table of 198 countries with four averages beside its first rows, so they were examined together and the other two units need no separate cycle for this model family. Contents: column A country names, column B typed GDP per person, column C a class, E2:E5 the four class names, F2:F5 the four averages. There are 202 formula cells: 198 in column C and 4 in column F. Column C: read from the cells file that all 198 formulas are the same pattern, =IF(Bn<1025,\"LIC\",IF(Bn<3995,\"LMC\",IF(Bn<12375,\"UMC\",\"HIC\"))), each reading column B of its own row; recomputed every class from the typed value and compared with the stored class (no difference in 198 rows); the comparisons are the right way round (lowest income gives LIC). Column B: no blank, text or error cell in B2:B199; compared row by row with 'Country data'!A6:D203: the same 198 names in the same order and the same 198 values. The cited geographic assessment (sources/1ufzA6eJHr, 'Data GDPcapita'!K6) describes the series as 'GDP per capita (current US$) 2022', so the income column is nominal dollars, not purchasing-power dollars; whence.py on B141 (Philippines, 3499) finds 3499.10728 there. Column F: read the four raw formulas and recomputed each group from the cells (LIC 21 countries 683.714; LMC 50 countries 2393.3; UMC 55 countries 7350.509 against 7360.519 stored; HIC 72 countries 42965.708); see the review of lic-lmc-f3-average-ranges-slide. Readers: searched every tab's formulas for the tab's name; only Main CEA!B28 (='LIC, LMC'!F2, labelled 'Average LIC GDP per capita') and Main CEA!B29 (='LIC, LMC'!F3, 'Average LMC GDP per capita') read it, and each reads the group its label names. Downstream: traced Main CEA!B30 =(B27-B26)/(B29-B28) and B31 =B26 + (B5-B28)*B30, a straight line through (LIC average, 6.89) and (LMC average, 23.43) evaluated at the chosen country's income; the algebra is right and the units agree ($ per learner against $ per person of GDP, all in current dollars). recalc.py: with the four averages anchored, F4 7360.518519 -> 7350.509091 and Main CEA!B269:B270 stay 22.27059102 and 44.90226592. After my own examination I pulled, ran unit.py --leads and pick.py --existing on 'LIC, LMC'!A1:F202, Main CEA!B28:B31 and Main CEA!B5, and searched the coverage records for handoffs naming this tab: two, both tested below. One finding is on file for the tab (lic-lmc-f3-average-ranges-slide); I wrote a review of it and filed nothing new.",
+  "not_checked": "The 198 typed incomes were not checked against the cited source beyond the row-by-row comparison with 'Country data' column D and one whence.py lookup; their values belong to the 'Country data' units, which have been audited. The two cost figures in Main CEA!B26:B27 (6.89 and 23.43) cite a journal article that is not in the repository. The thresholds 1025, 3995 and 12375 are not sourced anywhere in the workbook and no source in the repository gives them.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "LIC, LMC!B2:B199",
+      "suspicion": "Handoff from the 'Country data' audit, tested: column B is a second typed copy of 'Country data'!D6:D203. Main CEA!B5 takes the chosen country's income from 'Country data', while the two group averages it is compared with (Main CEA!B28:B29) are built from this copy, so new incomes pasted into 'Country data' (where the template tells the user to put data) would move B5 but not the averages or the classes.",
+      "why_dismissed": "Not filed: honest confidence is low that the authors would call it a slip and not a way of laying out a helper tab. The two copies agree in all 198 rows today and in the same order; the note on A1 is the same text as the note on 'Country data'!A5, so the block was copied from that tab, and a copied block of typed numbers stays typed. The template's instruction not to calculate in 'Country data' explains the separate tab but not why it is not linked. Two earlier audits by this model reached the same view, and my only new material is the figures. Linking the column (B2:B199 ='Country data'!D6 filled down) changes nothing today (recalc.py: B269:B270 unchanged). If every income were 10% higher: as built, Main CEA!B5 3499 -> 3848.9, B28:B29 unchanged, B31 34.12749112 -> 37.51272414, B270 44.90226592 -> 49.33863673 (+9.88%); with the column linked, B28 698.7444444, B29 2332.865957 (some countries change class at the fixed thresholds), B31 38.77476039, B270 50.99254379 (+13.6%). For a person to decide."
+    },
+    {
+      "cells": "LIC, LMC!C2:C199",
+      "suspicion": "The three thresholds look like the World Bank's income-group bounds for its 2020 fiscal year (low income up to 1,025, lower-middle up to 3,995, upper-middle up to 12,375, set on 2018 gross national income per person by the Atlas method; this is from memory, no source in the repository gives them). They are applied to 2022 GDP per person. So the year differs by four and the measure is GDP, not GNI.",
+      "why_dismissed": "A choice of parameter and data, not a mechanical slip, and the workbook says nothing about which thresholds were meant; the cost figures the averages are paired with are labelled 2020, which may be why that year's bounds were used. Both sides are nominal dollars, so there is no purchasing-power mismatch. For scale only: with the bounds I recall for the 2024 fiscal year (1,135, 4,465 and 13,845, set on 2022 income) recalc.py gives F2 683.7142857 -> 731.7916667, F3 2393.3 -> 2584.9, Main CEA!B31 34.12749112 -> 31.58883979 and B270 44.90226592 -> 41.57534613 (-7.41%). Some classes differ from the World Bank's own lists as a result (Vietnam 4179 is UMC here, Ethiopia 1027 is LMC)."
+    },
+    {
+      "cells": "LIC, LMC!C2:C199",
+      "suspicion": "The comparisons are strict (<1025, <3995, <12375) while the World Bank's bounds are inclusive, so a country at exactly 1025, 3995 or 12375 would fall in the higher group.",
+      "why_dismissed": "No value in B2:B199 equals a threshold (the nearest are Ethiopia 1027, Tajikistan 1076, Lesotho 993 and Eswatini 3987). recalc.py with <= in all 198 cells changes no class, no average and no result. A boundary convention, not filed."
+    },
+    {
+      "cells": "LIC, LMC!F3",
+      "suspicion": "Blanks or errors averaged in. There are none, but eleven rows carry a regional-average fill instead of their own income (in the cited geographic assessment, sources/1ufzA6eJHr 'Data GDPcapita', column D is empty for them and column G holds the region's average). Two of them are among the 50 lower-middle-income members: Eritrea (B57) and South Sudan (B167), both 2575, the Sub-Saharan Africa average. The other nine land in groups the model does not read (Cuba 15887, North Korea and Taiwan 21030, Palestine and Syria 25927, San Marino 43173 as HIC; Cook Islands and Niue 5419 and Venezuela 9359 as UMC), so none of them is in the low-income average whatever its own income would be.",
+      "why_dismissed": "The fills are faithful copies of a documented rule in the source and were recorded by the 'Country data' audit; the source's lookup and regional-average slips are already on file there. Effect on this tab's averages is small: without the two filled rows the LMC average is 2385.729 against 2393.3, and recalc.py with Main CEA!B29 set to 2385.7291666666665 gives B31 34.12749112 -> 34.24864782 and B270 44.90226592 -> 45.06104259 (+0.354%)."
+    },
+    {
+      "cells": "LIC, LMC!F5",
+      "suspicion": "Mechanical leads: F4 and F5 are read by nothing; column D is empty in rows 2 to 5; F5's range runs to row 202, three rows past the list.",
+      "why_dismissed": "The model uses only the two lower groups, so the upper two averages are by-products. Column D is a spacer between the table and the side block. The empty rows 200 to 202 match no class and add nothing to an AVERAGEIF. The sliding ranges themselves are the filed finding."
+    },
+    {
+      "cells": "LIC, LMC!F2:F3",
+      "suspicion": "Main CEA!B28:B29 read cells whose row labels in column A are Afghanistan and Albania.",
+      "why_dismissed": "F2:F5 are a side block labelled by E2:E5 (LIC, LMC, UMC, HIC) under the header 'Averages' in F1; column A of those rows belongs to the country table. B28 and B29 read the groups their labels name."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The finding lic-lmc-f3-average-ranges-slide was filed under unit main-cea-r0001-r0059 by this model; my review of it is a repeat find and I had been told of its existence and subject before examining the tab, which the review says. Choice made: the typed second copy of GDP per person was left in leads_dismissed with figures and not filed, following the rule that a low-confidence point goes to coverage. Tool note: unit.py prints one mechanical lead line per row for the 198 identical typed-constant formulas of column C; one line per pattern would be easier to read. The three units of this tab split one table whose only summary cells sit in rows 2 to 5, so a single unit would have served.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
