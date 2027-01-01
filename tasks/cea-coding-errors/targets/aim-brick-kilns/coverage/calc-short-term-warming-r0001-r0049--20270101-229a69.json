@@ -1,0 +1,67 @@
+{
+  "unit": "calc-short-term-warming-r0001-r0049",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "The whole tab, rows 1 to 81, not only this unit: the tab is small (33 formula cells, one value column), so I also examined every row of the second unit, calc-short-term-warming-r0051-r0081, in the same pass. I read every formula and followed every reference with trace.py. The tab is a copy of CEA-GHG rows 37 to 127 with the first SO2 estimate left out and two shorter horizons (GWP-4, GWP-0.8) added, so I compared it line by line with those rows. Checked: each of the four branches of the horizon switch in B48 and B66 takes its own row (GWP-100 B18/B24, GWP-20 B19/B25, GWP-4 B20/B26, GWP-0.8 B21/B27; the two typed rows are in the opposite order from CEA-GHG rows 52:53 and 56:57, and the formulas follow the new order); with B4 set to GWP-100 and to GWP-20 the tab's B42, B60 and B78 equal CEA-GHG's B72, B89 and B121 exactly (recalc.py: 506.3168974 / 49.14821891 / -60.90280385 and 506.3168974 / 170.9503266 / -213.1598135). The extrapolations B20:B21 and B26:B27 do what note D20 says (each step multiplies by the GWP-20 to GWP-100 ratio: 1600/460 = 3.48, -140/-40 = 3.5) and keep the sign. Signs: black carbon GWPs positive, SO2 negative, and B81 adds the three discounted effects, so the SO2 term enters as a subtraction, as D106 of CEA-GHG describes. Units: B8 turns kg into tons once (/1000); B47 takes 8% of 5.02 tons; all three effects are per kiln per season and are discounted with the same template formula over their own duration and delay rows (B40:B41, B58:B59, B76:B77) and the same rate (B15). Each effect's reduction share: black carbon reads the PM2.5 row B14 (right, it is a share of PM2.5), SO2 reads CEA-GHG!B111, CO2 reads B14 where B13 is meant (filed earlier, see the review). Typed values B6, B7, B9, B11, B13, B14, B18, B19, B24, B25 and the duration and delay rows equal the matching cells of CEA-GHG. Readers: no formula in any other tab reads this tab (searched every tab's formulas for its name), so nothing here reaches CEA-GHG!B321 or CEA-Health!B313, as the README says. One finding filed (B8 reads the hidden 'not used' tab) and one review written on the finding already filed for B32.",
+  "not_checked": "The typed figures against their sources: the target has no sources/ folder (whence.py finds nothing for B6 and B7), so the Brooks et al. table values (1903.12 tons of CO2, 5.02 tons of PM2.5, the two 9% reductions), the 8% black carbon share and the ICCT warming potentials (460, 1600, -40, -140) were checked only against their copies in CEA-GHG. Whether it is sound to extend a warming potential to horizons of 4 and 0.8 years by repeating the 20-to-100-year ratio is the authors' stated assumption (D20) and was not examined. The hidden tab 'Calc DALY per kiln (not used)' was read only as far as B8 needs it (rows 24 to 41).",
+  "findings": [
+    "calc-short-term-warming-b8-reads-unused-tab"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Calc Short-term warming!B32",
+      "suspicion": "B32, 'reduction in CO2 emissions after intervention', is =B14 (PM2.5 reduction); B13 (CO2 reduction) is read by nothing, which is also why the mechanical leads list B13.",
+      "why_dismissed": "Already filed as cea-ghg-b62-co2-reduction-reads-pm25-row, which lists this cell. Not filed again; I wrote a review of that finding with this tab's own recalc figures (B13 set to 0.12: B81 stays -36.68 as written, becomes 132.09 with B32 set to =B13)."
+    },
+    {
+      "cells": "Calc Short-term warming!B70:B71",
+      "suspicion": "In the SO2 effect the internal and external validity adjustments are typed (-0.2, -0.2) while the rebound line above them links (B69 = B33) and the black carbon effect links all three (B52 = B34, B53 = B35, which lead to 'CEA-Health'!B103:B104). With 'CEA-Health'!B103 set to -0.4, B36 and B54 fall from 0.05472 to 0.04104 but B72 stays 0.06992, and the tab's total B81 goes from -36.68270724 to -680.3139592 because only two of its three terms shrink.",
+      "why_dismissed": "Copied as it stands from CEA-GHG!B113:B114, where an earlier audit left the same point in its coverage record. The template gives every effect its own typed validity rows, so a separate judgement for SO2 that happens to equal the others cannot be excluded, and no note settles it. The one thing new here is that in this tab, unlike in CEA-GHG, the typed pair does reach the tab's total. Confidence that it is a slip is below what a finding needs; left for a person."
+    },
+    {
+      "cells": "Calc Short-term warming!A81",
+      "suspicion": "The total is labelled 'Total net GHG impact per kiln per year' under the heading 'Total impact per person per year', but B81 adds three totals discounted over five years (unit column: tCO2e/kiln).",
+      "why_dismissed": "Label carried over from CEA-GHG!A126:A127 and the template; the unit column is right and nothing reads the cell. Imprecise wording, not filed."
+    },
+    {
+      "cells": "Calc Short-term warming!A78",
+      "suspicion": "Labels and descriptions still speak of the two horizons of CEA-GHG although B4 is set to GWP-0.8: A78 'expressed on a 20- or 100-year basis', D48 'either a 20-year or 100-year time period', D11 'on a 100-year scale'; D14 describes the PM2.5 reduction as a 'reduction in tons of CO2' (same wording as CEA-GHG!D48); A64 says 'Estimate #2' where the tab has only one SO2 estimate.",
+      "why_dismissed": "Wording left from the block this tab was copied from; the formulas under them use the horizon chosen in B4. Untidy, and the tab's first row says what it is for. Not filed."
+    },
+    {
+      "cells": "Calc Short-term warming!B11",
+      "suspicion": "Typed 460 that no formula reads (mechanical lead).",
+      "why_dismissed": "A descriptive row repeating the GWP-100 of black carbon; the formulas read the same figure from B18. CEA-GHG!B45 is the same. Nothing to correct."
+    },
+    {
+      "cells": "Calc Short-term warming!B6:B14",
+      "suspicion": "The tab's inputs are typed copies of CEA-GHG!B40:B48 (and B18:B19, B24:B25 of CEA-GHG!B52:B57) where the discount rate, the adjustments and the SO2 share are links, so the copies will drift if the model's inputs are revised.",
+      "why_dismissed": "All equal today, and a side calculation that restates its assumptions is a layout choice, not a slip I can pin to a cell. The one reference that points at a superseded tab, B8, is filed."
+    },
+    {
+      "cells": "Calc Short-term warming!B8",
+      "suspicion": "The kiln's total SO2 is the average of two reductions divided by 11.5%, although one of the two (450 kg, 'similar SO2 as PM2.5 emissions') looks tied to the 9% PM2.5 reduction.",
+      "why_dismissed": "This is the point about 'CEA-Health'!B80 that the audit of cea-health-r0062-r0105 already left for a person; B8 and CEA-GHG!B42 inherit it. Nothing new from this tab."
+    },
+    {
+      "cells": "Calc Short-term warming!B15",
+      "suspicion": "The label suggests 1.5% or 4% and the cell reads 'CEA-Health'!B39 (1.4%).",
+      "why_dismissed": "Same link as CEA-GHG!B49; the construction of that rate is an open point already recorded for this target and was not re-examined."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA-GHG!B113:B114",
+      "note": "Typed -0.2 and -0.2 for the internal and external validity of the second SO2 estimate, where the rebound row above links and the black carbon block links all three. The copy of these two cells in 'Calc Short-term warming'!B70:B71 does reach that tab's total (B81), so if a person decides the pair should follow 'CEA-Health'!B103:B104, both places need the link."
+    },
+    {
+      "cells": "Calc DALY per kiln (not used)!B24:B41",
+      "note": "Rows 24 to 41 duplicate 'CEA-Health' rows 66 to 82 with equal values today. The only formula outside the tab that reads it is 'Calc Short-term warming'!B8 (filed as calc-short-term-warming-b8-reads-unused-tab). I did not audit the tab's upper table (rows 2 to 20, columns B to N)."
+    }
+  ],
+  "feedback": "The unit split cuts this tab at row 50 although it is one calculation of 33 formula cells; I audited both units in one pass and wrote one coverage record, under the first unit's id, so calc-short-term-warming-r0051-r0081 will still show as unaudited by this model family although it has been examined (nothing found in rows 51 to 81 beyond the typed pair B70:B71 above). The filed finding cea-ghg-b62-co2-reduction-reads-pm25-row already carried a repeat-find review by this model; I wrote a second one because it adds recalc figures for this tab that neither record had. If that is one too many, it can be dropped without loss to the finding.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

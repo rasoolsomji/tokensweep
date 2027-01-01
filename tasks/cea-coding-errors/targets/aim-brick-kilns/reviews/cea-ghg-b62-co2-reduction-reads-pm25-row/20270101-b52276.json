@@ -1,0 +1,41 @@
+{
+  "finding": "cea-ghg-b62-co2-reduction-reads-pm25-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, written to add the part the earlier records do not have: figures for 'Calc Short-term warming', which I audited row by row (both of its units). Before I read this finding I had been told only that it exists and that its record mentions 'Calc Short-term warming'!B32, so my find of that cell is not fully independent; the tab itself shows it plainly, though. Row 13 is 'Reduction in CO2 emissions' (0.09, 'Brooks RCT p. 37 Table S12'), row 14 is 'Reduction in PM2.5 emissions' (0.09, 'Brooks RCT p. 38 Table S13'). B32, 'reduction in CO2 emissions after intervention' under 'Effect 1 - CO2', is =B14. B49, 'reduction in black carbon emissions after intervention', is also =B14, which is right for black carbon (B47 = B46*B9 makes it a share of PM2.5). trace.py and the mechanical leads show B13 is read by nothing. The tab is a copy of CEA-GHG rows 37 to 127 and the slip came with it: CEA-GHG!B62 is =B48 with B47 unread, which I then checked as well. No note in either tab ties the CO2 effect to the PM2.5 measurement. Latent is the right size: both inputs are 0.09. In this tab the slip matters more than its position suggests, because the tab's total B81 is a small difference of large terms (506 tons for CO2, 2,068 for black carbon, -2,611 for SO2 at the GWP-0.8 setting in B4), so a CO2 reduction that follows the PM2.5 input can change the sign of the total. The tab feeds no result cell.",
+  "impact_check": "recalc.py, all in 'Calc Short-term warming'. B13 set to 0.12, workbook as written: B32 stays 0.09, B36 stays 0.05472, B42 stays 506.3168974, B81 stays -36.68270724. Same input with B32 set to =B13: B32 -> 0.12, B36 -> 0.07296, B42 -> 675.0891966, B81 -36.68270724 -> 132.0895919. In the other direction, B14 set to 0.12 (PM2.5 only): as written B42 506.3168974 -> 675.0891966 and B60 2068.20811 -> 2757.610814, B81 -> 821.4922954; with B32 set to =B13, B42 is unchanged, only B60 moves, and B81 -> 652.7199962. CEA-GHG!B321 and CEA-Health!B313 do not depend on this tab.",
+  "evidence": [
+    {
+      "cell": "Calc Short-term warming!B32",
+      "formula": "=B14"
+    },
+    {
+      "cell": "Calc Short-term warming!B49",
+      "formula": "=B14"
+    },
+    {
+      "cell": "Calc Short-term warming!A13",
+      "value": "Reduction in CO2 emissions"
+    },
+    {
+      "cell": "Calc Short-term warming!B13",
+      "value": 0.09
+    },
+    {
+      "cell": "Calc Short-term warming!A14",
+      "value": "Reduction in PM2.5 emissions"
+    },
+    {
+      "cell": "Calc Short-term warming!B14",
+      "value": 0.09
+    },
+    {
+      "cell": "CEA-GHG!B62",
+      "formula": "=B48"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
