@@ -1,0 +1,51 @@
+{
+  "unit": "vaccination-coverage-at-time-of-r0081-r0123",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "All 38 formula cells, each traced reference by reference with trace.py --brief and read against its label; the unit has no typed numbers. Rows 82 to 87 (relative risk) each read their own vaccine's row of 'Vaccine efficacy data'!B22:B27. Rows 89 to 94 (share of vaccine-preventable deaths) each read their own row of 'Vaccine efficacy data'!B50:B55. Rows 96 to 101 multiply each share by the same vaccine's efficacy in C75:C80, in the same vaccine order. Rows 103 to 108 divide by SUM($C$96:$C$101), which covers all six vaccines; compare.py shows them equal to 'Vaccine efficacy data'!B64:B69 in all six pairs. Rows 110 to 123 split each vaccine's weight by dose: BCG =C107; measles with row 18 of 'Adjustment for vaccines with mu' (D, E); DTP and HiB with the Penta row 15 (D, E, F); PCV with row 16 (D, E, F); rotavirus with row 17 (D, E). Each uses its own vaccine's weight and its own dose column, the marginal shares in each of rows 15 to 18 sum to one, and the fourteen dose weights sum to 1. I read 'Adjustment for vaccines with mu' rows 7 to 26 and 'Vaccine efficacy data' in full to see what is behind each link, and checked D26 (0.85) against the cell its note cites (Inputs!H21 of sources/11WUg59i_k: it matches). Downstream I followed rows 126 to 136 (same row order as 110 to 123, Penta = DTP + HiB), C146 and C147 (both SUMPRODUCTs line up row for row and agree at 0.3880029571), 'Aggregate coverage estimates'!E18:E28 and D33 (eleven doses in the same order as M10:W10), and CEA - Main!B14, B53, B54, B72, B86 and B100. I also tested whether efficacy-weighted shares are the right weights for the figure CEA - Main!B53 is used as: with B39 weighted by the unweighted shares, B52/(1 - C146*B39) reproduces the sum of the per-vaccine probabilities among the unvaccinated in 'Vaccine efficacy data'!B43:B48 (0.01627883124 both ways), so the two sets of weights are consistent with each other. I compared the construction with the parent New Incentives models in sources/ (1OJo6ncFor and 11WUg59i_k, 'Vaccine coverage' tab) and with sources/1a-RBH0SSb, whose dose-weight block is an import from an unpublished workbook and so could not be compared formula by formula. No new finding. Two points I reached independently while following the unit's references had already been filed (one on C144 of this tab, one on 'Adjustment for vaccines with mu'!E26); I wrote a review of each in place of a duplicate finding.",
+  "not_checked": "The typed vaccine efficacies ('Vaccine efficacy data'!B15:B20) and the probabilities of death behind the shares in B50:B55 beyond a glance at the formulas: they belong to that tab's units. The typed relative dose efficacies in 'Adjustment for vaccines with mu'!D7:F9 against the papers quoted in their notes. The coverage rows 63 to 73 that C146 multiplies the unit's weights by. The older-age rows of CEA - Main beyond reading how B72, B86 and B100 use B53.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccination coverage at time of!C82:C87",
+      "suspicion": "Mechanical lead: the relative-risk rows are read by nothing, which can mean a later formula points elsewhere by mistake.",
+      "why_dismissed": "They are a display copy of 'Vaccine efficacy data'!B22:B27. The only formulas that need a relative risk ('Vaccine efficacy data'!B43:B48 and B71) read that tab's own rows, correctly, and nothing on this tab calls for one."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C86",
+      "suspicion": "Mechanical lead: reads an empty cell ('Vaccine efficacy data'!B26).",
+      "why_dismissed": "BCG is left blank on purpose; the note on A86 explains it. The blank carries through as a zero weight in C100, C107 and C110, as intended."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C113:C118",
+      "suspicion": "DTP and HiB doses are both split with the same row of the adjustment tab (row 15, 'Penta'), where every other vaccine has its own row.",
+      "why_dismissed": "DTP and HiB are given together in the pentavalent vaccine (notes on A140 and on 'Adjustment for vaccines with mu'!G23), and rows 129 to 131 add the two back together by dose. The parent model does the same."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C96:C108",
+      "suspicion": "The coverage weights are efficacy-adjusted shares, while CEA - Main!B39 weights vaccine efficacy by the unadjusted shares in B26:B30; one of the two might be the wrong block.",
+      "why_dismissed": "The two belong together: deaths among all children equal deaths among the unvaccinated times (1 - sum of share x efficacy x coverage), so the coverage that pairs with an efficacy averaged by share is the one averaged by share x efficacy. Checked numerically, as described under checked."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C103:C108",
+      "suspicion": "Rows 96 to 108 recompute what 'Vaccine efficacy data'!B57:B69 already holds, so the two could drift.",
+      "why_dismissed": "Both are formulas over the same inputs (share x efficacy, normalised), not a typed copy, and they agree in all six rows. Duplication without a typed value cannot drift."
+    },
+    {
+      "cells": "Vaccination coverage at time of!C122:C123",
+      "suspicion": "Rotavirus carries 23% of the weight while its coverage in C72:C73 is zero, which pulls C146 down to 39%.",
+      "why_dismissed": "A stated assumption (note on A72: the vaccine had not been rolled out in 2017 to 2021), and the weights are right given it. The one mechanical point next to it, the typed zero in C144, is already filed and I reviewed it."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA - Main!B72",
+      "note": "Not a slip I can show, for whoever audits these rows: B72, B86 and B100 take the under-five figure B53 (coverage weighted by each dose's share of under-five mortality reduction, with rotavirus at zero coverage carrying 23% of the weight) times 0.5, 0.2 and 0.1 as the coverage of older age groups, whose own vaccine weights on 'Vaccine efficacy in older age g' differ. The notes on A72, A86 and A100 call the multipliers rough guesses, so I read it as a simplification, not an error."
+    }
+  ],
+  "feedback": "The two findings I reviewed in place of filing duplicates were written by my own model; TASK.md asks for the review anyway, and each says in its first sentence that it is a repeat find. A third filed finding next to my rows (aggregate-coverage-estimates-d6-typed-copy-of-adjustment) concerns a difference I had noticed and set aside as under the 0.1% threshold, so I did not review it: I had not reached its conclusion myself. Tool note: recalc.py still prints 'could not be recomputed and kept their stored values (Aggregate coverage estimates!D33)' when the README's replacement formula for D33 is supplied with --set and D33 does then recompute; the note is misleading in that case.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
