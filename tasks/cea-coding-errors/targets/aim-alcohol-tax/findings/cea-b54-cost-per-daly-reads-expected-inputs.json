@@ -1,0 +1,81 @@
+{
+  "id": "cea-b54-cost-per-daly-reads-expected-inputs",
+  "snapshot": "5e8d24a32543",
+  "unit": "cea-r0001-r0035",
+  "category": "wrong-reference",
+  "cells": [
+    "CEA!B54"
+  ],
+  "claim": "CEA!B54, the cost per DALY equivalent of the current random draw, turns the draw's dollar benefits back into DALYs with the income and moral weight of the 'Expected' column (B26*B35), although the health benefit row that produced those dollars multiplied the DALYs by the drawn values in the 'Randomized' column ($E$26*$E$35); it should divide by E26*E35.",
+  "evidence": [
+    {
+      "cell": "CEA!B54",
+      "formula": "=B49/(B48/(B26*B35))"
+    },
+    {
+      "cell": "CEA!B54",
+      "value": 25.47819885
+    },
+    {
+      "cell": "CEA!B42",
+      "formula": "=if(isnumber(B38), B41*($E$26*$E$35*(1+$E$27)^B38))"
+    },
+    {
+      "cell": "CEA!B1",
+      "value": "Expected"
+    },
+    {
+      "cell": "CEA!E1",
+      "value": "Randomized"
+    },
+    {
+      "cell": "CEA!B26",
+      "value": 3919
+    },
+    {
+      "cell": "CEA!E26",
+      "value": 3945.521522
+    },
+    {
+      "cell": "CEA!B35",
+      "value": 2.8
+    },
+    {
+      "cell": "CEA!E35",
+      "value": 3.137422619
+    },
+    {
+      "cell": "CEA!B46",
+      "formula": "=SUM(42:42)"
+    },
+    {
+      "cell": "CEA point estimate!B52",
+      "formula": "=B49/(B48/(B26*B35))"
+    },
+    {
+      "cell": "CEA point estimate!B42",
+      "formula": "=if(isnumber(B38), B41*($B$26*$B$35*(1+$B$27)^B38), 0)"
+    },
+    {
+      "cell": "CEA!B65",
+      "formula": "=B60/(B59/(B26*B35))"
+    }
+  ],
+  "expected": "B54 should convert with the same income per person and moral weight that row 42 used for this draw, E26 and E35, as 'CEA point estimate'!B52 converts with the same cells its own row 42 uses.",
+  "proposed_fix": [
+    {
+      "cell": "CEA!B54",
+      "formula": "=B49/(B48/(E26*E35))"
+    }
+  ],
+  "explanation": "Rows 26 and 35 of my unit are 'Country income per capita' and 'Moral weight' (years of income per DALY). Each has a central value in column B ('Expected') and a random draw in column E ('Randomized'). I followed both columns to their readers. The timeline of the CEA tab reads only column E: row 42, 'Health benefit', is the DALYs of row 41 times $E$26*$E$35, grown with income, so in this draw a DALY is worth 3945.52 x 3.1374 = 12,379 dollars. Rows 46 to 51 add up the timeline, and B54, 'Cost per DALY equivalent', divides the costs (B49) by the total benefit (B48) after turning the benefit back into DALYs. The note on A54 says so: 'the discounted costs divided by the discounted health and income benefits converted into DALY terms'. But B54 converts back with B26*B35 = 3919 x 2.8 = 10,973 dollars, the central values, which the draw's benefit rows never used. The DALYs of the draw are therefore counted at 12,379/10,973 = 1.128 DALY equivalents each, and the factor changes with every draw. The formula is character for character that of 'CEA point estimate'!B52 and of CEA!B65. In the point estimate it is right, because that tab's row 42 uses $B$26*$B$35. In B65 it is a fair approximation, because B59 and B60 are means over all trials and no single draw applies. B54 looks like a copy of one of them placed in the block that works from column E, without the column being changed; it and B65 are the only cells outside rows 26, 32 and 35 that read B26 or B35. A direct check: with income growth and the economic benefit switched off in the draw (E27 = 0, E33 = 0) the total benefit is only the health benefit, so cost per DALY equivalent must equal B49 divided by the sum of the DALYs in row 41, which is 73.92; B54 as written shows 65.53, and with E26*E35 it shows 73.92. A second check: moving only the drawn moral weight from 1.8 to 3.8 (its stated range) moves B54 from 39.72 to 21.64 as written, though the DALYs averted and the costs do not change at all; with E26*E35 it moves from 25.71 to 29.56, which is the income benefit counting for fewer DALYs as a DALY is valued more highly. Innocent readings considered: (1) that the figure is meant to be stated at the standard weight of 2.8 whatever the draw (the note mentions 2.8). That could explain B35 but not B26, which is an uncertain fact about the country, not a convention, and even for the weight it makes one averted DALY count as more or less than one DALY equivalent. (2) That the block is only a scratch copy. It is live formulas under the tab's 'Outputs' heading and its other cells all follow column E. The publisher's lead paint model on the same template has no current-draw block, so it gives no comparison. This is separate from cea-b46-outputs-not-discounted (the sums in B46:B49 do not discount and leave out government costs): that finding changes what B54 divides, not the conversion.",
+  "impact": {
+    "size": "small",
+    "basis": "A stored number is wrong today but it reaches no headline cell: B54 is read by nothing, and CEA!B62:B65, 'CEA point estimate'!B51:B52 and 'CEA with counterfactuals'!B57:B58 do not move (recalc.py: none of them changes). recalc.py with CEA!B54 set to =B49/(B48/(E26*E35)): B54 25.47819885 -> 28.74172753 (+12.8%) for the draw stored in the export. With E35 set to 3.8: 21.63513786 as written, 29.56067763 corrected; with E35 set to 1.8: 39.71969278 as written, 25.70688814 corrected. With E27 = 0 and E33 = 0: 65.52787041 as written, 73.92140268 corrected, and B49/SUM(41:41) = 73.92140268. The size of the error in any draw is the ratio (E26*E35)/(B26*B35), which with the stated ranges runs from about 0.6 to 1.5."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
