@@ -1,0 +1,40 @@
+{
+  "id": "baseline-mortality-f6-note-says-live-births",
+  "snapshot": "ef3019e47235",
+  "unit": "baseline-mortality-r0001-r0061",
+  "category": "label-mismatch",
+  "cells": [
+    "Baseline mortality!F6"
+  ],
+  "claim": "The note on Baseline mortality!F6 says the Kenyan county figures in F7:F15 are an 'annual under-5 mortality rate per 100,000 live births', but they are GBD death rates per 100,000 children under five per year, which is how F17 uses them (divided by 100,000 and not by five years, unlike the Uganda and Malawi figures in rows 33 and 38, which really are per live births).",
+  "evidence": [
+    {"cell": "Baseline mortality!F6", "value": "Under-5 mortality rate (GBD)"},
+    {"cell": "Baseline mortality!F7", "value": 1126},
+    {"cell": "Baseline mortality!F8", "value": 1282},
+    {"source": "1pKXN3AxMQ", "cell": "Raw GBD data!B19", "value": "Busia"},
+    {"source": "1pKXN3AxMQ", "cell": "Raw GBD data!D19", "value": "Under 5"},
+    {"source": "1pKXN3AxMQ", "cell": "Raw GBD data!E19", "value": "All causes"},
+    {"source": "1pKXN3AxMQ", "cell": "Raw GBD data!F19", "value": "Rate"},
+    {"source": "1pKXN3AxMQ", "cell": "Raw GBD data!H19", "value": 1126.275529},
+    {"source": "1pKXN3AxMQ", "cell": "Raw GBD data!H119", "value": 1281.560616},
+    {"cell": "Baseline mortality!A17", "value": "Annualized rate"},
+    {"cell": "Baseline mortality!F17", "formula": "=F16/100000"},
+    {"cell": "Baseline mortality!F33", "formula": "=(F32/1000)/5"},
+    {"cell": "Baseline mortality!F38", "formula": "=(F37/1000)/5"},
+    {"cell": "Baseline mortality!E45", "value": 63.09},
+    {"cell": "Baseline mortality!E50", "value": 12744043.1},
+    {"cell": "Adult mortality scaling factor!C8", "value": 8040.73853}
+  ],
+  "expected": "The note on F6 should describe the figures as annual deaths per 100,000 children under five (the GBD 'Rate' metric), not per 100,000 live births.",
+  "proposed_fix": [],
+  "explanation": "The note on the header F6 reads: 'This represents estimated annual under-5 mortality rate per 100,000 live births in 2019. It is from the IHME Data Explorer, which is not public. Publicly available subnational data from IHME only go to 2017.' The figures under it are not per live birth. All nine equal, after rounding, the GBD 2019 results for 'Deaths, Under 5, All causes, Rate' for the county named in column A, which are pasted in the workbook the RFMF tab cites (sources/1pKXN3AxMQ, 'Raw GBD data': Busia 1126.275529 against F7 = 1126, Siaya 1281.560616 against F8 = 1282, and so on). The GBD 'Rate' metric is deaths in a year per 100,000 people of the age group. The workbook shows this for the same metric in the over-5 block of this tab: Kenya's rate for ages 5 to 14 in E45 (63.09) times the population in E50 (12,744,043.1), divided by 100,000, is 8,040.2, which is the number of deaths pasted in 'Adult mortality scaling factor'!C8 (8,040.74). The formulas treat the Kenyan figures accordingly: F17, labelled 'Annualized rate', divides the weighted average by 100,000 and nothing else. The Uganda and Malawi figures are a different measure, and their note (on F20 and F36) says so correctly: 'under-5 mortality rate per 1,000 live births in 2017. It is not annualized, i.e. it represents deaths over a 5-year period', and F33 and F38 divide by 1,000 and then by 5. A reader who takes the F6 note at its word would conclude that F17 has left out the division by five that its two neighbours apply, and would be wrong: the number and the formula are right, and the words 'live births' in the note are not. (A rate per 100,000 live births for these counties would be several times larger: the usual under-5 mortality rate is a probability of dying before age five, built up over five years.) The same wording is in the notes of the sister model givewell-chlorination-mali, where it is on file as 'baseline-mortality-b10-notes-say-per-live-births'; the note here was inherited from the ILC and DSW model this workbook was adapted from, so this is the same slip in this workbook's own cell and not an independent discovery of a new kind. The note's second sentence (that the figures are from a non-public tool) I leave alone: it may have been true when written, although the same figures are in the public GBD 2019 results pasted in the cited workbook.",
+  "impact": {
+    "size": "none",
+    "basis": "The note sits on a header cell that no formula reads. F7:F15 and F17 are right as they stand (apart from the weights, which are the subject of a separate finding), and in this workbook nothing outside the tab reads F17, so rewording the note cannot change Vouchers!B125 or any other number."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
