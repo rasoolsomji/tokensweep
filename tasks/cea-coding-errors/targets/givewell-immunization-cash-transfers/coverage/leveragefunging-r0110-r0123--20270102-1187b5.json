@@ -1,0 +1,61 @@
+{
+  "unit": "leveragefunging-r0110-r0123",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "All 19 formula cells, each read against its label and traced reference by reference (trace.py --brief on B111:C123: every cell reads its own column). Row 111 (=B11) takes the total value of ZM with mCCTs, which is 'CEA Main'!B45:C45. Rows 112 to 115 multiply the net value of each scenario (rows 105 to 108) by that scenario's probability (rows 42 to 45), each scenario with its own row of both blocks; rows 105 to 108 hold no probability themselves (they are built from the 'fraction that would still happen' rows 48 to 51), so each probability enters once. Row 116 sums rows 111 to 115 and no more. Row 118 copies row 116; row 119 divides by IRD's total cost (B21:C21, which is 'CEA Main'!B53:C53); row 121 divides once by the benchmark; B123 is the two groups' value over the two groups' IRD cost, divided once by the benchmark, the same construction as CEA Main!C65 before the adjustment. Recalc checks: with LeverageFunging!B42 0.1 -> 0.2 both columns follow (C42 is =$B42), B45 and C45 fall to 0.75, B116 26.53196946 -> 24.28938834 and C116 184.9492121 -> 180.6003119, which is row 111 plus the four weighted rows, and CEA Main!C68 and Simple CEA!F38 both go to 8.976026958. Typed numbers: only the 0.00335 inside rows 121 and 123; whence.py on 'CEA Main'!B63:C63, the same figure, gives GiveDirectly!B87 = 0.00335453394 of GiveWell's 2023 analysis, the cell the notes on A121 and A123 link. Parent comparison by label (rows.py --no-values): sources/1VGE6PqqxZ Leveragefunging rows 103 to 121 (the 2021 model of this programme, the direct parent), sources/1OnKTKE8x2 New Incentives rows 339 to 356, and the final block of sources/1__kYp-jvn. The parents compute each scenario as the base value minus the scenario's net and then take a SUMPRODUCT with the probabilities; this tab adds the base once and the weighted changes, which is the same thing while the probabilities add to one (B45 is =1-sum(B42:B44)). Readers, found by searching every tab's formulas for the tab's name: CEA Main!B66:C66 (row 118), B67:C67 (row 121), C68 (B123), and Simple CEA!G35:H36 (rows 111 to 115); each takes the row and column its label names. One and two steps on: CEA Main!C69 is (C68-C65)/C65, new less old over a positive old; CEA Main!B72:C72, B81 and C87:C88 read the copies; Simple CEA!G38:H38 and F38 equal LeverageFunging!B121:C121 and B123 to every digit (compare.py). After my own examination: unit.py --leads, pick.py --existing on my rows and on the readers, and a search of the coverage records for handoffs naming this tab (three, of which one is for these rows: the pointer to the filed finding). Four filed findings match points I had reached; I reviewed each and filed nothing new.",
+  "not_checked": "The values behind the rows this unit reads (rows 1 to 108 of the tab and the CEA Main rows they come from) beyond reading the formulas: those belong to other units. The IMPORTRANGE cells in CEA Main rows 58 and 71, which feed C77 and cannot be recomputed. The typed percentile results in Simple CEA rows 47 to 52. The New Incentives model of April 2024 (sources/11WUg59i_k) lays its leverage tab out differently (two scenarios, one block per scenario), so it could be compared only in outline.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "LeverageFunging!B121:C121",
+      "suspicion": "A cash benchmark typed into the formulas where CEA Main holds it as an input (mechanical lead 5, and the filed finding leveragefunging-b121-cash-benchmark-typed).",
+      "why_dismissed": "Not dismissed: already on file, so reviewed and not filed again. The review has my recalc figures (input at 0.00344 and at 0.00335453394). The filed finding lists B123 as well; nothing needs adding to its cells."
+    },
+    {
+      "cells": "LeverageFunging!B123",
+      "suspicion": "A rounded benchmark mixed with an unrounded one, as in a sister model: the cited figure is 0.00335453394 and the workbook uses 0.00335.",
+      "why_dismissed": "No mix here: every benchmark in the workbook is 0.00335 (a search of the cell files for 0.0033 finds only 'CEA Main'!B63:C63 and the three typed copies in my rows). The difference from the source is rounding of an entered value, 0.135%, which the instructions say not to report. For the record, with the unrounded figure in B63:C63 and rows 121 and 123 reading it: CEA Main!C68 9.264793619 -> 9.252271456 and C77 11.98477005 -> 11.9685716 (-0.135% each)."
+    },
+    {
+      "cells": "LeverageFunging!B112:C115",
+      "suspicion": "A probability applied twice or not at all, or a scenario row paired with another scenario's probability; a sign flipped between the net rows and these.",
+      "why_dismissed": "Each row multiplies the net row and the probability row with the same scenario label. Rows 105 to 108 already carry the minus sign (=-sum(...)), so the rows here add; the 2021 parent has the opposite sign in the net rows and subtracts them. Checked by recalc with B42 doubled (figures under 'checked')."
+    },
+    {
+      "cells": "LeverageFunging!B119:C119",
+      "suspicion": "Dividing by the donor's spending alone where the template divides by all contributors' spending, as found in a sister model.",
+      "why_dismissed": "The label says 'per dollar spent by IRD' and the formula divides by IRD's total (row 21). The parents do the same: row 117 of the 2021 model (=B116/B20, 'IRD, total') and row 353 of the New Incentives tab in GiveWell's 2023 analysis (=B352/B277, New Incentives' own spending)."
+    },
+    {
+      "cells": "LeverageFunging!B111:C111",
+      "suspicion": "Mechanical lead 3: row 111 reads a row with a different label (row 11), and row 118 reads row 116 ('Overall').",
+      "why_dismissed": "Both are the quantity the label names: row 11 is the total value before the adjustment ('CEA Main'!B45:C45), and row 116 is the total after it."
+    },
+    {
+      "cells": "LeverageFunging!B116:C116",
+      "suspicion": "The sum replaces the parents' SUMPRODUCT of scenario totals with probabilities, so it could go wrong if the probabilities do not add to one.",
+      "why_dismissed": "B45 is =1-sum(B42:B44) and column C copies column B, so they always add to one and the two forms are equal."
+    },
+    {
+      "cells": "LeverageFunging!A119",
+      "suspicion": "A label carried over from the parent: the 2021 model's row reads 'Units of value generated per dollar spent by New Incentives'.",
+      "why_dismissed": "Corrected in this version to 'by IRD'. I found no leftover wording in rows 110 to 123; the notes on A121 and A123 link the 2023 analysis, which is what 'CEA Main'!D63 cites."
+    },
+    {
+      "cells": "LeverageFunging!B123",
+      "suspicion": "A percentage change taking the wrong sign on a negative base, or a one-sided funging row, as in sister models.",
+      "why_dismissed": "The only percentage change built on these rows is CEA Main!C69, (C68-C65)/C65, with a positive base. Simple CEA!G35:H36 are ratios to row 111, which is positive. The tab has no one-sided (MIN or MAX) row."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Simple CEA!G36:H36",
+      "note": "'Adjustment for funging' is =SUM(LeverageFunging!B112:B113)/LeverageFunging!B111: scenarios 1 and 2, with scenario 4 in the leverage row above and scenario 3 (row 114) in neither. Harmless as built, since scenario 3 is 'Government financial costs would stay the same' and its rows on the leverage tab are typed zeros (rows 63, 64, 80, 81, 97, 98), so row 114 is always 0. If that scenario were ever given content the Simple CEA would stop matching: with LeverageFunging!B44 = 0.1 and B97:C97 = 5, LeverageFunging!B121 becomes 5.374018249 and B123 9.303658705, while Simple CEA!G38 shows 5.475318568 and F38 9.347467774. I did not file it: I cannot show the omission is unintended."
+    }
+  ],
+  "feedback": "The message that gave me this unit named the finding already filed on rows 121 and 123, so my review of it is marked as not blind. Following step 8 as written, I wrote reviews of three more filed findings that I had reached on my own while following my rows' readers (simple-cea-g13-reads-total-and-spacer, cea-main-b83-additional-programs-share-typed, simple-cea-g39-under-5-cost-includes-older-deaths); all four are by my own model, so none counts as a confirmation. A small tool point: pick.py --existing exits with status 3 when it finds something, which stops a shell loop over several ranges unless the status is ignored.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

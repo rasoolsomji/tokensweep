@@ -1,0 +1,41 @@
+{
+  "finding": "simple-cea-g13-reads-total-and-spacer",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Same model as the author, so this is a repeat find and does not count as a confirmation. I found it independently: I was auditing LeverageFunging rows 110 to 123, had not been told of this finding, and had not opened the target's records. Checking that the Simple CEA's final row reproduces LeverageFunging!B121:C121, I read its first block against the main model and saw that rows 13 and 14 hold a different reference in each column: G13 ='CEA Main'!B26 and G14 ='CEA Main'!B27, against H13 ='CEA Main'!C24 and H14 ='CEA Main'!C25. CEA Main row 24 is the increase from ZM alone, row 25 the increase due to mCCTs, row 26 their sum and row 27 is empty, so column G is column H's pair moved two rows down: the cell labelled for SMS reminders reads the total and the cell labelled for mCCTs reads a blank row (its stored value is empty, where B25 holds 0). I had also noted, before opening the record, that G15 is =G13*G8 where H15 is =(H13+H14)*H8, so the column's results are right as long as G13 holds the total, and that a correction has to change G15 with the other two; the record says the same. Tried to refute: a note on the cells (none); the total being meant in G13 because this group gets ZM only (that does not explain G14 reading the row under the total). I agree with the category and with 'latent': only the two displayed inputs and the best guess G49 (=G13) can go wrong, never the tab's results.",
+  "impact_check": "My own recalc.py runs; I changed 'CEA Main'!B25 directly, where the record changed the incentive in B6. Proposed formulas alone (G13 ='CEA Main'!B24, G14 ='CEA Main'!B25, G15 =(G13+G14)*G8): Simple CEA!G13 0.03109990004 and G15 16.22394324 unchanged, G14 empty -> 0, G38 5.375393934 and F38 9.264793619 unchanged. 'CEA Main'!B25 = 0.01, workbook as it stands: CEA Main!B24 stays 0.03109990004 and B26 0.03109990004 -> 0.04109990004; Simple CEA!G13 and G49 0.03109990004 -> 0.04109990004 under the label for SMS reminders, G14 stays empty, G15 16.22394324 -> 21.44066202, G38 5.375393934 -> 7.530820373, equal to LeverageFunging!B121. Same input with the proposed formulas: G13 and G49 stay 0.03109990004, G14 -> 0.01, G15 21.44066202 and G38 7.530820373 as before, again equal to LeverageFunging!B121.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!G13",
+      "formula": "='CEA Main'!B26"
+    },
+    {
+      "cell": "Simple CEA!G14",
+      "formula": "='CEA Main'!B27"
+    },
+    {
+      "cell": "Simple CEA!H13",
+      "formula": "='CEA Main'!C24"
+    },
+    {
+      "cell": "Simple CEA!H14",
+      "formula": "='CEA Main'!C25"
+    },
+    {
+      "cell": "Simple CEA!G15",
+      "formula": "=G13*G8"
+    },
+    {
+      "cell": "Simple CEA!H15",
+      "formula": "=(H13+H14)*H8"
+    },
+    {
+      "cell": "CEA Main!B26",
+      "formula": "=B24+B25"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

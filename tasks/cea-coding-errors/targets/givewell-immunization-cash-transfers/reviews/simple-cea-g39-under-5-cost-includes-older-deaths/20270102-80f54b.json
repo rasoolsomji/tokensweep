@@ -1,0 +1,42 @@
+{
+  "finding": "simple-cea-g39-under-5-cost-includes-older-deaths",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Same model as the author, so this is a repeat find and does not count as a confirmation. I came to the point independently: I was auditing LeverageFunging rows 110 to 123, had not been told of this finding, and had not opened the target's records. Simple CEA!G35:H36 read my rows (rows 111 to 115) and feed two cells, G38:H38 and G39:H39. Row 38 reproduces LeverageFunging!B121:C121 to every digit. Row 39 has no counterpart on the leverage tab, so I set it against the main model's two cost-per-life cells and saw the extra factor (1+G24): G24 is 'CEA Main'!B34/'CEA Main'!B31, units of value from deaths after age 5 over units of value from under-five deaths, and CEA Main!C87, which carries the same 'under 5' wording, has no such term. I had also compared the last row of the Simple CEA in the New Incentives model (sources/11WUg59i_k), which is labelled 'Final cost per life saved' and scales by a ratio of death counts, before I opened the record. Where I stood before reading the record was less settled than the record is, and I say so because it bears on the confidence: there is a third reading under which the formula is what was meant, a cost per under-five-equivalent life, that is, all mortality value expressed in under-five deaths. Nothing in the workbook says that, but nothing rules it out either, and under it the only fault is a loose label. What moved me to 'confirmed' is the arithmetic: without the term the two columns combine to 5702.121131, which is CEA Main!C87 (5699.579809) to within 0.04%, the gap being the two tabs' different weighting of leverage; with the term they combine to 4659.67378, which is neither C87 nor C88 (4461.8954). A restatement that lands on the main model's figure once one factor is removed, under a label shared with that figure, is more likely a slip than a third measure. Against an all-ages reading the factor is the wrong ratio as well: deaths after age 5 are 27.7% of under-five deaths in both columns (0.04918109025 over 0.1772995432), where G24 is 22.4%. So under two of the three readings the cells do not hold what the label says. I agree with 'inconsistent-formula' and with medium confidence; a person has to choose which side to change. Size: nothing reads the row, so no output moves; 'small' for a stored figure that is wrong today follows what other records in this project do.",
+  "impact_check": "My own recalc.py run. Simple CEA!G39:H39 set to =G11/(G18*(1+G33)*(1+G34)*(1+SUM(G35:G36))), filled across: G39 7837.449097 -> 9590.818204, H39 4190.871825 -> 5128.440299 (+22.4% each); Simple CEA!G20 8310.109915 and H20 5094.147411, CEA Main!C87 5699.579809, C88 4461.8954 and C68 9.264793619 unchanged. Both groups together, total cost over the sum of each group's cost divided by its row 39 figure (arithmetic on recalc.py's values): 5702.121131 without the term, 4659.67378 with it.",
+  "evidence": [
+    {
+      "cell": "Simple CEA!G39",
+      "formula": "=G11/(G18*(1+G24)*(1+G33)*(1+G34)*(1+SUM(G35:G36)))"
+    },
+    {
+      "cell": "Simple CEA!G24",
+      "formula": "='CEA Main'!B34/'CEA Main'!B31"
+    },
+    {
+      "cell": "Simple CEA!G35",
+      "formula": "=LeverageFunging!B115/LeverageFunging!B111"
+    },
+    {
+      "cell": "CEA Main!C87",
+      "formula": "=SUM(B53:C53)/(SUM(B30:C30)*(1+C42)*(1+C43)*(1+C69))"
+    },
+    {
+      "cell": "Deaths at older age groups!B48",
+      "value": 0.04918109025
+    },
+    {
+      "cell": "CEA Main!B30",
+      "value": 0.1772995432
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Simple CEA!E42",
+      "value": "Final cost per life saved"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
