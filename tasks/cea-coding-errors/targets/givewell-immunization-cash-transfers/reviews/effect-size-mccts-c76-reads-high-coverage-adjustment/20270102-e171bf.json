@@ -1,0 +1,49 @@
+{
+  "finding": "effect-size-mccts-c76-reads-high-coverage-adjustment",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, before reading the finding, its reviews or any record of this target, while auditing rows 42 to 86 of 'Effect size - mCCTs' (unit effect-size-mccts-r0042-r0086), the unit that holds C76. This is a repeat find by the model that wrote the finding, and the fourth such review, so it adds no independent confirmation. What I had been told beforehand was general: that in sister models a column sometimes read its neighbour's input, and that no finding was on file for these rows; no cell was named. The unit's printout shows row 76 as the only row of the baseline block with two patterns: B76 and C76 both end in 'Baseline vaccination coverage i'!B$35, where rows 74, 75, 77, 78 and 79 are one pattern across B and C, so their column C cells end in C$35. Row 35 of that tab is 'Coverage adjustment for those without a cell phone', typed 1 for high coverage districts (B) and 1.025 for low coverage districts (C); its note says coverage is higher among those with a cell phone, who are the ones eligible for the transfers. C76 takes the low coverage districts' Penta-2 coverage (C6, C9, C12, all 0.545392) and multiplies it by the other group's 1, so it holds the unadjusted 0.545392. The second benchmark's copy of the same cell, C100, ends in C$35 and holds 0.5590268. Nothing on the row or the cell explains an exception for Penta-2, and trace.py on 'Baseline vaccination coverage i'!B35:C35 lists 24 readers, all in rows 74 to 79 and 98 to 103 of this tab, of which C76 is the only one under a different column from the cell it reads. The slip travels through my unit: C53 =C76 (the baseline in the best guesses), C67 =C53+C60 (read by Costs!C13), C83 =(1-C76)*$B221*C$2 (benchmark 1's Penta-2 effect) and, outside it, C124 =C76 (benchmark 3's baseline). Benchmark 2 is unaffected because it has its own, correct, baseline. The proposed formula is the one I would write, and the size is right.",
+  "impact_check": "recalc.py with 'Effect size - mCCTs'!C76 set to =average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!C$35: C76 0.545392 -> 0.5590268 (+2.5%); C83 0.038111047 -> 0.03696800397; C131 0.1537575171 -> 0.1491459551; C60 0.07679188152 -> 0.0764055084; C39 0.09702022412 -> 0.09690963722 (-0.114%); 'CEA Main'!C48 0.1313192323 -> 0.1312548368; Costs!C13 0.5321367731 -> 0.5343448442 (+0.415%); 'CEA Main'!C68 9.264793619 -> 9.248989182 (-0.171%); 'CEA Main'!C88 4461.8954 -> 4470.032886 (+0.182%); 'CEA Main'!C77 11.98477005 -> 11.96491748 (-0.166%).",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!C76",
+      "formula": "=average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!B$35"
+    },
+    {
+      "cell": "Effect size - mCCTs!C76",
+      "value": 0.545392
+    },
+    {
+      "cell": "Effect size - mCCTs!C100",
+      "formula": "=average('Baseline vaccination coverage i'!C6,'Baseline vaccination coverage i'!C9,'Baseline vaccination coverage i'!C12)*'Baseline vaccination coverage i'!C$35"
+    },
+    {
+      "cell": "Effect size - mCCTs!C100",
+      "value": 0.5590268
+    },
+    {
+      "cell": "Baseline vaccination coverage i!B35",
+      "value": 1
+    },
+    {
+      "cell": "Baseline vaccination coverage i!C35",
+      "value": 1.025
+    },
+    {
+      "cell": "Effect size - mCCTs!C53",
+      "formula": "=C76"
+    },
+    {
+      "cell": "Effect size - mCCTs!C83",
+      "formula": "=(1-C76)*$B221*C$2"
+    },
+    {
+      "cell": "Effect size - mCCTs!C124",
+      "formula": "=C76"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

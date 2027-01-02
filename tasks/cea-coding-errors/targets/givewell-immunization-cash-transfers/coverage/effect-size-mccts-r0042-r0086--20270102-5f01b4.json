@@ -1,0 +1,46 @@
+{
+  "unit": "effect-size-mccts-r0042-r0086",
+  "snapshot": "2b1cfde27e35",
+  "completed": true,
+  "checked": "Every formula row of rows 42 to 86 of 'Effect size - mCCTs', read against its label and unit, with the rest of the tab (rows 1 to 41 and 87 to 243) read for context. Helper (rows 43 to 47): derived the line from its two points, checked C43 and C44 take the high and low incentive columns of rows 212 to 217, and recomputed the weights in rows 35 to 38 with recalc.py at the high arm's incentive, in both columns and with benchmark 4's weight set to 0. Baselines (rows 51 to 56 and 74 to 79): traced each cell to 'Baseline vaccination coverage i' rows 4 to 17 and row 35, checked the vaccine named by each row (BCG row 4; Penta-1, 2, 3 the average of the PCV, DTP and HiB rows for that dose; measles rows 16 and 17), the column of every reference, and compared rows 74 to 79 with the second benchmark's copy in rows 98 to 103. Best guesses (rows 58 to 63): read each of the four terms against the row that applies the same benchmark's adjustments at the weighted level (rows 11, 18, 25, 32), checked the row of the per-visit effect each term reads (81 to 86, 105 to 110, 129 to 134, 146 to 151), and tested that weighting C58:C63 by the death shares in C88:C93 reproduces C39. Rows 65 to 70: baseline plus effect for the same visit and column. Implied effects (rows 81 to 86): checked the unit (share of the unvaccinated reached per dollar, times dollars, times one minus baseline, giving percentage points), that column B of rows 220 to 224 is the high incentive arm, that each row reads its own visit (BCG reading Penta-1's row is explained by the note on A81), and the two check columns E and F. Readers in other tabs, found by searching every formula for the tab's name: 'CEA Main'!B25:C25 (row 3, the weighted effect), 'CEA Main'!B48:C48, LeverageFunging!B23:C23 and B26:C26 (average of rows 58 to 63, unweighted, for the numbers vaccinated and the government and Gavi costs), Costs!B13:C13 (average of rows 65 to 70, the share of the six visits completed, which also scales the consumption benefit in 'CEA Main' row 38), 'Consumption benefits'!B9:C9 (row 21). Each takes the rows and column its label names. Three slips came out of this, all already on file when I looked after finishing (see findings and feedback): B43, C76 and the benchmark 3 term of C58:C63. I wrote a review of each with my own recalc.py figures and filed nothing new. Handoffs tested: the all-infants base of rows 74 to 79 (dismissed below), the column B cells B25 and B58:B63 (confirmed, in my review of effect-size-mccts-c58-benchmark-3-omits-internal-validity), B43 (review), G58:H58 (dismissed below).",
+  "not_checked": "The only typed number in the unit is B44 = 0, so whence.py had nothing to test here. I did not check the typed trial and study figures in rows 163 to 243 that my rows depend on (the Korangi baselines and effects in rows 198 to 210, the incentive sizes in rows 212 to 217, the New Incentives figures in rows 163 to 182, the UChicago counts in rows 235 to 243): they belong to other units, and the papers they cite are not in the repository. 'Vaccine efficacy and deaths amo' rows 57 to 62 (the death shares) and 'Effect size - ZM' rows 20 to 25 were read only far enough to see that their labels match the six visits. No older version of this tab is in sources/ (the 2021 model holds the effect as typed numbers, and the outdated BOTEC uses separate high and low incentive tabs with typed weights), so nothing here could be compared with a parent.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Effect size - mCCTs!B74:C79",
+      "suspicion": "Handoff from the auditor of the coverage tab: these baselines read the all-infants rows 4 to 17 of 'Baseline vaccination coverage i' while 'Effect size - ZM' reads the ZM-enrolled rows 20 to 33, though transfers go to enrolled children.",
+      "why_dismissed": "The workbook shows the all-infants base is deliberate here. Row 35 of the coverage tab, 'Coverage adjustment for those without a cell phone', exists to turn all-infants coverage into coverage among those eligible for mobile transfers (its note: 'We estimate effect of mCCTs among those with access to a cell phone and who are therefore eligible to receive mobile-based incentives'), and its only readers are these rows and rows 98 to 103. The ZM tab's note on A35 gives its own reason for using the enrolled rows (reminders reach only the enrolled). Which population is the better base is the authors' call, not a slip."
+    },
+    {
+      "cells": "Effect size - mCCTs!G58:H58",
+      "suspicion": "Handoff: the check cell G58 is =MIN(E58,C129), capping only the BCG effect at benchmark 3's, while G59:G63 copy column E; if a cap was meant for every visit the other five rows lack it.",
+      "why_dismissed": "Columns E to H of rows 58 to 63 sit under the heading 'Checks' (E56) with no labels; E58:E63 are the weighted effects without any adjustment, F58 and H58 their death-share weighted sums, and nothing reads any of them. With no label there is nothing to say what G was meant to hold, and no number depends on it."
+    },
+    {
+      "cells": "Effect size - mCCTs!B58:B63",
+      "suspicion": "Column B has three terms where column C has four: the benchmark 4 term is missing.",
+      "why_dismissed": "Deliberate: the UChicago study covers the seven mCCT districts only, B38 is typed 0, rows 27 to 32 are empty in column B and B39 also has three terms. (The missing B$24 in the third term is a different matter and is in my review of the filed finding.)"
+    },
+    {
+      "cells": "Effect size - mCCTs!C43:C44",
+      "suspicion": "The helper's incentive sizes average all six visits of rows 212 to 217, including BCG, for which the trial measured no effect (note on A197), so the two anchor points of the line might be meant to cover five visits.",
+      "why_dismissed": "The model's own incentive ('CEA Main'!C6) is paid at all six visits including BCG, and the helper compares that per-visit amount with the trial arms' per-visit amounts; averaging six visits is consistent with that. Five visits would give 2.475 and 0.825 against 2.45 and 0.8167, and no label says which was meant. A choice, not a slip."
+    },
+    {
+      "cells": "Effect size - mCCTs!B65:C70",
+      "suspicion": "'Implied vaccination rates with incentives' adds only the cash transfer effect to the baseline, not the ZM effect, yet Costs!B13:C13 uses the average as the share of visits completed by those eligible.",
+      "why_dismissed": "The baseline is observed coverage from 2020 to 2022, which the note on 'Effect size - ZM'!A35 says already includes the effect of ZM, so adding the ZM effect again would count it twice. The base is all infants with the cell phone adjustment, as in the first lead above."
+    },
+    {
+      "cells": "Effect size - mCCTs!B81:C82",
+      "suspicion": "BCG (row 81) and Penta-1 (row 82) both read row 220, the Penta-1 rate.",
+      "why_dismissed": "Explained by the note on A81: 'We benchmark the effect on BCG using the effect on Penta-1, which is the next vaccine in the sequence.' Row 219 (BCG) holds a dash."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The three slips I found in this unit (B43, C76, and the internal validity factor missing from C58:C63 and B58:B63) were all on file already, written by my own model from other units between 30 December and 1 January, and each already had at least one review by the same model. I had been told before starting that no filed finding named a cell in rows 42 to 86; pick.py --existing, run after my examination, listed all three. Following TASK.md step 8 I wrote a review of each and filed nothing, so this cycle adds no confirmation from a second model family: the three findings still need a reviewer from another family. For independence, what I was told beforehand: the general kinds of slip found in effect-size blocks of sister models (a column reading its neighbour's input, an adjustment applied twice or in one place only, and others), with no cell of this tab named. The finding effect-size-mccts-c58-benchmark-3-omits-internal-validity lists C58:C63 only; its explanation mentions the column B cells, and a maintainer may want B58:B63 and B25 added to its cells (figures are in my review). Tool note: unit.py prints row 76 as two patterns, which is what exposed C76; trace.py --brief on the same row prints B76 and C76 as two one-cell patterns and says nothing about C76 reading column B of row 35 (it only omits the line 'every cell reads its own column'), so the slip is easy to pass over there.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
