@@ -1,0 +1,61 @@
+{
+  "id": "costing-j2-india-header-typed",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "reach-r0001-r0056",
+  "category": "hardcoded-value",
+  "cells": [
+    "Costing!J2"
+  ],
+  "claim": "Costing!J2 holds the typed text 'India' where the other nine country headers of the row are =Reach!F2 to =Reach!O2, and the price level in Costing!J86 and the salary and PPP imports under 'Cost Conversions'!F1 are looked up by that typed name, so column J's costs would not follow a change of country in Reach!J2.",
+  "evidence": [
+    {
+      "cell": "Costing!J2",
+      "value": "India"
+    },
+    {
+      "cell": "Costing!I2",
+      "formula": "=Reach!I2"
+    },
+    {
+      "cell": "Costing!K2",
+      "formula": "=Reach!K2"
+    },
+    {
+      "cell": "Reach!J2",
+      "value": "India"
+    },
+    {
+      "cell": "Effects!J2",
+      "formula": "=Reach!J2"
+    },
+    {
+      "cell": "Cost Conversions!F1",
+      "formula": "=Costing!J2"
+    },
+    {
+      "cell": "Costing!J86",
+      "value": 0.2450835805
+    },
+    {
+      "cell": "Costing!J28",
+      "formula": "=$F$29*(J86/$F$86)"
+    }
+  ],
+  "expected": "Costing!J2 should read the country name from Reach!J2, as F2:I2 and K2:O2 do.",
+  "proposed_fix": [
+    {
+      "cell": "Costing!J2",
+      "formula": "=Reach!J2"
+    }
+  ],
+  "explanation": "Reach row 2 is the one place where the ten country names are typed. Every other tab takes its headers from there: Effects, Results and 'Tractability & Counterfactuals' have =Reach!F2 to =Reach!O2 in all ten columns, and Costing has the same in F2:I2 and K2:O2. Costing!J2 alone is typed text. The headers are not decoration: the model looks data up by them. Reach row 10 and Effects rows 10, 22, 23 and 29 match the country name in row 2 of their own tab against the pasted tables; Costing row 86 filters the price-level table on the name in Costing row 2 (J86 is FILTER(data_pricelevel!$BP:$BP,data_pricelevel!$A:$A=J2)); and 'Cost Conversions' row 1 reads Costing row 2 (F1 =Costing!J2), and its rows 2, 6 and 10 import the salaries and the PPP factor for the name in row 1. So the name in Costing!J2 decides which country's price level and salaries column J is costed with, and it is the only one of the ten that does not come from Reach. Today both cells say India, so nothing is wrong. If the country in Reach!J2 is changed, the births (Reach!J10) and the mortality rates in Effects follow, while the price level in Costing!J86 (read by J28, J37 and J52) and the imports under 'Cost Conversions'!F1 stay India's. The country list of this workbook has been changed before (the cost tabs were adapted from another model with a different list), so this is an input the authors revise. I looked for a reason for the exception: there is no note on the cell, column J's other Costing formulas are the same patterns as their neighbours, and nothing marks India as special in this tab. An earlier coverage record (reach-r0058-r0104) dismissed the typed header on the ground that no formula reads it; trace.py shows two readers, Costing!J86 and 'Cost Conversions'!F1.",
+  "impact": {
+    "size": "latent",
+    "basis": "No number changes today: J2 and Reach!J2 hold the same text. Shown with recalc.py by putting another of the model's countries in Reach!J2 (--set 'Reach!J2=Ghana'; the pasted tables hold only the ten countries). As built: Costing!J2 stays India and Costing!J86 stays 0.2450835805 (India's price level), 'Cost Conversions'!F1 stays India, while Reach!J10 goes 23219488 -> 888947 and Effects!J10 0.017293836 -> 0.021222675; Results!J6 76.42146616 -> 69.86047627 and Results!J10 99.13265298 -> 85.95651699. With the fix (Costing!J2 ==Reach!J2) and the same change: Costing!J86 0.2450835805 -> 0.3154807898 (Ghana's), Results!J6 76.42146616 -> 74.79912416 and Results!J10 99.13265298 -> 90.89516488. The second pair still understates the difference, because recalc.py cannot re-run the salary imports in 'Cost Conversions'!F2 and F6, which would also change."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

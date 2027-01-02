@@ -1,0 +1,78 @@
+{
+  "unit": "reach-r0001-r0056",
+  "snapshot": "cd97bfa0f3a4",
+  "completed": true,
+  "checked": "Every row of the unit, in order, with my own examination finished before I looked at other agents' leads. Rows 4 to 8 (totals at scale): row 4 copies row 15 (births reached), row 5 copies row 16 (facilities), row 6 divides facilities by $E$20 (facilities one master mentor can train a year), rows 7 and 8 divide the mentors by $E$34 and $E$35 with a floor of 1; one pattern per row, every cell in its own column, the $ anchors on column E correct (trace.py --brief). Row 10: the lookup by country name and the year 2023 into 'Data for Reach - # Births'; I listed the 2022 to 2024 rows of that table for all ten countries and each stored value is the country's own 2023 figure in column D (2024 is in the projection column E and is not taken); the ten names in Reach row 2 match the table's spellings exactly, including the accented Cote d'Ivoire. Row 11 (typed facility-delivery shares): compared each with its cell note; five quote a percentage that equals the cell (H, L, M, N, O), four give only a link (F, I, K) or no note (G), and India's differs from its quotation (filed). Row 12 = row 11 x row 10, row 13's thresholds against its description (under 1,000,000 facility births 75%, over 5,000,000 37.5%, else 50%; the test is on row 12, facility births, as the text says), row 14 = row 38, row 15 = row 12 x row 13, row 16 = row 15 / row 14: shares are of the quantity they multiply and the units work out (births / births per facility = facilities). Rows 20 to 27: E21 sums E22:E27, the six day counts and nothing else; E20 = 3*47/E21 against its description; E26 = 2*(46/2)/7 against the arithmetic written out in B26 (23 calls x 2 hours / 7 hours = 6.57 days); the typed 4, 1, 4, 4 and 3 against their descriptions. Rows 31 to 35: E34 = E33*E32; E33 = 10 agrees with the 30 mentors in 3 sessions quoted in Costing!B30. Rows 38 to 40: ten different formulas per row, so I read each country section (rows 58 to 220) far enough to see that each cell takes the final figure of its own country's block, in births per facility per year, from its own column: F218, the average of four Nigerian estimates, the geometric means for Pakistan, Chad and Guinea-Bissau, I194, J182, M145, N159, O212; rows 39 and 40 are bounds that nothing reads. Rows 46 to 56: G46 sums G47:G48; the rest are typed context figures that nothing reads. Readers: followed rows 4 to 8 into Costing rows 19, 23, 27, 35, 51 and 57 and Effects row 4, and rows 10 and 12 into the country sections that read them (G75, H86, I190:I192, M130, M135, M136, N159, O212): each takes its own column and the row its label names (facilities for per-facility costs, mentors for per-mentor costs, births for commodities and DALYs; national births in M135 and M136 where the share is of all births, facility births elsewhere). Followed row 2 into the header rows of Costing, Effects, Results, 'Tractability & Counterfactuals' and 'Cost Conversions', which is where the typed India header in Costing turned up (filed). The tab has no ramp-up by year: rows 1 to 56 are all 'at scale', and the only year in them is the 2023 of row 10, so the habit of using Ghana's years that is on file for the set-up costs has no counterpart here. whence.py on F11:O11, E22:E35 and G47:G56 found only chance matches: the two source workbooks do not cover these inputs. Measured each candidate with recalc.py. Then pulled, ran unit.py --leads and pick.py --existing, and searched the coverage records for handoffs naming this tab: one handoff (Reach!F31:F32), tested below, and one filed finding on G38, which I had found myself and have reviewed.",
+  "not_checked": "The typed shares in row 11, the Nigerian survey figures in rows 47 to 56 and the day counts in rows 22 to 27 against the publications they cite: none is in the repository. The country sections below row 57 were read only to check what rows 38 to 40 take and what reads rows 10 and 12; rows 58 to 104 have their own audit, and I did not audit rows 105 to 220 (see handoffs). Costing, Effects and the results tabs only where they read this unit.",
+  "findings": [
+    "costing-j2-india-header-typed",
+    "reach-j11-india-share-contradicts-note"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Reach!E32",
+      "suspicion": "Handoff from the audit of rows 58 to 104, and my own reading: the 5 training sessions a year per in-house trainer does not follow from its description ('Assume 70% of their time on training sessions') and the 16 days in E31. 5 sessions of 16 days is 80 days, about a third of a working year; 70% of 250 days over 16 days is about 11, as the reviewer's comment in F32 works out. Costing!B29 also costs '2 trainings' per mentor, while E34 = E33*E32 gives each mentor one place in one session a year.",
+      "why_dismissed": "The workbook acknowledges it: F32 is a reviewer's open question on exactly this cell ('How did we get this number?') and F31 marks the 16 days 'Not used', so it is an unresolved judgement and not a slip I can name a correction for. For a person, the figures: with E32 ==250/E31*0.7 (10.94), E34 goes 50 -> 109.375, the trainers in row 7 fall by 54% (Ghana to the floor of 1), Results!F6:O6 fall by 0.27% (Ghana) to 0.69% (India), except Guinea-Bissau and Sierra Leone, which are already at the floor and do not move, Results table!C13 41.30669301 -> 41.13069391 (-0.43%) and D13 52.41816167 -> 52.24216257 (-0.34%)."
+    },
+    {
+      "cells": "Reach!E25",
+      "suspicion": "The description says mentors visit twice a year 'for 1 day at a time. Plus one day for travel', which could be 2*1+1 = 3 days; the cell holds 4.",
+      "why_dismissed": "4 is the other natural reading (two visits of one day plus one travel day each), so value and text agree. With 3, E20 goes 6.246835443 -> 6.536423841 and Results table!C13 falls 1.69%."
+    },
+    {
+      "cells": "Reach!E26",
+      "suspicion": "The phone-call days assume 46 working weeks (B26) while the mentor's year in E20 is 47 weeks (B20).",
+      "why_dismissed": "Two separately stated assumptions, each matching its own description; nothing says they must be equal. With 47 in E26, Results table!C13 rises 0.24%."
+    },
+    {
+      "cells": "Reach!F13:O13",
+      "suspicion": "The coverage share steps down at the thresholds, so a country just under 1,000,000 facility births reaches more births than one just over (Angola, 856,449 addressable, reaches 642,337; a country with 1,000,000 would reach 500,000).",
+      "why_dismissed": "The formula does exactly what B13 describes; the step is a modelling choice."
+    },
+    {
+      "cells": "Reach!I16",
+      "suspicion": "Ethiopia's facilities reached come to exactly 3,814, which is every hospital and health centre in the country (I185 + I186 = 227 + 3587), although row 13 says half of facility births are covered. The 50% coverage in I13 and the 50% 'discount for neglectedness' on births per facility in I193 cancel.",
+      "why_dismissed": "Each step is as its label says: the discount is described as reaching smaller facilities, and the note on I38 says the Ethiopian figures are uncertain. A consequence of two judgements, not a wrong reference. For scale: with I193 at 0.75 the facilities fall to 2,543 and Results!I6 from 35.96 to 25.24."
+    },
+    {
+      "cells": "Reach!L11",
+      "suspicion": "Guinea-Bissau's and Cote d'Ivoire's shares (L11, O11) are births attended by skilled personnel, not births in facilities as the row label says.",
+      "why_dismissed": "Each note says so openly; a choice of proxy where no facility figure was found."
+    },
+    {
+      "cells": "Reach!H11",
+      "suspicion": "Pakistan's note lists 70% for 2017/18 and then quotes 'Seventy-one percent'.",
+      "why_dismissed": "The cell equals the sentence the note quotes (0.71). The difference is one point and not reportable either way."
+    },
+    {
+      "cells": "Reach!F38:O38",
+      "suspicion": "Mechanical lead: ten different formulas in one row, and the countries pool their estimates differently (one figure, an average, a geometric mean).",
+      "why_dismissed": "Each country section was built separately from different evidence, and each cell takes its own section's final figure in births per facility per year. Nigeria's inclusion of an estimate described as unused is the filed finding I reviewed."
+    },
+    {
+      "cells": "Reach!F39:O40",
+      "suspicion": "Mechanical leads: the upper and lower bounds are read by nothing, as are G46 and G49:G56 and the 16 days in E31.",
+      "why_dismissed": "Bounds and context shown for the reader; the model has no sensitivity rows that should read them. E31 is marked 'Not used' in F31."
+    },
+    {
+      "cells": "Reach!F6:O6",
+      "suspicion": "Mentors are counted at 3 working days a week (E20) and Costing row 23 pays each a full-time yearly salary; row 25 also adds travel days although the 3 days a week already 'allow for travel'.",
+      "why_dismissed": "B20 states the 3 days as an allowance on a full-time post, and Costing!A24 says 'per full time MM'. Judgements, consistent with their labels."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Reach!J180",
+      "note": "India's births per facility (J182, read by J38 and so by every India result) rest on this cell. Its label is 'Percent of institutional deliveries that happen outside of PHCs and private facilties' but the formula is =J178/sum(J177:J179): deliveries at PHCs (46.3%) over home + PHC + private (76.0%), which is 61.1%, a share in PHCs, with home deliveries in the base. J181 then multiplies it by total deliveries, by the institutional share (J166) and by the public share (J167), so home and private deliveries look to be removed twice, and J182 divides by J176, a count that includes the 1,702 PHCs although J181's label says PHCs are excluded. I could not tell what was intended without the cited table (Mustafa 2021, Table 3; the three shares sum to 76%, so a fourth category exists). Figures: as built J182 = 466.6; with the label's reading, =(1-SUM(J177:J179))/(1-J177) = 26.5%, J182 = 202.2, Results!J6 76.42 -> 173.92 (+128%) and Results table!C13 41.31 -> 53.49 (+29.5%); with PHC over PHC + private, J182 = 525.5, Results!J6 -10.9%, C13 -2.5%. Not audited by me; for whoever takes rows 163 to 182."
+    },
+    {
+      "cells": "Reach!M133",
+      "note": "Sierra Leone, 'Percent of births that took place in comunity health centers (estimate)' is =100%-(M132-M131) = 45%. M132 (72%) is births at home or at lower-level posts and M131 (17%) is births at home, so M132-M131 is the share at lower-level posts and one minus it is home plus hospitals and health centres, not health centres alone. It feeds only M136 (estimate 1), which nothing reads (M38 takes M145), so no result moves. M131 is also a typed copy (=1-83%) of the share held in M11. Not audited by me."
+    }
+  ],
+  "feedback": "1. The coverage record of reach-r0058-r0104 dismissed the typed header Costing!J2 as 'no formula reads it'. trace.py shows two readers (Costing!J86 and 'Cost Conversions'!F1), so I filed it as latent. 2. For Reach!J11 I followed TASK.md's rule for a value that contradicts its own note and used impact 'unknown' with both readings, although the cost per DALY moves by at most 0.13% under either; the size scale has no way to say that a country's total impact and budget move by 5% while the ratio does not. 3. The filed finding on G38 was written by my own model; I reviewed it as a repeat find, as AGENTS.md asks, with confidence medium where the finding says high. 4. This cycle was interrupted after the findings and the review were written and before the coverage record; I read the records back and validated them before finishing. 5. Following the coordinator's brief, I did not run the review picker.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

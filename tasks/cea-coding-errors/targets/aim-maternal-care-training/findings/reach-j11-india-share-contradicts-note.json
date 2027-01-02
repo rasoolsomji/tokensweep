@@ -1,0 +1,55 @@
+{
+  "id": "reach-j11-india-share-contradicts-note",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "reach-r0001-r0056",
+  "category": "transcription-error",
+  "cells": [
+    "Reach!J11"
+  ],
+  "claim": "India's proportion of facility deliveries (Reach!J11) is typed as 0.78, but the note on the cell gives its source as the sentence 'The share of institutional births in total registered births is 74.%': the value and its own note disagree by about four percentage points.",
+  "evidence": [
+    {
+      "cell": "Reach!J11",
+      "value": 0.78
+    },
+    {
+      "cell": "Reach!A11",
+      "value": "Proportion of facility deliveries"
+    },
+    {
+      "cell": "Reach!H11",
+      "value": 0.71
+    },
+    {
+      "cell": "Reach!L11",
+      "value": 0.61
+    },
+    {
+      "cell": "Reach!M11",
+      "value": 0.83
+    },
+    {
+      "cell": "Reach!N11",
+      "value": 0.62
+    },
+    {
+      "cell": "Reach!O11",
+      "value": 0.84
+    },
+    {
+      "cell": "Reach!J12",
+      "formula": "=J11*J10"
+    }
+  ],
+  "expected": "J11 should hold the share its note quotes (74 point something per cent; the last digit is missing from the note), or the note should cite the source of 78%.",
+  "explanation": "Row 11 holds one typed share per country and each cell's note gives where it came from. The note on J11 reads, in full: '\"The share of institutional births in total registered births is 74.%\" https://vajiramandravi.com/current-affairs/number-of-births-and-deaths-in-india/'. The cell holds 0.78. The quoted figure has lost its last digit, but whatever that digit was, 74.x% does not round to 78%. In the five other columns whose note quotes a percentage, the cell equals the quotation exactly: Pakistan 'Seventy-one percent' and 0.71, Guinea-Bissau '61 per cent' and 0.61, Sierra Leone '83%' and 0.83, Angola '62%' and 0.62, Cote d'Ivoire '84 %' and 0.84. India is the only column where they differ. The source workbooks in sources/ do not cover this input (whence.py finds only chance matches), and the cited page is not in the repository, so I cannot tell which side is wrong: the value may be a mistyped 0.74, or the figure may have been replaced from another source and the note left behind. No other cell in the workbook holds a national facility-delivery share for India (J166, 84.8%, is for Bihar alone). Filed as a value that contradicts its own note, with the effect under both readings, as the task asks.",
+  "impact": {
+    "size": "unknown",
+    "basis": "recalc.py. Reading 1, the note is out of date and 0.78 is intended: no number changes. Reading 2, the note is right (--set 'Reach!J11=0.74'; the missing digit moves this by under a point): addressable deliveries Reach!J12 18111200.64 -> 17182421.12 (-5.13%), births reached Reach!J4 6791700.24 -> 6443407.92, facilities Reach!J5 14555.143 -> 13808.72541, India's DALYs a year Results!J27 255900.1052 -> 242777.0228 (-5.13%) and its training cost Costing!J5 19556261.23 -> 18577478.6 (-5%). Because costs and DALYs fall together, the cost per DALY hardly moves: Results!J6 76.42146616 -> 76.52074476 (+0.13%), Results!J10 99.13265298 -> 99.23193159 (+0.1%), Results table!C13 41.30669301 -> 41.31910284 (+0.03%), D13 52.41816167 -> 52.4305715 (+0.024%). The coverage share J13 stays 37.5% under both. So the size is small at most for the cost per DALY, and about 5% for India's total impact and budget."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
