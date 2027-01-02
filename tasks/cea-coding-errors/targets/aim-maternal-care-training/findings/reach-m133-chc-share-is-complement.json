@@ -1,0 +1,73 @@
+{
+  "id": "reach-m133-chc-share-is-complement",
+  "snapshot": "cd97bfa0f3a4",
+  "unit": "reach-r0106-r0145",
+  "category": "logic-slip",
+  "cells": [
+    "Reach!M133"
+  ],
+  "claim": "Reach!M133, Sierra Leone's 'Percent of births that took place in comunity health centers (estimate)', is =100%-(M132-M131) = 45%, which is one minus the share it is meant to be: with 17% of births at home (M131) and 28% in hospitals (M134), the share left for health centres is M132-M131 = 55%, and the three shares as built add up to 90%.",
+  "evidence": [
+    {
+      "cell": "Reach!A133",
+      "value": "Percent of births that took place in comunity health centers (estimate)"
+    },
+    {
+      "cell": "Reach!B133",
+      "value": "100% - (percent of births took place either at homes or lower level community centers - % of births that took place at home)"
+    },
+    {
+      "cell": "Reach!M133",
+      "formula": "=100%-(M132-M131)"
+    },
+    {
+      "cell": "Reach!M133",
+      "value": 0.45
+    },
+    {
+      "cell": "Reach!M131",
+      "formula": "=1-83%"
+    },
+    {
+      "cell": "Reach!M132",
+      "value": 0.72
+    },
+    {
+      "cell": "Reach!M134",
+      "formula": "=1-M132"
+    },
+    {
+      "cell": "Reach!M134",
+      "value": 0.28
+    },
+    {
+      "cell": "Reach!M136",
+      "formula": "=M133*M10/M127"
+    },
+    {
+      "cell": "Reach!M136",
+      "value": 258.903
+    },
+    {
+      "cell": "Reach!M38",
+      "formula": "=M145"
+    }
+  ],
+  "expected": "M133 should hold the share of all births that take place in the lower-level facilities the block calls community health centres: births at home or in lower-level facilities (M132, 72%) less births at home (M131, 17%), which is 55%. Home 17%, health centres 55% and hospitals 28% then add up to 100%.",
+  "proposed_fix": [
+    {
+      "cell": "Reach!M133",
+      "formula": "=M132-M131"
+    }
+  ],
+  "explanation": "Rows 131 to 136 are Sierra Leone's 'estimate 1' of births per facility. It splits all births in the country three ways. M131 (=1-83%) is the share at home, 17%. M132 is typed 0.72, described as the share of expected births that took place 'either at homes or at lower level of health facilities'. M134 (=1-M132) is the rest, 28%, labelled as the share in hospitals. M133 is the share for the remaining place of birth, which the label calls community health centres and the description calls 'lower level community centers'. The description gives the bracket correctly: births at home or in lower-level centres, less births at home, is births in lower-level centres, 72% - 17% = 55%. But the formula and the description then take 100% minus that bracket. The result, 45%, is every birth that is not in a lower-level centre: the 17% at home plus the 28% in hospitals (0.17 + 0.28 = 0.45). That is the complement of the quantity the row names. A direct check: the three places of birth must account for all births, and 17% + 45% + 28% is 90%; with 55% it is 100%. The same answer comes from the other direction: 83% of births are in facilities (M11), 28% in hospitals, leaving 55%. M136 then multiplies M133 by all births in the country (M10) and divides by the 450 community health centres (M127), so it understates births per centre on this estimate by the same ratio (45/55). I looked for a reading under which 45% is a share of births in health centres and found none: it is not a share of facility births either (55%/83% is 66%). A second reading of the quoted source sentence in B132 does not rescue it: that sentence ends 'or never been reported in hospitals and CHC/Clinics', which suggests the 28% covers hospitals and health centres together and the 55% is births in health posts; on that reading too, M133 is home plus hospitals and health centres, not health centres. What this changes: nothing outside the block. M136 is read by no formula; the births per facility that the model uses for Sierra Leone (M38) is =M145, the second estimate. So the stored 45% and 259 are wrong today but no result moves. Two smaller things in the same block, not filed separately: M131 types the 83% that M11 holds (changing M11 leaves M131 at 0.17), and it also feeds only this estimate. A handoff in the coverage record of unit reach-r0001-r0056 describes the same point on M133; I came to it independently from the unit's rows before reading that handoff, and no finding was filed on the cell.",
+  "impact": {
+    "size": "small",
+    "basis": "A stored number is wrong today but it reaches no output cell. recalc.py --set 'Reach!M133==M132-M131': Reach!M133 0.45 -> 0.55 (+22.2%), Reach!M136 258.903 -> 316.437 (+22.2%); Reach!M38, M39 and M40 unchanged (543.4477612, 817.7179487, 183.3528072); Results!F6:O6 and F10:O10 unchanged (Results!M6 stays 50.34784211, M10 stays 59.3385635); Results table!C13 stays 41.30669301 and D13 52.41816167. M136 is read by nothing, so the effect stops there."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
