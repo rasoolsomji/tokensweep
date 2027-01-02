@@ -1,0 +1,49 @@
+{
+  "unit": "reach-r0106-r0145",
+  "snapshot": "cd97bfa0f3a4",
+  "completed": true,
+  "checked": "Every row of the unit, which holds two country blocks: Chad's two provinces (rows 106 to 122, column K) and Sierra Leone (rows 124 to 145, column M). I read every label, unit tag, description and source link from the cells file, and traced all 12 formulas reference by reference with trace.py. Chad: K112, K113, K121 and K122 each divide a province's births at one level of facility by that province's count of the same level (hospital births over hospitals, health centre births over health centres), same province and same cited report in each; K38 takes the geometric mean of the four, K39 the largest (K112) and K40 the average of the two health centre figures, all in column K. As a sense check I applied the four averages to the national counts in K102:K103 (160 hospitals, 1,826 health centres): about 254,000 births against the 221,145 facility births in K12, so the provincial figures are of the right order for a year. Sierra Leone: M130 is facility births (M12) over all 1,172 facilities with maternal services; M131 to M136 split all births (M10) into home, health centre and hospital shares and divide by the Saffa 2024 counts; M144 and M145 divide the 2017 assessment's deliveries by its facility counts. I checked that each share is a share of all births and is multiplied by all births (M10), not by facility births. I checked that every result of the two blocks is read in its own country's column: K38:K40 and M38:M40 read only columns K and M, M38 is =M145, M39 =M144, M40 =M130; rows 39 and 40 are read by nothing; row 38 feeds row 14 and so rows 16, 5, 6, 7 and 8, which Costing rows 19, 23, 27, 35 and 51 read in the same column (Reach!K4 and M4 go to Costing row 57 and Effects row 4, same column). I searched all tabs' formulas for any other reference to rows 100 to 146 of Reach and found none. I ran whence.py on the typed figures: only chance matches, as expected, since none of the cited reports is in sources/. I measured each point below with recalc.py on Results!F6:O6, F10:O10 and Results table!C13:D13. After my own examination I read the leads: one handoff on M133 (from unit reach-r0001-r0056), which I tested and confirm, and had found independently; it is filed as reach-m133-chc-share-is-complement. No finding was on file for any cell of the unit.",
+  "not_checked": "None of the typed figures could be checked against its source: the World Bank 2025 report on Chad, Saffa 2024 and the UNFPA 2017 rapid EmONC assessment are web documents, not in sources/. So I could not confirm the 20 typed counts, the year or period each count of births covers (the labels give none for Chad's province figures or for the assessment's deliveries), or what Tables 3.1.2 and 3.3.1 of the assessment include. The typed shares in row 11 and the rows above 56 belong to unit reach-r0001-r0056 and I did not re-audit them.",
+  "findings": [
+    "reach-m133-chc-share-is-complement",
+    "reach-m145-clinic-deliveries-over-chc-count"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Reach!M38",
+      "suspicion": "The figure with the most leverage in the unit. Sierra Leone's births per facility is the health centre average from the 2017 assessment (M145, 543), but it is applied to 75% of all facility births (M15 = 161,167), giving 297 facilities to cover. The assessment's hospitals and health centres together delivered 104,713 births (M142 + M143) in 173 to 181 facilities, so most of the 161,167 births must be in smaller posts, where the average is far lower: across all 1,172 facilities with maternal services it is 183 (M130). A figure for one level of facility is applied to births at another.",
+      "why_dismissed": "A modelling choice, not a mechanical slip: the authors compute M130 and deliberately use it as the lower bound (M40 =M130), and their note on M11 says that most births happen at smaller posts and that births per facility 'should be on the lower level'. For a person to weigh: recalc.py --set 'Reach!M38==M130' gives Reach!M16 296.5641392 -> 879, Results!M6 50.34784211 -> 89.02234544 (+76.8%) and Results table!C13 41.30669301 -> 46.14100593 (+11.7%)."
+    },
+    {
+      "cells": "Reach!M134",
+      "suspicion": "M134 (=1-M132, 28%) is labelled 'Percent of births that took place in hospitals', but the source sentence quoted in B132 says the 72% are births 'at homes or at lower level of health facilities (health posts) or never been reported in hospitals and CHC/Clinics', so the remaining 28% would be births in hospitals and health centres together. The tab's own figures point the same way: hospital deliveries are 31,891 of the 104,713 in hospitals and health centres (M142, M143), about 30%. On that reading M135 (824 births per hospital) attributes health centre births to hospitals, and the 55% in M132-M131 is births in health posts, not in community health centres.",
+      "why_dismissed": "It turns on how to read a source that is not in the repository, and the block equates 'lower level facilities' with community centres throughout (B133), which may be the authors' considered reading. M134 feeds only M135, which nothing reads, so no result can move. Left for a person with the UNFPA report; mentioned in the M133 finding because that finding holds under both readings."
+    },
+    {
+      "cells": "Reach!M125",
+      "suspicion": "The total of 1,172 facilities with maternal services is less than the sum of the four kinds listed under it: 684 + 450 + 22 + 88 = 1,244 (M126:M129). Also, the 450 'Community Health Centers' in M127 sit oddly beside the 134 CHCs of the 2017 assessment (M141), if that assessment covered all of them.",
+      "why_dismissed": "Saffa 2024 is not in the repository, so I cannot tell whether the kinds overlap, whether one count is mistyped, or whether M127 is a different kind of facility (community health posts). The workbook does not say the four rows should add up to the first. Effect if the total were 1,244: Reach!M130 and M40 183.3528072 -> 172.7407476 (-5.79%), and no result changes, since row 40 is read by nothing. M127 feeds only M136, also read by nothing."
+    },
+    {
+      "cells": "Reach!M131",
+      "suspicion": "=1-83% types the facility share that M11 holds (0.83).",
+      "why_dismissed": "A typed copy that would drift (recalc.py --set 'Reach!M11=0.9' leaves M131 at 0.17), but it feeds only M133 and M136, which nothing reads, so no number outside this unused estimate can ever change. Mentioned in the M133 finding; not worth a record of its own."
+    },
+    {
+      "cells": "Reach!K38",
+      "suspicion": "Chad's births per facility is a geometric mean giving equal weight to two hospital averages and two health centre averages, although health centres outnumber hospitals by more than ten to one (1,826 to 160 nationally, K102:K103); the national counts are typed and read by nothing. Facility births over all facilities would be 221,145 / 1,986 = 111 against the 180 used.",
+      "why_dismissed": "A choice of method, the same as Pakistan's (H38 is also a geometric mean across facility levels), with K39 and K40 giving the range. No cell is wrong."
+    },
+    {
+      "cells": "Reach!M132",
+      "suspicion": "The 72% (a 2017 figure for expected births) and the 17% at home (from a later UNFPA page) are for different years, and M132 is formatted as a whole number, so it displays as 1.",
+      "why_dismissed": "Mixing years is the authors' choice of data and the format is display only. Both feed only the unused estimate 1."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The coordinating session's brief asked helpers not to run pick.py --status before the examination, and to take findings already filed on the target from its summary as leads only; I followed that and formed my view of rows 106 to 145 from the tab alone. Choice made where the instructions leave room: the M145 point rests on the tab's own labels and an unused typed total, and cannot be confirmed without the UNFPA report, which is outside the repository; I judged my confidence to be just inside 'medium' and filed it with both readings stated, and a reviewer who can read the report's Tables 3.1.2 and 3.3.1 can settle it. A stored number that is wrong but reaches no output cell (M133) is filed with impact 'small', as earlier records in this project do; the scale in TASK.md has no value that fits this case exactly. The handoff on Reach!M133 left by unit reach-r0001-r0056 is now covered by a finding.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
