@@ -1,0 +1,49 @@
+{
+  "finding": "suvita-ambassadors-b297-cost-sum-includes-infant-counts",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding while auditing suvita-sms-r0048-r0094. It is a repeat find by the author's model and does not count as a confirmation. I found it independently: nothing I was given before or during my examination mentioned the cost per life saved, and I had not read this finding, the findings list or any review when I met it. I came to it from my own rows: 'Suvita - SMS'!B58 (the probability of death among the unvaccinated) is read by the sense check in row 302, and reading the rows around that reader I saw that B298 is =sum(B27:B32)/(B295*(1+B296)*(1+B297)). Rows 27 to 32 of the SMS tab are, in order, the donation in dollars, the size of the cohort of infants (=B27/B22), the number of infants counterfactually vaccinated (=B28*B18), an empty row, and government and Gavi spending in dollars; the tab's own total, row 33, is =sum(B27,B31:B32) and leaves the two counts out. I checked the arithmetic in column B: 444482.1663 + 259931.0914 + 5895.609956 + 60145.20384 + 47962.13121 = 818416.2, against 552589.5014 in B33, and 818416.2/(88.93307554*1.061) = 8673.52, the stored B298. So the stored figure is dollars plus infants, divided by deaths. In the SMS tab the stray rows are large because a dollar enrols between 0.6 and 2.6 infants: in column D the cohort of 5,162,888 infants is more than the total cost of 4,160,811 dollars. I then read the finding and agree with all of it, including that the range is inherited (the New Incentives model's =sum(B44:B52)/... also spans non-dollar rows, which add little there) and that the only readers are 'Simple version - SMS'!B21:D21; the multiples of cash in Overall summary do not read the row. I looked for a reading under which the range is meant and found none: no note on rows 294 to 298 mentions it, and row 170 of the same tab, the cost per death averted before the last two adjustments, divides row 33 by the deaths.",
+  "impact_check": "My own recalc.py, SMS tab only, --set 'Suvita - SMS!B298:D298==B33/(B295*(1+B296)*(1+B297))': B298 8673.522777 -> 5856.308331 (-32.5%), C298 7351.250867 -> 4534.036421 (-38.3%), D298 9303.306118 -> 4100.213519 (-55.9%); 'Simple version - SMS'!B21:D21 move identically; 'Suvita - SMS'!B170:D170 (6213.54314, 4810.612642, 4350.326544) and Overall summary!B3:B8 unchanged. These agree with the finding's figures for the SMS cells. The stored Maharashtra figure is 2.27 times the corrected one.",
+  "evidence": [
+    {
+      "cell": "Suvita - SMS!B298",
+      "formula": "=sum(B27:B32)/(B295*(1+B296)*(1+B297))"
+    },
+    {
+      "cell": "Suvita - SMS!B298",
+      "value": 8673.522777
+    },
+    {
+      "cell": "Suvita - SMS!A28",
+      "value": "Size of cohort of infants (based on size of donation to charity)"
+    },
+    {
+      "cell": "Suvita - SMS!B28",
+      "value": 259931.0914
+    },
+    {
+      "cell": "Suvita - SMS!A29",
+      "value": "Number of infants in cohort counterfactually vaccinated"
+    },
+    {
+      "cell": "Suvita - SMS!B29",
+      "value": 5895.609956
+    },
+    {
+      "cell": "Suvita - SMS!B33",
+      "formula": "=sum(B27,B31:B32)"
+    },
+    {
+      "cell": "Suvita - SMS!B33",
+      "value": 552589.5014
+    },
+    {
+      "cell": "Suvita - SMS!B302",
+      "formula": "=B58"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
