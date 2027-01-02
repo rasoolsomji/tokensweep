@@ -1,0 +1,84 @@
+{
+  "id": "cea-a45-outputs-note-over-current-draw",
+  "snapshot": "5e8d24a32543",
+  "unit": "cea-r0037-r0065",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA!A45"
+  ],
+  "claim": "The note on the 'Outputs' heading CEA!A45 says the outputs are 'calculated as averages of all trials in 'Uncertainty analysis' sheet', but the block directly under it, B46:B54, is calculated from the single random draw in column E (benefit-cost ratio 430.7, cost per DALY equivalent 25); the trial averages the note describes are the second block, B57:B65 (91.7 and 120), which has no heading.",
+  "evidence": [
+    {
+      "cell": "CEA!A45",
+      "value": "Outputs"
+    },
+    {
+      "cell": "CEA!A46",
+      "value": "Discounted health benefit"
+    },
+    {
+      "cell": "CEA!B46",
+      "formula": "=SUM(42:42)"
+    },
+    {
+      "cell": "CEA!B46",
+      "value": 375815402.6
+    },
+    {
+      "cell": "CEA!B51",
+      "formula": "=B48/B49"
+    },
+    {
+      "cell": "CEA!B51",
+      "value": 430.6897856
+    },
+    {
+      "cell": "CEA!B54",
+      "value": 25.47819885
+    },
+    {
+      "cell": "CEA!A57",
+      "value": "Discounted health benefit"
+    },
+    {
+      "cell": "CEA!B57",
+      "formula": "='Uncertainty analysis'!B1003"
+    },
+    {
+      "cell": "CEA!B57",
+      "value": 140641818
+    },
+    {
+      "cell": "CEA!B62",
+      "formula": "='Uncertainty analysis'!F1003"
+    },
+    {
+      "cell": "CEA!B62",
+      "value": 91.73798688
+    },
+    {
+      "cell": "CEA!B65",
+      "value": 119.6145716
+    },
+    {
+      "cell": "Uncertainty analysis!A1003",
+      "value": "Mean"
+    },
+    {
+      "cell": "Uncertainty analysis!B1003",
+      "formula": "=AVERAGE(B3:B1002)"
+    }
+  ],
+  "expected": "The note about averages of all trials should sit on a heading over rows 57 to 65, the block that reads the 'Mean' row of 'Uncertainty analysis'. Rows 46 to 54 should be headed as what they are: the results of the current random draw, one trial.",
+  "proposed_fix": [],
+  "explanation": "Row 45 holds the heading 'Outputs', and the note on A45 reads in full: 'Outputs for the CEA calculated as averages of all trials in 'Uncertainty analysis' sheet. See 'CEA point estimate' sheet for calculations'. Two blocks with the same row labels follow. The first, rows 46 to 54, is directly under the heading. None of its cells reads 'Uncertainty analysis': B46 is =SUM(42:42), B47 =SUM(43:43), B49 =SUM(B39:BN39), and rows 39 to 43 are the timeline of the one random draw in column E, so the block changes every time the sheet recalculates. The second block, rows 57 to 65, is what the note describes: B57 to B60 and B62 read row 1003 of 'Uncertainty analysis', labelled 'Mean' (=AVERAGE(B3:B1002) and so on), and B63:B64 read the two percentile rows. That block has no heading at all: rows 55 and 56 are empty. A reader who opens the tab and goes to 'Outputs' therefore meets a benefit-cost ratio of 430.7 and a cost per DALY equivalent of 25 under a note that calls them averages of all trials, while the figures the note is about, 91.7 and 120, stand below without a label. The two sets differ by a factor of almost five. How it came about can be seen from the publisher's lead paint model on the same template (the target aim-lead-paint in this repository, which cannot be quoted as evidence here): there the same note is on the 'Outputs' heading (A52), and the only block under it is the one that reads row 1003 of 'Uncertainty analysis'; that workbook's CEA tab has no current-draw block. In this workbook a current-draw block was put between the heading and its block, and the note stayed where it was. The empty 'Credible interval upper' and 'lower' rows 52 and 53 in the first block point the same way: the labels were copied from the block below, where those rows are filled. Innocent readings I considered. (1) The note covers the whole section, and the second block is part of it. But the note says the outputs are averages, which is false for nine of the eighteen rows under it, and they are the first nine. (2) The first block is only a working area. Nothing marks it as one, it carries the same labels as the real results, and it sits where the results are in the sister model. This is a point about the note and the missing heading only. That the first block's sums are not discounted and leave out government costs is the filed finding cea-b46-outputs-not-discounted, and that the stored trials are 1,000 copies of one row is uncertainty-analysis-b3-trials-all-identical; neither correction would make rows 46 to 54 averages of trials. The audit of rows 1 to 35 of this tab passed this on as a handoff without filing it because row 45 was outside its rows; it is inside mine, and I checked the cells the note covers one by one before filing.",
+  "impact": {
+    "size": "none",
+    "basis": "A note and a missing heading; no number changes. recalc.py, as the workbook stands: CEA!B46 375815402.5 against CEA!B57 140641818, CEA!B51 430.6897855 against CEA!B62 91.73798688, CEA!B54 25.47819885 against CEA!B65 119.6145716. trace.py shows B46, B47 and B49 read only rows 39 to 43 of the CEA tab, and B57:B60 and B62:B64 read only rows 1003, 1005 and 1006 of 'Uncertainty analysis'."
+  },
+  "confidence": "medium",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

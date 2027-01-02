@@ -1,0 +1,33 @@
+{
+  "finding": "cea-b54-cost-per-daly-reads-expected-inputs",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate while auditing rows 37 to 65 of the CEA tab, which contain B54. My model wrote the finding, and I was told in one line before I started that it was on file, with its two figures (25.48 stored, 28.74 corrected); so this is a repeat find, not a confirmation by another model and not a blind discovery. What I did myself before opening the record: for each formula in rows 38 to 54 I listed which input column it reads. Rows 38 to 43 read column E only (65 cells each, one pattern each except row 39, whose three patterns all read column E), and B46 to B51 read only those rows. B54 is the one cell of the current-draw block that goes back to column B: =B49/(B48/(B26*B35)). B48 is in dollars that row 42 made from DALYs at $E$26*$E$35 = 3945.521522 x 3.137422619 = 12378.8 a DALY; B54 turns the dollars back at B26*B35 = 3919 x 2.8 = 10973.2. The figure is therefore off by the ratio of the two, 1.128 in this draw, and by a different ratio in every draw. Before opening the record I had only the arithmetic: 25.47819885 x 1.128 = 28.74, which recalc.py confirms. After reading it I re-ran the finding's own test, which I think settles the direction: switch off income growth and the economic benefit in the draw (E27 = 0, E33 = 0), so that the only benefit is DALYs times a constant. Cost per DALY equivalent must then equal the costs divided by the sum of the DALY row. B49/SUM(41:41) is 73.92140268; B54 as written gives 65.52787041; with E26*E35 it gives 73.92140268. The formula is the point estimate's B52 unchanged, which is right there because that tab has one input column. Why medium and not high, as the author also has it: the note on A54 says the conversion uses 'GiveWell moral weights where 2.8 years of income is equivalent to one DALY', and one could hold that the authors wanted every draw reported at the standard 2.8. That reading does not cover B26, the income figure, and it leaves one averted DALY counting as more or less than one DALY equivalent; but it cannot be excluded from the workbook alone. B65 uses the same formula on the trial means, where the central values are the natural choice; I tested the handoff on it (B26 set to 4500 moves B65 from 119.6145716 to 137.3476836 while B57:B64 stay), and agree it is not a slip. The size 'small' follows the convention that a stored number wrong today which reaches no headline cell is small: B54 is read by nothing.",
+  "impact_check": "recalc.py, my own runs. CEA!B54 set to =B49/(B48/(E26*E35)): 25.47819885 -> 28.74172753 (+12.8%). With E27 = 0 and E33 = 0: B54 as written 65.52787041; =B49/(B48/(E26*E35)) gives 73.92140268; =B49/SUM(41:41) gives 73.92140268. With the 24 drawn cells set to their column B values the two forms agree (20.68499015), as they must. CEA!B62:B65 do not move.",
+  "evidence": [
+    {
+      "cell": "CEA!B54",
+      "formula": "=B49/(B48/(B26*B35))"
+    },
+    {
+      "cell": "CEA!B42",
+      "formula": "=if(isnumber(B38), B41*($E$26*$E$35*(1+$E$27)^B38))"
+    },
+    {
+      "cell": "CEA!E26",
+      "value": 3945.521522
+    },
+    {
+      "cell": "CEA!E35",
+      "value": 3.137422619
+    },
+    {
+      "cell": "CEA!B54",
+      "value": 25.47819885
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

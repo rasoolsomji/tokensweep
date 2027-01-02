@@ -1,0 +1,76 @@
+{
+  "unit": "cea-r0037-r0065",
+  "snapshot": "5e8d24a32543",
+  "completed": true,
+  "checked": "All of rows 37 to 65 of the CEA tab: the year row, the five timeline rows (B to BN, 65 cells each), the current-draw results B46:B54 and the stored-trial results B57:B65. Before opening any record of this target I did the following. (1) Printed every formula of the unit in relative-reference form with a read-only script and listed the rows with more than one pattern: only row 39 (B39 fixed cost; C39 the point estimate's formula on column E; D39:BN39 an older formula with the full cost E3). Rows 38 and 40 to 43 are one pattern each. (2) Read each formula term by term and followed its references with trace.py --brief: rows 38 to 43 read column E throughout and each input once; the only cells of the unit that read column B inputs are B54 and B65 (B26*B35). (3) First and last non-zero year of each row on the stored draw, against the drawn period inputs: year row ends at 40 (E13+E28 = 40.35); charity costs full in years 2 to 4 (round(E6) = 4), in expectation in years 5 to 10 (E5 = 10.74); government costs years 4 to 26, 23 cells, for a horizon of 21.45; DALYs, health and economic benefit years 20 to 40, 21 cells (after round(E28) = 19). (4) Discounting: no timeline row has a discount term, the three totals labelled 'Discounted' are SUMs, and E12 is read by nothing. Totals: SUM(42:42), SUM(43:43) and SUM(B39:BN39) each take their whole row; B49 leaves out row 40; B48, B50, B51 and B61 combine the right cells. (5) Row by row against 'CEA point estimate' rows 38 to 52 (rows.py --no-values) and against rows 42 to 58 of 'CEA with counterfactuals'. Differences from the point estimate, all accounted for: no ROUND in the year row; D39:BN39; rows 42 and 43 lack the final ', 0' (they show FALSE after the last year, which SUM and NPV ignore); SUM in place of NPV in B46, B47 and B49 and no government costs in B49; B54 is the point estimate's B52 unchanged; rows 52 and 53 are empty labels; rows 57 to 65 have no counterpart. (6) The central-value test: with the 24 drawn cells set to their column B values the results are B46 469851369.6, B47 142865673.5, B49 1155000, B51 530.4909465, B54 20.68499015, against the point estimate's 162705562.6, 49473175.37, 1896955.691, 111.8522373 and 98.10443017. They become equal to the last digit shown once four things are set: NPV totals with government costs, C39's formula across row 39, ROUND in the year row, and E29 = 12390194 (the point estimate types the total DALYs; CEA!B29 reads DALYs!I48 = 12390193.68, a filed finding on the point estimate). Nothing is left over, so I found no further difference between the two tabs' timelines. (7) B57:B65 against 'Uncertainty analysis' rows 1003 to 1006: each cell reads the column and row its label calls for (mean of each column, 95th percentile for 'upper', 5th for 'lower'). (8) Compared the layout with the CEA and Uncertainty analysis tabs of the sister target aim-lead-paint (snapshot only). Then git pull, unit.py --leads, pick.py --existing on A45, B46:B54, B57:B65, B38:BN43, E4, E12 and 'Uncertainty analysis'!A2:F1006, and a script over the coverage records for handoffs naming this tab. Seven filed findings name cells of my rows or the cells they read; my tracing had reached each of them, so I wrote a review of each in place of a duplicate, with my own figures (all seven are by my own model, so none counts as a confirmation). One new finding: the note on A45. On the question raised in the sister target about the year row: in this workbook all three tabs test with <=; 'CEA point estimate'!C38:BN38 rounds the sum, CEA!C38:BN38 and 'CEA with counterfactuals'!C42:BN42 do not.",
+  "not_checked": "Rows 1 to 36 (audited as cea-r0001-r0035); I read them only to follow references. The values in rows 3 to 1002 of 'Uncertainty analysis' beyond counting the distinct rows. Whether the 'Run' script copies row 2 or something else: the export holds no script, and the statement that it copies row 2 rests on the sister workbook's layout. What the report quotes. The draws themselves (NORMINV(rand(), ...)) cannot be recomputed by recalc.py, so every figure for this tab is for the draw stored in the export or for draws I set by hand. How Google Sheets' NPV treats FALSE in a range: I relied on recalc.py, which ignores it, and on the sister workbook, where the same NPV over rows ending in FALSE returns numbers.",
+  "findings": [
+    "cea-a45-outputs-note-over-current-draw"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA!B65",
+      "suspicion": "Handoff: B65 divides the trial means by B26*B35, so it moves with those two inputs while the stored means do not.",
+      "why_dismissed": "Tested: B26 set to 4500 moves B65 from 119.6145716 to 137.3476836 and leaves B57:B64 unchanged. That is a property of any figure built on stored trials, not a wrong reference: for a mean over all trials the central income and weight are the natural conversion, and the sister model has the same formula. Separately, B65 is the ratio of the mean cost to the mean benefit, while B62 is the mean of the trial ratios, so B65 is not in general B26*B35/B62; they agree today only because every stored trial is the same row. A choice, and the template's."
+    },
+    {
+      "cells": "CEA!B52:B53",
+      "suspicion": "Handoff: 'Credible interval upper' and 'lower' in the current-draw block are empty.",
+      "why_dismissed": "A single draw has no interval; the labels were copied with the rest of the block from rows 63 and 64. Mentioned in the finding on A45 as a sign of how the block was made; nothing to file on its own."
+    },
+    {
+      "cells": "CEA!B42:BN43",
+      "suspicion": "Rows 42 and 43 have no value for the case that the year cell is not a number (the point estimate ends them with ', 0'), so they show FALSE after the last year.",
+      "why_dismissed": "SUM ignores FALSE, and recalc.py's NPV does too: with the point estimate's NPV formulas in B46:B47 and central draws the totals equal the point estimate's exactly. No effect on any number."
+    },
+    {
+      "cells": "CEA!B40:BN40",
+      "suspicion": "The reference to the regulation cost is written $E8, without the second $, unlike every other input reference in the row.",
+      "why_dismissed": "The row is only filled sideways, so the row number cannot move. The point estimate has the same $B8. Untidy, not wrong."
+    },
+    {
+      "cells": "CEA!B40:BN40",
+      "suspicion": "Government costs end at year 26 on the stored draw while benefits run to year 40: the costs of enforcing the regulation stop long before its benefits do.",
+      "why_dismissed": "The window is written as the start of regulation costs plus the time horizon in all three tabs and in the sister model, and the start is half the time to introduction by the stated assumption in row 11. A modelling choice about when costs fall; the one-year overrun inside that choice is the filed finding cea-point-estimate-b40-government-cost-extra-year, which I reviewed."
+    },
+    {
+      "cells": "CEA!B39",
+      "suspicion": "Year 1 carries only the fixed cost; the ongoing cost starts in year 2, so the full cost is paid for round(E6) - 1 years, not round(E6).",
+      "why_dismissed": "The note on A39 says 'The fixed charity cost in year 1', and the other two tabs and the sister model do the same. The template's choice."
+    },
+    {
+      "cells": "CEA!B39:BN43",
+      "suspicion": "Growth factors are raised to the year number itself ((1+rate)^year), so year 1 already carries one year of growth, and the point estimate's NPV discounts year 1 by one full period.",
+      "why_dismissed": "Consistent across every row and all three tabs; a convention about when in the year things happen, not a slip."
+    },
+    {
+      "cells": "CEA!A42",
+      "suspicion": "Handoff seen by earlier audits: the note says a DALY is 'equivalent to three times per capita income' while E35 is drawn around 2.8 and the note on A54 says 2.8.",
+      "why_dismissed": "The formula reads row 35. Loose wording or a remnant of an earlier weight; the workbook cannot show which. Left as the earlier auditors left it."
+    },
+    {
+      "cells": "CEA!A39",
+      "suspicion": "The note says the years after the stopping point carry 'the ongoing charity costs in expectation' and does not mention the reduced cost, which would make D39:BN39 (full cost) the formula that matches the note and C39 the odd one.",
+      "why_dismissed": "The same note is on the two tabs whose every column uses the reduced cost, so it was not rewritten when the reduced-cost row was added. Row 4 exists in this tab with its own range and draw, and the central-value test reproduces the point estimate's costs only with the reduced cost. Recorded in my review of cea-d39-full-cost-after-stopping-point."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Uncertainty analysis!B2:F2",
+      "note": "For whoever audits this tab: the filed finding uncertainty-analysis-b3-trials-all-identical covers the typed 'Non-trial' row. One thing to add when it is acted on: restoring row 2 with NPV formulas is not enough to make the uncertainty version agree with the point estimate at central draws. It gives a ratio of 105.8275148 against 111.8522373; the rest comes from CEA!C38:BN38 (no ROUND) and CEA!D39:BN39 (full cost), both filed, and from E29 against the typed 12390194."
+    },
+    {
+      "cells": "CEA!D39:BN39",
+      "note": "For whoever acts on cea-d39-full-cost-after-stopping-point: its impact basis names G39:K39, but on the stored draw the cells that change are F39:K39 (years 5 to 10, six cells; round(E6) = 4). The formula to fill across is the one with ROUND on the inputs from cea-point-estimate-c39-round-wraps-comparisons: with it L39 (year 11) is 3417.738893 and B49 1017908.849; with C39 as written L39 is 0 and B49 1014491.11."
+    },
+    {
+      "cells": "CEA with counterfactuals!C42:BN42",
+      "note": "Year row without ROUND, as in CEA!C38:BN38; both inputs are typed whole numbers today (B17 = 20, B32 = 20), so nothing shows. Already inside the filed finding cea-with-counterfactuals-b32-delay-typed-20. Noted here only to answer the question raised in aim-lead-paint: in this workbook all three tabs test with <=, and only the point estimate rounds."
+    }
+  ],
+  "feedback": "The launch message gave me, in a sentence each, the findings already on file for my rows, so none of my seven reviews is a blind rediscovery; each says so, and says what I had reached before opening the record. The same message described 'CEA point estimate'!B51 as the cost per DALY-equivalent, about 111.85: B51 is the benefit-cost ratio (111.8522373) and B52 the cost per DALY equivalent (98.10443017), as the README has it. It also passed on an earlier audit's statement that timeline rows 40 to 43 match the point estimate when the draws are central: the formulas do, but the rows are one year shorter (year row without ROUND), which is how I came to that finding. A choice the instructions left to me: whether to file the A45 note, which the audit of rows 1 to 35 had passed on as a handoff. I filed it because row 45 is in my unit, the facts are certain (none of B46:B54 reads the trials) and a stale note is named in TASK.md as a 'none' finding; confidence medium because the authors may see it as layout. Records cannot quote a cell note as evidence, so the note's text is in the explanation only. The filed findings cea-point-estimate-b40-government-cost-extra-year and cea-point-estimate-c39-round-wraps-comparisons already list this tab's cells, so nothing needs adding to them; cea-d39-full-cost-after-stopping-point should have its basis corrected from G39:K39 to F39:K39. No command was refused or stopped.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

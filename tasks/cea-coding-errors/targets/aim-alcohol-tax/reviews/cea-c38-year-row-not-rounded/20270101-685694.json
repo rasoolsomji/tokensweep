@@ -1,0 +1,37 @@
+{
+  "finding": "cea-c38-year-row-not-rounded",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate while auditing rows 37 to 65 of the CEA tab, which contain row 38. My model wrote the finding, and I was told in one line before I started that a finding was on file saying the year row is not rounded where the point estimate rounds it; so this is a repeat find, not a confirmation by another model and not a blind discovery. What I found myself before opening the record, and how. I was asked to check that, with every draw set to its central value, the totals of this tab equal the point estimate's. After putting the point estimate's three NPV formulas into B46, B47 and B49 and C39's formula across row 39, the costs matched exactly (1896955.691) but the two benefit totals were both short by the same factor, 1.0458. That sent me to the year row: CEA!C38 is =if(B38+1<=$E$13+$E$28, B38+1, \"-\") and 'CEA point estimate'!C38 is =if(B38+1<=round($B$13+$B$28,0), B38+1, \"-\"). With the central values the sum is 20 + 17.7419354 = 37.74, so this tab's counter stops at year 37 and the point estimate's runs to year 38; rows 41 and 43 start in year 19 in both (after round(17.74) = 18), so this tab counts 19 years of benefits for a horizon of 20. With ROUND added to the year row the two tabs agree in every result to the last digit shown. So the slip is not only a matter of unusual draws: it bites at the model's own central values. What each of the three tabs does, since a reviewer in the sister target raised it: all three test with <=. 'CEA point estimate'!C38:BN38 rounds the sum; CEA!C38:BN38 and 'CEA with counterfactuals'!C42:BN42 (=if(B42+1<=$B$17+$B$32, B42+1, \"-\")) do not. In the counterfactuals tab both inputs are typed whole numbers (20 and 20), so nothing shows there today. I agree with the category and with the proposed formula. The publisher's lead paint model has round($E$14+$E$24,0) in the year row of its CEA tab, which I checked in that target's snapshot; it supports the rounded form being the intended one. On the size: 'latent' is right for the draw stored in the export (40.35 rounds and truncates alike). The finding's percentages are on undiscounted sums; my figure for the discounted total at central values is in the impact check and is smaller, 4.6%.",
+  "impact_check": "recalc.py, my own runs. Stored draw, ROUND added to C38:BN38: AO38 stays 40, AP38 stays '-', B48 446807595.8 and B51 430.6897855 unchanged. E10 = 7 and E13 = 20 only (E28 becomes 17.7419354): as written AM38 is '-', B48 383112936.3, B51 369.2928005; with ROUND AM38 is 38, B48 408942652.1, B51 394.1907541 (+6.74%). All 24 drawn cells at their column B values, B46, B47 and B49 as the point estimate's NPV formulas on $E$12, C39's formula filled across row 39 and E29 = 12390194: without ROUND in the year row B46 155574894.8, B47 47304984.1, B48 202879878.9, B49 1896955.691, B51 106.9502466, B54 102.6009789; with ROUND B46 162705562.6, B47 49473175.37, B48 212178738, B51 111.8522373, B54 98.10443017, which are 'CEA point estimate'!B46, B47, B48, B51 and B52 exactly. The missing year is worth 4.58% of the discounted benefit.",
+  "evidence": [
+    {
+      "cell": "CEA!C38",
+      "formula": "=if(B38+1<=$E$13+$E$28, B38+1, \"-\")"
+    },
+    {
+      "cell": "CEA point estimate!C38",
+      "formula": "=if(B38+1<=round($B$13+$B$28,0), B38+1, \"-\")"
+    },
+    {
+      "cell": "CEA with counterfactuals!C42",
+      "formula": "=if(B42+1<=$B$17+$B$32, B42+1, \"-\")"
+    },
+    {
+      "cell": "CEA point estimate!B28",
+      "value": 17.7419354
+    },
+    {
+      "cell": "CEA with counterfactuals!B32",
+      "value": 20
+    },
+    {
+      "cell": "CEA with counterfactuals!B17",
+      "value": 20
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

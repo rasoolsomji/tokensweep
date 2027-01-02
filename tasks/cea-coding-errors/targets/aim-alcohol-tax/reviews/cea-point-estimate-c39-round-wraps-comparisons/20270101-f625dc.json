@@ -1,0 +1,33 @@
+{
+  "finding": "cea-point-estimate-c39-round-wraps-comparisons",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate while auditing rows 37 to 65 of the CEA tab, which contain CEA!C39, one of the cells the finding lists. My model wrote the finding and has reviewed it once already, and I was told in one line before I started that a finding about a ROUND wrapping the comparisons of the cost row was on file for all three tabs; so this is a repeat find, not a confirmation by another model and not a blind discovery. What I did myself before opening the record: I read C39 term by term. Its first test is C38<=round($E$6,0). Its second is and(round(C38>=$E$6,0), round(C38<=$E$5,0)): each ROUND encloses a whole comparison. A comparison gives TRUE or FALSE, ROUND turns that into 1 or 0, and AND reads 1 and 0 as TRUE and FALSE again, so the year is compared with the unrounded E6 and E5 and the two ROUNDs do nothing. The government cost row beside it shows the form that was meant: B38>=round($E$11,0). In this tab C39 is the only cell with the formula, and it is year 2, which the first branch takes whenever the drawn stopping point is 1.5 or more, so the second test is not reached and nothing moves today. The lower comparison could never matter anyway: every year up to round(E6) is taken by the first branch, and the next whole year is above E6 whichever way E6 rounded. The upper one matters as soon as the formula is used in the later columns, which is what the filed finding cea-d39-full-cost-after-stopping-point proposes: I tested the handoff left on CEA!D39:BN39 and on CEA!C39 for this. With C39 filled across as written, the stored draw's years of operation, E5 = 10.74274582, end the reduced cost after year 10; with ROUND on the inputs year 11 is charged as well. The first test of the same formula rounds 4.349 to 4 and 10.74 would round to 11, so one and the same formula rounds one period input and truncates the other; that is not a choice anyone would make on purpose. For the cells of this tab the fix in the record (C39 with ROUND on the inputs) is right, and it should be the formula filled across D39:BN39 when the other finding is acted on. 'Latent' is the right size.",
+  "impact_check": "recalc.py, my own runs, CEA tab, stored draw. C39 replaced by the proposed formula alone: C39 290909.928, B49 1037423.247, unchanged. C39's formula as written filled across D39:BN39: K39 (year 10) 7239.761814 -> 3417.738893, L39 (year 11) stays 0, B49 1037423.247 -> 1014491.11, B51 430.6897855 -> 440.4253439. The same fill with ROUND on the inputs: L39 0 -> 3417.738893, B49 -> 1017908.849, B51 -> 438.9465682. The difference between the two fills is one year's reduced cost in expectation, 3417.74, or 0.34% of that draw's charity costs.",
+  "evidence": [
+    {
+      "cell": "CEA!C39",
+      "formula": "=if(isnumber(C38), if(C38<=round($E$6,0), $E$3, if(and(round(C38>=$E$6,0), round(C38<=$E$5,0)), $E$4*$E$14*$E$22, 0)))"
+    },
+    {
+      "cell": "CEA!B40",
+      "formula": "=if(isnumber(B38), if(and(B38>=round($E$11,0), B38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^B38, 0))"
+    },
+    {
+      "cell": "CEA!E5",
+      "value": 10.74274582
+    },
+    {
+      "cell": "CEA!E6",
+      "value": 4.349386046
+    },
+    {
+      "cell": "CEA!C39",
+      "value": 290909.928
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
