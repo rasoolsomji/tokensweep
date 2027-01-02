@@ -1,0 +1,67 @@
+{
+  "finding": "cea-main-a129-label-says-per-infant",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, written from the audit of the unit that contains the row (cea-main-r0109-r0154); it does not count as a confirmation by another model. It is also not a blind find: the session that gave me this unit named the finding before I started, so this is my own re-derivation from the snapshot, done before I read the finding's text or the earlier review. Reading the block 'Summary of value generated' in order: B125 =B61, B126 =B79, B127 =B93 and B128 =B107 copy the cohort's units of value from deaths averted in the four age bands, and B129 is =B114. B114 is =B112*B113, a dimensionless ratio (0.31) times B113 (=B79+B61, the cohort's units of value from deaths averted under age 15, 3,248.8), so B129 is a cohort total: 1,007.1 units. Nothing in B110:B114 is divided by B21, the 1,836 infants counterfactually vaccinated; a per-infant figure would be 1,007.1/1,836.4 = 0.55. Every reader treats the row as a total: B133 =sum(B125:B129) adds it to four totals, B141 (=B114/B133) reports it as 22% of all value, and CEA_simple!D25 and D30 divide B129 by the under-five total and the grand total. So the number is right and the words 'per infant counterfactually vaccinated' are wrong. For the origin I checked both 2024 versions of the New Incentives model. April 2024 (sources/11WUg59i_k): 'Main CEA'!E139 has exactly this label on a per-infant value (J139 =J98/J38, total divided by children counterfactually vaccinated), and the total sits on the next row under a different label (J140 =J38*J139). July 2024 (sources/1OJo6ncFor) has the same pair: E140 with this label (J140 =J96/J36) and the total in row 141. The 2023 tab (sources/18ROI6dRdK 'New Incentives'!A160, 'Units of value from development effects per counterfactually vaccinated infant in cohort', =B157*B159, followed by A161 'Units of value from development effects', =B22*B160) also keeps the per-infant step and the total on separate rows. In every version of the parent the per-infant wording sits on a per-infant number; this workbook dropped the per-infant step and put that wording on the total. I looked for a note on row 129 or row 114 that would explain it and there is none. Category (label-mismatch), size (none) and the proposed wording (that of A114) are right.",
+  "impact_check": "recalc.py --watch: CEA - Main!B129 = 1007.127565, B133 = 4493.057668, B21 = 1836.356864, B264 = 11.73348996, B271 = 4689.330582. A129 is text no formula reads; rewording it changes no number, so impact none, as filed.",
+  "evidence": [
+    {
+      "cell": "CEA - Main!A129",
+      "value": "Units of value generated from long-term income increases per infant counterfactually vaccinated"
+    },
+    {
+      "cell": "CEA - Main!B129",
+      "formula": "=B114"
+    },
+    {
+      "cell": "CEA - Main!B114",
+      "formula": "=B112*B113"
+    },
+    {
+      "cell": "CEA - Main!B113",
+      "formula": "=B79+B61"
+    },
+    {
+      "cell": "CEA - Main!B133",
+      "formula": "=sum(B125:B129)"
+    },
+    {
+      "cell": "CEA - Main!B141",
+      "formula": "=B114/B133"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!J139",
+      "formula": "=J98/J38"
+    },
+    {
+      "source": "11WUg59i_k",
+      "cell": "Main CEA!J140",
+      "formula": "=J38*J139"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Main CEA!E140",
+      "value": "Units of value generated from long-term income increases per infant counterfactually vaccinated"
+    },
+    {
+      "source": "1OJo6ncFor",
+      "cell": "Main CEA!J140",
+      "formula": "=J96/J36"
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!A160",
+      "value": "Units of value from development effects per counterfactually vaccinated infant in cohort"
+    },
+    {
+      "source": "18ROI6dRdK",
+      "cell": "New Incentives!B160",
+      "formula": "=B157*B159"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

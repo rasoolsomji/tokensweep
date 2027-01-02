@@ -1,0 +1,58 @@
+{
+  "unit": "cea-main-r0109-r0154",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Every row of the unit, reference by reference with trace.py --brief on B110:B154, after reading rows 5 to 107 above it and rows 156 to 271 below it. Development benefits (rows 110 to 114): read each label and its unit; B112 is =B110*(1+B13) and should read B111 (filed already; reviewed). B113 (=B79+B61) is the cohort's units of value from deaths averted under age 15, built as the April 2024 New Incentives model builds it (under-five deaths times their weight plus discounted deaths at 5 to 14 times theirs; sources/11WUg59i_k 'Main CEA'!J97), and B114 multiplies it by the ratio once; nothing is divided by or multiplied by the number of infants, and the only discounting is the one already inside B79. Summary rows 119 to 122 and 125 to 129: each copies the row its label names (B59, B77, B91, B105; B61, B79, B93, B107, B114), so each age band's deaths are multiplied by that band's own weight in rows 61, 79, 93 and 107 and enter B133 (=sum(B125:B129)) once; the label on A129 says per infant over a total (filed already; reviewed). B131 to B137: B132 divides the donation by the four death rows, B134 and B137 divide in the right order, B136 is typed. Shares in rows 139 to 141 use B61, B79+B93+B107 and B114 over B133 and add to 1. Grantee-level adjustments, rows 146 to 154: the totals B149 (=SUM(B146:B148)) and B154 (=sum(B152:B153)) cover exactly their rows; downstream B162 adds B149, B154 and B160 once, and B165 and B168 apply (1+B162) once each to deaths and to value, in the downward direction the negative entries call for. Typed numbers with whence.py: B136 0.0033545 equals Inputs!H266 of the April 2024 model and Inputs!H274 of the July 2024 model exactly (and the 2021 analysis's GiveDirectly!B87, 0.00335453394, which the note on A137 cites, to 0.001%); B153 -0.02 and the zeros in B146, B147, B148, B152 and B111 equal Inputs!H272:H277 and H239 of the April 2024 model; B110 0.31 is a rounding of that model's 0.30647 (see leads). Notes: compared the notes on A109 to A112 with the notes of the 2023 New Incentives tab and of the April 2024 model; the notes on A111 and A112 are the 2023 tab's notes for rows this block no longer has (filed). Label-matched formula comparison (column B here against sources/18ROI6dRdK 'New Incentives' rows 155 to 215, sources/11WUg59i_k 'Main CEA' rows 92 to 98, 139 to 207 and 238 to 241, and the same rows of sources/1OJo6ncFor): the development block follows the two 2024 models (ratio times value of deaths under 15), not the 2023 tab (value per treatment-year of SMC, times 0.52, times 7 years, times infants); the 2024 models' per-infant step (total divided by children vaccinated, then multiplied back) is absent here and only its label survives on row 129; the three share rows 139 to 141 keep the 2023 tab's grouping (under five, older than five, development) where the 2024 models give each age band its own row; the grantee-level adjustments use the 2024 sign convention (negative entries, summed, applied as one plus the total) where the 2023 tab typed positive figures and used one minus their sum, and this workbook is consistent with the 2024 convention all the way down (B162, B165, B168); the benchmark in B136 is typed as in the 2024 Inputs tabs where the 2023 tab looked it up from its GiveDirectly tab. I found nothing in rows 109 to 154 that the parent later corrected and this workbook still has. Readers further down and on other tabs: B165, B166, B168 to B170, B190, B191, B193, B254, B268 and CEA_simple!D21, D24, D25, D28 to D30, D34 each take the row their label names; CEA_simple's three shares equal B139, B140 and B141. Measured with recalc.py on B264 and B271 (figures in the reviews and leads).",
+  "not_checked": "The malaria analysis behind the 0.30647 ratio is not public (the April 2024 model's own note on Inputs!E238 says so), so the ratio itself could be checked only against the New Incentives model that this workbook cites for it. The judgement values of the grantee-level adjustments (0, 0, 0, 0, -2%) were checked against the New Incentives model they are copied from, not on their merits. Rows above 109 and below 154 were read for context and for what reads these rows, not audited; the moral weights are in rows 60, 78, 92 and 106, which belong to unit cea-main-r0058-r0107, and I checked only that each is applied to its own band.",
+  "findings": [
+    "cea-main-a111-notes-describe-replaced-rows"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA - Main!B110",
+      "suspicion": "Handoff from the audit of rows 156 to 204, tested: the typed 0.31 is not the 0.30647 in the cell its note cites (sources/11WUg59i_k 'Main CEA'!H92, =Inputs!H238).",
+      "why_dismissed": "It is that value rounded to two places (1.15% above it), and rounding of an entered value is not reportable. My own recalc.py with B110 set to 0.30647: B112 0.31 -> 0.30647, B114 1007.127565 -> 995.6593058, B264 11.73348996 -> 11.69920908 (-0.292%), B271 4689.330582 -> 4691.066895 (+0.037%). The July 2024 model holds the same 0.30647 (Inputs!H243), so there is no later revision to 0.31."
+    },
+    {
+      "cells": "CEA - Main!B132",
+      "suspicion": "The 'Initial cost per life saved estimate' adds undiscounted deaths under five (B119) to discounted deaths in the three older bands (B120:B122).",
+      "why_dismissed": "The labels of rows 119 to 122 say which are discounted, and every version of the parent does the same (2023 tab B182 =B26/sum(B99,B119,B135,B151); April 2024 'Main CEA'!J189 =SUM(J149:J152)). A modelling choice, and nothing reads B132."
+    },
+    {
+      "cells": "CEA - Main!B119",
+      "suspicion": "Mechanical lead: rows 119, 125 and 131 read cells whose labels do not match theirs (B59, B61, B5).",
+      "why_dismissed": "Wording only: each is the same quantity under a shorter or longer name (deaths under five in the cohort; units of value from them; the donation)."
+    },
+    {
+      "cells": "CEA - Main!B137",
+      "suspicion": "Mechanical lead: rows 132, 137, 139, 140 and 141 are read by nothing, which can mean a later formula points elsewhere by mistake.",
+      "why_dismissed": "They are display results. The later stages start again from B133 and B131 (B168, B169), which is right, and CEA_simple recomputes the three shares from rows 125 to 129 and 133 and gets the same values as B139:B141 (0.6731708808, 0.1026771855, 0.2241519337)."
+    },
+    {
+      "cells": "CEA - Main!B153",
+      "suspicion": "The notes on B148, B152 and B153 speak of New Incentives' cash transfers and monitoring, in a model of SMS reminders with no named grantee.",
+      "why_dismissed": "The section heading in A143 says the adjustments are 'Based on New Incentives CEA', so the borrowing is stated; the values equal the April 2024 model's (Inputs!H272:H277)."
+    },
+    {
+      "cells": "CEA - Main!B136",
+      "suspicion": "The note on A137 says 'We divide by 0.00335' and cites the 2021 analysis, while the cell holds 0.0033545.",
+      "why_dismissed": "The note gives the figure to three significant digits; the cell equals the April 2024 model's typed benchmark exactly and the cited 2021 cell (GiveDirectly!B87 = 0.00335453394) to 0.001%."
+    },
+    {
+      "cells": "CEA - Main!B139",
+      "suspicion": "The share rows 139 to 141 might leave out a benefit stream or count one twice.",
+      "why_dismissed": "B61, then B79+B93+B107, then B114 are exactly the five addends of B133, and the three shares sum to 1. The consumption share of the parent has no counterpart because this programme pays no cash."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA - Main!B270",
+      "note": "Not a suspicion of a slip, a behaviour a person may want to know about: the cost per life saved (B271) moves when only the income benefits change, because B270 takes the percentage in B265, which is computed on total value including development benefits. With B112 repaired and B111 set to -0.2, deaths averted do not change but B271 goes 4689.330582 -> 4721.382374 (+0.68%). The 2023 New Incentives tab builds the row the same way (sources/18ROI6dRdK 'New Incentives'!B343 =if(B338<0,B338,0), used in B344), so this is inherited structure and I do not suggest filing it. I did not audit rows 265 to 271."
+    }
+  ],
+  "feedback": "The message that gave me this unit named the two findings already filed on its rows (B112 and A129) before I examined them, so my reviews of them say they are re-derivations and not blind finds; I wrote them because the instructions ask for a review where the unit's auditor reaches a filed finding. That message also said the moral-weight rows were in this unit; they are in rows 60 to 106 (unit cea-main-r0058-r0107). validate.py can check quoted cell values and formulas but not quoted notes, so a finding about a note has to quote the note in its explanation unchecked; an evidence form for notes would help. recalc.py prints its note that 'Aggregate coverage estimates'!D33 kept its stored value even when D33 is given the README's replacement formula and the change does not pass through it; harmless, but it reads as a warning. Choice made: I put the notes on A111 and A112 in one finding because they have one cause (notes left behind when the 2023 rows were replaced), although the A111 note is the clearer case.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
