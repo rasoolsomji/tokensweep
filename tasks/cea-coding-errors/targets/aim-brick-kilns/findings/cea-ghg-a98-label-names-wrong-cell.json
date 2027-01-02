@@ -1,0 +1,49 @@
+{
+  "id": "cea-ghg-a98-label-names-wrong-cell",
+  "snapshot": "5aed9aae4cba",
+  "unit": "cea-ghg-r0055-r0098",
+  "category": "label-mismatch",
+  "cells": [
+    "CEA-GHG!A98"
+  ],
+  "claim": "The label of row 98 says the result depends 'on input in cell B39', but the time-horizon switch that B98 reads is B37; B39 is an empty cell beside the heading 'Key assumptions / data'.",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!A98",
+      "value": "Global temperature change due to training one kiln, on a 20 or 100-year basis (depending on input in cell B39)"
+    },
+    {
+      "cell": "CEA-GHG!B98",
+      "formula": "=IF(B37=\"GWP-100\", B96*B97/100, IF(B37=\"GWP-20\", B96*B97/20, \"error\"))"
+    },
+    {
+      "cell": "CEA-GHG!A37",
+      "value": "GWP timeline used in effect size calculations"
+    },
+    {
+      "cell": "CEA-GHG!B37",
+      "value": "GWP-100"
+    },
+    {
+      "cell": "CEA-GHG!A39",
+      "value": "Key assumptions / data"
+    }
+  ],
+  "expected": "The label should name the cell the formula reads: '(depending on input in cell B37)'.",
+  "proposed_fix": [
+    {
+      "cell": "CEA-GHG!A98",
+      "value": "Global temperature change due to training one kiln, on a 20 or 100-year basis (depending on input in cell B37)"
+    }
+  ],
+  "explanation": "Row 98 spreads the temperature effect of five years of lower SO2 emissions over 100 or 20 years, and its label tells the reader which input decides between the two: 'depending on input in cell B39'. The formula in B98 tests B37, the cell labelled 'GWP timeline used in effect size calculations', which holds 'GWP-100'. The two other formulas that switch on the horizon (B78 for black carbon and B110 for the second SO2 estimate) also test B37. Row 39 holds only the section heading 'Key assumptions / data' in column A; B39 is empty and no formula reads it. So the formula is right and only the cell named in the label is off, most likely because rows above were added or removed after the label was written (text does not follow a cell the way a reference does). A reader who follows the label and types 'GWP-20' into B39 changes nothing and may believe the 20-year result is showing. I looked for another reading: there is no second horizon input on the tab, and the column D text of row 37 describes exactly the 20-year and 100-year choice the label refers to. Two earlier audits of neighbouring rows noted the same point as a handoff for these rows and left it to their auditor; it is certain and small, so it is filed here once.",
+  "impact": {
+    "size": "none",
+    "basis": "No formula is wrong. recalc.py with CEA-GHG!B37 set to GWP-20 moves B98 from 9.013669e-11 to 4.5068345e-10 and the output cell CEA-GHG!B321 from 2.158609867 to 4.602370965, which shows B37 is the live switch; B39 is empty and is read by no cell, so nothing typed there can reach a number."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

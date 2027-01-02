@@ -1,0 +1,58 @@
+{
+  "unit": "cea-ghg-r0055-r0098",
+  "snapshot": "5aed9aae4cba",
+  "completed": true,
+  "checked": "Every row of the unit, column B reference by reference with trace.py --brief, and the readers of each result with trace.py. Rows 56 to 57 (GWP of SO2, typed -140 and -40): compared with the copies in 'Calc Short-term warming'!B24:B25 (equal) and followed to their one reader, B110, which takes B57 under GWP-100 and B56 under GWP-20. Effect 1, CO2 (rows 61 to 72): B61 = B40 (tons of CO2 per kiln per season, same unit as the row's tCO2/kiln/year); B62 = B48 (the PM2.5 row, see the review below); B63:B65 link to 'CEA-Health'!B102:B104, the rebound and the two validity rows, each the row its label names; B66 applies the three once; B68 = B61*B66 = 104.14; B72 sums five years at the rate in B49 with no delay (checked by hand: 104.1387264 x (1-0.986^5)/0.014 = 506.32). Effect 2, black carbon (rows 76 to 89): B76 = B41 (PM2.5, tons), B77 = B76*B43 (8% black carbon), B78 takes B53 (460) under GWP-100 and B52 (1600) under GWP-20, B79 = B48 (PM2.5 reduction, right for a share of PM2.5), B80:B82 link to B63:B65, B83 and B85 apply them once, B89 reads its own timing rows B87:B88. Effect 3, SO2 estimate #1 (rows 93 to 98): B95 = 'CEA-Health'!B78/1000 (kilograms to tons, once; 'CEA-Health'!B78 is the average SO2 reduction per kiln per year in kg); B96 = B95/(B93*10^6)*B94 (20 Tg = 20 million tons, so tons over tons, times 0.07 degrees); B98 multiplies by the five years in B97 and divides by 100 or 20 according to B37, each branch with its own divisor. Downstream, one or two steps: B104 = B98/B103, B106 = -B104, B124, B127 = B72+B89+B106, and B142, B206, B210 and B219, which each multiply B127 by kilns once. recalc.py: baseline, B37 = GWP-20 (B89 49.15 -> 170.95, B98 x5, B106 -91.98 -> -459.88, B321 2.158609867 -> 4.602370965, the figure pasted in F311), and the runs quoted below. Uncertainty columns I to L of rows 61 to 72 read for pattern. Then, after my own examination, the leads: the two handoffs for A98 (tested and filed), the handoffs for the typed years in B70, B87 and B97 and for I47:J47, and the two filed findings that touch these rows, each of which I reached myself and have reviewed as a repeat find (cea-ghg-b62-co2-reduction-reads-pm25-row, cea-ghg-b127-reads-first-so2-estimate).",
+  "not_checked": "The typed figures against their sources: the target has no sources folder, so B56:B57 (GWP of SO2), B93:B94 (20 Tg and 0.07 degrees, from the cited Communications Earth & Environment paper), B101:B102 and the trial figures behind B40, B41, B47 and B48 were checked only against their copies elsewhere in the workbook, not against the papers. The handoff on I47:J47 (the 4% to 14% range sits on the CO2 row while 'CEA-Health'!D101 gives it for PM2.5) cannot be settled without the paper and stays open. Rows 100 to 152 were read only as readers of my rows. Column K's random draws were not recomputed.",
+  "findings": [
+    "cea-ghg-a98-label-names-wrong-cell"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "CEA-GHG!B95",
+      "suspicion": "The first SO2 estimate takes the raw SO2 reduction ('CEA-Health'!B78/1000 = 0.5150668 tons per kiln per year) and never applies the rebound and validity adjustments of rows 63 to 65. Every other effect does: CO2 (B66), black carbon (B83), the second SO2 estimate (B115) and the health model ('CEA-Health'!B105, which is applied after B78 has been turned back into total emissions in B80). The second estimate works with the same reduction after adjustment: B109 x B115 = 4.478841739 x 0.06992 = 0.3131606 tons, which is B95 x 0.95 x 0.8 x 0.8 exactly, because B42 divides 'CEA-Health'!B78 by the 0.115 that B111 multiplies back. So the tab holds the SO2 reduction per kiln per year at two values, 0.515 and 0.313 tons.",
+      "why_dismissed": "Not filed. The audit of rows 100 to 152 left the same point for a person, and I have no new evidence of intent, only the sharper statement above. Two readings. (a) A step left out: with B95 set to ='CEA-Health'!B78/1000*(1+B63)*(1+B64)*(1+B65), B106 goes -91.97621429 -> -55.92153829, B127 463.488902 -> 499.543578 and CEA-GHG!B321 2.158609867 -> 2.002811689 (-7.22%); under GWP-20, B321 goes 4.602370965 -> 2.515950543. (b) Deliberate: SO2 is a deduction, so leaving the trial's full reduction in is the cautious side, and estimate #1 is a rougher method in other ways too (next entry). No note says which. If the finding cea-ghg-b127-reads-first-so2-estimate is accepted, the average in B124 mixes an unadjusted and an adjusted estimate; with both changes B321 is 2.012847377."
+    },
+    {
+      "cells": "CEA-GHG!B98",
+      "suspicion": "Estimate #1 counts five years undiscounted (B96*B97) where the CO2, black carbon and second SO2 results discount the five years at B49 (factor 4.862), and it scales between horizons by 100/20 = 5 where the second estimate uses the ratio of the two GWP values (3.5).",
+      "why_dismissed": "The method of this estimate as its description in D98 sets it out (years of effect divided by the time frame); a choice, not a slip. The size is about 2.8% of the SO2 term."
+    },
+    {
+      "cells": "CEA-GHG!B70",
+      "suspicion": "Handoff from two earlier audits, tested: the years the impact lasts are typed separately in B70, B87, B97 and B119 (5 each, and 5 in 'CEA-Health'!B109), and the delays in B71 and B88, while the adjustments of the black carbon block link to the CO2 block (B80:B82).",
+      "why_dismissed": "True, and with B70 alone set to 10, B72 goes 506.3168974 -> 978.1701968 while B89 and B106 stay, so the three terms of B127 would cover different periods (B321 -> 1.069653134). But the template gives every effect its own timing rows with its own suggested range, the values agree today, and earlier audits left the same point in coverage; I cannot show the cells were meant to be links. Left for a person."
+    },
+    {
+      "cells": "CEA-GHG!K68",
+      "suspicion": "Mechanical lead: in the uncertainty column the interim result is =K61 (the kiln's emissions, 1903.12) where column B has =B61*B66, and K66 leaves out the rebound term that B66 has; K72 is therefore 9264.918838 against 506.3168974 in B72. The key says column K should match column B.",
+      "why_dismissed": "The same two formulas are in CEA-Health (K107 = K100, K105 without the rebound term), so they came with the tab, and nothing usable reads them: K72 feeds only K127, which is =K72+K75-#REF!. The README lists the optional uncertainty section as broken and read by no result. Not worth a reader's time as a finding; recorded in case the section is ever repaired."
+    },
+    {
+      "cells": "CEA-GHG!B79",
+      "suspicion": "The black carbon reduction reads the PM2.5 reduction row, the same cell the CO2 row reads by mistake.",
+      "why_dismissed": "Right here: black carbon is modelled as 8% of PM2.5 (B77 = B76*B43), so the PM2.5 reduction is its own."
+    },
+    {
+      "cells": "CEA-GHG!B56:B57",
+      "suspicion": "Typed GWP values for SO2 (-140, -40) and, in the rows just above the unit, for black carbon (1600, 460): could the 20-year and 100-year figures be swapped in the rows or in the branches that read them?",
+      "why_dismissed": "Labels, values and branches agree: B78 and B110 take the row labelled GWP-100 when B37 is 'GWP-100' and the row labelled GWP-20 otherwise; the larger magnitude sits on the shorter horizon, as D37 describes (1600 against 460); 'Calc Short-term warming' holds the same four values under the same labels."
+    },
+    {
+      "cells": "CEA-GHG!A72",
+      "suspicion": "Rows 72 and 89 are labelled 'Value of impact in year of intervention (discounted)' and the total that adds them 'per kiln per year', but they are totals over five years.",
+      "why_dismissed": "Template wording, the same in CEA-Health; the unit column says tCO2/kiln and the readers treat the figure as impact per kiln trained. Already recorded by an earlier audit for B127."
+    },
+    {
+      "cells": "CEA-GHG!I61:L72",
+      "suspicion": "Mechanical leads: formulas in columns J to L read empty cells in column I; the constant 1.96; L cells that nothing reads.",
+      "why_dismissed": "The optional uncertainty section with no ranges entered on these rows: J is blank, K returns the column B value, L returns 0. The constants 10^6, 100 and 20 in B96 and B98 are the unit conversion and the two horizons."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Choices made. (1) A98: two earlier audits handed the wrong cell name in this label to whoever audited these rows and neither filed it. It does not quite fit the wording of label-mismatch (the reader is misled about which cell is the switch, not about what the number is), but it passes the test in TASK.md (name the cell, say what it should contain, expect the authors to agree), so I filed it once with impact none. (2) B95: I did not file the missing adjustments in the first SO2 estimate, because an earlier audit had already left the point in coverage and I had no new evidence of intent; the figures are above. (3) I was told of the two filed findings on and just below these rows, with their cells, before I began, so my two reviews say they are not blind repeat finds. (4) Tool note: unit.py --leads showed the two single-cell handoffs for A98 but not the handoffs whose cells field lists several addresses (B70, B87, B97, B119); I found those by reading the coverage records' handoffs directly.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

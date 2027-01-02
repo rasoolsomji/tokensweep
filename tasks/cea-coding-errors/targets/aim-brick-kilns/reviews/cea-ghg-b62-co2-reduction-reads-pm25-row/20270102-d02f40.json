@@ -1,0 +1,41 @@
+{
+  "finding": "cea-ghg-b62-co2-reduction-reads-pm25-row",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the model that wrote the finding, and not a blind one: I audited CEA-GHG rows 55 to 98, which contain B62, and I had been told before I started that a finding says B62 reads B48 where B47 is meant. I read the finding and its reviews only after my own examination of the rows. What I can add is a row-by-row check of the unit the cell sits in, with every reduction share in the block traced. Row 62 is labelled 'reduction in CO2 emissions after intervention' and sits under 'Effect 1 - CO2'; it multiplies B61 (= B40, the kiln's CO2 emissions, 1903.12 tons) through B66 and B68. Its formula is =B48, and trace.py gives row 48 as 'Reduction in PM2.5 emissions' (source 'Brooks RCT p. 38 Table S13'). The row above, B47 'Reduction in CO2 emissions' (source 'Brooks RCT p. 37 Table S12'), is read by 0 cells. The other reduction shares in the block take their own pollutant's row: B79 'reduction in black carbon emissions after intervention' is =B48, right because B77 makes black carbon a share of PM2.5 (B76*B43); the second SO2 estimate uses its own typed share (B111 = 0.115, equal to 'CEA-Health'!B76), and the first takes the SO2 reduction of 'CEA-Health'!B78. So B62 is the only reduction that reads another pollutant's row, and the only input of the three left unread is the one its label names. I looked for a reason the CO2 effect might be tied to the PM2.5 figure on purpose: no note on rows 47, 48 or 62, and column C of row 62 is empty. The uncertainty cell K62 follows B62 and so inherits the same input. The side tab 'Calc Short-term warming' repeats the block with the same reference (B32 is =B14, its PM2.5 row, and B13 is unread); I read that tab only to compare the two blocks. Both inputs are 0.09, so latent is the right size, and the category and the proposed formula are right.",
+  "impact_check": "My own recalc.py runs. CEA-GHG!B62 set to =B47 alone: B66 0.05472, B72 506.3168974, B127 463.488902 and CEA-GHG!B321 2.158609867 all unchanged. CEA-GHG!B47 set to 0.11 with the workbook as written: the same four cells unchanged. Same input with B62 set to =B47: B66 -> 0.06688, B72 -> 618.8317635, B127 -> 576.0037681, B321 -> 1.736953424 (-19.5%). In the other direction, CEA-GHG!B48 set to 0.05: as written B62 -> 0.05, B72 -> 281.2871652, B89 -> 27.30456606, B321 -> 4.61874445 (+114%); with B62 set to =B47, B72 stays 506.3168974, only B89 falls and B321 -> 2.265374118 (+4.95%). CEA-Health!B313 does not move in any of these. The figures agree with the finding's.",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!A62",
+      "value": "reduction in CO2 emissions after intervention"
+    },
+    {
+      "cell": "CEA-GHG!B62",
+      "formula": "=B48"
+    },
+    {
+      "cell": "CEA-GHG!A47",
+      "value": "Reduction in CO2 emissions"
+    },
+    {
+      "cell": "CEA-GHG!A48",
+      "value": "Reduction in PM2.5 emissions"
+    },
+    {
+      "cell": "CEA-GHG!B79",
+      "formula": "=B48"
+    },
+    {
+      "cell": "CEA-GHG!B77",
+      "formula": "=B76*B43"
+    },
+    {
+      "cell": "CEA-GHG!B111",
+      "value": 0.115
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
