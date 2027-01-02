@@ -1,0 +1,56 @@
+{
+  "finding": "leveragefunging-b121-cash-benchmark-typed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Same model as the author, and not a blind find: I audited leveragefunging-r0110-r0123, the unit that holds these cells, and the message that gave me the unit named this finding and its claim, so this is a repeat look and does not count as a confirmation. I examined rows 110 to 123 row by row before opening the record. What I found for myself: rows 121 and 123 are the only cells of the unit with a number typed into a formula, and each divides by the benchmark once. The typed 0.00335 equals 'CEA Main'!B63:C63 today; whence.py traces both to GiveDirectly!B87 of GiveWell's 2023 analysis (0.00335453394), the cell the notes on A121 and A123 link, rounded to three figures. Every other multiple of cash in the workbook reads row 63: CEA Main!B64:C64, C65, B75:C75, C77 and Simple CEA!G22:H22 (a search of the cell files for 0.0033 finds only B63:C63 and the three cells here). Parent comparison, label by label: in the 2021 model of this programme (sources/1VGE6PqqxZ) the same three cells typed 0.00344 and so did CEA Main!C61, so the typing is inherited; this version rewired the main tab to its input and changed the typed figure here by hand. GiveWell's own New Incentives tab, from which the block descends (sources/1OnKTKE8x2, New Incentives row 355, below two rows that carry the labels of rows 118 and 119 here), divides by the GiveDirectly cell through a lookup, not by a typed figure. So the template reads a cell and this tab is the part left unwired. Readers checked: CEA Main!B67:C67 read B121:C121 and C68 reads B123, each the row and column its label names; Simple CEA!G38:H38 and F38 reproduce B121:C121 and B123 to every digit today (compare.py, 0 of 3 differ) but are built on G22:H22, which read the input, so they part from the main tab's result when the input changes. Tried to refute: a note saying the benchmark is fixed on this tab (none; the two notes only explain 'x cash'); the tab standing alone (it reads CEA Main in rows 1, 10 to 14 and 19 to 27); a second benchmark on purpose (the values are equal, and C69 compares C68 with C65 as like with like). I agree with the category, with 'latent' and with the proposed formulas. I also agree with the earlier review's addition that CEA Main!C87:C88 move through C69: a cost per life saved should not depend on the value of cash, and it does here.",
+  "impact_check": "My own recalc.py runs, with the input set to the 2021 model's figure. Proposed formulas alone: CEA Main!B67 5.375393934, C67 10.33784163, C68 9.264793619, C69 -0.1424239918, C77 11.98477005, C87 5699.579809 and C88 4461.8954 all unchanged. 'CEA Main'!B63:C63 = 0.00344, workbook as it stands: C65 10.80346643 -> 10.5208176 (-2.62%), B67, C67 and C68 do not move, C69 -0.1424239918 -> -0.1193846363, C77 11.98477005 -> 11.67121502, C87 5699.579809 -> 5550.462895 and C88 4461.8954 -> 4345.159765 (-2.62% each), Simple CEA!F38 9.264793619 -> 9.022400762 while CEA Main!C68 stays 9.264793619. Same input with LeverageFunging!B121:C121 =B119/'CEA Main'!B63 (filled across) and B123 =sum(B118:C118)/sum(B21:C21)/'CEA Main'!C63: B67 -> 5.234758628, C67 -> 10.06737485, C68 -> 9.022400762 (-2.62%, equal to Simple CEA!F38), and C69, C87 and C88 stay at today's values. A smaller change, the unrounded source figure 0.00335453394 in B63:C63, workbook as it stands: C65 -> 10.78886462, C68 unchanged, C69 -> -0.1412633356, C88 -> 4455.864766, Simple CEA!F38 -> 9.252271456; with the proposed formulas C68 -> 9.252271456 and C88 stays 4461.8954.",
+  "evidence": [
+    {
+      "cell": "LeverageFunging!B121",
+      "formula": "=B119/0.00335"
+    },
+    {
+      "cell": "LeverageFunging!B123",
+      "formula": "=sum(B118:C118)/sum(B21:C21)/0.00335"
+    },
+    {
+      "cell": "CEA Main!B64",
+      "formula": "=B62/B63"
+    },
+    {
+      "cell": "CEA Main!C77",
+      "formula": "=sum(B74:C74)/sum(B59:C59)/C63"
+    },
+    {
+      "cell": "CEA Main!C87",
+      "formula": "=SUM(B53:C53)/(SUM(B30:C30)*(1+C42)*(1+C43)*(1+C69))"
+    },
+    {
+      "cell": "Simple CEA!G22",
+      "formula": "=(G18*$F21)/G11/'CEA Main'!B63"
+    },
+    {
+      "cell": "Simple CEA!F38",
+      "value": 9.264793619
+    },
+    {
+      "source": "1VGE6PqqxZ",
+      "cell": "Leveragefunging!B121",
+      "formula": "=sum(B116:C116)/sum(B20:C20)/0.00344"
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "GiveDirectly!B87",
+      "value": 0.00335453394
+    },
+    {
+      "source": "1OnKTKE8x2",
+      "cell": "New Incentives!B355",
+      "formula": "=B353/index(GiveDirectly!$B:$B,match(\"Units of value generated per philanthropic dollar spent, after accounting for all adjustments\",GiveDirectly!$A:$A,0))"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

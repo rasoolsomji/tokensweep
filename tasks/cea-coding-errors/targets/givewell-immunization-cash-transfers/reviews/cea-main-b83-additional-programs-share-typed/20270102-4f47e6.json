@@ -1,0 +1,33 @@
+{
+  "finding": "cea-main-b83-additional-programs-share-typed",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Same model as the author, so this is a repeat find and does not count as a confirmation. I found it independently: I was auditing LeverageFunging rows 110 to 123, had not been told of this finding, and had not opened the target's records. Following what reads my rows, LeverageFunging!B118:C118 go to CEA Main!B66:C66, and those are read by B72:C72 and by the breakdown in B81. Reading rows 81 to 84: B81 and B82 are the two modelled parts of the value, each divided by the two groups' total in row 72 and then by B73, so together they are 1/B73 of the full programme's value in row 74 (=B72*B73). The rest, the part that row 73 adds, is (B73-1)/B73, which is (B81+B82)*(B73-1). B83 writes that last factor as a typed 0.2, which is B73-1 only while B73 is 1.2. B73 is a typed input that D73 calls a 'Subjective guess'; B81 and B82 follow it and B83 does not. Tried to refute: a note on row 83 (none); 0.2 as a separate assumption (then B84, the unlabelled sum below, would not be a check that comes to exactly 1, and rows 81 and 82 would not divide by B73); a reader that depends on the typed figure (trace.py: B81:B83 are read only by B84, and B84 by nothing). I agree with the category, the proposed formula and 'latent': no result reads the breakdown.",
+  "impact_check": "My own recalc.py runs, with a different value of the input from the record's. Proposed formula alone (B83 =sum(B81:B82)*(B73-1)): B81 0.7703173707, B82 0.06301596264, B83 0.1666666667 and B84 1 unchanged, as are CEA Main!C68 9.264793619, C77 11.98477005 and C88 4461.8954. CEA Main!B73:C73 = 1.5, workbook as it stands: B81 -> 0.6162538966, B82 -> 0.05041277011, B83 0.1666666667 -> 0.1333333333, B84 1 -> 0.8. Same input with the proposed formula: B83 -> 0.3333333333, which is (1.5-1)/1.5, and B84 stays 1.",
+  "evidence": [
+    {
+      "cell": "CEA Main!B83",
+      "formula": "=sum(B81:B82)*0.2"
+    },
+    {
+      "cell": "CEA Main!B81",
+      "formula": "=(B66+C66)/(B72+C72)/B73"
+    },
+    {
+      "cell": "CEA Main!B66",
+      "formula": "=LeverageFunging!B118"
+    },
+    {
+      "cell": "CEA Main!B73",
+      "value": 1.2
+    },
+    {
+      "cell": "CEA Main!B84",
+      "formula": "=sum(B81:B83)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
