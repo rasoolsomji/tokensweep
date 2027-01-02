@@ -1,0 +1,29 @@
+{
+  "finding": "cea-ghg-b127-reads-first-so2-estimate",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find by the model that wrote the finding, and not a blind one: I audited CEA-GHG rows 55 to 98, whose three results (B72 for CO2, B89 for black carbon, and B98, which becomes B106 for SO2) are all read by B127, and I had been told before I started that a finding says the total takes the first SO2 estimate while an average sits unread. I read the finding and its review only after my own examination. Following my rows' results downstream with trace.py: B72 and B89 are each read only by B127; B106 is read by B124 (=AVERAGE(B106,B121)) and by B127 (=B72+B89+B106); B121 is read only by B124; B124 is read by 0 cells. So the block headed 'Estimate #1', 'Estimate #2', 'Average' ends in a line nothing uses, and the total one line below takes the first of the two figures averaged. I found no note on rows 92 to 127 that prefers the first estimate. I agree with the finding, with its category and formula, and with medium confidence: a deliberate choice of the more cautious estimate cannot be excluded from the workbook alone. One thing from my rows that a person deciding on this should know. The two estimates are not built alike, so the average is not an average of two like figures. Estimate #1 starts from the raw SO2 reduction of the trial (B95 = 'CEA-Health'!B78/1000 = 0.5150668 tons per kiln per year) and multiplies it by five undiscounted years (B97). Estimate #2 starts from the same reduction (B109 = B42 is 'CEA-Health'!B78 divided by 'CEA-Health'!B76 = 0.115, and B111 multiplies by a typed 0.115 again) but then applies the rebound and the two validity adjustments (B115 = 0.06992, that is 0.115 x 0.95 x 0.8 x 0.8) and discounts the five years at B49, as the CO2 and black carbon effects do. The reduction that estimate #2 works with is therefore 4.478841739 x 0.06992 = 0.3131606 tons per kiln per year against 0.5150668 in estimate #1. An earlier audit left that point in its coverage record for a person and I have left it there too (figures in my coverage record): it bears on what the average would mean, not on whether B127 was meant to read it.",
+  "impact_check": "My own recalc.py runs. CEA-GHG!B127 set to =B72+B89+B124: B127 463.488902 -> 479.0256073 (+3.35%), CEA-GHG!B321 2.158609867 -> 2.088597565 (-3.24%). With CEA-GHG!B37 set to GWP-20: B321 is 4.602370965 as written and 2.936173637 with the correction. These agree with the finding's figures. For the point above: with B95 also given the three adjustments of rows 63 to 65, B124 becomes -58.41217107 (from -76.43950907) and the corrected B127 gives B321 = 2.012847377 (-6.75% from today's figure).",
+  "evidence": [
+    {
+      "cell": "CEA-GHG!B127",
+      "formula": "=B72+B89+B106"
+    },
+    {
+      "cell": "CEA-GHG!B124",
+      "formula": "=AVERAGE(B106,B121)"
+    },
+    {
+      "cell": "CEA-GHG!B95",
+      "formula": "='CEA-Health'!B78/1000"
+    },
+    {
+      "cell": "CEA-GHG!B115",
+      "formula": "=B111*(1+B112)*(1+B113)*(1+B114)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
