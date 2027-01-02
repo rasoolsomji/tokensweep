@@ -1,0 +1,37 @@
+{
+  "finding": "costs-g65-participant-cost-times-sessions",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing costs-r0053-r0069, the unit that contains these cells. The author is my own model, so this is a repeat find and should not count as a confirmation. How independent it is: the session that gave me the unit listed the ids of the findings filed on these rows, so I knew from this one's id that a finding on G65 concerned a participant cost multiplied by sessions; I had not opened the record or its reviews, and I traced the row and ran the figures below before doing so. What I saw for myself: G65:Q65 is one pattern, =(G66*$F20)+(G67*$F42)+(G68*$F55)+(G69*Reach!$F$5). Each of the first three terms pairs a recruitment cost per head with the count of those heads held in column F of the same tab: other staff (F20 = 15), guides (F42 = 244.64), supervisors (F55 = 17.47). The fourth pairs 'Cost per participant' (row 69, 0.67 dollars of 2025 for India) with Reach!F5, which is labelled 'Number of total sessions completed in the RCT' and computed as =F6+F7*2+F8*3+F9*4+F10*5: people who completed one session, plus twice those who completed two, up to five times those who completed five. That is 177,005 sessions from 100,000 people recruited; it is not a number of people under any reading. Nothing in rows 64 to 69 says the 0.67 recurs with each session: the heading is '2.4 Recruitment costs', the unit is '2023 USD' like its three neighbours, and a person is recruited once. The Reach tab has three counts of people a cost per participant could belong to, and I ran all three, because the finding gives only the first: Reach!F4, people recruited per year (100,000), which is the count the benefit side uses (Effects!G75:Q80 multiply the benefit per person by Reach!$F$4); the people who complete at least one session (the sum of Reach!F6:F10, 55,468); and Reach!F3, people who complete all five (24,905). Every one of them lowers the recruitment total and the cost per DALY, by 3.1%, 4.9% and 6.1% on the average, so the direction of the error does not depend on which count was meant, and the finding's choice of F4 is the most conservative as well as the one that matches the label of F4 ('people recruited') and the benefit side. I agree with the claim, the fix and the size. The participant term is 113,510 of India's 121,935 dollars of recruitment cost, so it is nearly the whole row. Costs!F61 reads the same Reach cell as a count of calls; that is a different question (filed as costs-f61-calls-read-from-sessions-row) and the two corrections are independent: with both applied Results!F17 is 95.16957862 (-2.14%).",
+  "impact_check": "recalc.py, my own runs, each with Costs!G65:Q65 filled across. With Reach!$F$4 in the last term (the finding's fix): Costs!G65 121934.5123 -> 72552.70684 (-40.5%), Costs!P65 47673.13852 -> 28382.86784 (-40.5%), Results!F17 97.25096175 -> 94.230485 (-3.11%), G17 92.78828277 -> 89.92456822 (-3.09%), I17 187.6757853 -> 181.5386419 (-3.27%, the largest), N17 188.6491538 -> 182.4925231 (-3.26%), P17 40.55651305 -> 39.48278247 (-2.65%, the smallest), Results!F20 25.45836695 -> 24.66766623 (-3.11%). With SUM(Reach!$F$6:$F$10), people completing at least one session: Costs!G65 -> 43995.45864 (-63.9%), Results!F17 -> 92.48375858 (-4.9%), I17 -> 177.989563 (-5.16%). With Reach!$F$3, people completing all five: Costs!G65 -> 24395.74521 (-80%), Results!F17 -> 91.28492679 (-6.13%), I17 -> 175.5537215 (-6.46%). Moderate under each.",
+  "evidence": [
+    {
+      "cell": "Costs!G65",
+      "formula": "=(G66*$F20)+(G67*$F42)+(G68*$F55)+(G69*Reach!$F$5)"
+    },
+    {
+      "cell": "Costs!A69",
+      "value": "Cost per participant"
+    },
+    {
+      "cell": "Reach!A5",
+      "value": "Number of total sessions completed in the RCT"
+    },
+    {
+      "cell": "Reach!F5",
+      "formula": "=F6+F7*2+F8*3+F9*4+F10*5"
+    },
+    {
+      "cell": "Reach!A4",
+      "value": "Number of people recruited per year, at scale"
+    },
+    {
+      "cell": "Reach!F4",
+      "value": 100000
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

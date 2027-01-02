@@ -1,0 +1,46 @@
+{
+  "unit": "costs-r0053-r0069",
+  "snapshot": "4e8ac80051bb",
+  "completed": true,
+  "checked": "Every row of the unit, reference by reference, before opening any record of the target. Section 2.2 (rows 54 to 57): G54:Q54 = $F$55 times each country's own row 57; F55 = guides (F42) over the ratio in F56; F56 against its description; G57 = 334.65*12*B80 against its description (30,000 rupees a month, 2025 dollars brought to 2023 by 'Assumptions & Guidance'!B80, which is the 2025 row of the deflator table, 0.9571323449); H57:Q57 look up row 6 of Cost Conversions (high-skill salary factor) under the country name in row 2 of their own column. Section 2.3 (rows 60 to 62): G60:Q60 = $F$61 times own-column row 62; F61 followed to Reach!F5 and compared with Reach!F11 and Costs!F47; G62 worked by hand term by term; H62:Q62 look up row 10 (price level) for their own country. Section 2.4 (rows 65 to 69): the four terms of G65:Q65, each cost per head against the count it is multiplied by, the $ anchoring ($F20, $F42, $F55 fix the column only, which is harmless in a row filled across), Reach!$F$5 followed to its formula and to the other counts of people in Reach (F3, F4, F6:F10); G66, G67, G69 = typed 2025 figure times B80; H66:Q67 and H69:Q69 look up row 4 (medium-skill salary factor) for their own country; G68:Q68 = own-column row 67 times own-column row 57 over row 48, checked by hand for India (25.97657184 * 3843.652071 / 2750.798359 = 36.2967) and algebraically for the others (the medium-skill factor cancels, leaving the high-skill factor). Column F: F54, F57, F60, F62 and F65:F69 average G:Q of their own row, all eleven countries; F55, F56 and F61 are single values shared by all countries. Every MATCH uses row 2 of the cell's own column and row 1 of Cost Conversions, which is itself =Costs!G2 filled across, so no country can read another's factor. Downstream: G39:Q39 add exactly the four section totals (rows 41, 54, 60, 65) of their own column and discount them; F3:Q3 = row 6 + row 39; Results!F5:Q5 = Costs!F3:Q3 column for column; Results rows 15 to 20 divide row 5 of their own column by the benefit rows. I measured each point with recalc.py on Results!F17:Q17 and F20. Then git pull, unit.py --leads, pick.py --existing on Costs!F53:Q69, and a search of the coverage records for handoffs naming Costs. Result: no new finding. The four slips my own tracing reached in these rows (F56, F61, G62, G65) were all on file, and I wrote a review of each in place of a duplicate, with my own figures and, for G62 and G65, alternative readings the findings do not give.",
+  "not_checked": "The typed figures from Kaya Guides (334.65 a month for a supervisor, 0.0014, 2+5, 15 and 0.0024 in the cost per call, 100, 27.14 and 0.67 in recruitment) cannot be checked: the README says Kaya Guides' public CEA was left out of sources/ and the interview is not a document. I checked only that each agrees with its own description where it has one (row 57 does; rows 62 and 66 to 69 describe no figures). The stored results of the imports in Cost Conversions rows 2, 5 and 9 were taken as they are. I did not re-audit rows 41 to 51 or the Reach tab, which these rows read; they belong to other units.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Costs!P60",
+      "suspicion": "Ethiopia's total call cost and cost per call (P60, P62) are exactly zero, because the price-level factor 'Cost Conversions'!K10 is =K9/$B$9 with K9 empty.",
+      "why_dismissed": "On file as cost-conversions-k9-ethiopia-price-level-missing, which lists both cells. I saw the zeros in my rows and followed them to K10, but the session that gave me the unit had described this finding and its cause to me beforehand, so I cannot call it a find of my own and did not write a review; it already has two repeat-find reviews from my model, one with the fallback formula of the sister workbook."
+    },
+    {
+      "cells": "Costs!H57:Q57",
+      "suspicion": "Supervisors are the only cost scaled by the high-skill salary factor (row 6 of Cost Conversions); other staff at 30,000 dollars a year, the software engineer and the guides use the medium-skill factor (row 4).",
+      "why_dismissed": "A judgement about skill bands, and deliberate on its face: rows 5 and 6 of Cost Conversions exist only to serve this row (nothing else reads row 6). Every country reads its own column. Already left in coverage by the auditor of costs-r0001-r0051; no new evidence. For the record, with row 4 in H57:Q57: Results!F17 97.25096175 -> 97.389869 (+0.14%), M17 64.84689099 -> 66.07082172 (+1.89%, the largest), L17 +1.11%, N17 -0.74%."
+    },
+    {
+      "cells": "Costs!H69:Q69",
+      "suspicion": "The handoff from cost-conversions-r0001-r0010: recruitment cost per participant, an advertising-type cost, is scaled by the medium-skill salary factor where the other non-salary costs (rows 49, 50, 62) use the price level.",
+      "why_dismissed": "Tested and left as a choice, as the handoff's author left it. The whole block (rows 66, 67 and 69, and through them row 68) uses row 4, row 66's and 67's costs per staff member and per guide recruited are plausibly labour, and nothing in the workbook says which factor the 0.67 should take. My own figures with row 10 in H69:Q69 agree with the handoff's: Results!F17 97.25096175 -> 97.46032785 (+0.215%), K17 58.07794644 -> 61.21082431 (+5.39%), H17 +2.02%, L17 +2.54%, J17 -1.31%. One thing the handoff does not say: with the price-level factor Ethiopia's P69 would fall to zero as well (P17 40.55651305 -> 38.0884217, -6.09%), because of the empty price level filed as cost-conversions-k9-ethiopia-price-level-missing; anyone who changes the factor should fix that cell first."
+    },
+    {
+      "cells": "Costs!G65:Q65",
+      "suspicion": "Other points in the recruitment total: the staff term uses the 15 other staff (F20) and leaves out the two co-founders; every guide, supervisor and staff member is charged a recruitment cost every year, as if the whole workforce turned over annually; $F20, $F42 and $F55 have no $ on the row.",
+      "why_dismissed": "The first two are modelling choices with nothing in the labels against them. The anchoring is harmless: the formula is filled across one row, and the column is fixed."
+    },
+    {
+      "cells": "Costs!F55",
+      "suspicion": "Rows 55, 56 and 61 hold one value in column F and leave G:Q blank, where the rest of the tab marks shared values with a dash in the country columns.",
+      "why_dismissed": "Layout only. The readers of these cells ($F$55, $F$61) fix column F."
+    },
+    {
+      "cells": "Costs!G57",
+      "suspicion": "334.65 dollars for 30,000 rupees implies 89.6 rupees to the dollar, while the software engineer in G26 (1,562.99 dollars for 135,000 rupees, 'converted in July 2025') implies 86.4.",
+      "why_dismissed": "Two conversions made on different dates (row 57 gives no date and cites Wise); a 4% difference in the exchange rate over some months is ordinary. Not a slip."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "1. The message that gave me this unit listed the ids of the four findings filed on its rows. An id of the form tab-cell-words names the cell and the slip, so my four reviews are not blind repeat finds, and each says so. If blind repeat finds are wanted, the ids would have to be withheld as unit.py withholds them. 2. A choice the instructions did not cover: TASK.md step 8 asks for a review of any filed finding that matches something 'you found yourself'. For the Ethiopia finding I had been told the cause before I started, so I treated it as not found by me and wrote no review (see leads_dismissed). 3. All five findings on these rows were written by my own model, and four of them already had repeat-find reviews by it, so this cycle adds reviews that do not count towards any finding's status. On main, none of the five has a review from another model family yet. 4. costs-f61-calls-read-from-sessions-row and costs-g65-participant-cost-times-sessions are filed under unit costs-r0001-r0051 although their cells are in rows 61 and 65; that is allowed, but it meant this unit showed as unaudited while its main slips were already on file.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "finding": "costs-f56-ratio-14-described-as-15",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing costs-r0053-r0069, the unit that contains this cell. The author is my own model, so this is a repeat find and should not count as a confirmation. How independent it is: the session that gave me the unit listed the ids of the findings filed on these rows, so I knew from this one's id that a finding concerned F56 and the figures 14 and 15; I had not opened the record or any review, and I read the row and did the work below before doing so. What I saw for myself: F56 is the only typed number in rows 53 to 57; its label is 'Supervisor to Guide ratio', its description says 'Each supervisor can supervise 15 guides', its source is an interview, and the cell holds 14. F55 = F42/F56 divides the 244.64 guides by it to get 17.47 supervisors, which is read by the supervisor cost of every country (G54:Q54 = $F$55 times the cost per supervisor) and by the supervisor term of the recruitment cost (G65:Q65). I looked for something to settle which side is out of date and found nothing: no other cell or text in any tab states how many guides a supervisor takes (I searched the text of every tab for 'supervis', '15 guides' and '14 guides'; the only other hits are trial descriptions and an unused earlier costing tab that gives no ratio), the cited source is a conversation, and the only workbook in sources/ is a life table. One reading I tried in order to excuse the pair: a team of 15 made of one supervisor and 14 guides. The description does not say that (it says a supervisor can supervise 15 guides), so the two still disagree. I agree with the filing as it stands: value and description contradict, the stale side cannot be told, impact unknown with both readings given, and the effect is small under either.",
+  "impact_check": "recalc.py, my own run, with Costs!F56 = 15 (the description's reading): Costs!F55 17.47422013 -> 16.30927212 (-6.67%), Costs!G54 67164.82239 -> 62687.16757 (-6.67%), Costs!G65 121934.5123 -> 121892.2286 (-0.035%), Results!F17 97.25096175 -> 96.98375665 (-0.275%), G17 92.78828277 -> 92.52616571 (-0.282%), M17 64.84689099 -> 64.75360619 (-0.144%, the smallest), N17 188.6491538 -> 187.9929266 (-0.348%, the largest), Results!F20 25.45836695 -> 25.38841797 (-0.275%). If 14 is the right figure, no number changes and only B56 needs correcting.",
+  "evidence": [
+    {
+      "cell": "Costs!B56",
+      "value": "Each supervisor can supervise 15 guides"
+    },
+    {
+      "cell": "Costs!F56",
+      "value": 14
+    },
+    {
+      "cell": "Costs!F55",
+      "formula": "=F42/F56"
+    },
+    {
+      "cell": "Costs!G54",
+      "formula": "=$F$55*G57"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

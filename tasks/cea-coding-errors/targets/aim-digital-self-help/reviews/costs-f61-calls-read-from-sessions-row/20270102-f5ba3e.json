@@ -1,0 +1,45 @@
+{
+  "finding": "costs-f61-calls-read-from-sessions-row",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate finding, while auditing costs-r0053-r0069, the unit that contains this cell. The author is my own model, so this is a repeat find and should not count as a confirmation. How independent it is: the session that gave me the unit listed the ids of the findings filed on these rows, so I knew from this one's id that a finding on F61 concerned calls read from a sessions row; I had not opened the record, and I traced the row and ran the figures below before doing so. The script's own list of references whose labels do not match also points at this cell. What I saw for myself: F61, 'Number of calls conducted', description 'See Reach tab', is =Reach!F5. Reach!F5 is labelled 'Number of total sessions completed in the RCT' and is a count of completed programme sessions built from the attrition shares (177,005 for 100,000 people recruited, 1.77 each). The Reach tab has a row that is a count of calls: row 11, 'Total number of calls completed by guides', = F12*F4 = 4.5 calls times 100,000 people = 450,000. The Costs tab already reads that row for the same quantity fourteen rows higher: F47, 'Number of calls completed by guides at scale', =Reach!F11, from which it works out how many guides to hire (F42 = F47/F45). And the thing priced in row 62 is a guide's call: its India formula has a term of 15 times a small rate, and F43 gives 15 minutes as the length of a guide's call. So the tab hires guides for 450,000 calls and pays the call charges on 177,005. Reach!F5 has only two readers in the workbook, this cell and the participant term of row 65 (filed as costs-g65-participant-cost-times-sessions), and Reach!F11 has one, F47; nothing reads F61 but G60:Q60. Why medium and not high, which is also the author's level: the two Reach figures are two estimates of activity per person that do not agree with each other (4.5 calls for each person recruited, against 1.77 sessions completed for each), and the workbook does not say whether a call is made only when a session is completed. If it is, sessions would be the right count of calls and F47 the cell to change, which moves the result far more (below). What I am sure of is that one tab holds two different numbers under two labels that both say 'number of calls', and that the row of Reach labelled as calls is row 11; on that ground I agree that F61 is the cell that points at the wrong row, and with the proposed fix. The size, on the worst column, is moderate as filed (Bangladesh +1.57%); on the average it is just under 1%.",
+  "impact_check": "recalc.py, my own runs. Costs!F61 set to =Reach!F11: Costs!G60 9663.386502 -> 24567.20718 (+154%), Costs!F60 10367.23407 -> 26356.59737, Results!F17 97.25096175 -> 98.19005536 (+0.966%), G17 92.78828277 -> 93.65257455 (+0.931%), H17 60.58484222 -> 61.28940692 (+1.16%), K17 58.07794644 -> 58.99163682 (+1.57%, the largest), L17 88.68616818 -> 89.80391936 (+1.26%), J17 60.10116295 -> 60.53131253 (+0.716%), P17 40.55651305 unchanged (Ethiopia's cost per call is zero, filed separately), Results!F20 25.45836695 -> 25.70420297 (+0.966%). The opposite reading, Costs!F47 set to =Reach!F5: Costs!F42 244.6390818 -> 96.22754364 guides, Costs!F55 17.47422013 -> 6.873395974 supervisors, Results!F17 97.25096175 -> 69.12434711 (-28.9%). With this fix and the fix of costs-g65-participant-cost-times-sessions together: Results!F17 -> 95.16957862 (-2.14%), Results!F20 25.45836695 -> 24.91350226.",
+  "evidence": [
+    {
+      "cell": "Costs!A61",
+      "value": "Number of calls conducted"
+    },
+    {
+      "cell": "Costs!F61",
+      "formula": "=Reach!F5"
+    },
+    {
+      "cell": "Reach!A5",
+      "value": "Number of total sessions completed in the RCT"
+    },
+    {
+      "cell": "Reach!A11",
+      "value": "Total number of calls completed by guides"
+    },
+    {
+      "cell": "Reach!F11",
+      "formula": "=F12*F4"
+    },
+    {
+      "cell": "Costs!A47",
+      "value": "Number of calls completed by guides at scale"
+    },
+    {
+      "cell": "Costs!F47",
+      "formula": "=Reach!F11"
+    },
+    {
+      "cell": "Costs!G60",
+      "formula": "=$F$61*G62"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

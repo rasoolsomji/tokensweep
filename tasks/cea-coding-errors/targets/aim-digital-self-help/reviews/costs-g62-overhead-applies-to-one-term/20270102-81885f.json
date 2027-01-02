@@ -1,0 +1,29 @@
+{
+  "finding": "costs-g62-overhead-applies-to-one-term",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate finding, while auditing costs-r0053-r0069, the unit that contains this cell. The author is my own model, so this is a repeat find and should not count as a confirmation. How independent it is: the session that gave me the unit listed the ids of the findings filed on these rows, so I knew from this one's id that a finding on G62 concerned the overhead reaching one term; I had not opened the record or its reviews, and I read the formula and did the arithmetic below before doing so. What I saw for myself: G62 is =(0.0014*(2+5))+(15*0.0024)*'Assumptions & Guidance'!B80*(1+30%). Multiplication binds before addition, so the formula is 0.0098 + (0.036 * 0.9571323449 * 1.3) = 0.0098 + 0.0447938 = 0.0545938, the stored value. The first product is neither brought from 2025 to 2023 dollars nor marked up. Every other typed India figure in my rows is a number times B80 and nothing else (G57, G66, G67, G69), and the description of row 62 says the 30% is applied to the data from Kaya Guides' CEA. One thing I can add to the finding: there are two ways to place the brackets, and the slip is certain under both. (a) The whole sum converted and marked up, as the finding proposes: 0.0458 * 0.9571323449 * 1.3 = 0.0569877, +4.38%. (b) The overhead meant for the call minutes only (say, calls that overrun), but both components converted to 2023 dollars: (0.0098 + 0.036*1.3) * 0.9571323449 = 0.0541737, -0.77%. Reading (b) would excuse the place of (1+30%) but not the place of B80: both components are 2025 prices from one source, and a price-year conversion that reaches one of two added prices cannot be intended. So the cell is wrong whichever was meant; the description ('overhead cost on data from Kaya Guides' CEA', with no component singled out) favours (a), and I agree with the proposed fix. The size is small under both: call costs are under 1% of total cost. H62:Q62 multiply $G$62 by each country's price-level factor, so the other countries carry it too, except Ethiopia, whose factor is zero (filed as cost-conversions-k9-ethiopia-price-level-missing).",
+  "impact_check": "recalc.py, my own runs. (a) Costs!G62 set to =((0.0014*(2+5))+(15*0.0024))*'Assumptions & Guidance'!B80*(1+30%): Costs!G62 0.05459379374 -> 0.05698765981 (+4.38%), Costs!G60 9663.386502 -> 10087.11329 (+4.38%), Results!F17 97.25096175 -> 97.27766088 (+0.0275%), G17 92.78828277 -> 92.81285524 (+0.0265%), K17 58.07794644 -> 58.10392334 (+0.0447%, the largest), P17 40.55651305 unchanged, Results!F20 25.45836695 -> 25.46535625 (+0.0275%). (b) Costs!G62 set to =((0.0014*(2+5))+(15*0.0024)*(1+30%))*'Assumptions & Guidance'!B80: Costs!G62 0.05459379374 -> 0.05417369072 (-0.77%), Results!F17 97.25096175 -> 97.24627628 (-0.0048%), K17 58.07794644 -> 58.07338771 (-0.0079%).",
+  "evidence": [
+    {
+      "cell": "Costs!G62",
+      "formula": "=(0.0014*(2+5))+(15*0.0024)*'Assumptions & Guidance'!B80*(1+30%)"
+    },
+    {
+      "cell": "Costs!G62",
+      "value": 0.05459379374
+    },
+    {
+      "cell": "Costs!B62",
+      "value": "We apply an estimated 30% overhead cost on data from Kaya Guides' CEA."
+    },
+    {
+      "cell": "Costs!G57",
+      "formula": "=334.65*12*'Assumptions & Guidance'!B80"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
