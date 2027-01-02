@@ -8,14 +8,14 @@ Active targets only. Units are those with formulas.
 
 | | Count |
 |---|---|
-| Units audited at least once | 1155 of 1392 |
+| Units audited at least once | 1157 of 1392 |
 | Units audited by two model families | 400 of 1392 |
-| Findings | 1063 |
+| Findings | 1064 |
 | Confirmed twice | 70 |
 | Confirmed once | 523 |
 | Disputed | 42 |
 | Refuted | 3 |
-| Unreviewed | 425 |
+| Unreviewed | 426 |
 
 ## Models
 
@@ -50,8 +50,8 @@ Cost-effectiveness models.
 | [`givewell-water-quality-2025`](givewell-water-quality-2025/README.md) | Water quality cost-effectiveness analysis [September 2025] (public) | 1 | 30 of 31 | 3 of 31 | 26 | 0 of 26 |
 | [`aim-aid-quality`](aim-aid-quality/README.md) | Ambitious Impact, "2024 - Replication - #18 Aid quality advocacy CEA" | 2 | 9 of 29 | 0 of 29 | 11 | 0 of 11 |
 | [`aim-air-quality-monitoring`](aim-air-quality-monitoring/README.md) | Ambitious Impact, "#27 AQ monitoring CEA" | 2 | 7 of 16 | 0 of 16 | 4 | 0 of 4 |
-| [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 8 of 10 | 0 of 10 | 11 | 0 of 11 |
-| [`aim-battery-recycling`](aim-battery-recycling/README.md) | Ambitious Impact, "2024- I&G - #16 ULAB regulation - S5 Cost Effectiveness Analysis (CEA)" | 2 | 6 of 15 | 0 of 15 | 12 | 0 of 12 |
+| [`aim-alcohol-tax`](aim-alcohol-tax/README.md) | Ambitious Impact, CEA alcohol - taxation (2020) | 2 | 9 of 10 | 0 of 10 | 12 | 0 of 12 |
+| [`aim-battery-recycling`](aim-battery-recycling/README.md) | Ambitious Impact, "2024- I&G - #16 ULAB regulation - S5 Cost Effectiveness Analysis (CEA)" | 2 | 7 of 15 | 0 of 15 | 12 | 0 of 12 |
 | [`aim-brick-kilns`](aim-brick-kilns/README.md) | Ambitious Impact, "2025 - H+C - #221 Brick kiln training - CEA" | 2 | 12 of 23 | 0 of 23 | 15 | 0 of 15 |
 | [`aim-differentiated-learning`](aim-differentiated-learning/README.md) | Ambitious Impact, "2024 - I&G - #71 - S5 CEA Differential Learning" | 2 | 9 of 21 | 0 of 21 | 12 | 0 of 12 |
 | [`aim-digital-self-help`](aim-digital-self-help/README.md) | Ambitious Impact, "Treating depression with guided digital self-help programs", S5 CEA (2025) | 2 | 10 of 14 | 0 of 14 | 20 | 0 of 20 |
