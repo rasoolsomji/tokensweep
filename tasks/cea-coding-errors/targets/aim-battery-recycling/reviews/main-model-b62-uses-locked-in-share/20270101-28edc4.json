@@ -1,0 +1,37 @@
+{
+  "finding": "main-model-b62-uses-locked-in-share",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find: I found this independently while auditing the unit that contains the cell (main-model-r0001-r0062), before looking at the filed findings or at what other agents had left for these rows. The finding was written by my own model, so this review is a second sighting and not an outside confirmation. What I checked myself. B61 is labelled 'Percentage of health burden that is locked in, in the year the intervention is rolled out', and its description says what locked in means: when the source of exposure is removed 'some of its health effects will persist (or be \"locked in\")', and the locked-in portion is put at about 50%. So B61 is the part of the burden the intervention does not avert at first. B62 is the DALYs averted per country per year, described as 'Effect in year 1', and is =B59*B55*B61: burden, times the reduction, times the locked-in share. Three rows down the workbook states the same first-year effect as a percentage, B65 'Effect size in the year the intervention is rolled out' =B55*(1-B61), and B66 'Effect size once lock-in burden disappears' =B55. B62 should therefore be B59*B65, that is =B59*B55*(1-B61). At B61 = 50% the share and its complement are equal, so no number is wrong today. Attempts to refute. (1) A reading in which B61 is the share that is realised at once: the label, the description and B65 all treat it as the share that persists, and no note says otherwise. (2) A sister workbook doing the same on purpose: the rows on locked-in health effects exist only in this workbook (a search of every target's cells for 'locked in', 'locked-in' and 'lock-in' finds them in no other Ambitious Impact workbook), so there is no template formula to compare with; the construction is this workbook's own. (3) That B65 is the wrong side: rows 64 to 68 are a sketch that the model does not read (D64), but B65 agrees with the label of B61 and B62 does not, so whichever was written first, B62 is the one that contradicts the input it reads. (4) That B61 is a fixed constant nobody would change: its description calls the 50% a rough expectation that the authors 'have not been able to research in depth', so it is an input they would expect to revise. B62 is live: B96, B98, B165 and B166 read it, and the results follow B96. The category (logic-slip), the fix and the size (latent) are right.",
+  "impact_check": "recalc.py, my own runs. Correction alone (B62 set to =B59*B55*(1-B61)): B62 2300.433408, B283 24.90734119, B285 9.962936478 all unchanged. With the locked-in share lowered to 30% (B61 = 0.3), so that more of the effect should arrive at once: as written B62 2300.433408 -> 1380.260045 (-40%) while B65 0.018928 -> 0.0264992 (+40%), B96 5563.177821 -> 4643.004458, B283 24.90734119 -> 30.72377581 (+23.4%), B285 9.962936478 -> 12.28951032; with the correction B62 -> 3220.606771 (+40%), B96 -> 6483.351185, B283 -> 20.98474973 (-15.7%), B285 -> 8.393899892. I also reproduced the finding's own case (B61 = 0.8): as written B62 3680.693453, B283 19.46101417, B285 7.784405666; corrected B62 920.1733632, B283 34.86376245, B285 13.94550498.",
+  "evidence": [
+    {
+      "cell": "Main model!B61",
+      "value": 0.5
+    },
+    {
+      "cell": "Main model!B62",
+      "formula": "=B59*B55*B61"
+    },
+    {
+      "cell": "Main model!D62",
+      "value": "Effect in year 1"
+    },
+    {
+      "cell": "Main model!B65",
+      "formula": "=B55*(1-B61)"
+    },
+    {
+      "cell": "Main model!B66",
+      "formula": "=B55"
+    },
+    {
+      "cell": "Main model!B96",
+      "formula": "=B62+B89"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
