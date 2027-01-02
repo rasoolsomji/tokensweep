@@ -1,0 +1,45 @@
+{
+  "finding": "uncertainty-analysis-b3-trials-all-identical",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate while auditing rows 37 to 65 of the CEA tab, whose second results block (B57:B65) reads the last four rows of 'Uncertainty analysis'. My model wrote the finding, and I was told in one line before I started that a finding was on file saying the stored trials are all copies of one row; so that fact is not an independent discovery and this is not a confirmation by another model. The cause I did reach on my own before opening the record, from the other end. In my rows the drawn discount rate CEA!E12 is read by nothing, the totals of the current-draw block do not discount, and row 40 is read by nothing. Looking for where the discounting was meant to happen, I read the Uncertainty analysis tab of the publisher's lead paint model in that target's snapshot: its row 2, 'Non-trial', is =npv(CEA!$E$12, CEA!$49:$49), =npv(CEA!$E$12, CEA!$50:$50), =B2+C2, =npv(CEA!$E$12, CEA!$38:$38)+npv(CEA!$E$12, CEA!$39:$39) and =D2/E2, that is, the discounted results of the current draw, which the 'Run' button then stores once per trial. In this workbook the same row is five typed numbers, so every run stores the same row. At that point I had read rows 2 to 6 and 999 to 1006 of this workbook's tab (identical rows, standard deviation 0). After opening the record I counted by script: rows 3 to 1002, columns B to F, are 1,000 rows with one distinct set of values and no formula, equal to row 2. What this does to my rows: B57 to B60 and B62 report one draw as the mean, B63 and B64 ('Credible interval upper' and 'lower') both equal B62, and B65 is the cost per DALY equivalent of that one draw at the central income and moral weight. The mapping of B57:B65 onto the tab is itself right: B57 to B60 read columns B to E of row 1003 ('Mean') in the order of the labels, B62 reads F1003, B63 reads the 95th percentile row and B64 the 5th, and B61 is B59-B60. I agree with the proposed formulas for row 2. Rows 42, 43, 39 and 40 are this workbook's health benefit, economic benefit, charity cost and government cost rows, and a test shows they are the right ones: with the 24 drawn cells set to their central values, row 2 restored, and the three other points filed on the timeline corrected (year row rounded, reduced cost in D39:BN39, total DALYs as typed in the point estimate), the restored row 2 gives exactly the five results of 'CEA point estimate'. One more observation, offered as support and not proof: the stored row (costs 2.17 million, ratio 91.7) is of the size the NPV formulas give (1.49 million and 57.8 on the draw in the export, 1.90 million and 111.9 at central values) and not of the size the undiscounted current-draw block gives (1.04 million and 430.7), so the stored row was most likely produced by row 2 while it still held formulas. 'Unknown' is the right size: the true mean and interval cannot be recomputed here.",
+  "impact_check": "My own script over the tab's cells file: 1,000 trial rows, 1 distinct row, 0 formulas; values 140641818.042692, 58183271.9568184, 198825089.999511, 2167314.7271191, 91.7379868791823, the same as B2:F2. recalc.py: CEA!B62 = B63 = B64 = 91.73798688, B65 = 119.6145716. Row 2 restored with the five proposed formulas, stored draw: B2 140641818 -> 72472092.9, C2 58183271.96 -> 13690106.36, D2 198825090 -> 86162199.26, E2 2167314.727 -> 1489607.941, F2 91.73798688 -> 57.84219919. Row 2 restored, 24 drawn cells at their column B values: B2 155574890.9, C2 47304984.1, E2 1917080.595, F2 105.8275148; with ROUND in CEA!C38:BN38, the reduced cost in CEA!D39:BN39 and CEA!E29 = 12390194 as well: B2 162705562.6, C2 49473175.37, D2 212178738, E2 1896955.691, F2 111.8522373, which are 'CEA point estimate'!B46, B47, B48, B49 and B51. In every run CEA!B62:B65 stay at their stored values, because they read the stored trials.",
+  "evidence": [
+    {
+      "cell": "CEA!B62",
+      "formula": "='Uncertainty analysis'!F1003"
+    },
+    {
+      "cell": "CEA!B63",
+      "formula": "='Uncertainty analysis'!F1005"
+    },
+    {
+      "cell": "CEA!B64",
+      "formula": "='Uncertainty analysis'!F1006"
+    },
+    {
+      "cell": "CEA!B64",
+      "value": 91.73798688
+    },
+    {
+      "cell": "CEA!B65",
+      "formula": "=B60/(B59/(B26*B35))"
+    },
+    {
+      "cell": "CEA!B65",
+      "value": 119.6145716
+    },
+    {
+      "cell": "Uncertainty analysis!F1005",
+      "formula": "=percentile(F$3:F$1002, 0.95)"
+    },
+    {
+      "cell": "Uncertainty analysis!F1006",
+      "formula": "=percentile(F$3:F$1002, 0.05)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

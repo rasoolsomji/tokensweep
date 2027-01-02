@@ -1,0 +1,41 @@
+{
+  "finding": "cea-d39-full-cost-after-stopping-point",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate while auditing rows 37 to 65 of the CEA tab, which contain row 39. My model wrote the finding, and I was told in one line before I started that a finding with this id was on file saying the charity cost row charges the full cost after the stopping point; so this is a repeat find, not a confirmation by another model and not a blind discovery. What I did myself before opening the record. I printed every row of the unit in relative-reference form: row 39 is the only timeline row with more than one pattern. B39 is the fixed cost of year 1, as in the point estimate. C39 is the point estimate's formula with column E. D39:BN39, 63 cells, are a third formula: same first test, then and(D38>$E$6, D38<=$E$5) with no ROUND at all, and $E$3*$E$14*$E$22 where C39 has $E$4*$E$14*$E$22. trace.py on CEA!E4, the drawn 'Reduced ongoing charity costs', shows one reader, C39, which is year 2 and takes the first branch in any draw with a stopping point of 1.5 or more; so the drawn reduced cost reaches nothing. I confirmed that by recalculation: E4 set to 75000 leaves B49 and B51 unchanged. The other two tabs use one formula from C to BN with the reduced cost, and so does the charity cost row of the publisher's lead paint model's CEA tab (C38:BU38, with $E$4), which I read in that target's snapshot. The central-value test supports the direction of the fix: with every draw at its column B value and the totals discounted as in the point estimate, the costs are 1917080.595 with row 39 as it stands and 1896955.691, the point estimate's figure exactly, with C39's formula filled across. The note on A39 speaks of 'the ongoing charity costs in expectation' and does not mention the reduced cost; it is the same note in the two tabs that do use the reduced cost, so it cannot be read as a statement that this tab should differ. Two corrections to the record. (1) The impact basis says G39:K39 change; on the stored draw the cells that change are F39:K39, six cells (years 5 to 10), because round(E6) = round(4.349) = 4 and the full cost stops after year 4. The explanation has it right ('years 5 to 10'), and the B49 figure is the six-cell one: 6 x (7239.761814 - 3417.738893) = 22932.14 = 1037423.247 - 1014491.11. (2) The proposed fix carries C39's misplaced ROUND into every column; I tested the handoff left for this point. Filled as written, the reduced cost ends at year 10 for E5 = 10.74 (L39 = 0); with ROUND on the inputs, as the filed finding cea-point-estimate-c39-round-wraps-comparisons proposes for C39, year 11 is charged too (L39 = 3417.738893). The better fix for D39:BN39 is that finding's formula for C39 filled across. The size 'moderate' is measured on CEA!B51, which no headline cell reads; the headline cells read stored trials.",
+  "impact_check": "recalc.py, my own runs, stored draw. C39's formula filled across D39:BN39: F39:K39 7239.761814 -> 3417.738893 each, L39 stays 0, B49 1037423.247 -> 1014491.11 (-2.21%), B51 430.6897855 -> 440.4253439, B54 25.47819885 -> 24.91500581. The same with ROUND on the inputs (and(D38>=round($E$6,0), D38<=round($E$5,0))): L39 0 -> 3417.738893, B49 -> 1017908.849 (-1.88%), B51 -> 438.9465682. E4 set to 75000, workbook as it stands: B49 1037423.247 and B51 430.6897855 unchanged. Draws at central values with B46, B47 and B49 as NPV formulas: B49 1917080.595 as it stands, 1896955.691 with the fill (-1.05%), equal to 'CEA point estimate'!B49.",
+  "evidence": [
+    {
+      "cell": "CEA!D39",
+      "formula": "=if(isnumber(D38), if(D38<=round($E$6,0), $E$3, if(and(D38>$E$6, D38<=$E$5), $E$3*$E$14*$E$22, 0)))"
+    },
+    {
+      "cell": "CEA!C39",
+      "formula": "=if(isnumber(C38), if(C38<=round($E$6,0), $E$3, if(and(round(C38>=$E$6,0), round(C38<=$E$5,0)), $E$4*$E$14*$E$22, 0)))"
+    },
+    {
+      "cell": "CEA!F39",
+      "value": 7239.761816
+    },
+    {
+      "cell": "CEA!K39",
+      "value": 7239.761816
+    },
+    {
+      "cell": "CEA!L39",
+      "value": 0
+    },
+    {
+      "cell": "CEA!E6",
+      "value": 4.349386046
+    },
+    {
+      "cell": "CEA point estimate!B49",
+      "value": 1896955.691
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

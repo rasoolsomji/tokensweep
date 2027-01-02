@@ -1,0 +1,53 @@
+{
+  "finding": "cea-point-estimate-b40-government-cost-extra-year",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Written in place of a duplicate while auditing rows 37 to 65 of the CEA tab, which contain CEA!B40:BN40, one of the three ranges the finding lists. My model wrote the finding and has reviewed it twice already (from the other two tabs), and I was told in one line before I started that a finding about government costs running one year too long was on file for all three tabs; so this is a repeat find, not a confirmation by another model and not a blind discovery. This review adds the CEA tab's own figures, which the record gives only in passing. What I did myself before opening the record: for each timeline row I took the first and last non-zero year and set them against the drawn period inputs. Row 40 is one formula from B to BN and reads column E throughout: E8 (ongoing cost of regulation), E9 (discount to government costs), E22 (probability of success), E14 (counterfactual share) and E25 (population growth), each once; the reference to row 8 is written $E8 without the second $, which changes nothing in a row that is only filled sideways. Its window is the year at least round($E$11,0) and at most round(($E$13+$E$11),0). On the stored draw E11 is 4.078877915 and E13 is 21.4533057: the window is years 4 to 26, E40 to AA40, 23 cells, for a drawn horizon of 21.45. The benefit rows of the same draw are non-zero from year 20 (U41, after round(E28) = 19) to year 40 (AO41), 21 cells. With the draws at their central values the row is the point estimate's cell for cell (E40 57309.55681 to Y40 97262.2361, years 4 to 24, 21 cells for a horizon of 20, against 20 benefit years once the year row is rounded). So the row runs a year longer than the horizon it is built from, in this tab as in the other two, and with fractional draws it can run two longer, because the start rounds down and the end rounds up (4.08 to 4, 25.53 to 26). The strict end the finding proposes gives 22 cells on the stored draw and 20 at central values. I agree with the reading that start-plus-horizon was meant to last the horizon, and with 'medium': the note on A40 only says the costs are charged from the year they begin, and gives no end; a person could have meant both end years to count. Nothing in this tab argues against the finding. In this tab the row is read by no cell at present, so the correction moves nothing here until B49 takes in row 40 (filed as cea-b46-outputs-not-discounted); the size 'moderate' comes from the other two tabs, whose figures I re-ran.",
+  "impact_check": "recalc.py, my own runs. CEA tab, stored draw, end test made strict in B40:BN40: AA40 82073.21533 -> 0, Z40 stays 79670.04909; B49 1037423.247 and B51 430.6897855 do not move (row 40 is not read). The same on top of B46, B47 and B49 as NPV formulas with government costs included: B49 1489607.941 -> 1469956.371 (-1.32%), B51 57.84219919 -> 58.61548069 (+1.34%). Other two tabs, end test made strict: 'CEA point estimate'!Y40 97262.2361 -> 0, B49 1896955.691 -> 1859011.604 (-2%), B51 111.8522373 -> 114.1352413, B52 98.10443017 -> 96.14208437; 'CEA with counterfactuals'!Y44 97262.2361 -> 0, B55 1896955.691 -> 1859011.604, B57 49.69088688 -> 50.70512225, B58 220.8292242 -> 216.4120608.",
+  "evidence": [
+    {
+      "cell": "CEA!B40",
+      "formula": "=if(isnumber(B38), if(and(B38>=round($E$11,0), B38<=round(($E$13+$E$11),0)), $E8*$E$9*$E$22*$E$14*(1+$E$25)^B38, 0))"
+    },
+    {
+      "cell": "CEA!E11",
+      "value": 4.078877915
+    },
+    {
+      "cell": "CEA!E13",
+      "value": 21.4533057
+    },
+    {
+      "cell": "CEA!D40",
+      "value": 0
+    },
+    {
+      "cell": "CEA!E40",
+      "value": 42683.64112
+    },
+    {
+      "cell": "CEA!AA40",
+      "value": 82073.21531
+    },
+    {
+      "cell": "CEA!AB40",
+      "value": 0
+    },
+    {
+      "cell": "CEA!T41",
+      "value": 0
+    },
+    {
+      "cell": "CEA!U41",
+      "value": 665.3549041
+    },
+    {
+      "cell": "CEA!AO41",
+      "value": 671.2379717
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

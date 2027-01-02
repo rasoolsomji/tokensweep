@@ -1,0 +1,37 @@
+{
+  "finding": "cea-b46-outputs-not-discounted",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written in place of a duplicate while auditing rows 37 to 65 of the CEA tab, which contain B46, B47 and B49. My model wrote the finding, and I was told in one line before I started that a finding was on file saying the totals labelled 'Discounted' are plain sums and leave out government costs; so this is a repeat find, not a confirmation by another model, and not a blind discovery. What I did myself before opening the record. I printed rows 37 to 65 in relative-reference form and compared them row by row with the same rows of 'CEA point estimate'. Rows 40, 41 and 43 are the point estimate's formulas with column E in place of column B; row 42 the same without the final ', 0'. None of the five timeline rows contains a discount term. The totals then differ: B46 =SUM(42:42), B47 =SUM(43:43) and B49 =SUM(B39:BN39), where the point estimate has =npv($B$12, 42:42), =npv($B$12, 43:43) and =npv($B$12, 39:39)+npv($B$12, 40:40). trace.py on CEA!E12, the drawn discount rate, shows it is read by 0 cells, and row 40, 'Government costs', is read by no cell. So the three cells labelled 'Discounted' do not discount, and 'Discounted costs' is the charity's cost only. Then the test I was asked to make: set all 24 drawn cells of column E to their column B values and see whether the results equal the point estimate's. They do not (first line of the impact check). With the three formulas this finding proposes they come close but still not equal, and the rest of the gap is accounted for exactly by three other points already on file: the year row without ROUND (cea-c38-year-row-not-rounded), the full cost in D39:BN39 (cea-d39-full-cost-after-stopping-point) and the total DALYs, which are typed as 12390194 in the point estimate and read from DALYs!I48 (12390193.68) here. With all of those set, every result of the CEA tab equals the point estimate's to the last digit shown. That is the strongest evidence that the proposed formulas are the intended ones: they are what makes the uncertainty tab reproduce the central model when its draws are central. Where the discounting was meant to happen in the template: in the publisher's lead paint model the 'Non-trial' row of the Uncertainty analysis tab holds =npv(CEA!$E$12, ...) of the CEA tab's benefit rows and the sum of two NPVs for the two cost rows, and the CEA tab has no current-draw block. In this workbook that row is typed numbers, and this block stands in its place without the NPV and without the second cost row. I agree with the finding's three innocent readings and their dismissal. One remark on scope: the headline cells CEA!B57:B65 do not read this block, so the size 'large' describes CEA!B51 and B54, the only place the workbook shows the result of a draw; the finding says so.",
+  "impact_check": "recalc.py, my own runs. On the stored draw with the three proposed formulas: CEA!B46 375815402.5 -> 72472092.9, B47 70992193.37 -> 13690106.36, B48 446807595.8 -> 86162199.26, B49 1037423.247 -> 1489607.941, B51 430.6897855 -> 57.84219919, B54 25.47819885 -> 189.7092461. Discounting alone, costs still the charity's only (B49 =npv($E$12, 39:39)): B49 -> 884430.3532, B51 -> 97.42112417. Government costs alone, undiscounted: B49 -> 2425344.245, B51 -> 184.2244031. With the 24 drawn cells of column E set to their column B values: as the workbook stands B46 469851369.6, B47 142865673.5, B49 1155000, B51 530.4909465, B54 20.68499015, against 'CEA point estimate' B46 162705562.6, B47 49473175.37, B49 1896955.691, B51 111.8522373, B52 98.10443017. Adding the three proposed formulas: B46 155574890.9, B47 47304984.1, B49 1917080.595, B51 105.8275148, B54 103.6894802. Adding C39's formula filled across D39:BN39: B49 1896955.691, B51 106.9502445. Adding E29 = 12390194 and ROUND in the year row: B46 162705562.6, B47 49473175.37, B48 212178738, B49 1896955.691, B51 111.8522373, B54 98.10443017, all equal to the point estimate.",
+  "evidence": [
+    {
+      "cell": "CEA!B46",
+      "formula": "=SUM(42:42)"
+    },
+    {
+      "cell": "CEA!B47",
+      "formula": "=SUM(43:43)"
+    },
+    {
+      "cell": "CEA!B49",
+      "formula": "=SUM(B39:BN39)"
+    },
+    {
+      "cell": "CEA point estimate!B49",
+      "formula": "=npv($B$12, 39:39)+npv($B$12, 40:40)"
+    },
+    {
+      "cell": "CEA!B42",
+      "formula": "=if(isnumber(B38), B41*($E$26*$E$35*(1+$E$27)^B38))"
+    },
+    {
+      "cell": "CEA point estimate!B51",
+      "value": 111.8522373
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
