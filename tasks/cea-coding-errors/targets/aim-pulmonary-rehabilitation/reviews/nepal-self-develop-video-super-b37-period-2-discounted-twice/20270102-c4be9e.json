@@ -1,0 +1,33 @@
+{
+  "finding": "nepal-self-develop-video-super-b37-period-2-discounted-twice",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find from the other end of the India tab, written while auditing its result rows (175 to 223). Not an independent discovery: I was told before starting that this slip of the publisher's template was on file for this target with India's cells, and my own model wrote the finding; but I had not read the record, and I reached the cells by following the headline cost backwards (B200 =B$81, B81 =B79+((1-B11)/B11)*B80, B79 =B35+B24+B74) and checking every total on the way against a year-by-year sum of my own. The model gives year t the weight (1-rate)^(t-1). On that convention the reach totals B166, B167, B172 and B173 and the period 1 costs B24 and B30 equal my year-by-year sums exactly, now and with each of these changed in turn: the start of impact period 1 (B161 0 -> 1), its end (B162 4 -> 6), the end of impact period 2 (B170 10 -> 15), the population growth rate (B136 -> 2%), the last year if unsuccessful (B12 -> 2 and -> 7) and the end of cost period 1 (B21 3 -> 5). The two period 2 cost cells are the only ones that do not: B35 holds 1,460,141.98 where years 4 to 10 at 300,199.18 a year sum to 1,650,370.26, and B36 holds 234,983.25 where the one year of period 2 that an unsuccessful charity runs (year 4) is worth 265,597.02. In every run the stored figure is the year-by-year sum times 0.96^(B32-1): 0.884736 as the tab stands; with B12 = 7, 885,025.87 against 1,000,327.64; with B33 = 15, 2,275,167.99 against 2,571,578.41; with B21 = 5, so that period 2 starts in year 6, 921,208.15 against 1,129,800.09, a factor of 0.96^5. So the extra factor is exactly the trailing *(1-B$16)^(B32-1) the finding names, and the gap grows with the length of period 1. The reach formula for the same period, B172, is the same difference of two annuities with no factor after it and is right, which shows the form the authors meant. I found no note on rows 31 to 36 or on the result rows that explains the factor. One thing to add from the result rows: all four net-present-value blocks inherit the slip (rows 195, 201, 210 and 218), and the 'at scale' block does not, because it reads the yearly cost B34 directly.",
+  "impact_check": "recalc.py on the India tab with the trailing *(1-B$16)^(B32-1) removed from B35 and B36: B35 1460141.981 -> 1650370.259, B36 234983.2494 -> 265597.0249, B79 2137598.336 -> 2327826.613, B80 848142.4252 -> 878756.2007, B81 2231836.383 -> 2425466.191 (+8.68%), B82 2414972.409 -> 2608602.217; in the result rows B201 (dollars per DALY, headline) 7.265485075 -> 7.895824508 (+8.68%), B202 137.6370593 -> 126.6492181, B195 (with the one-off cost) 7.861663213 -> 8.492002647 (+8.02%), B210 (successful charity) 6.958704017 -> 7.577970161 (+8.9%), B218 9.532176429 -> 10.35916962 (+8.68%); B188 (at scale) stays 9.145540325. These match the finding's India figure.",
+  "evidence": [
+    {
+      "cell": "India myCOPD partnership model!B35",
+      "value": 1460141.981
+    },
+    {
+      "cell": "India myCOPD partnership model!B36",
+      "value": 234983.2494
+    },
+    {
+      "cell": "India myCOPD partnership model!B79",
+      "formula": "=B35+B24+B74"
+    },
+    {
+      "cell": "India myCOPD partnership model!B200",
+      "formula": "=B$81"
+    },
+    {
+      "cell": "India myCOPD partnership model!B172",
+      "value": 212225.456
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

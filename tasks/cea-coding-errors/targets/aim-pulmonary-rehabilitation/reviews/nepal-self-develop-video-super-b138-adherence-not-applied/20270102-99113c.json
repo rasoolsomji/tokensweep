@@ -1,0 +1,41 @@
+{
+  "finding": "nepal-self-develop-video-super-b138-adherence-not-applied",
+  "verdict": "refuted",
+  "confidence": "medium",
+  "reasoning": "A repeat look from the India tab's result rows (175 to 223), by the model that wrote the finding and that has already reviewed it once; this review does not add a voice, it adds what the result rows show. I was told before starting that the finding existed and that a review had refuted it on the ground of a note; I had read neither record when I traced the cells. Every result block of the India tab multiplies people by B182, 'DALY per person reached per year', =B133, and B133 is =B131+B120+B102: the two effects without the adherence rate. The row built from the same two effects with adherence, B123 =(B120+B102)*B94, is read only by the two share rows, and B94 by nothing else. Those are the finding's facts and they are right. From the India tab alone I would have agreed with it: the adherence input carries a source and a simulation range, and in the unused old tab, which has no adherence row, the sum row and the total agree (B101 =B98+B89, B111 =B109+B98+B89), so it looks as if adherence was added to one row and the other forgotten. What settles it is outside the India tab. The description of the adherence input in the Nepal and Thailand partnership tabs (N94 of each) reads '93% of people completed the program for telerehabilitation (not used because it's baked into effect sizes of RCT)'. That is the authors saying in so many words that the rate is not meant to reach the result. Two things make me read it as applying to all four tabs and not only to those two. First, those two tabs are the later state of the same block: they are also the two in which the share rows were corrected to (B102*B94)/B123 and (B120*B94)/B123, a form in which the adherence rate cancels, so whoever last worked on rows 94 and 123 to 125 there looked at how adherence is used, wrote 'not used', and left row 133 as it is. Second, the formulas of rows 123 and 133 are the same in all four tabs, and the mortality input's description in every tab, and already in the old tab before an adherence row existed, says the trial effect 'in theory ... accounts for poor adherence'. Under the task's rules a point that a note on the row acknowledges is not reportable, and the proposed =B131+B123 would apply an adjustment the authors say they left out on purpose. What remains is untidy and not a wrong result: in the India and self-develop tabs the description lacks the bracketed words, row 123 still shows 0.684 beside the 0.736 that the results use, and the input keeps a simulation range that can move nothing. Medium and not high because two of the four tabs carry no such note and a person could still hold that those two were meant to differ.",
+  "impact_check": "recalc.py on the India tab. With B133 set to =B131+B123: B133 and B182 0.7355499676 -> 0.6840614699, B199 307183.3966 -> 285680.5588, B201 7.265485075 -> 7.812349543 (+7.53%), B202 137.6370593 -> 128.0024651, B195 7.861663213 -> 8.453401305, B188 9.145540325 -> 9.833914328; the finding's India figure is reproduced. As the tab stands, B94 set to 0.8 changes B123 (0.6840614699 -> 0.5884399741) and the two share rows only; B133, B182 and B201 do not move, which is what 'not used' in the Nepal and Thailand descriptions says.",
+  "evidence": [
+    {
+      "cell": "India myCOPD partnership model!B182",
+      "formula": "=B133"
+    },
+    {
+      "cell": "India myCOPD partnership model!B133",
+      "formula": "=B131+B120+B102"
+    },
+    {
+      "cell": "India myCOPD partnership model!B123",
+      "formula": "=(B120+B102)*B94"
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!N94",
+      "value": "93% of people completed the program for telerehabilitation (not used because it's baked into effect sizes of RCT)"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!N94",
+      "value": "93% of people completed the program for telerehabilitation (not used because it's baked into effect sizes of RCT)"
+    },
+    {
+      "cell": "Nepal myCOPD partnership model!B124",
+      "formula": "=(B102*B94)/B123"
+    },
+    {
+      "cell": "India myCOPD partnership model!N94",
+      "value": "93% of people completed the program for telerehabilitation"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

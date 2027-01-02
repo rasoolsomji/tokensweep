@@ -1,0 +1,37 @@
+{
+  "finding": "nepal-self-develop-video-super-b129-shares-exceed-100-percent",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find for the India cells, by the model that wrote the finding and has reviewed it once already; written while auditing the India tab's result rows (175 to 223). I was told before starting that a finding about two shares adding to 107.5% was on file; I had not read it, and I came to the cells on my own account, while checking what reads the row with adherence (B123) that the result row bypasses. In the India tab B123 is =(B120+B102)*B94, and the only cells that read it are B124 =B102/B123, 'Percentage of impact that is from mortality reduction', and B125 =B120/B123, '... from disability reduction'. Each numerator is an effect before the 93% adherence rate and the denominator is the sum after it, so the two show 46.2% and 61.3% and add to 1/0.93 = 107.5%. Two parts of one total cannot add to more than the total on any reading of the labels. The Nepal and Thailand partnership tabs, with the same inputs in these rows, have (B102*B94)/B123 and (B120*B94)/B123 and show 43.0% and 57.0%; a repaired form in two of the sister tabs shows which the authors meant. This stands whatever is decided about the separate finding on adherence and the result row: with the rate cancelled, as in the two repaired tabs, the shares are simply B102 and B120 over their sum, which is also what they would be of the row the results do use (B133 = 0.7355499676, since B131 is 0). Nothing reads B124 or B125, so no result moves; 'small' with that said in the basis is how I would size it.",
+  "impact_check": "recalc.py on the India tab with B124 set to =(B102*B94)/B123 and B125 to =(B120*B94)/B123: B124 0.4622548772 -> 0.4298970358, B125 0.61301394 -> 0.5701029642 (sum 1); B123 stays 0.6840614699, and B201 (7.265485075) and B202 (137.6370593) do not move.",
+  "evidence": [
+    {
+      "cell": "India myCOPD partnership model!B124",
+      "formula": "=B102/B123"
+    },
+    {
+      "cell": "India myCOPD partnership model!B125",
+      "formula": "=B120/B123"
+    },
+    {
+      "cell": "India myCOPD partnership model!B124",
+      "value": 0.4622548772
+    },
+    {
+      "cell": "India myCOPD partnership model!B125",
+      "value": 0.61301394
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B124",
+      "formula": "=(B102*B94)/B123"
+    },
+    {
+      "cell": "Thailand myCOPD partnership mod!B125",
+      "formula": "=(B120*B94)/B123"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
