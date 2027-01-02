@@ -1,0 +1,41 @@
+{
+  "finding": "wo-5-nigeria-cea-b174-maternal-mortality-not-updated",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Partly an independent find, and a repeat by the author's model either way, so not a confirmation. The Guinea half ('wo <5 Guinea CEA'!B174, 576 against 553 per 100,000) was named to me as a known point before I began auditing 'Guinea CEA' rows 204 to 257, so I did not find that one myself. The Nigeria half I came to on my own, before reading this target's findings: checking that Guinea's baseline rates are Guinea's own, I listed the 'Raw baseline' rows of all six tabs side by side, and 'wo <5 Nigeria CEA'!B174 showed 0.00917 where 'Nigeria CEA'!B177 shows 0.01047, while the Sierra Leone pair agree at 0.00443. A check from a different direction than the author's: putting the change log's OLD inputs back with recalc.py. The 'wo <5' Nigeria tab returns its typed old result (30.65) when only its stillbirth rate is put back to 0.225 and B174 is left as it is today (30.6489); with B174 at the corrected 1047 it would give 29.90. The 'wo <5' Sierra Leone tab behaves the other way: with only the stillbirth rate put back it gives 60.79, and it needs B174 returned to 1120 per 100,000 to give the typed 52.95 (52.9462). So the Sierra Leone twin received the maternal correction and the Nigeria twin did not, and the same holds for Guinea's twin (its old result 70.13 comes back with B174 untouched). The maternal block is otherwise the same in each pair of tabs, and the variant is defined by leaving out the under-five benefit, not by a different maternal mortality, so I see no reading under which the figure the log calls OLD should remain. Category, fix and size look right. The source page is not in the repository; the claim rests on the workbook's own statement of the corrected values.",
+  "impact_check": "My own recalc.py runs. --set 'wo <5 Nigeria CEA!B174==1047/100000': Update change log!E20 45.67999248 -> 44.03808873 (-3.59%), D20 unchanged. --set 'wo <5 Guinea CEA!B174==553/100000': G20 111.8552152 -> 112.7576523 (+0.807%); together with 'wo <5 Guinea CEA!B203=0.0232' (the separate stillbirth finding): G20 -> 112.5243321 (+0.598%). Old-result checks: --set 'wo <5 Nigeria CEA!B203=0.225' gives E20 = 30.64889195 (typed old 30.65); with B174==1047/100000 as well, 29.90090785. --set 'wo <5 Sierra Leone CEA!B203=0.231' gives C20 = 60.79056388; with B174==1120/100000 as well, 52.9462147 (typed old 52.95).",
+  "evidence": [
+    {
+      "cell": "wo <5 Nigeria CEA!B174",
+      "formula": "=917/100000"
+    },
+    {
+      "cell": "Nigeria CEA!B177",
+      "formula": "=1047/100000"
+    },
+    {
+      "cell": "wo <5 Guinea CEA!B174",
+      "formula": "=576/100000"
+    },
+    {
+      "cell": "Guinea CEA!B177",
+      "formula": "=553/100000"
+    },
+    {
+      "cell": "wo <5 Sierra Leone CEA!B174",
+      "formula": "=443/100000"
+    },
+    {
+      "cell": "Update change log!E19",
+      "value": 30.65
+    },
+    {
+      "cell": "Update change log!C19",
+      "value": 52.95
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
