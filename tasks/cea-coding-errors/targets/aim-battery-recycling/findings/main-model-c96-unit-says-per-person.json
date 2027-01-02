@@ -1,0 +1,106 @@
+{
+  "id": "main-model-c96-unit-says-per-person",
+  "snapshot": "18635f13e3e7",
+  "unit": "main-model-r0064-r0110",
+  "category": "label-mismatch",
+  "cells": [
+    "Main model!C96",
+    "Main model!C93"
+  ],
+  "claim": "The unit cells C96 and C93 say 'DEs/person', but B96 (=B62+B89, 5,563) and B93 (=B89*(1+B92), 9,788) are DALY-equivalents for a whole country in a year, as the label of row 96 ('per country per year') and the unit cell of row 89 ('DEs/country') say; the per-person figure is B88 (0.0055).",
+  "evidence": [
+    {
+      "cell": "Main model!C96",
+      "value": "DEs/person"
+    },
+    {
+      "cell": "Main model!A96",
+      "value": "Total net impact, per country per year, at scale"
+    },
+    {
+      "cell": "Main model!B96",
+      "formula": "=B62+B89"
+    },
+    {
+      "cell": "Main model!B96",
+      "value": 5563.177821
+    },
+    {
+      "cell": "Main model!C62",
+      "value": "DALY/year"
+    },
+    {
+      "cell": "Main model!B89",
+      "formula": "=B88*B30"
+    },
+    {
+      "cell": "Main model!C89",
+      "value": "DEs/country"
+    },
+    {
+      "cell": "Main model!B88",
+      "value": 0.005522512243
+    },
+    {
+      "cell": "Main model!C88",
+      "value": "DEs/person"
+    },
+    {
+      "cell": "Main model!C93",
+      "value": "DEs/person"
+    },
+    {
+      "cell": "Main model!B93",
+      "formula": "=B89*(1+B92)"
+    },
+    {
+      "cell": "Main model!B93",
+      "value": 9788.23324
+    },
+    {
+      "cell": "Main model!B108",
+      "formula": "=B96*B106"
+    },
+    {
+      "cell": "Main model!C108",
+      "value": "DEs/year"
+    },
+    {
+      "cell": "Top Down - BLL!A28",
+      "value": "Total net impact per person per year"
+    },
+    {
+      "cell": "Top Down - BLL!F28",
+      "value": "DEs/person"
+    },
+    {
+      "cell": "Top Down - BLL!A30",
+      "value": "Total net impact per country per year"
+    },
+    {
+      "cell": "Top Down - BLL!F30",
+      "value": "DEs/country"
+    }
+  ],
+  "expected": "C96 and C93 should name the country, not the person, as the base: 'DEs/country/year' (or 'DEs/country', as C89 has it).",
+  "proposed_fix": [
+    {
+      "cell": "Main model!C96",
+      "value": "DEs/country/year"
+    },
+    {
+      "cell": "Main model!C93",
+      "value": "DEs/country/year"
+    }
+  ],
+  "explanation": "Row 96 is where the model adds its two effects: B62, the health effect (DALYs per year for the country, unit cell 'DALY/year'), and B89, the income effect (=B88*B30, the present value per person B88 times the births per year of the country B30, unit cell 'DEs/country'). The sum B96 = 5,563 is therefore DALY-equivalents per country per year, and the row's own label says so ('Total net impact, per country per year, at scale'). Its unit cell says 'DEs/person'. Every reader of B96 treats it as a per-country figure: B108 multiplies it by the number of countries (B106, 'countries/year') and is tagged 'DEs/year', and rows 173, 177, 186 and 263 multiply it by numbers of countries. C93 has the same tag beside =B89*(1+B92), which is the per-country income effect B89 scaled up for extra birth cohorts (9,788), again a country total. Per person the model's figure is B88 = 0.0055, whose tag 'DEs/person' is right; the tag on rows 93 and 96 is about 600,000 times off (B30 = 590,808 births). Where it probably came from: the hidden tab 'Top Down - BLL', the earlier version of this calculation, forms the total per person first (row 28, 'Total net impact per person per year', unit 'DEs/person') and only then multiplies by births (row 30, 'Total net impact per country per year', unit 'DEs/country'). In Main model the order is reversed (the income effect is multiplied by births in row 89, and the health effect is a country figure from the start), so the total is a country figure, but the unit text of the old per-person total was kept. I looked for a reading under which the tag is right and found none: there is no note on rows 93 or 96, no cell divides B96 by a population, and the label in column A of row 96 contradicts the unit cell in the same row. TASK.md excludes unit tags that are merely imprecise (C89 lacking '/year' is of that kind and is not part of this finding); I file this one because it names the wrong base on the row that carries the model's total effect into every result, in the same way as the filed main-model-c286-unit-says-per-dollar. Three earlier coverage records for this target (for rows 1 to 62, 161 to 201 and 254 to 298) left C96 as a handoff for whoever audits these rows; this is that audit. The calculation is right and nothing reads C93 or C96.",
+  "impact": {
+    "size": "none",
+    "basis": "C93 and C96 are typed text that no formula reads, so no number can change. recalc.py --watch 'Main model!B283:B286' gives B283 24.90734119, B284 40.14880562, B285 9.962936478, B286 100.372014 with or without the new text."
+  },
+  "confidence": "high",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

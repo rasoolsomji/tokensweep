@@ -1,0 +1,58 @@
+{
+  "unit": "main-model-r0064-r0110",
+  "snapshot": "18635f13e3e7",
+  "completed": true,
+  "checked": "All 26 formula cells of rows 64 to 110, each traced reference by reference with trace.py, and every typed number in the rows. Rows 65 to 68 (sketch of the health effect growing over 20 years): B65 =B55*(1-B61), B66 =B55, B68 =(B66-B65)/B67; read by nothing else, as D64 says. Rows 71 to 89 (income effect): the chain BLL 5.12 x reduction B72 (=B55, the same 3.79% the health effect uses, as D72 says) -> 0.194 ug/dL -> x 0.375 IQ points (B77 =0.5*0.75, matching its note's 0.38 and the form of GiveWell's =0.2*75% in sources/1x0BchpoMp) -> 0.0727 IQ points -> x 0.67% (B79, whence.py: equals 'FH (India) Iron fortification'!B25 of the cited workbook) -> 0.0487% income -> log2 and the sharing multiplier B82 =(2+B81)/2 -> x B26 (0.4 DALYs per doubling, applied once, here only) -> B84 -> annuity over B85 = 45 years at B28 -> discounted B87 = 15 years at B28 -> x births B30 -> B89 = 3,262.7. I recomputed each step by hand and the stored values agree. Rows 92 to 93 (sketch of extra birth cohorts, read by nothing). Rows 96 and 98: B96 =B62+B89 adds the health effect (DALYs per year, country) and the income effect (DEs per year, country), both built from B55 for the same country; B98 =B62/B96 = 41%. Rows 103 to 110: B106 =B103, B107 =B$22 (= B14+B19*B103, the same thing the sister models write as fixed + variable x reach in their R1 cost cell, for example aim-kangaroo-care 'Main CEA'!B96), B108 =B96*B106, B109 =B107/B108 = 38.68, B110 =1000*(1/B109). Downstream, one or two steps: every reader of B89 (B93, B96), of B96 (B98, B108, B165, B166, B173, B177, B186, B263:AG263), of B109 (B110, B128) and of B107 (B109, B112); I searched all tabs' formulas for references to rows 62, 84, 86, 88, 89 and 96. Compared the income rows with the hidden tab 'Top Down - BLL' (rows 3 to 30), the earlier version of the same calculation, and with GiveWell's Pure Earth BOTEC in sources/ (rows 54 to 66 of its detailed tab). Two points in cells that read my rows were named in my launch brief before I started, so I cannot call them independent finds and have not written reviews of them; my own trace agrees with both filed findings. (1) main-model-b165-consumption-rate-weighted-by-total-benefit: B89, the income effect, is read only by B93 and B96, so nothing weights the consumption discount rate by the consumption benefit; B165 and B166 weight B28 by the total B96. With B89 in its place recalc.py gives B165 0.04239391841 -> 0.03924872249 and B283 24.90734119 -> 23.52927066. (2) main-model-b62-uses-locked-in-share: B65 in my rows multiplies by 1-B61 and B62 by B61; with B61 = 0.3, B65 rises 40% (0.018928 -> 0.0264992) while B62 falls 40% (2300.433408 -> 1380.260045) and B283 goes to 30.72377581.",
+  "not_checked": "The sources of the typed inputs that are not in the repository: B71 (5.12, Our World in Data; the hidden tab 'Top Down - BLL'!E3 has the same figure for Thailand), B81, B92 and B67 (stated guesses), B103. The value of B30, B59, B61 and B55 beyond what my rows do with them (rows 1 to 62, audited). The timeline and discounting rows that read B96 were followed only as far as checking that each reads the total and multiplies it by a number of countries.",
+  "findings": [
+    "main-model-c96-unit-says-per-person"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "Main model!B87",
+      "suspicion": "Handoff tested. 'Delay in benefits' is a typed 15 described in D87 as 'Age when people start working', and B85, 'Number of years of working life', is =65-20, which starts work at 20. The two cells are each read once (B86 reads B85, B88 reads B87) and imply different starting ages: as built, income starts 15 years after birth and runs 45 years, to age 60. With B87 = 20: B88 0.005522512243 -> 0.004502905705, B89 3262.744413 -> 2660.352714, B283 24.90734119 -> 27.61900835 (+10.9%). With B85 = 65-15: B86 0.01018751337 -> 0.01056224052, B283 -> 24.43098098 (-1.91%).",
+      "why_dismissed": "Not filed: the workbook cannot show that either number is unintended, and my confidence that the authors would call it a slip is low. The 15 is GiveWell's figure for lead (sources/1x0BchpoMp 'Pure earth BOTEC (more detailed'!F58 = 15, 'Average number of years between infancy and start of long-term benefits', used there with a 40-year duration, F60). The pair was not typed afresh here: the hidden earlier tab has the same two cells ('Top Down - BLL'!C21 =65-20 and C24 = 15, 'Age when people start working'). And the authors revisited B87 for this model: D87 adds that the delay 'could probably be a bit less', so they considered the 15 and leaned lower, not towards 20. If anything is stale it is the 20 inside B85, which moves the result by under 2%. Left for a person."
+    },
+    {
+      "cells": "Main model!A89",
+      "suspicion": "The two rows with nearly the same label. A89 is 'Total net impact per country per year' (B89 =B88*B30, the income effect only, 3,263) and A96 is 'Total net impact, per country per year, at scale' (B96 =B62+B89, health plus income, 5,563). The label of A89 is the one the hidden earlier tab gives to its grand total ('Top Down - BLL'!A30, =C28*C29, where row 28 already adds health and consumption), so it looks carried over from a layout in which that row was the whole effect.",
+      "why_dismissed": "There is a reading under which A89 is right: the total, over all births, of the section it closes ('Cognitive and economic effects'), in the same way that A62 closes the health section with 'Total DALY reduction ... per country per year'. Every reader takes the row it means except B165 and B166, which is already filed (main-model-b165-consumption-rate-weighted-by-total-benefit); the similar labels are the likely reason for that slip. A clearer label for A89 ('Income effect per country per year') would help; not filed as a finding of its own."
+    },
+    {
+      "cells": "Main model!B88",
+      "suspicion": "Two discounting conventions in two adjacent cells: B86 uses PV(), which divides by (1+rate)^n, and B88 multiplies by (1-B28)^B87. PV() here also pays at the end of each year, where GiveWell's version pays at the start (sources/1x0BchpoMp F62 =pv(F57,F60,-F59,,1)).",
+      "why_dismissed": "The target's README records that the template writes discounting as (1-rate)^years everywhere except B86; the hidden earlier tab does the same (C23, C25). A convention, not a slip. For a person: B88 as =B86/(1+B28)^B87 gives B88 0.005522512243 -> 0.005656764546 and B283 24.90734119 -> 24.59040701 (-1.27%)."
+    },
+    {
+      "cells": "Main model!B107",
+      "suspicion": "B107 (R1 cost per year) is =B$22, and D22 describes B22 as 'For display; not actually used in any formula'. Mechanical lead on rows 106 and 107 (reference to a row with a different label).",
+      "why_dismissed": "B22 is B14 + B19*B103, which is what the template's R1 cost cell computes directly in the sister models, and B106 is the same B103, so B107 is right. The description in D22 is inaccurate, as the record for rows 1 to 62 already noted; B22 reaches only Results 1 and 2 (with B22 = 1,000,000, B109 38.67635324 -> 59.91779232 and B128 227.6829922 -> 352.7287631, while B283 stays 24.90734119). Too slight to file."
+    },
+    {
+      "cells": "Main model!D71",
+      "suspicion": "The description of the Thai blood lead level says 'Note that Brazil was only 2.19 at the time'. The hidden tab it was copied from says the same in its note ('Top Down - BLL'!G3) but holds 2.65 for Brazil in its own table (D5).",
+      "why_dismissed": "Neither figure can be checked: the Our World in Data table is not in the repository, and the two may be different years or age groups. Brazil's level is read by nothing in Main model. Noted for a person."
+    },
+    {
+      "cells": "Main model!B98",
+      "suspicion": "D98 says the authors do not know why the health share (41%) is so much higher than LEEP's (under 20%). I looked for a mechanical cause in the rows that build the two parts.",
+      "why_dismissed": "None found in rows 64 to 110: the income chain computes what its labels say. The only mechanical point that bears on the share is the filed B62 finding, which changes nothing while B61 is 50%. The rest is parameter choice (an IQ coefficient of 0.375, a 3.79% cut in blood lead, a 15-year delay and 4% discounting on income against an undelayed health effect)."
+    },
+    {
+      "cells": "Main model!B66",
+      "suspicion": "Mechanical leads: B66 and B72 =B55 under different labels; constants typed in B77 (0.5, 0.75) and B85 (65, 20); B68, B93, B98 and B110 read by nothing; C89 lacks '/year'; A102 builds 'countrys' from B5.",
+      "why_dismissed": "B66 and B72 copying B55 is what D72 and the labels say; B77's constants are explained in D77; B85 is covered under B87 above; the unread cells are the sketches that D64 and D91 declare outside the model, a displayed share and a displayed inverse; the last two are an imprecise tag and spelling."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main model!B285",
+      "note": "New evidence on a point two records dismissed (2.5 typed inside =B283/2.5 while B26 holds the same conversion as =1/2.5, dismissed because B26 is labelled '[fixed]'). The conversion has in fact been revised within this workbook's history: the hidden earlier tab has the same row, with the same '[fixed]' label, as 'Top Down - BLL'!C19 =1/2.3. If B26 were set back to 1/2.3, recalc.py gives B283 24.90734119 -> 23.81050503 and B285 9.962936478 -> 9.524202014 (= B283/2.5), where dollars per doubling at the new rate would be 23.81050503/2.3 = 10.35. With B285 as =B283*B26 nothing changes today. Outside my unit and not filed; for whoever next audits rows 254 to 298 to weigh as a latent hardcoded value."
+    }
+  ],
+  "feedback": "Choices made where the instructions left one. (1) I did not write reviews of main-model-b165-consumption-rate-weighted-by-total-benefit or main-model-b62-uses-locked-in-share although my trace of rows 89, 96 and 65 leads to both: my launch brief had named them, so I could not truthfully say I found them independently, and a further review by the model that wrote and already reviewed them would not be counted. My figures for both are under 'checked'. (2) I filed the unit tag on C96 and C93 although TASK.md excludes tags that are 'merely imprecise', because it names the wrong base (person for country) on the row that carries the total effect, three earlier records had handed it to this unit, and a like finding (C286) is on file; if maintainers would rather not have tag findings, both can be dropped together. (3) unit.py --leads showed the C96 handoff twice and the B87 handoff once, and missed the one written as 'Main model!B96, Main model!C96', as the known gap predicts.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
