@@ -1,0 +1,41 @@
+{
+  "finding": "update-change-log-d12-old-guinea-stillbirth-rate",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, before I had seen that it was filed: I was auditing 'Guinea CEA' rows 204 to 257, which hold B219 and the remark in P219, and had not read this target's findings. (My model wrote the finding, so this is a repeat find and not a confirmation by another model.) To see whether the chain through my rows is the one the authors ran, I put the inputs that the change log lists as OLD back into all six tabs with recalc.py and compared row 20 with the typed row 19. Sierra Leone and Nigeria come back to the cent in both tabs (37.6232, 52.9462, 21.4618, 30.6489 against 37.62, 52.95, 21.46, 30.65). Guinea does not with the listed 0.232: the main tab gives 48.4597 against the typed 48.9, the 'wo <5' tab 69.2343 against 70.13. With 0.225 they give 48.8955 and 70.1271, both matching. I also tried the other combinations of the two listed changes for the main tab: 0.232 with the new maternal mortality gives 48.6284, so no mix of the two recorded inputs reaches 48.90 unless the stillbirth rate is 0.225. Two further checks that the author does not give. First, the two Guinea tabs have the same costs today ('Guinea CEA'!B153 and 'wo <5 Guinea CEA'!B153 are both 6954857.428, and the at-scale cost is 723502.9419 in both), and the 'wo <5' tab reproduces its old result from its present inputs with only the stillbirth rate put back to 0.225, so nothing on the cost side changed in the update; for the main tab to have held 0.232 and still shown 48.90, some other benefit input of that tab alone would have had to change without a record, and A9 says nothing else was changed. Second, every other typed value in rows 204 to 257 of the main Guinea tab is either identical to Nigeria's and Sierra Leone's (the study inputs) or distinct from both (under-five rate 0.099 against 0.111 and 0.105), so today's main tab carries no Nigerian figure in these rows; the Nigerian 0.225 sat in B219 before the update and survives, divided by ten, only in 'wo <5 Guinea CEA'!B203. So D12 and P219 give ten times the new value, not the value the tab held. I agree with the category and the proposed fix. On size: D12 is read by no formula and P219 is text, so under TASK.md's definitions I would have called this 'none'; the author's 'small' is explained in the basis and nothing turns on it. Our World in Data is not in the repository, so, like the author, I cannot say which of 0.0225 and 0.0232 is Guinea's published rate; the claim here is only that the log's OLD entry and OLD results disagree, which the workbook shows by itself.",
+  "impact_check": "My own recalc.py runs. All old inputs as listed ('Guinea CEA!B219=0.232', 'Guinea CEA!B177==576/100000', 'Nigeria CEA!B219=0.225', 'Nigeria CEA!B177==917/100000', 'Sierra Leone CEA!B219=0.231', 'Sierra Leone CEA!B177==1120/100000', 'wo <5 Guinea CEA!B203=0.225', 'wo <5 Nigeria CEA!B203=0.225', 'wo <5 Sierra Leone CEA!B203=0.231', 'wo <5 Sierra Leone CEA!B174==1120/100000'): Update change log!B20:G20 = 37.62322133, 52.9462147, 21.46181472, 30.64889195, 48.45974951, 70.12707935. 'Guinea CEA!B219=0.225' with B177==576/100000: F20 = 48.89547183. 'Guinea CEA!B219=0.232' alone: F20 = 48.62836035. 'wo <5 Guinea CEA!B203=0.232': G20 = 69.23425347. No output cell moves under the proposed fix, since nothing reads D12 or P219.",
+  "evidence": [
+    {
+      "cell": "Update change log!D12",
+      "value": 0.232
+    },
+    {
+      "cell": "Update change log!F19",
+      "value": 48.9
+    },
+    {
+      "cell": "Update change log!G19",
+      "value": 70.13
+    },
+    {
+      "cell": "Update change log!A9",
+      "value": "No other errors or corrections were identified"
+    },
+    {
+      "cell": "Guinea CEA!P219",
+      "value": "Was 0.232"
+    },
+    {
+      "cell": "Guinea CEA!B219",
+      "value": 0.0232
+    },
+    {
+      "cell": "Guinea CEA!B205",
+      "formula": "=0.099        -B191"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
