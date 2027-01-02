@@ -1,0 +1,36 @@
+{
+  "unit": "vaccine-efficacy-in-older-age-g-r0037-r0066",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "All 26 formula cells, each read and traced reference by reference (trace.py --brief on B38:B66); the unit has no typed numbers. Rows 38 to 43, 45 to 50 and 52 to 57 (each vaccine's share of vaccine-preventable deaths at 5-14, 15-49 and 50-74): each numerator is the vaccine's own row of the band's own block (B10:B15, B17:B22, B24:B29) and all six denominators of a block are the SUM of that whole block, so the shares of each band add to 1 (recomputed from the stored values: 1.0000 for all three, and for the under-five block B31:B36). Rows 59 to 62 (weighted efficacy): each SUMPRODUCT pairs its own band's six shares with 'Vaccine efficacy data'!B15:B20, and the two ranges list the vaccines in the same order (PCV, DTP, HiB, measles, BCG, rotavirus); recomputed by hand from the stored shares and the typed efficacies 0.58, 0.84, 0.82, 0.9, blank, 0.46 to 0.6367, 0.5609, 0.5521 and 0.5783, as stored. Rows 63 to 66 are one minus rows 59 to 62, each its own band. BCG: its share rows (B42, B49, B56) read the BCG rows B14, B21, B28, which read the tuberculosis rows 'Probability of death'!B75:B77 (blank on purpose, note on A42), and its efficacy cell 'Vaccine efficacy data'!B19 is blank; typing 0.5 there leaves B59:B62 and 'CEA - Main'!B264 unchanged, so the BCG row reads its own cells and carries no weight. One step upstream: the probability rows 10 to 29 of this tab each read the row of 'Probability of death' for their own cause and age band (PCV = S. pneumoniae lower respiratory plus pneumococcal meningitis, DTP = whooping cough plus diphtheria plus tetanus, HiB = HiB lower respiratory plus HiB meningitis, measles, tuberculosis, rotavirus), and each block sums to the band total the main tab reads ('Probability of death'!B92:B94). One step downstream: the only readers outside the tab are 'CEA - Main'!B68, B82 and B96, which take B60, B61 and B62 for the 5-14, 15-49 and 50-74 sections their labels name, each divided by the trial-coverage adjustment B42 and multiplied by one minus the Nigeria adjustment B45, as the under-five figure B49 is; the decline in efficacy (B69, B83, B97) and the fall in baseline mortality (B74, B88, B102) are each applied once, in their own band. Wiring test with recalc.py: doubling 'Probability of death'!B68 (measles, 5-14) moves only the 5-14 shares, B60 (0.6367 -> 0.6592) and 'CEA - Main'!B68, and B264 11.73348996 -> 11.85287265; B61 and B62 do not move. Compared with the same tab of the sister model (sources/1wgOBAp8bN 'Vaccine efficacy in order age g', laid out in columns): the same method, share = band probability over the band total, weighted efficacy = SUMPRODUCT of efficacies and shares; the sister's weighted risk ratio is a SUMPRODUCT of one-minus-efficacy and shares, which equals one minus the weighted efficacy whenever the shares add to 1, as here. Compared with the New Incentives parents: the 2021 and 2023 analyses hold these weighted efficacies as typed values per state (sources/18ROI6dRdK 'New Incentives' rows 109, 125, 141, whose note points to row 60 of a 'Vaccine efficacy in older age groups' sheet of a supplementary workbook that is not in sources/), so this tab follows that older layout; the April and July 2024 parents weight the older bands by deaths among the unvaccinated instead. After my own examination I ran unit.py --leads (no handoffs, no findings on these rows) and searched the coverage records for handoffs naming this tab: one, on 'CEA - Main'!B72, which I tested and agree is a stated simplification (notes on A72, A86, A100 call the 0.5, 0.2 and 0.1 multipliers rough guesses).",
+  "not_checked": "The typed probabilities of death and etiology shares on 'Probability of death' that feed rows 10 to 29 (another unit). The supplementary workbook the 2023 analysis cites for its older-age weighted efficacies is not in sources/, so the tab could not be compared formula by formula with the tab it was copied from; the comparison was with the sister model's tab and with the parents' main tabs. Rows 1 to 36 of this tab belong to the first unit and were only read as inputs.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Vaccine efficacy in older age g!B59",
+      "suspicion": "The under-five weighted efficacy here (0.578) is not the figure the model uses ('Vaccine efficacy data'!B70 and 'CEA - Main'!B39, 0.607), and nothing reads B59 except the risk ratio B63, which nothing reads.",
+      "why_dismissed": "The two differ only in their weights: B59 weights by deaths among vaccinated and unvaccinated children together (B31:B36), the model's figure by deaths among the unvaccinated ('Vaccine efficacy data'!B50:B55). B59 is an illustrative row beside the three older bands and reaches no result, so there is no cell to correct."
+    },
+    {
+      "cells": "Vaccine efficacy in older age g!B60:B62",
+      "suspicion": "The older bands weight each vaccine by deaths among vaccinated and unvaccinated people together, while the under-five figure the model uses weights by deaths among the unvaccinated.",
+      "why_dismissed": "A choice of method, not a slip: the sister model's tab does the same, and the label on 'CEA - Main'!A68 says 'weighted by probability of death'. For scale only: reweighting by deaths among the unvaccinated, in the form of 'Vaccine efficacy data'!B43:B48 with each vaccine's coverage times 0.5, 0.2 and 0.1, would give 0.6483, 0.5636 and 0.5532 (computed outside the workbook) against 0.6367, 0.5609 and 0.5521; typing those into B60:B62 moves 'CEA - Main'!B264 11.73348996 -> 11.7538909 (+0.17%)."
+    },
+    {
+      "cells": "Vaccine efficacy in older age g!B63:B66",
+      "suspicion": "Mechanical lead: the four weighted risk ratios are read by nothing.",
+      "why_dismissed": "They restate one minus the weighted efficacy for the reader; the main tab works from the efficacies B60:B62 directly. Each reads its own band's row, so nothing is misdirected."
+    },
+    {
+      "cells": "Vaccine efficacy in older age g!B42",
+      "suspicion": "The sister model's older-age tabs had a BCG cell reading the adjustment for other vaccines; the BCG rows here might read a neighbour's cells in the same way.",
+      "why_dismissed": "This workbook has no such adjustment row. The BCG share rows read the BCG probability rows, those read the blank tuberculosis rows of 'Probability of death', and the BCG efficacy cell is blank; a value typed into the efficacy cell changes nothing, as it should while the share is zero."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "The filed finding cea-main-b76-older-bands-omit-mortality-ratio concerns the three cells that read this unit ('CEA - Main'!B68, B82, B96). I had been told of it before I started, so seeing the same thing while checking the readers is not an independent find, and I wrote no review of it. What I can add from this side: the older-age tab itself holds nothing that stands in for the ratio (B60:B62 are plain SUMPRODUCTs over the typed efficacies), which agrees with that finding's account of the chain.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
