@@ -1,0 +1,72 @@
+{
+  "unit": "india-mycopd-partnership-model-r0175-r0279",
+  "snapshot": "28e932ee6306",
+  "completed": true,
+  "checked": "All 30 formula cells of rows 176 to 223 (rows 224 to 279 hold only the empty spill of the array formulas in K4 and L4). This tab has no year-by-year timeline: the unit is the two reach totals (176, 177), the impact per person (182) and five result blocks. For each row I read the label and unit, the formula, and every cell it reads with trace.py. Reach totals: I wrote my own year-by-year sums (year t weighted (1-rate)^(t-1), period 1 rising linearly from B163 to B164, period 2 flat) and compared them with B166, B167, B172, B173, B176 and B177 from recalc.py as the tab stands and with one input changed at a time: B161 0 -> 1, B162 4 -> 6, B170 10 -> 15, B136 -> 2%; all agree to the last printed digit at both discount rates. Costs behind the result rows (B200 =B$81, B81, B79, B80, B24, B30, B35, B36): the same check with B12 -> 2 and -> 7, B33 -> 15, B21 -> 5 and B11 -> 0.5; period 1 agrees, period 2 (B35, B36) is the year-by-year sum times 0.96^(B32-1) in every run, which is the double discount already on file (reviewed here). Probability of success enters once: B81 is the expected cost per successful charity and the DALYs are those of a successful charity; with B11 at 0.5 the headline B201 moves +33.8% and the 'successful charity' block B210 does not move. Result blocks: each reads the reach, impact and cost rows its labels name, except the two points filed (the heading of the block that adds the one-off cost, and the reach read by the 'ignoring counterfactuals' block). The 'at scale' block (185 to 189) uses the yearly reach B171, the cost per patient B72 and the yearly fixed cost B34 and is consistent with its 'not discounting' heading. Cell by cell against the sister tabs with rows.py --no-values: rows 175 to 279 are identical to the Thailand tab's in every formula and label (the only difference in the printout is the heading A4), and identical to the Nepal partnership tab's rows 174 to 278 after the one-row shift; the self-develop tab's block (rows 179 to 227) has the same structure with its own row numbers. No other tab reads the India tab (no cell in the workbook refers to it), so there is no summary or comparison cell to check. One step upstream I read rows 117 to 133 (impact per person, adherence, shares), 136 to 140 (rates), 158 to 173 (reach) and 69 to 82 (variable and total costs) in the India tab and the same rows in the Nepal, Thailand, self-develop and old tabs. After my own examination I read the target's findings, reviews and coverage records and tested the handoffs that name India cells outside my rows. B133 (adherence): the Nepal and Thailand tabs' N94 says the rate is 'not used because it's baked into effect sizes of RCT'; I agree with the earlier refutation and wrote a review. B157 (smartphone share 5%, with 10% for a wider age band in the same description): the result is proportional to it (B157 = 0.1 gives B158 92,015 and B201 3.74); a choice between two quoted figures, nothing to show. B69:B72 (variable cost is the app's running cost alone): in the old in-person tab the variable cost was the $75 of rehabilitation plus the manual (B58 =B57+B56), so rows 70 and 71 of the current tabs are remnants of that model and the formula was rewritten on purpose; with B72 set to =B69+B70+B71 the India headline would be 85.09 dollars per DALY. B129 and A4 (Nepal's salary and 'Modelled for Nepal' in the India tab): as the filed finding and its review say; B128 = 10 gives B201 7.322599786 with the typed 757.8396 and 7.389444707 with India's 352.36398 (Other data tables!AH67). D33:E33 (range 1 to 4 beside 10): B33 set to 1, 2, 3 and 4 gives B35 = -499,747, -244,774, 0 and 234,983, so most of the entered range gives a negative or zero period 2 cost, as the filed finding says.",
+  "not_checked": "The typed inputs of rows 53 to 174 and their sources, beyond reading the ones the result rows depend on; those rows belong to other units. The simulation that reads columns C to E is outside the workbook. I did not re-derive Thailand's part of the finding about Nepal's growth inputs, nor B44 (the annualisation), which reaches no result row. The old in-person tab's result rows were read only for comparison.",
+  "findings": [
+    "india-mycopd-partnership-model-b215-reach-discounted-as-costs",
+    "india-mycopd-partnership-model-a191-header-names-app-development"
+  ],
+  "leads_dismissed": [
+    {
+      "cells": "India myCOPD partnership model!B182",
+      "suspicion": "The impact per person used by every result block (=B133) leaves out the 93% adherence rate that the 'Sum of effects per person reached' row (B123) applies; with =B131+B123 the headline B201 would be 7.812349543 and not 7.265485075 (+7.53%).",
+      "why_dismissed": "Already filed as nepal-self-develop-video-super-b138-adherence-not-applied, which names India's B133. The description of the adherence input in the Nepal and Thailand tabs says it is 'not used because it's baked into effect sizes of RCT', and those are the two tabs where the neighbouring share rows were later corrected, so the omission is stated as deliberate. Review written (refuted, medium)."
+    },
+    {
+      "cells": "India myCOPD partnership model!B200",
+      "suspicion": "The headline cost reads B81, which contains cost period 2 discounted twice (B35 1,460,142 where the year-by-year sum is 1,650,370).",
+      "why_dismissed": "Real, and already filed as nepal-self-develop-video-super-b37-period-2-discounted-twice, which names India's B35:B36. Review written with the result-row figures (B201 7.265485075 -> 7.895824508)."
+    },
+    {
+      "cells": "India myCOPD partnership model!B194",
+      "suspicion": "The one-off cost of reaching a new jurisdiction is added to the expected cost per successful charity as B38 itself (B82 =B81+B38), although a charity that fails would have paid it too; divided by the probability of success it would be 203,484 and B195 would be 7.927905229 and not 7.861663213 (+0.84%).",
+      "why_dismissed": "Nothing in the workbook says when the one-off cost is paid or whether an unsuccessful charity bears it, so this is a modelling choice and not a slip I can show. The same in all four current tabs."
+    },
+    {
+      "cells": "India myCOPD partnership model!B217",
+      "suspicion": "Mechanical lead: the row is labelled 'Cost total of a single successful charity, NPV' and reads B81, the expected cost per successful charity including the share of failed attempts, while the row with the same label in the block above (B209) reads B79, the cost if successful.",
+      "why_dismissed": "An imprecise label carried by every tab on this template; the 'ignoring counterfactuals' block is meant to mirror the headline block, which also reads B81 under the label 'Cost total, NPV'. The block's real fault is the reach it reads, filed separately."
+    },
+    {
+      "cells": "India myCOPD partnership model!B185",
+      "suspicion": "Mechanical lead: reads row 171 ('Annual number of people reached in period 2') although row 164 carries this cell's own label.",
+      "why_dismissed": "B171 is =B164; the same number either way."
+    },
+    {
+      "cells": "India myCOPD partnership model!B192",
+      "suspicion": "Mechanical leads on rows 192, 194, 198, 200, 207, 209 and 215: each reads a row whose label differs or skips a row with the same label.",
+      "why_dismissed": "Each block restates the reach, DALYs and cost under short labels; apart from B215 (filed) and the heading of row 191 (filed) every one reads the total its block calls for."
+    },
+    {
+      "cells": "India myCOPD partnership model!B223",
+      "suspicion": "Shows #DIV/0!: =1/B222*1000 with B222 empty.",
+      "why_dismissed": "The README says the 'Charity costs and government costs' block was left empty in every model tab; nothing reads it."
+    },
+    {
+      "cells": "India myCOPD partnership model!B182",
+      "suspicion": "The unit tag is '[DALY]/person/year' on a figure that is the discounted total per person over the years of effect, and rows 189, 196, 211 and 219 are read by nothing.",
+      "why_dismissed": "An imprecise template tag, and displayed restatements (DALYs per $1,000) of the row above each; B202 is the one the simulation reads."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Thailand myCOPD partnership mod!B215:B219",
+      "note": "Rows 175 to 223 of this tab are formula for formula the India tab's. Two findings filed from the India unit name this tab's cells (the 'ignoring counterfactuals' block reading the cost reach, and the heading in A191): review them, do not file them again."
+    },
+    {
+      "cells": "Nepal myCOPD partnership model!B214:B218",
+      "note": "Rows 174 to 222 of this tab are the India tab's rows 175 to 223 shifted by one. Two findings filed from the India unit name this tab's cells (the 'ignoring counterfactuals' block reading the cost reach, and the heading in A190): review them, do not file them again."
+    },
+    {
+      "cells": "India myCOPD partnership model!N128",
+      "note": "The description says 'We have modeled for the charity to reimburse the costs for PR', and A3 says the charity pays for rehabilitation, but the charity's cost per patient is the app's running cost alone (B72 =B69, 0.20). In the old in-person tab the variable cost was the $75 plus the manual (B58 =B57+B56), so these two texts look like remnants of that model and not a missing cost; I could not show which. With B72 set to =B69+B70+B71 the headline B201 would be 85.09 and not 7.27."
+    }
+  ],
+  "feedback": "Choices the instructions left to me. (1) The launch note for this unit expected a year-by-year timeline in these rows; the tab has none, so I checked the closed-form totals against sums computed in a short script that reads nothing and only prints. (2) Repeat reviews: five findings on file name India cells and the earlier audit of this tab's first rows (same model) has reviewed all five with India figures. I wrote a further review only for the three I had worked out from the cells before reading any record (period 2 discounted twice, adherence and the result row, the two shares); for the other two (the range 1 to 4 in D33:E33, and Nepal's salary and heading in B129 and A4) I had only been told of them and re-ran the figures, which reproduce the earlier review's, so I recorded that here and wrote nothing more. (3) The 'ignoring counterfactuals' finding is the template's construction and is on file for aim-womens-groups; it is not one of the template slips the helper brief lists as exceptions, it changes displayed figures in this workbook today, and it was not on file for this target, so I filed it with this workbook's cells and said which record it matches. As in that record I sized it 'small': the displayed figures are wrong today but no output cell can move, so neither 'none' nor 'latent' fits. (4) unit.py --leads printed no handoffs for this unit because the ones that matter to it sit on rows it reads from (133, 157, 69 to 72), not on its own rows; a line listing handoffs on the rows a unit's formulas read would have pointed at them.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
