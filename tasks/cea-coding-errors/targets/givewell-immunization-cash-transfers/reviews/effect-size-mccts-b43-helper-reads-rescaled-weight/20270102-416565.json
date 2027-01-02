@@ -1,0 +1,45 @@
+{
+  "finding": "effect-size-mccts-b43-helper-reads-rescaled-weight",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Found independently, before reading the finding, its review or any record of this target, while auditing rows 42 to 86 of 'Effect size - mCCTs' (unit effect-size-mccts-r0042-r0086), the unit that holds the helper. This is a repeat find by the model that wrote the finding, so it is not a second family's confirmation. I had been told that no finding was on file for these rows and nothing I was told mentioned the helper. I read the helper as a straight line through two points: weight B44 = 0 at the low arm's incentive (C44 =average(C212:C217), 0.82 dollars) and weight B43 at the high arm's incentive (C43 =average(B212:B217), 2.45 dollars), with slope B46 and intercept B47, and B35 and C35 cap the result at B43. The test I applied was what the four weights become at the upper point. In column B, B36 =1-B35-B37 with B37 typed 0.2, so the largest weight benchmark 1 can take without pushing benchmark 2 below zero is 1-B37 = 0.8; B43 holds 0.9. In column C every weight other than benchmark 4's is scaled by (1-C38): C35 multiplies the helper's result by (1-C38), C37 is =B37*(1-C38), and C36 is the remainder of (1-C38). The helper's result is therefore on the scale before benchmark 4 is taken out, where benchmark 3's weight is B37 = 0.2, not C37 = 0.1. B43 =1-C37 mixes the two scales. recalc.py shows the consequence: with 'CEA Main'!C6 set to 2.45, C35 is 0.45 and C36 is -0.05 as built, and 0.4 and zero with B43 set to =1-B37; with 'CEA Main'!B6 set to 2.45, B35 is 0.9 and B36 is -0.1 as built. The reference also ties the split between the trial's two arms to the weight of benchmark 4: setting C38 to 0 moves B43 from 0.9 to 0.8, although C35 already accounts for C38. That is what a cell written when C37 was still the unscaled 0.2 would look like after benchmark 4 was added. I looked for a reading under which 0.9 is meant and found none: there is no note on B43 (D43 says 'Calculation'), no older version of this helper in sources/ to compare with (the 2021 model in sources/1VGE6PqqxZ holds the effect as typed numbers in 'CEA Main'!B25:C25, and the outdated BOTEC in sources/1__kYp-jvn combines the trial and New Incentives with a typed weight of 0.3 and one minus it in 'Effect size summary' rows 8 and 9), and any reading gives a negative weight on benchmark 2 at the high arm's incentive. The proposed fix =1-B37 is the one I would make. The size is right: today's incentive (0.91 dollars) sits just above the low arm's, so benchmark 1's weight is small either way.",
+  "impact_check": "recalc.py with 'Effect size - mCCTs'!B43 set to =1-B37: B43 0.9 -> 0.8; B46 0.5510204082 -> 0.4897959184; B47 -0.45 -> -0.4; C35 0.02463857042 -> 0.02190095148; C36 0.3753614296 -> 0.3780990485; C39 0.09702022412 -> 0.09711377674 (+0.0964%); 'CEA Main'!C48 0.1313192323 -> 0.1313929748; 'CEA Main'!C68 9.264793619 -> 9.270049749 (+0.0567%); 'CEA Main'!C88 4461.8954 -> 4459.318226 (-0.0578%); 'CEA Main'!C77 11.98477005 -> 11.99102323 (+0.0522%). With 'CEA Main'!C6 set to 2.45 and nothing else changed: C35 0.45, C36 -0.05, C37 0.1, C38 0.5; with the fix as well: C35 0.4, C36 -2.775557562e-17. With C38 set to 0 and nothing else changed: B43 0.9 -> 0.8. With 'CEA Main'!B6 set to 2.45 and nothing else changed: B35 0.9, B36 -0.1, B37 0.2.",
+  "evidence": [
+    {
+      "cell": "Effect size - mCCTs!B43",
+      "formula": "=1-C37"
+    },
+    {
+      "cell": "Effect size - mCCTs!C37",
+      "formula": "=B37*(1-C38)"
+    },
+    {
+      "cell": "Effect size - mCCTs!B37",
+      "value": 0.2
+    },
+    {
+      "cell": "Effect size - mCCTs!B36",
+      "formula": "=1-B35-B37"
+    },
+    {
+      "cell": "Effect size - mCCTs!C36",
+      "formula": "=1*(1-C38)-C35-C37"
+    },
+    {
+      "cell": "Effect size - mCCTs!B44",
+      "value": 0
+    },
+    {
+      "cell": "Effect size - mCCTs!C43",
+      "formula": "=average(B212:B217)"
+    },
+    {
+      "cell": "Effect size - mCCTs!C44",
+      "formula": "=average(C212:C217)"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
