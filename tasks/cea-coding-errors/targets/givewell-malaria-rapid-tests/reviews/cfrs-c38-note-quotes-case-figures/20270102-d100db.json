@@ -1,0 +1,38 @@
+{
+  "finding": "cfrs-c38-note-quotes-case-figures",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Written by the model that wrote the finding, while auditing cfrs-r0002-r0033 together with rows 35 to 65 of the same table, and not an independent find: the message that gave me this unit named the finding before I read the tab, so this is a check of it by the auditor of the rows it sits in, not a second discovery. What I checked myself. I read all three notes of the tab against the cells they sit on. The note on C6 says 123.9m estimated cases against 66.9m 'confirmed and presumed' cases, and C6 is =24700000*1239/669 with C7 =(123900000-C6): note and formulas agree. The note on C38 is the same sentence with 'cases' changed to 'deaths' in three of its four places and the figures left: '123.9m cases ... while \"confirmed and presumed\" deaths only total 66.9m'. C38 is =17100*311500/25600 and C39 is =311500-C38; neither 123.9 nor 66.9 appears in them. So the note describes the construction correctly (scale the under-5 reported figure by estimated over reported) and quotes the wrong pair of numbers. That the note and not the formula is the stale side: (1) 66.9 million deaths cannot be meant, being more than half of the 123.9 million cases; (2) the formula's total, 311,500 estimated deaths in West Africa in 2023, is of the size the workbook's own cited source gives for the region: in the source workbook cited at Main!D73, the tab 'WHO Malaria Deaths' lists WHO's 2021 estimates by country, and sixteen West African countries there (Benin, Burkina Faso, Cape Verde, Cote d'Ivoire, Gambia, Ghana, Guinea, Guinea-Bissau, Liberia, Mali, Mauritania, Niger, Nigeria, Senegal, Sierra Leone, Togo; my own list, the report's grouping is not in the repository) add up to 328,244, of which Nigeria is 193,512; this is a check of magnitude only, for another year, and not a check of the typed figure against the report, which is not in sources/; (3) the deaths block is built the same way as the cases block, and B74 (=C38/sum(C38:C39)) returns 0.66796875, exactly 17,100 over 25,600. Category label-mismatch and impact none are right: only the note's text needs to change, to 311,500 estimated deaths against 25,600 reported deaths, of which 17,100 under 5.",
+  "impact_check": "None: the correction is to a note. recalc.py --watch gives CFRs!C38 208072.2656, CFRs!C39 103427.7344, CFRs!B74 0.66796875, CFRs!B80 0.004548540376, CFRs!B100 0.00132336417 and Main!C2 13.54545547 as stored; none depends on the note.",
+  "evidence": [
+    {
+      "cell": "CFRs!C38",
+      "formula": "=17100*311500/25600"
+    },
+    {
+      "cell": "CFRs!C39",
+      "formula": "=311500-C38"
+    },
+    {
+      "cell": "CFRs!C6",
+      "formula": "=24700000*1239/669"
+    },
+    {
+      "cell": "CFRs!C7",
+      "formula": "=(123900000-C6)"
+    },
+    {
+      "cell": "CFRs!B74",
+      "value": 0.66796875
+    },
+    {
+      "source": "1hVu4R14yL",
+      "cell": "WHO Malaria Deaths!C177",
+      "value": 193512
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
