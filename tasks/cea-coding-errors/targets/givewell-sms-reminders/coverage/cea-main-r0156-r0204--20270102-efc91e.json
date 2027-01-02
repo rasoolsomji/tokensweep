@@ -1,0 +1,74 @@
+{
+  "unit": "cea-main-r0156-r0204",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "Read every row of the unit and traced all 17 formula cells reference by reference (trace.py --brief on B160:B204); no cell in these rows lies outside columns A and B. Rows 157 to 162 (grantee-level adjustments): B160 sums its three inputs, B162 sums the three subtotals B149, B154 and B160 once each; the inputs are typed as negative fractions and applied as (1+B162), the sign convention of the April and July 2024 New Incentives models (the 2023 analysis types them positive and uses 1-sum); B157:B159 (0, -0.05, 0) equal sources/11WUg59i_k Inputs!H279:H281. Rows 165 to 170: B165 takes all four age bands of deaths (B119:B122) times (1+B162); B168 takes the total of value B133 times the same factor, so the adjustment enters deaths and value once each; B166, B169 and B170 divide by the grantee's spending B131 (=B5) and the cash benchmark B136. B136 (0.0033545) matches the cell the notes on A170 and A193 cite, sources/1B1fODKVbn GiveDirectly!B87 = 0.00335453394. Rows 173 to 186 (intervention-level adjustments): compared each typed value by label with the worksheet the note on A172 points to (sources/1YgMgML21R Immunizations!M12:M25), with the 2023 analysis ('Supplemental intervention-level'!M93:M108) and with both 2024 New Incentives models (Main CEA rows 211 to 225). Ten of twelve equal the source exactly (0.06, 0.06, 0.036, 0.007, 0.04, -0.02, -0.04, 0.2, 0.035, 0), herd immunity is set to 0 with a note, and B179 is a rounding (below). Mortality and morbidity rows are not swapped. B186 sums B173:B184, all twelve rows and nothing else. Rows 190 to 193: B190 applies (1+B186) to B168, which already carries B162, so each adjustment is applied once and upward values raise the result; B191 and B193 read the rows their labels name. Rows 197 to 204: B197 and B198 read 'Government and Gavi costs'!C36 and C37, the government and the Gavi row in that order; their values (34.28597592, 28.63798473) equal the figures the New Incentives models hold as typed inputs (34.28598, 28.63798); B202 and B203 multiply by B21, the infants counterfactually vaccinated, as the parents do; B204 sums the three actors. Recalc checks: B158 = -0.10 moves B165 and B168 by -5.38% each and B264 and CEA_simple!D39 both from 11.73348996 to 11.01141294, so the chain and the restatement agree. Readers: B162 and B186 are read by CEA_simple!D34 and D33 under the right labels; B165 by B268; B168 by B190; B190 by B254; B191 by B233:B234; B193 by B265; B201:B203 by B207, B208, B228, B229 and B262; each takes the row its label names. B269 (cost-per-life-saved subset, outside the unit) sums rows 173, 174, 176, 178 to 181 and 183: these are exactly the rows both 2024 parents list under 'Adjustments affecting cost per life saved' and the 2023 analysis flags 'Yes', so the earlier handoff on B269 finds nothing. Compared the unit's formulas by label with the 2023 analysis's New Incentives tab (rows 206 to 262) and with Main CEA and LeverageFunging of both 2024 models; what differs is listed under leads_dismissed. After the examination: pulled main, ran unit.py --leads (no leads, no findings on these rows), searched the coverage records for handoffs naming this tab, and ran pick.py --existing. One point I had found myself outside the unit, the label on A129, is already filed as cea-main-a129-label-says-per-infant; I wrote a review of it as a repeat find and filed nothing new.",
+  "not_checked": "The judgement values themselves (the sizes of the adjustments), only that they match the worksheets they were taken from. The 'Government and Gavi costs' tab behind B197 and B198 beyond reading C36 and C37 and their labels (it is a unit of its own and has been audited). Rows 109 to 154 (unit cea-main-r0109-r0154, not yet audited by anyone): I read only the cells my rows take from it (B119:B122, B131, B133, B136) and the chain behind B129. The write-up on treatment costs linked from the cited worksheet is a document, not in sources/.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "CEA - Main!B179",
+      "suspicion": "Typed -0.18 where every source holds -0.175: sources/1YgMgML21R Immunizations!M18 (=IFERROR(F18*L18,...), -25% times 0.7), the 2023 analysis ('Supplemental intervention-level'!M101) and the April 2024 New Incentives model (Inputs!H294, shown there as -18% by its 0% number format). The neighbours 0.036, 0.007 and 0.035 were typed to three decimals.",
+      "why_dismissed": "It is the source value rounded to two decimals, and TASK.md does not take rounding of an entered value as a finding. For a person: with B179 = -0.175, B186 goes from 0.198 to 0.203, B264 from 11.73348996 to 11.78954436 (+0.478%) and B271 from 4689.330582 to 4661.478409 (-0.594%)."
+    },
+    {
+      "cells": "CEA - Main!B173:B184",
+      "suspicion": "Two adjustments of the cited Immunizations worksheet have no row here: 'Inflation' (-0.05, M21) and 'Investment of income increases' (+0.05, M24). The first is about cash transfers losing value; the second is 'set to be consistent with SMC' and this model does include income benefits (row 114), so its absence could be an oversight.",
+      "why_dismissed": "The note on A172 says 'many' of the adjustments are taken from New Incentives, not all, and nothing in the workbook says this one was meant to be kept, so which rows to carry over is the authors' choice. The two omitted values cancel (the parents' totals differ from this one only by herd immunity and the rounding above). For a person: adding +0.05 alone would take B186 to 0.248 and B264 to 12.2940339 (+4.78%)."
+    },
+    {
+      "cells": "CEA - Main!B179",
+      "suspicion": "The July 2024 New Incentives model (sources/1OJo6ncFor Main CEA rows 212 to 225) no longer has the row 'Increasing vaccination rates independent of New Incentives' program'; its total adjustment is 0.503 against 0.328 in April 2024.",
+      "why_dismissed": "A later change to the parent, made after this May 2024 workbook, and a modelling decision. Recorded as something this model inherited that the parent has since dropped: with B179 = 0, B264 would be 13.75144813 (+17.2%)."
+    },
+    {
+      "cells": "CEA - Main!B174",
+      "suspicion": "Herd immunity is 0 where the source has 0.125.",
+      "why_dismissed": "The note on A174 says the benefit is excluded on purpose because of the smaller expected increase in coverage."
+    },
+    {
+      "cells": "CEA - Main!B157:B159",
+      "suspicion": "The notes on B157, B158 and B159 speak of New Incentives (a single-programme organisation, government opposition since 2017), not of an SMS reminders programme.",
+      "why_dismissed": "The heading on A143 says the section is 'Based on New Incentives CEA' and the note on A162 says the estimate is a rough guess based on New Incentives, so the carry-over is acknowledged."
+    },
+    {
+      "cells": "CEA - Main!B197:B198",
+      "suspicion": "Mechanical lead: the labels here ('per additional (counterfactual) full immunization') differ from the labels of the cells read ('per child fully immunized, using average of past and projected estimates').",
+      "why_dismissed": "They are the right cells: government in C36, Gavi in C37, and the values equal the New Incentives models' inputs under the same labels as here."
+    },
+    {
+      "cells": "CEA - Main!B165",
+      "suspicion": "The deaths total adds undiscounted under-five deaths (B119) to discounted deaths in the three older bands (B120:B122), and B166 and B271 divide cost by it.",
+      "why_dismissed": "The labels of rows 119 to 122 say which are discounted, and the 2023 analysis (B182, B215) and both 2024 models (Main CEA row 189 in April, row 190 in July) add the same mix. Inherited and unchanged in the parents."
+    },
+    {
+      "cells": "CEA - Main!B202:B203",
+      "suspicion": "Government and Gavi costs are multiplied by B21, the counterfactually vaccinated infants before the -7% grantee-level adjustment, while the value they are set against carries that adjustment.",
+      "why_dismissed": "Both 2024 parents do the same (LeverageFunging row 13 reads the unadjusted count), so it is the template's construction."
+    },
+    {
+      "cells": "CEA - Main!B204",
+      "suspicion": "Mechanical lead: B204 (total expenditure), B166 and B170 are read by nothing.",
+      "why_dismissed": "Display rows. In the 2023 analysis the total over all contributors was the cost base of every per-dollar row; this model follows the 2024 layout, where value per dollar is per grantee dollar (B131 = B5) and the leverage block handles the other actors, so nothing needs the total. B131, B169, B191 and B233 are consistent with each other on this."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "CEA - Main!B110",
+      "note": "For whoever audits cea-main-r0109-r0154: the typed 0.31 is a rounding of the cell its note cites, sources/11WUg59i_k Main CEA!H92 = 0.30647 (=Inputs!H238). With the unrounded value B114 goes from 1007.127565 to 995.6593057 and B264 from 11.73348996 to 11.69920908 (-0.292%). I read it as rounding of an entered value and did not file it."
+    },
+    {
+      "cells": "CEA - Main!A129",
+      "note": "Already filed as cea-main-a129-label-says-per-infant; I found it independently from B133 and reviewed it. Whoever audits cea-main-r0109-r0154 should review that finding, not file it again."
+    },
+    {
+      "cells": "CEA - Main!B270",
+      "note": "Not a slip I can show: B270 is the 2023 analysis's form, =if(B265<0,B265,0) on the whole leverage and funging change, where both 2024 New Incentives models use ((MIN(funging change,0)*probability)+leverage change)/value (LeverageFunging!I100). The two are equal whenever the funging term B250 is negative, as it is now. They part only if the government's counterfactual value per dollar exceeded the programme's (B211 = 0.06 makes B250 positive, +994), which is not a plausible input, so I left it."
+    }
+  ],
+  "feedback": "The unit's rows turned out to hold the two blocks of supplemental adjustments and the first rows of the leverage block, not the moral-weight and development-benefit rows (those are in cea-main-r0109-r0154, which still has no audit). recalc.py printed its note about 'Aggregate coverage estimates'!D33 keeping its stored value whenever the replacement formula from the README is supplied, even with no other change (the replacement is in fact used: D33 and B264 come out equal to the stored values); the note is misleading there but the figures are unaffected. Choice made where the instructions left one: the two rounded inputs (B179 here, B110 in the next unit up) move the headline by 0.48% and 0.29%, more than the 0.1% used elsewhere as a threshold, but TASK.md lists rounding of an entered value as not reportable without a size limit, so I recorded both with figures and filed neither.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
