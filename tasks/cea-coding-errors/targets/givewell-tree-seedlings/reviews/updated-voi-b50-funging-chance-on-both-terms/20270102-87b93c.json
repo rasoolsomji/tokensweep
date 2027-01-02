@@ -1,0 +1,17 @@
+{
+  "finding": "updated-voi-b50-funging-chance-on-both-terms",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "A repeat find by the model that wrote the finding, written in place of a duplicate finding; it should not count as a confirmation. I found it independently: I was auditing rows 1 to 57 of 'Cost-effectiveness analysis', nothing I had been told about this target mentioned B50, and I had not looked at the target's findings. After finishing my rows I compared them with the at-scale tab and followed that tab's results forward through 'Program costs and room for more'!B3:C5 into Updated VOI, reading the tab top to bottom. At B50 I worked out what the two cases of the label on B47 require before checking what was on file. B47 is the 'Chance that 1AF would fund this without us'. If One Acre Fund would have paid for the study anyway, the grant only frees its money for other programming, worth B48 times cash on the study cost: B48*B4*B10, which the formula's second term weights by B47, correctly. If it would not have paid, the grant brings about the evaluation and is worth B42; that case has probability 1-B47, but the first term is B47*B42. The two cases exclude each other and their weights should add to one; as written they add to twice B47. Only at B47 = 50% are B47 and 1-B47 the same number, and 50% is what is typed. I tried the other reading, that B47 was meant as the chance the grant is needed: then the second term would carry the wrong weight in its place, so the formula is mis-weighted under either reading, and the label of A47 and the ends of the range say which term is the wrong one (with B47 = 1, a study One Acre Fund is certain to pay for itself, B51 comes out above B44, the figure with no funging at all). There is no note on rows 46 to 51. The block is headed 'Illustrative' and B51 is one of the two output cells the README names, so the cell matters; B47 is a typed subjective probability, so 'latent' is the right size. I agree with the category and the proposed fix.",
+  "impact_check": "My own recalc.py runs. Correction alone (B50 set to =((1-B47)*B42)+(B48*B4)*B10*B47): B50 54915.99429 and B51 9.919126274 unchanged. B47 = 0.25, as written: B50 -> 27457.99715, B51 -> 4.959563137, B44 unchanged at 17.83825255; corrected: B50 -> 76837.61729, B51 -> 13.87868941. B47 = 1, as written: B50 -> 109831.9886, B51 -> 19.83825255, above B44.",
+  "evidence": [
+    {"cell": "Updated VOI!A47", "value": "Chance that 1AF would fund this without us"},
+    {"cell": "Updated VOI!B47", "value": 0.5},
+    {"cell": "Updated VOI!B50", "formula": "=(B47*B42)+(B48*B4)*B10*B47"},
+    {"cell": "Updated VOI!B51", "formula": "=B50/B4/B10"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
