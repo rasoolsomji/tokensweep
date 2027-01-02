@@ -1,0 +1,20 @@
+{
+  "finding": "adherence-adjustments-b91-ratio-typed-0-21",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find, written in place of a duplicate finding: the finding is by my own model, and I found the same slip independently while auditing rows 41 to 88 of this tab, before I had looked at anything filed on this target. I came to it from row 65 of my unit. B65 is =0.219/0.85 and its note ends 'Calc: 0.219/0.85' and quotes '21.9 percent had detectable (>= 0.1 mg/L) free chlorine residual'. Rows 63 to 66 (ILC block) and 89 to 92 (DSW block) are the same Kenya estimate from the Kremer et al. 2022 control group: rows 64 and 90 are both =0.173*(1-0.1), rows 65 and 91 carry the same label and the same note, and B91 is =0.21/0.85. Nothing in either block gives a reason for one of them to use 21% of the same respondents. I compared the other versions of the tab myself: the November 2022 workbook this one was built from (sources/1sppKf7uwB) has =0.219/0.85 in B65 and =0.21/0.85 in B91, so the slip was inherited; givewell-water-quality-2025 has =0.219/0.85 in both cells (B67 and B94 there), so it was corrected later. I looked for an innocent reading (a different sample for DSW, a rounded figure used on purpose) and found none: the note on A91 gives the calculation with 0.219. The cell matters here because B92 has weight 10 of 13 in B97 (B94:B96 = 2, 1, 10), and B97 is read by D6 (the Kenya baseline of the vouchers block) and by B24. Category, fix and size are right.",
+  "impact_check": "My own recalc.py with --set 'Adherence adjustments!B91==0.219/0.85': B92 0.03846705882 -> 0.04011564706; B97 0.09841419916 -> 0.09968234396; D6 0.09264367184 -> 0.0932790991; B3 0.4680983008 -> 0.4680498124; B13 0.5834809172 -> 0.5827929836 (-0.118%); Vouchers!B60 14.86776423 -> 14.85023489 (-0.118%); Vouchers!B125 14.51572784 -> 14.49747542 (-0.126%); Vouchers!B136 2867.994075 -> 2871.379479 (+0.118%); Vouchers locations!K4 47.82338317 -> 47.7632489 (-0.126%). Small, as filed.",
+  "evidence": [
+    {"cell": "Adherence adjustments!B91", "formula": "=0.21/0.85"},
+    {"cell": "Adherence adjustments!B65", "formula": "=0.219/0.85"},
+    {"cell": "Adherence adjustments!B90", "formula": "=0.173*(1-0.1)"},
+    {"cell": "Adherence adjustments!B64", "formula": "=0.173*(1-0.1)"},
+    {"cell": "Adherence adjustments!B96", "value": 10},
+    {"source": "1sppKf7uwB", "cell": "Adherence adjustments!B91", "formula": "=0.21/0.85"},
+    {"source": "1sppKf7uwB", "cell": "Adherence adjustments!B65", "formula": "=0.219/0.85"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
