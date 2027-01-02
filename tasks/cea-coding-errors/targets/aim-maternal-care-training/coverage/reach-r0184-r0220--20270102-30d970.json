@@ -1,0 +1,46 @@
+{
+  "unit": "reach-r0184-r0220",
+  "snapshot": "cd97bfa0f3a4",
+  "completed": true,
+  "checked": "Every row of the unit, cell by cell (the unit holds four country blocks, each in its own country's column, and no cell in any other column). Ethiopia (I185:I196): read the three typed facility counts, the two typed shares (30% and 70%, which sum to 100% and are labelled as shares of facility deliveries), the typed 50% discount and its description; traced I190:I192 and I194:I196 reference by reference: each divides Ethiopia's facility deliveries (I12, a share of facility births applied to facility births, same base) by the matching facility count, the hospital and health-centre figures reweight back to I190 (3,331.6*227 + 491.9*3,587 = I12), and the three discounted rows all anchor on $I$193. Guinea-Bissau (L199:L203): five monthly figures typed inside formulas and multiplied by 12, as the description in B199 says. Cote d'Ivoire (O206:O214): O207 applies the 70% its description gives, the sum in O211 runs O207:O210 and so takes the reduced count of primary facilities and the three hospital counts and leaves out the raw count in O206, O212 divides the country's facility deliveries by it, and O213 and O214 apply the 150% and 50% their descriptions give. Ghana (F217:F220): recomputed F217 by hand (105,850/3/6/40*12 = 1,764.17) and compared every number typed in it with the source text quoted in B217 and in the note on F38 (38,192, 36,160 and 31,498 births, 6 months, 40 facilities: all agree); the GiveWell workbook in sources/ (1uUsn9jXnr, 'Randomized Studies'!G4) describes the same study as 40 facilities and about 106K births, 38K before and 68K after, which agrees with the three typed figures; F218:F220 apply the 50%, 50% and 150% their descriptions give. Readers: searched every formula in the workbook for references to rows 184 to 220; only Reach rows 38 to 40 read them, and each reads its own country's column (F38:F40 from F218:F220 with upper and lower the right way round, I38:I40 from I194:I196, L38:L40 from L199:L203 and L199:L201, O38:O40 from O212:O214). Followed the results downstream with trace.py --brief: Reach rows 4 to 8 and 12 to 16, Costing rows 19, 23, 27, 35, 51 and 57 and Effects row 4 each read their own column throughout. Ran whence.py on every typed number: the only matches are coincidences in unrelated data tabs, as expected, since these rows cite published papers and reports and not spreadsheets. Ran recalc.py for the figures quoted below. Ran unit.py --leads (no handoffs or findings on these rows), searched the target's coverage records for handoffs naming this tab (three, all for rows outside this unit: J180, M133 and F31:F32), and pick.py --existing on Reach!A184:O220 (nothing filed), on Reach!F38:O40 and on Reach!F4:O16 (two findings, on G38 and J11, neither about these rows). A clean pass: no finding.",
+  "not_checked": "The typed figures against their cited documents, none of which is in the repository: Ethiopia's facility counts (Tarekegn 2025), Guinea-Bissau's births per month by facility type (World Bank 2019, Table 4), Cote d'Ivoire's facility counts (a 2024 country presentation) and the Gomez 2018 birth counts beyond the agreement described above. The instructions rule out the network for the audit, so these are untested rather than confirmed; none is contradicted by its own note or by another cell of the workbook. The rows above this unit (India, rows 163 to 182, and the earlier country blocks) were read for comparison only. Costing and Effects were followed only as far as the rows that read Reach rows 4 to 8.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Reach!I193",
+      "suspicion": "Ethiopia's 50% 'Discount for neglectedness' halves births per facility (I194 = I190*$I$193 = 330.5), and the coverage share in I13 is also 50%, so the two cancel in I16 = I15/I14 = (I185+I186)*I13/I193 = 3,814: the model has the charity supporting every hospital and health centre in the country while reaching half of facility births, although the discount's description says many of these facilities are already covered.",
+      "why_dismissed": "The formula does what the description in B193 says (the facilities still open to the charity are assumed to be smaller), and the number of facilities is a consequence of two subjective inputs, not of a wrong reference. Whether the discount was meant to reduce births reached instead cannot be settled from the workbook. Figures for a person: with I193 = 1, I16 falls to 1,907, Results!I6 goes from 35.96 to 19.89 (-44.7%) and Results table!C13 from 41.31 to 39.30 (-4.9%); with the discount kept and I13 set to 25%, I16 is also 1,907 and Results!I6 rises to 39.77 (+10.6%), C13 to 41.78 (+1.2%). An earlier audit noted the same point; I have no new evidence and do not file it."
+    },
+    {
+      "cells": "Reach!L199:L203",
+      "suspicion": "Guinea-Bissau's births per facility (L38, outside the unit) is the unweighted geometric mean of five facility types, two of them hospital types, with no count of facilities of each type in the block, so the few hospitals weigh as much as the many health centres. The typed monthly figures also run 26 for health centres of type C, 15.8 for type B and 25.8 for type A, which is not the order of size one would expect if type C is the smallest kind.",
+      "why_dismissed": "The unweighted mean across types is how the Chad and Pakistan blocks are combined too (K38, H38), so it is the authors' method and not a slip. The order of the three health-centre figures could be a transposed label or could simply be the data; the cited table is not in the repository and the workbook quotes no source text for these rows. Figures: L38 = 570.2 today; the mean of the three health-centre types alone (270.4, which L40 already uses as the lower bound) gives Results!L6 156.44 -> 176.04 (+12.5%); the arithmetic mean of all five (892.6, L39) gives 150.10 (-4.1%). Guinea-Bissau is left out of the average in Results table!C13, which does not move. A person with the World Bank report could compare Table 4 with the three labels in A199:A201."
+    },
+    {
+      "cells": "Reach!O212",
+      "suspicion": "Cote d'Ivoire's births per facility divides facility deliveries by a count that keeps 70% of the 3,437 primary facilities, a share that is a stated guess, and the numerator O12 rests on O11 = 84%, which the note on O11 quotes as the rate of births attended by skilled personnel, not of births in facilities.",
+      "why_dismissed": "Both are choices the workbook states openly: B207 calls the 70% naive, a reviewer's comment on O212 already questions the primary-facility count as a denominator, and O11 (outside this unit) agrees with the figure quoted in its own note. Figures: with all 3,437 primary facilities counted (O207 = O206), Results!O6 goes from 53.92 to 72.59 (+34.6%) and Results table!C13 from 41.31 to 43.64 (+5.7%)."
+    },
+    {
+      "cells": "Reach!F218",
+      "suspicion": "Ghana's births per facility at scale is half the figure from the 40 trial facilities, a round discount with no source.",
+      "why_dismissed": "Described as a subjective discount in B218 and again in the note on F38, and the formula applies exactly that. Figures: without it (F218 = F217), Results!F6 goes from 33.29 to 22.61 (-32.1%) and Results table!C13 from 41.31 to 39.97 (-3.2%)."
+    },
+    {
+      "cells": "Reach!I187",
+      "suspicion": "The count of health posts (17,534) is read by no formula (mechanical lead 7).",
+      "why_dismissed": "Rows 188 to 192 split facility births between hospitals and health centres only and I190 is labelled and built on those two counts; the health posts are listed for information. Including them would be a different model, not a correction."
+    },
+    {
+      "cells": "Reach!F219:F220",
+      "suspicion": "The upper and lower bounds in all four blocks (F219:F220, I195:I196, O213:O214, and L39:L40 built on L199:L203) might be crossed or feed a result.",
+      "why_dismissed": "Each bound is read by the matching row above (row 39 upper, row 40 lower) in its own column, and nothing in the workbook reads rows 39 or 40, so the bounds are shown but enter no result."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "Every typed figure in this unit cites a published paper, report or web page, not a spreadsheet, so whence.py has nothing to compare with and the check of typed values against their sources could not be done within the rule against using the network for the audit. I took the cautious reading of that rule and did not fetch the cited documents; a person or a later pass with the documents to hand could settle the Guinea-Bissau point above in a few minutes. Launched as a helper with the unit already chosen: the audit picker and the review picker were not called, and no review was written because no filed finding matches anything I found myself.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
