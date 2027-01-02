@@ -1,0 +1,20 @@
+{
+  "finding": "adherence-adjustments-a86-describes-two-estimate-average",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find, written in place of a duplicate finding: the finding is by my own model, and I noticed the same contradiction independently while auditing rows 41 to 88 (rows 60 and 86 are in my unit), before I had looked at anything filed on this target. Rows 60 and 86 are the same row of the ILC and DSW counterfactual blocks: same label ('Adjustment for self-report bias, DHS'), same value 0.667, all six cells resting on B120 = 0.58/(0.87), one ratio from Humphrey 2019. The note on A60 says 'We therefore use data from Humphrey 2019 (see below)'. The note on A86 says 'We therefore average our estimates for two, related estimates: (i) self-report bias, when respondents answer a question about chlorinating a specific water sample; we estimate this from EvAc data ... (ii) ... on the basis of Humphrey 2019'. B86:D86 are =$B$120 and average nothing.\n\nWhich side is stale: I read the formula as current and the note on A86 as left behind, for three reasons I checked myself. The note on A60 was rewritten to describe the Humphrey-only method, so the change of method was made on purpose somewhere. C60 and D60 are =average($B$120), an AVERAGE around one cell, which is what remains of a two-term average when one term is deleted; that shows the ILC block once averaged as well and was cut down. And the readers of row 60 in the trials table (C102 and C105, =average($B$60:$D$60)) are annotated 'Using DHS data as a proxy', while the Evidence Action ratios are used separately for the specific-sample trials (C104 = average($B$53, B$79:$D$79)), so the two kinds of self-report bias are kept apart elsewhere on the tab. The other versions do not settle it further: the November 2022 workbook (sources/1sppKf7uwB) has the same formulas in rows 60 and 86, and givewell-water-quality-2025 still has the two-estimate note on A89 over =$B$125. So the discrepancy is certain and the direction is probable, not certain; medium, as the finding has it. Filing the note with impact none and proposing no change to the numbers is the right treatment.",
+  "impact_check": "No number changes when the note is corrected. For scale only, my own recalc.py with the other reading, --set 'Adherence adjustments!B86:D86==average(B79,$B$120)': B86 0.6666666667 -> 0.7857802401, C86 -> 0.5841476656, D86 -> 0.8046210363; B97 0.09841419916 -> 0.1041295093; B13 0.5834809172 -> 0.5808549015; Vouchers!B60 14.86776423 -> 14.80085033 (-0.45%); Vouchers!B125 14.51572784 -> 14.44605374 (-0.48%); Vouchers!B136 2867.994075 -> 2880.960132 (+0.45%).",
+  "evidence": [
+    {"cell": "Adherence adjustments!B86", "formula": "=$B$120"},
+    {"cell": "Adherence adjustments!B60", "formula": "=$B$120"},
+    {"cell": "Adherence adjustments!C60", "formula": "=average($B$120)"},
+    {"cell": "Adherence adjustments!D60", "formula": "=average($B$120)"},
+    {"cell": "Adherence adjustments!B120", "formula": "=0.58/(0.87)"},
+    {"cell": "Adherence adjustments!C102", "formula": "=average($B$60:$D$60)"},
+    {"cell": "Adherence adjustments!C104", "formula": "=average($B$53, B$79:$D$79)"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

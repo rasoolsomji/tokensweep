@@ -1,0 +1,21 @@
+{
+  "finding": "adherence-adjustments-b88-omits-dsw-overlap",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Repeat find, written in place of a duplicate finding: the finding is by my own model, and I came to the same point independently while auditing rows 41 to 88 (rows 87 and 88 are in my unit), before I had looked at anything filed on this target. Reading the two counterfactual blocks row against row: rows 56 to 62 (ILC) and 82 to 88 (DSW) have the same labels, the same typed DHS figures (B82 = B56 = 0.628, row 83 = row 57, row 84 = row 58), the same DHS self-report ratio (=$B$120) and the same Kenya-only row, =1/(0.75*48)*B$27 = 0.0105, with one shared note on A61 and A87 ('We roughly account for this by estimating the % of Kenya's rural population that were covered by DSW at the time of DHS survey, multiplied by the estimated increase in water treatment as a result of dispensers'). B62 is =B56*B60*B59-B61. B88 is =B82*B86*B85, and the mechanical leads list B87 as read by nothing and C87:D87 as typed zeros read by nothing. So the DSW block computes the deduction and does not apply it.\n\nI tried to refute it and the maintainers should have the result. (1) The subtraction cannot be entered as written: recalc.py with B88:D88 = B82*B86*B85-B87 returns #CYCLE! for every watched cell, because B87 reads B27, B27 reads B24 = B97, and B97 reads B88. The ILC block has no such loop. That is a mechanical reason for the omission, and it could mean the authors left it out knowingly. (2) The later version does not settle it: givewell-water-quality-2025 still has the row computed (B90) and unread, with B91 = B85*B89*B88. (3) No note on B88 or row 87 says the term is left out of the DSW block; the note on A87 says it is accounted for. (4) On the substance, dispensers already present when the DHS was taken inflate the DHS rate as a counterfactual for dispensers at least as much as for ILC, so there is no reason in the model for the deduction to belong to one block only. Taken together: the row and its note are in the DSW block, the sheet does not do what the note says, and the only explanation I can find is that the formula could not be written, not that it was not wanted. I would put my name to that at medium confidence, as the finding does; a reader who takes the circularity as proof of a deliberate omission would call it unclear. The finding already says a literal fix is circular and proposes none, which is right. Its category 'other' fits (a computed input wired to nothing).",
+  "impact_check": "My own recalc.py, with the stored value of B87 typed in to avoid the cycle (--set 'Adherence adjustments!B87=0.01047461008' --set 'Adherence adjustments!B88:D88==B82*B86*B85-B87'): B88 0.4158441948 -> 0.4053695847 (equal to B62); B97 0.09841419916 -> 0.09760845992; B13 0.5834809172 -> 0.5839176975 (+0.075%); B28 0.805570031 -> 0.8072378783; Vouchers!B60 14.86776423 -> 14.87889389 (+0.075%); Vouchers!B125 14.51572784 -> 14.5273166 (+0.080%); Vouchers!B136 2867.994075 -> 2865.848767 (-0.075%). Setting B87 alone to 0.05 changes no cell, which confirms that nothing reads it. Small, as filed.",
+  "evidence": [
+    {"cell": "Adherence adjustments!B87", "formula": "=1/(0.75*48)*B$27"},
+    {"cell": "Adherence adjustments!B88", "formula": "=B82*B86*B85"},
+    {"cell": "Adherence adjustments!B61", "formula": "=1/(0.75*48)*B$27"},
+    {"cell": "Adherence adjustments!B62", "formula": "=B56*B60*B59-B61"},
+    {"cell": "Adherence adjustments!B82", "value": 0.628},
+    {"cell": "Adherence adjustments!B56", "value": 0.628},
+    {"cell": "Adherence adjustments!B24", "formula": "=B97"},
+    {"cell": "Adherence adjustments!B27", "formula": "=B23-B24+B26"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
