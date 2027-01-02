@@ -1,0 +1,33 @@
+{
+  "finding": "reach-g38-average-includes-sense-check-estimate",
+  "verdict": "confirmed",
+  "confidence": "medium",
+  "reasoning": "Found independently while auditing unit reach-r0001-r0056, before looking at the filed findings: row 38 of my unit has ten different formulas, one per country, so I read each country section far enough to see what each one takes, and for Nigeria the average takes G77 although the heading of its block says the estimate was not used. This review is written in place of a duplicate finding, and it comes from the same model as the finding's author, so it is a repeat find and not an independent confirmation. What I checked: G38 is =AVERAGE(G61,G65,G71,G77); B73, on the heading row of 'Estimate 4', says 'This was not used in the final calculations, but was done for a sense check.'; G77 is =G75/G76, the last line of that block. There is no cell note on G38 or on rows 73 to 77 and the 'Filip update' marks are on rows 13 and 14 only. The formula and the note cannot both be current. I agree with the finding that the workbook does not settle which is stale, and with giving both readings. One further point for the reading that the note is right, which the finding does not mention: estimate 4 is the only one of the four that depends on the rows at the top of the tab. G75 is =G74*G12, national facility births, so through G77 Nigeria's births per facility rise with its own facility-delivery share (G11) and with national births, which the three study-based estimates do not: setting G11 from 0.43 to 0.5 moves G77 from 487.5194892 to 566.883127 and G38 from 412.4292685 to 432.270178. A figure that is one quarter a function of the reach it is then divided into looks more like a sense check than an input. Against: an average written with four explicit arguments was typed on purpose at some point, and Pakistan (H38) and Chad (K38) also pool four figures. I put the chance that the authors would change the formula, and not the note, at somewhat better than even, so my confidence is medium where the finding says high; that something here is out of date I am sure of. The category is a fair choice for a formula that contradicts its row's text; the proposed fix is right for the reading it is offered under.",
+  "impact_check": "recalc.py with Reach!G38 ==AVERAGE(G61,G65,G71): Reach!G38 412.4292685 -> 387.399195 (-6.07%), Reach!G5 3914.848177 -> 4167.788656 (+6.46%), Results!G6 28.47675261 -> 30.1258295 (+5.79%), Results!G10 37.15880844 -> 38.80788533 (+4.44%), Results table!C13 41.30669301 -> 41.51282762 (+0.499%), D13 52.41816167 -> 52.62429628 (+0.393%); no other column of Results rows 6 and 10 changes. These match the finding. Under the other reading no number changes.",
+  "evidence": [
+    {
+      "cell": "Reach!G38",
+      "formula": "=AVERAGE(G61,G65,G71,G77)"
+    },
+    {
+      "cell": "Reach!B73",
+      "value": "This was not used in the final calculations, but was done for a sense check."
+    },
+    {
+      "cell": "Reach!G77",
+      "formula": "=G75/G76"
+    },
+    {
+      "cell": "Reach!G75",
+      "formula": "=G74*G12"
+    },
+    {
+      "cell": "Reach!G12",
+      "formula": "=G11*G10"
+    }
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
