@@ -1,0 +1,65 @@
+{
+  "unit": "main-model-r0001-r0062",
+  "snapshot": "18635f13e3e7",
+  "completed": true,
+  "checked": "Every row of the unit, read against its label, unit and description, before looking at any record of this target. Formula cells traced reference by reference with trace.py: A17, B17 (into 'Median salaries': MATCH on A179, G179 = D179, which reads source row 178, Thailand's own, column R), B14, B18, B19, D19, B22, A24, B26, B30, B38, B45, B46, B52, B55, B60, B62. For every typed input and every result I listed the cells that read it (trace.py on B4, B5, B6, B12, B13, B14, B17 to B19, B22, B26 to B30, B34 to B38, B42 to B46, B49 to B52, B55, B59 to B62): every input is read by the row its label calls for; the only cell nothing reads is B60, which D60 declares ('Not used'). Downstream, one or two steps: B139, B140 and B157 (first-year and ongoing fixed costs into the cost periods), B172, B176, B179, B185 (cost per country into the variable-cost rows; I recomputed B179 by hand from the timeline values, 0.4 x (121830.10 x 0.96^2 + 203050.16 x 0.96^3) = 116769.76), B107 to B112, B96, B98, B165 and B166, and the timeline rows 243 to 250 to see how each cost input is charged. Cost inputs against their labels: B12 ('Fixed costs in first year') is charged once, in year 1 (C243 = 130000); B13/B14 ('Ongoing annual fixed costs when at scale') is the year-3 end of the ramp and the yearly cost of years 4 to 6; B19 is charged per country per year (see leads_dismissed). Country selection: recalc.py with B4 = Bangladesh changes A17, B17 (14366.01944 -> 4395.304657), B18, B19 (121830.0972 -> 71976.52329), D19, B22 and the results (B283 24.90734119 -> 22.67464747) and nothing else; B29, B30, B59, B62, B71, B96 and B162 stay at Thailand's typed values, as the README says. whence.py on B12:B62: no typed value of the unit comes from the two workbooks in sources/ (the matches for 0.04, 0.15, 0.25 and 0.1 are coincidences of round numbers); B79, just below the unit, matches its cited source (Fortify Health model, 'FH (India) Iron fortification'!B25 = 0.0067). Same quantity elsewhere in the workbook: B29 (71,700,000) against 'Data Other data tables'!D231 (71,601,104 for 2021) and the 8.24 per 1,000 typed in B30 against I231 (8.999 for 2021): both are later years of the same series, not slips; B59 (121,536) against hidden 'Top Down - GBD'!E3 (131,213): D59 says B59 counts only cardiovascular and kidney disease, which explains the lower figure. Sister workbooks: compared rows 1 to 36 of aim-kangaroo-care 'Main CEA' and rows 1 to 34 of aim-brick-kilns 'CEA-Health' with these rows. The fixed-cost inputs are the template's (130,000 and 280,000; this workbook dropped the 'Additional upfront fixed costs' row), B26 (=1/2.5) and the two discount rates are the template's defaults, and the template's 'Total variable cost per [beneficiary] per year' is here B19 with the beneficiary set to a country. Everything from row 32 to row 62 is this workbook's own and has no template counterpart. Then, after git pull: unit.py --leads, pick.py --existing on B61:B62, and a search of the coverage records for handoffs naming this tab. One filed finding matched what I had found (main-model-b62-uses-locked-in-share): reviewed as an independent repeat find, not filed again. I also re-ran the two filed findings that read cells of this unit and had been described to me before I started (so they are not independent finds and I wrote no review): main-model-b165-consumption-rate-weighted-by-total-benefit (B165 and B166 read B27, B28 and B62; with B89 as the second weight B283 24.90734119 -> 23.52927066, as filed) and median-salaries-p3-dependency-ratio-as-share (B17 reads its result; with the proposed fix B17 14366.01944 -> 8684.846742, B18 121830.0972 -> 93424.23371, B283 -> 23.63518379, as filed). The other two filed slips of 'Median salaries' (Afghanistan's row, the global average range) do not reach B17 while Thailand is selected, because D179 is filled.",
+  "not_checked": "Values whose sources are not in the repository: B29 and the 8.24 in B30 (Our World in Data), B59 (a GBD results permalink), and the judgement inputs B34 to B37, B42 to B44, B49 to B51 and B61 (I checked them only against their own descriptions: for example B51 = 40% matches 'Updated the discount from 70% to 40%'). The 'Median salaries' tab itself beyond Thailand's row and the cells B17 reaches; it has its own unit. Rows 64 to 110 I read and used for tracing but did not audit.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Main model!B19",
+      "suspicion": "Handoff from the auditor of rows 254 to 298, tested: 'Cost per additional country', unit '$/country', is charged for every country in every year (E247:H247 are 1, 1.67, 2.33 and 3 countries times 121,830, in all 974,641 undiscounted; B22 adds B19*B103 to the yearly cost at scale), where a one-off cost of entering a country would be 3 x 121,830 = 365,490.",
+      "why_dismissed": "The yearly reading is consistent everywhere the cell is read (B22, B172, B176, B179, B185), and it is what the template does with this slot: in the sister workbook aim-kangaroo-care the same row is labelled 'Total variable cost per person per year', and the timeline multiplies it by the number reached in each year. The rule itself ('$50,000 + 5 * median local salary', D18) is Ambitious Impact's default for policy work, and in the 'BOTECs' tab of aim-aid-quality that default (N4 = 50000, O4 = 5 'x local salary') sits under the heading 'Annual costs' (L1), beside the annual fixed costs and apart from the column headed 'One-off costs' (J1). So the charge per country-year looks intended and only the label and unit tag are loose. A person who knows the budget could confirm; not a finding."
+    },
+    {
+      "cells": "Main model!B46",
+      "suspicion": "'Decrease of total ULAB burden due to regulations' is =B42*B45: the informal sector's share of the burden (80%) times the shrinkage of the informal sector (1 - 10%/45% = 77.8%) = 62.2%. That treats the batteries that leave informal recycling as emitting nothing, while D42 bases the 80% on the formal sector emitting 5 times less lead per battery, not none. On D42's own assumption the burden falls from 5 x 0.45 + 0.55 = 2.8 to 5 x 0.10 + 0.90 = 1.4, a decrease of 50%.",
+      "why_dismissed": "A simplification of the model, not a cell reading the wrong thing: the formula does what its inputs' labels say, and the hidden earlier version ('Top Down - GBD'!C24) carried a separate 5% discount for 'Decrease of informal leads to an increase in formal', which the authors dropped when they rebuilt this section, so they had the point in view. For a person: with B46 set to =1-(5*B44+(1-B44))/(5*B43+(1-B43)), B46 0.6222222222 -> 0.5, B55 0.037856 -> 0.03042, B283 24.90734119 -> 30.99501644 (+24.4%), B285 9.962936478 -> 12.39800658. Related: B42 (0.8) is typed and does not follow B43; the 5-times assumption with B43 = 45% gives 2.25/2.8 = 0.804, so the two agree today."
+    },
+    {
+      "cells": "Main model!D22",
+      "suspicion": "The description of B22 ('Total costs when at scale') says 'For display; not actually used in any formula', but B107 is =B$22 and carries it into Result 1 (B109, B110), Result 2 (B128, B129) and B112.",
+      "why_dismissed": "The description is inaccurate, but B283 and B285 read the timeline and not Results 1 and 2, so B22 reaches no final result and nobody is misled about what the number is. Too slight to file."
+    },
+    {
+      "cells": "Main model!B29:B30",
+      "suspicion": "Country-specific inputs are typed for Thailand and do not follow the country chosen in B4: population (B29), births (B30, with the birth rate 8.24 typed inside the formula), the lead burden (B59), and further down the blood lead level (B71) and population growth (B162). Choosing another country changes only the salary and the policy costs.",
+      "why_dismissed": "Shown with recalc.py (B4 = Bangladesh: B29, B30, B59, B62, B71, B96, B162 unchanged; B283 24.90734119 -> 22.67464747 from the salary alone). The labels, descriptions and source links of those rows name Thailand, row 3 says the model is for Thailand and two similar countries, and B4 is not set up as a selector in this workbook, so this is how the model was meant to be used. A reader should only know that changing B4 does not produce another country's result."
+    },
+    {
+      "cells": "Main model!B30",
+      "suspicion": "The birth rate 8.24 per 1,000 is typed inside the formula, and the workbook's own data tab gives Thailand 8.999 ('Data Other data tables'!I231).",
+      "why_dismissed": "I231 is the 2021 value fetched in October 2023; B30 cites the same Our World in Data series, whose later years are lower, and B29 likewise is a later year than D231. A later reading of the source, not a transcription slip. The source is not in the repository, so the figure itself is unchecked."
+    },
+    {
+      "cells": "Main model!B26",
+      "suspicion": "The conversion of 2.5 consumption doublings per DALY is typed twice: in B26 (=1/2.5, read by B84) and again inside B285 (=B283/2.5).",
+      "why_dismissed": "B26 is labelled '[fixed]' and is a constant of the template, not an input the authors would revise, and the two agree. Noted only."
+    },
+    {
+      "cells": "Main model!B17",
+      "suspicion": "The salary that sets the policy cost is inflated by the salaries tab dividing by a dependency ratio, and may be in international dollars.",
+      "why_dismissed": "The first is already filed as median-salaries-p3-dependency-ratio-as-share; I re-ran it from this side (figures under 'checked') and add nothing new. The second (column N of the tab is headed '2017 $' and is multiplied by 365 and 1.28; 'Data Other data tables'!R180 gives Thailand a price level ratio of 0.38) is left for a person by an earlier auditor and I found no new evidence either way in these rows."
+    },
+    {
+      "cells": "Main model!B19",
+      "suspicion": "Mechanical leads: B19 =B18 under a different label; constants typed in B18 (50000, 5), B26 (2.5), B30 (8.24); B60 read by nothing.",
+      "why_dismissed": "B19 copying B18 is stated in D19 ('assuming the same costs as Thailand'); the constants in B18 are the rule quoted in D18; B60 is declared unused in D60."
+    }
+  ],
+  "handoffs": [
+    {
+      "cells": "Main model!B87",
+      "note": "For whoever audits rows 64 to 110. 'Delay in benefits' is 15 years, described as 'Age when people start working', while B85 two rows up takes working life as =65-20, which starts it at 20. The 15 is GiveWell's figure (sources/1x0BchpoMp 'Pure earth BOTEC (more detailed'!F58 = 15, 'years between infancy and start of long-term benefits', used there with a duration of 40 years, F60), so the two cells come from different places and both may be meant. Figures if a person wants them: B87 = 20 gives B89 3262.744413 -> 2660.352714 and B283 24.90734119 -> 27.61900835; B85 = 50 gives B283 -> 24.43098098. Not audited by me."
+    },
+    {
+      "cells": "Main model!C96",
+      "note": "Still open from two earlier coverage records: the unit tag beside B96 (=B62+B89, total impact per country per year) says 'DEs/person'; C89 says 'DEs/country' and C62 'DALY/year'. Outside my unit; a unit tag only."
+    }
+  ],
+  "feedback": "Two choices the instructions left to me. (1) TASK.md step 8 asks for a review where a filed finding matches something I found myself. The session that handed me this unit had described two of the target's filed findings to me in advance (the weights in B165 and the dependency ratio in the salaries tab). My tracing reached both, and I re-ran both, but I could not honestly call either an independent find, so I wrote no review of them and put my figures under 'checked' instead. I reviewed only main-model-b62-uses-locked-in-share, which I had not been told about and found on my own. (2) I did not file the B46 point: it changes the result by a quarter if the authors agree, but it is a question of what the model should include, not a cell doing something other than its label says. No problems with the tools: unit.py --leads showed both single-cell handoffs for these rows.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
