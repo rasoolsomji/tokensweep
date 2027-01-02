@@ -1,0 +1,46 @@
+{
+  "unit": "deaths-before-vaccine-administe-r0047-r0079",
+  "snapshot": "914cb2f66376",
+  "completed": true,
+  "checked": "All 22 formula cells and the one typed value of rows 47 to 79 (the measles, tuberculosis, diarrheal diseases and rotavirus blocks), each read against its label and note. Every FILTER formula: the cause it matches (its own block heading in A47, A56, A65, A71), the age band, the location in B1, and the range, with each stored result compared by hand with the matching row of 'Source GBD data' (rows 24-28 measles, 44-48 tuberculosis, 9-13 diarrheal diseases, 49-53 rotavirus). All agree, and in each block the four age bands add up to the under-5 row. The rotavirus formulas use rows 3 to 53 where the others use 3 to 48; the rotavirus rows were pasted below the rest at 49-53, so each range covers its own cause. The 'Under 1 year' rows add the early neonatal, late neonatal and post-neonatal rows, which is the whole first year; the neonatal share (B77) adds the two neonatal rows over the rotavirus under-5 total. Numerator and denominator of B54, B63, B77 and B78 are deaths of the same cause in Nigeria in GBD 2021. Cut-offs against the schedule: measles B55 =B54*0.75 is three quarters of the under-one share, that is nine months, the age of the first measles dose (the under-one measles deaths are all post-neonatal, the two neonatal rows of the pasted data being 0); rotavirus B79 =B77*1.1 is the neonatal share plus 10% for days 28 to 42, matching the note and the six-week first dose; tuberculosis B64 is a typed 0 for a vaccine given at birth. Comparison with the model this was adapted from: the April 2024 and July 2024 New Incentives models ('Disease burden' rows 134-173 and Inputs rows 166-185) have the same construction per state: under-one measles deaths as the sum of three FILTERs, 0.75 (Inputs!H179 in April, H185 in July), the rotavirus neonatal share times (1 + 0.1) (Inputs!H170, H176), and the before-vaccination share taken from rotavirus deaths and applied to the diarrheal probability times the rotavirus share ('Disease burden'!I150 =I137*(1-I149), I154 =I150*$H$153). This tab follows the 2024 versions; the 2021 and 2023 parents hold only summary tabs with no such rows. The pasted Nigeria rows match 'GBD estimates' of both 2024 parents exactly (whence.py: measles R899-R903, rotavirus AC139-AC143), the parent's state figures add up to them (diarrheal under-5 97592.76, rotavirus 40012.71), and 'Probability of death'!B84 (B72/B66 = 0.4099967002) equals the parent's 'Disease burden'!H153. The sister model's copy of the tab (sources/1wgOBAp8bN) has the same multipliers (0.75 for measles with 'Given at 9 months', neonatal share plus 10% for diarrhoea, 0 for tuberculosis) on GBD 2019 data for another country; it takes the diarrhoea share from all diarrhoeal deaths where this tab and the parent take it from rotavirus deaths. Readers: I searched every tab's formulas for the tab's name. Eight cells read it, all in 'Probability of death' (B5, B24, B45, B52, B59, B66, B84, B85), each taking its own disease's cell: B66 reads B55 (measles), B85 reads B79 (rotavirus), B84 reads B72 over B66 (rotavirus over diarrheal under-5 deaths). No typed copy of any of the unit's shares exists elsewhere in the workbook. Measured with recalc.py and the README's replacement formula for 'Aggregate coverage estimates'!D33; figures are in the review and under leads_dismissed. One review written, of the finding already filed on A55.",
+  "not_checked": "The GBD website itself (the permalink in the note on A1 and the rotavirus source named in 'Source GBD data'!B1): the pasted rows were checked only against the parent models' pasted copies, which they match. The typed probabilities of death in 'Probability of death' that these shares multiply (another unit). The multipliers 0.75 and 1.1 are GiveWell's guesses carried from the parent and were compared with the parent, not judged. Rows 1 to 46 of the tab (another unit), read only for comparison.",
+  "findings": [],
+  "leads_dismissed": [
+    {
+      "cells": "Deaths before vaccine administe!A55",
+      "suspicion": "The note says the measles vaccine is given at six months and that B55 is the share of deaths before six weeks, while B55 =B54*0.75 is the share before nine months.",
+      "why_dismissed": "Not dismissed: real, and already filed as deaths-before-vaccine-administe-a55-note-says-six-months. I wrote a review of it (confirmed) and did not file it again."
+    },
+    {
+      "cells": "Deaths before vaccine administe!A79",
+      "suspicion": "The note says B79 is the share of under-five deaths 'due to diarrheal disease' before six weeks, but B77 and B79 are computed from the rotavirus rows (B72:B74), not the diarrheal diseases block above (B66:B68). This is also the handoff left by the auditor of 'Probability of death' rows 43-89.",
+      "why_dismissed": "Tested. The number is the one the model needs and the one the parent computes: the New Incentives labels read 'diarrheal disease mortalities caused by rotavirus' ('Disease burden'!E147:E149), and the note here dropped the last three words. The block is headed 'Rotavirus' and its rows read the rotavirus data, so a reader of the tab is not misled about what B79 is; rotavirus deaths are diarrhoeal deaths, so the sentence is under-specified, not wrong. I left it as imprecise wording. For the record, the other reading ((B67+B68)/B66*1.1, all diarrhoeal deaths) gives B79 0.06750205645 -> 0.0542777728, 'Probability of death'!B85 0.9324979435 -> 0.9457222272 and 'CEA - Main'!B264 11.73348996 -> 11.77100703 (+0.32%), B271 4689.330582 -> 4675.186775; I do not think that reading is intended."
+    },
+    {
+      "cells": "Deaths before vaccine administe!B49:B50",
+      "suspicion": "The neonatal rows for measles and tuberculosis (B49, B50, B53, B58, B59, B62) say 'Unavailable', while the pasted data holds 0 for those ages ('Source GBD data'!H25, H26, H45, H46), and B51 and B60 add those zeros in.",
+      "why_dismissed": "The zeros are what the GBD download holds for these causes in the neonatal bands (the parent's pasted copy has the same rows); the authors treat that as no data and split the under-one share by an assumed fraction instead, as the notes on A28, A37 and A55 say and as the parent does. Adding the zeros changes nothing. A modelling choice, stated."
+    },
+    {
+      "cells": "Deaths before vaccine administe!B64",
+      "suspicion": "Typed 0 that no formula reads; B63 is read by nothing either.",
+      "why_dismissed": "Tuberculosis is left out of the model on purpose (note on 'Probability of death'!A71, and the target's README); the block is kept for completeness. If tuberculosis were brought back, 'Probability of death' rows 72 to 77 would have to be filled in, and 0 is what the note on A64 says they would read."
+    },
+    {
+      "cells": "Deaths before vaccine administe!B67:B70",
+      "suspicion": "The diarrheal diseases block has no share rows, and only its under-5 total (B66) is read; B67:B70, B76 and B78 are read by nothing.",
+      "why_dismissed": "B66 is the denominator of the rotavirus share in 'Probability of death'!B84, which is all the model needs from all-cause diarrhoea; the before-vaccination share is taken from the rotavirus block, as in the parent. The unread rows are spare data, not inputs wired to the wrong place."
+    },
+    {
+      "cells": "Deaths before vaccine administe!B79",
+      "suspicion": "The tetanus row caps its share at 100% (B46 =MIN(1,B44*1.1)); the rotavirus row, built the same way, has no cap.",
+      "why_dismissed": "The rotavirus neonatal share is 6.1%, nowhere near the cap, and the lower respiratory and meningitis rows (B10, B19) have none either; tetanus is the one cause where the neonatal share is near 84%."
+    }
+  ],
+  "handoffs": [],
+  "feedback": "whence.py answered 'no entered numbers in the cells given' for B55 (=B54*0.75) and B79 (=B77*1.1), although TASK.md says it also searches a number typed inside a formula; I compared those constants with the parent's input rows by hand. recalc.py prints its note that 'Aggregate coverage estimates'!D33 kept its stored value even when the README's replacement formula is given with --set and D33 visibly recomputes (0.6465920114 -> 0.6461116976 in my run); the note is misleading in that case. On saying whether a repeat find was independent: my hand-over for this unit named the filed finding and its gist before I began, so I said in the review that it was a repeat find made with that knowledge; a reader counting blind repeat finds should not count it as one. The coordinating session asked that the separate review picker not be called this cycle, so the only review is the one written in place of a duplicate finding.",
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}

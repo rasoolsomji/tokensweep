@@ -1,0 +1,25 @@
+{
+  "finding": "deaths-before-vaccine-administe-a55-note-says-six-months",
+  "verdict": "confirmed",
+  "confidence": "high",
+  "reasoning": "Repeat find by the author's model, and not a blind one: I audited the unit that holds this cell (deaths-before-vaccine-administe-r0047-r0079) and reached the same point while reading row 55 against its note, before I opened the finding, its explanation or the leads; but the hand-over I was given for the unit had already told me that a finding on this note was on file and roughly what it said. I re-derived every step from the snapshot and the sources. What I checked. (1) The note on A55 gives two ages, 'six months' for the schedule and 'six weeks' for the cut-off of the share, and the formula B55 =B54*0.75 fits neither. (2) What the formula does compute: B54 =B51/B48 is the share of under-five measles deaths that fall under age one, and B51 adds the early neonatal, late neonatal and post-neonatal rows of the pasted GBD data for measles, of which the two neonatal rows are 0 ('Source GBD data'!H25 and H26), so the under-one deaths are the post-neonatal ones (H27 = 1465.059379). Three quarters of the first year is nine months. A six-month cut-off would call for about one half, and a six-week cut-off for the 15% that the whooping cough and diphtheria blocks of the same tab apply to the same kind of under-one share (B28 =B27*0.15, B37 =B36*0.15). (3) Which side is stale: the parent model settles it. In the April 2024 New Incentives model the input is typed as 0.75 (Inputs!H179) under a label that says '(6 months)'; in the July 2024 version the same 0.75 (Inputs!H185) sits under a label corrected to '(9 months)', while the calculated row 'Disease burden'!E172 still says '(6 months)'. Both versions' notes on the measles dose weights say Nigeria's schedule gives the first dose at 9 months (July Inputs!E101, April Inputs!E95), and the sister model's copy of this tab says 'Given at 9 months, use 0.75 times % < 1 year' over =H11*0.75. So the number is what the template intends and the note carries the parent's old '(6 months)' plus the 'six weeks' of the DTP notes it was written from (the note on A28 has the same sentence with 15%). (4) Readers: B55 is read once, by 'Probability of death'!B66 =1-'Deaths before vaccine administe'!B55, which is the measles row and takes the right cell; nothing else in the workbook restates the share or the age. I looked for an innocent reading and found none: no note in this workbook says measles is given at six months for a reason, and the workbook's own measles notes ('Vaccine efficacy data'!B18, 'Vaccination coverage at time of'!A29) are about the second dose, not the age of the first. Category label-mismatch on the note's cell and impact none are right; no number should change.",
+  "impact_check": "No number changes under the finding's fix (the note only). For scale, my own run of the other reading, python3 tools/recalc.py with --set 'Deaths before vaccine administe!B55==B54*0.5' and the README's replacement formula for 'Aggregate coverage estimates'!D33: 'Probability of death'!B66 0.7884645671 -> 0.8589763781, 'Aggregate coverage estimates'!D33 0.6465920114 -> 0.6461116976, 'CEA - Main'!B264 11.73348996 -> 11.84123233 (+0.918%), 'CEA - Main'!B271 4689.330582 -> 4648.436888 (-0.872%). Without the D33 replacement B264 shows 11.8253672 (+0.783%), which understates it. These agree with the finding's figures.",
+  "evidence": [
+    {"cell": "Deaths before vaccine administe!B55", "formula": "=B54*0.75"},
+    {"cell": "Deaths before vaccine administe!B54", "formula": "=B51/B48"},
+    {"cell": "Deaths before vaccine administe!B51", "value": 1465.059379},
+    {"cell": "Source GBD data!H25", "value": 0},
+    {"cell": "Source GBD data!H26", "value": 0},
+    {"cell": "Source GBD data!H27", "value": 1465.059379},
+    {"cell": "Deaths before vaccine administe!B37", "formula": "=B36*0.15"},
+    {"source": "11WUg59i_k", "cell": "Inputs!H179", "value": 0.75},
+    {"source": "11WUg59i_k", "cell": "Inputs!E179", "value": "Assumed proportion of measles mortalities among people under age 1 occurring before the age of measles vaccination (6 months)"},
+    {"source": "1OJo6ncFor", "cell": "Inputs!H185", "value": 0.75},
+    {"source": "1OJo6ncFor", "cell": "Inputs!E185", "value": "Assumed proportion of measles mortalities among people under age 1 occurring before the age of measles vaccination (9 months)"},
+    {"source": "1wgOBAp8bN", "cell": "Deaths before vaccine administe!J11", "value": "Given at 9 months, use 0.75 times % < 1 year"}
+  ],
+  "agent": {
+    "model": "claude-fable-5-2",
+    "harness": "Claude Code"
+  }
+}
